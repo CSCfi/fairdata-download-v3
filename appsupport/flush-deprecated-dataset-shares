@@ -1,0 +1,62 @@
+#!/usr/bin/env bash
+#--------------------------------------------------------------------------------
+# This file is part of the Fairdata Download Service - Version 2
+#
+# Copyright (C) 2025 CSC - IT Center for Science Ltd.
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU Affero General Public License as published
+# by the Free Software Foundation, either version 3 of the License,
+# or (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful, but
+# WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+# or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero General Public
+# License for more details.
+#
+# You should have received a copy of the GNU Affero General Public License
+# along with this program. If not, see <http://www.gnu.org/licenses/>.
+#
+# @author CSC - IT Center for Science Ltd., Espoo Finland <servicedesk@csc.fi>
+# @license GNU Affero General Public License, version 3
+# @link https://www.csc.fi/
+#--------------------------------------------------------------------------------
+
+SCRIPT_PATHNAME=$(realpath "$0")
+SCRIPT_DIR=$(dirname "$SCRIPT_PATHNAME")
+SCRIPT=$(basename "$SCRIPT_PATHNAME")
+ROOT=$(dirname "$SCRIPT_DIR")
+
+USAGE="
+Flush all dataset shares from the cache where the dataset is no longer published.
+
+Usage: $SCRIPT [-h]
+
+-h  display this message
+"
+
+source "$SCRIPT_DIR/lib/init_appsupport_script.sh"
+
+#--------------------------------------------------------------------------------
+
+for SHARE_README in $(ls $DOWNLOAD_CACHE_DIR/dataset-shares/*/README.html 2>/dev/null); do
+    SHARE_ROOT=$(dirname "$SHARE_README")
+    DATASET_ID=$(basename "$SHARE_ROOT")
+    $SCRIPT_DIR/fetch-dataset "$DATASET_ID" 2>$ERR >$OUT
+    if [ -s $ERR ]; then
+        MSG=$(cat $ERR | tr '\n' ' ')
+        echo "Failed to fetch dataset details for $DATASET_ID: $MSG (skipping)" >&2
+        continue
+    fi
+    PUBLISHED=$(cat $OUT | jq -r '.state' | grep 'published')
+    if [ -z "$PUBLISHED" ]; then
+        echo "$DATASET_ID is deprecated (flushed)"
+        rm -fr "$SHARE_ROOT" 2>$ERR
+        if [ -s $ERR ]; then
+            MSG=$(cat $ERR | tr '\n' ' ')
+            echo "Failed to flush dataset share for $DATASET_ID: $MSG (skipping)" >&2
+        fi
+    else
+        echo "$DATASET_ID not deprecated (skipping)"
+    fi
+done

@@ -1,0 +1,114 @@
+#!/usr/bin/env bash
+#--------------------------------------------------------------------------------
+# This file is part of the Fairdata Download Service - Version 2
+#
+# Copyright (C) 2025 CSC - IT Center for Science Ltd.
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU Affero General Public License as published
+# by the Free Software Foundation, either version 3 of the License,
+# or (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful, but
+# WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+# or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero General Public
+# License for more details.
+#
+# You should have received a copy of the GNU Affero General Public License
+# along with this program. If not, see <http://www.gnu.org/licenses/>.
+#
+# @author CSC - IT Center for Science Ltd., Espoo Finland <servicedesk@csc.fi>
+# @license GNU Affero General Public License, version 3
+# @link https://www.csc.fi/
+#--------------------------------------------------------------------------------
+#
+# See the file README.md for general information regarding tests.
+#
+# This is a helper script for executing tests, ensuring the python environment
+# is initialized and active, and default parameters are used.
+#
+# If no arguments are provided, then all behavioral tests are executed, in
+# logical order by component; else, the arguments provided are passed to python
+# unittests as-is. This allows the script to also be used to run either unit or
+# behavioral tests for a specific component conveniently.
+#
+# Examples:
+#
+# run-tests      run all tests
+# run-tests api  run api behavioral tests
+#
+#--------------------------------------------------------------------------------
+
+# Only use the core os versions of commands
+PATH="/usr/bin:/bin:/usr/sbin:/sbin"
+export PATH
+
+START_TIME=$(date +%s)
+
+function report_success {
+    echo ""
+    echo "======================================"
+    echo "=== ALL EXECUTED TESTS SUCCESSFUL  ==="
+    echo "======================================"
+    echo ""
+    if [ -z "$START_TIME" ]; then
+        echo "The START_TIME variable is undefined. Aborting" >&2
+        exit 1
+    fi
+    local END_TIME=$(date +%s)
+    local TOTAL_TIME_SECONDS=$((END_TIME - START_TIME))
+    if [ "$TOTAL_TIME_SECONDS" -lt 60 ]; then
+        echo "Total execution time: $TOTAL_TIME_SECONDS seconds"
+    else
+        local TOTAL_TIME_MINUTES=$((TOTAL_TIME_SECONDS / 60))
+        if [ "$TOTAL_TIME_MINUTES" -eq 1 ]; then
+            echo "Total execution time: 1 minute"
+        else
+            echo "Total execution time: $TOTAL_TIME_MINUTES minutes"
+        fi
+    fi
+    echo ""
+}
+
+TEST_ROOT=$(dirname "$(realpath $0)")
+SERVICE_ROOT=$(dirname "$TEST_ROOT")
+
+export TEST_ROOT
+export SERVICE_ROOT
+
+#--------------------------------------------------------------------------------
+# Verify that we are not in production
+
+if [ "$ENVIRONMENT" == "PRODUCTION" ]; then
+    echo "This script can not be run in a production environment. Aborting." >&2
+    exit 1
+fi
+
+#--------------------------------------------------------------------------------
+# Ensure test python environment is properly configured and active
+
+source $SERVICE_ROOT/venv/bin/activate
+
+#--------------------------------------------------------------------------------
+# Execute tests per the provided command line arguments
+
+cd $TEST_ROOT
+
+MODULES="api"
+
+if [ $# -ge 1 ]; then
+    MODULES="$*"
+fi
+
+for MODULE in $MODULES; do
+
+    python -W ignore -m unittest discover -f -q $MODULE
+
+    if [ $? -ne 0 ]; then
+        exit 1
+    fi
+
+done
+
+report_success
+

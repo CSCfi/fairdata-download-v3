@@ -1,0 +1,1232 @@
+#--------------------------------------------------------------------------------
+# This file is part of the Fairdata Download Service - Version 2
+#
+# Copyright (C) 2025 CSC - IT Center for Science Ltd.
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU Affero General Public License as published
+# by the Free Software Foundation, either version 3 of the License,
+# or (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful, but
+# WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+# or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero General Public
+# License for more details.
+#
+# You should have received a copy of the GNU Affero General Public License
+# along with this program. If not, see <http://www.gnu.org/licenses/>.
+#
+# @author CSC - IT Center for Science Ltd., Espoo Finland <servicedesk@csc.fi>
+# @license GNU Affero General Public License, version 3
+# @link https://www.csc.fi/
+#--------------------------------------------------------------------------------
+
+import os
+import sys
+import string
+import random
+import hmac
+import hashlib
+import time
+import urllib
+import json
+import subprocess
+import grp
+import stat
+import shutil
+import urllib3
+import pathlib
+from typing import Any, Dict, List, Optional
+from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
+from datetime import datetime, timezone
+urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
+
+
+if sys.version_info < (3, 8):
+    raise ImportError("This implementation requires Python 3.8 or later.")
+
+
+PROJECT_USER_PREFIX = 'PSO_'
+STAGING_FOLDER_SUFFIX = '+'
+BASE62_ALPHABET = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
+SIGNATURE_LENGTH = 16
+
+
+def new_timestamp() -> str:
+    return datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def get_required_env_var(var_name: str):
+    value = os.environ.get(var_name)
+    if not value:
+        raise Exception(f"Error: {var_name} is undefined")
+    return value
+
+
+def base62_encode(b: bytes) -> str:
+    """Encode bytes into a Base62 string."""
+    num = int.from_bytes(b, "big")
+    if num == 0:
+        return BASE62_ALPHABET[0]
+    arr = []
+    base = len(BASE62_ALPHABET)
+    while num:
+        num, rem = divmod(num, base)
+        arr.append(BASE62_ALPHABET[rem])
+    arr.reverse()
+    return "".join(arr)
+
+
+def base62_decode(s: str) -> bytes:
+    """Decode Base62 string back to bytes."""
+    num = 0
+    base = len(BASE62_ALPHABET)
+    for c in s:
+        num = num * base + BASE62_ALPHABET.index(c)
+    # compute minimum number of bytes needed
+    length = (num.bit_length() + 7) // 8
+    return num.to_bytes(length, "big")
+
+
+def encode_signed_token(token_secret: str, payload: dict) -> str:
+    """
+    Create a signed, Base62-encoded token from the given JSON payload.
+    Returns a compact alphanumeric token.
+    """
+
+    token_secret_bytes = token_secret.encode("utf-8")
+
+    # Serialize payload
+    payload_bytes = json.dumps(payload, separators=(",", ":")).encode()
+
+    # Compute truncated HMAC-SHA256 signature
+    sig = hmac.new(token_secret_bytes, payload_bytes, hashlib.sha256).digest()[:SIGNATURE_LENGTH]
+
+    # Combine payload and signature, then encode as Base62
+    combined = payload_bytes + sig
+    token = base62_encode(combined)
+
+    return token
+
+
+def decode_signed_token(token_secret: str, token: str) -> dict:
+    """
+    Decode and verify the HMAC signature of a Base62 token.
+    Returns the decoded JSON payload if the signature is valid.
+    Throws an exception if invalid.
+    """
+
+    token_secret_bytes = token_secret.encode("utf-8")
+    combined = base62_decode(token)
+
+    if len(combined) <= SIGNATURE_LENGTH:
+        raise Exception("Malformed token")
+
+    # Split payload and signature
+    payload_bytes = combined[:-SIGNATURE_LENGTH]
+    sig = combined[-SIGNATURE_LENGTH:]
+
+    # Verify HMAC signature
+    expected_sig = hmac.new(token_secret_bytes, payload_bytes, hashlib.sha256).digest()[:SIGNATURE_LENGTH]
+    if not hmac.compare_digest(sig, expected_sig):
+        raise Exception("Invalid signature")
+
+    # Parse JSON payload
+    try:
+        payload = json.loads(payload_bytes.decode())
+    except Exception as e:
+        raise Exception("Invalid payload format") from e
+
+    return payload
+
+
+def generate_temporary_dataset_share_id() -> str:
+    """
+    Generate a new temporary dataset share id which is not in use for any other share.
+    """
+
+    download_cache_dir = get_required_env_var("DOWNLOAD_CACHE_DIR")
+
+    if not download_cache_dir:
+        raise Exception("DOWNLOAD_CACHE_DIR is not defined in the configuration")
+
+    chars = string.ascii_lowercase + string.digits
+    temp_shares_dir = os.path.join(download_cache_dir, "temporary-shares")
+
+    while True:
+        share_id = ''.join(random.choices(chars, k=6))
+        share_path = os.path.join(temp_shares_dir, share_id)
+        if not os.path.isdir(share_path):
+            return share_id
+
+
+def generate_temporary_dataset_share_token(share_id: str, lifespan: int = None) -> str:
+    """
+    Generate a compact alphanumeric token containing temporary dataset share_id and expiration.
+    """
+
+    if lifespan:
+        max_lifespan = int(get_required_env_var("DATASET_SHARE_TOKEN_MAX_LIFESPAN"))
+        if lifespan > max_lifespan:
+            lifespan = max_lifespan
+    else:
+        lifespan = int(get_required_env_var("DATASET_SHARE_TOKEN_LIFESPAN"))
+
+    expiration = int(time.time()) + lifespan * 24 * 3600
+    payload = {"id": share_id, "exp": expiration}
+    secret = get_required_env_var("DATASET_SHARE_TOKEN_SECRET")
+
+    return encode_signed_token(secret, payload)
+
+
+def validate_temporary_dataset_share_token(share_id: str, share_token: str):
+    """
+    Validate the temporary dataset share token and return token expiration if valid.
+    Throws exception if invalid or expired.
+    """
+
+    if not share_id:
+        raise Exception("Invalid share_id")
+
+    if not share_token:
+        raise Exception("Invalid share_token")
+
+    token_secret = get_required_env_var("DATASET_SHARE_TOKEN_SECRET")
+
+    payload = decode_signed_token(token_secret, share_token)
+
+    # Validate expiration
+    if payload.get("exp") is None or payload["exp"] < time.time():
+        raise Exception("Expired token")
+
+    # Validate share ID
+    if payload.get("id") != share_id:
+        raise Exception("Invalid share id")
+
+    return payload["exp"]
+
+
+def generate_temporary_dataset_share(dataset_id: str, lifespan: int = None):
+
+    download_cache_dir = get_required_env_var("DOWNLOAD_CACHE_DIR")
+
+    try:
+        share_id = generate_temporary_dataset_share_id()
+    except:
+        pass
+
+    if not share_id:
+        raise Exception("Failed to generate new temporary dataset share id")
+
+    if not lifespan:
+        lifespan_env = get_required_env_var("DATASET_SHARE_TOKEN_LIFESPAN")
+        lifespan = int(lifespan_env)
+
+    try:
+        share_token = generate_temporary_dataset_share_token(share_id, lifespan)
+    except:
+        pass
+
+    if not share_token:
+        raise Exception("Failed to generate new temporary dataset share token")
+
+    try:
+        expiration = validate_temporary_dataset_share_token(share_id, share_token)
+    except Exception:
+        raise Exception("Failed to extract expiration timestamp from new temporary dataset share token")
+
+    dataset_share_dir = os.path.join(download_cache_dir, "dataset-shares", dataset_id)
+    readme_path = os.path.join(dataset_share_dir, "README.html")
+
+    if not os.path.isdir(dataset_share_dir):
+        raise Exception(f"No dataset share exists for the specified dataset {dataset_id}")
+
+    if not os.path.isfile(readme_path):
+        raise Exception(f"The dataset share for the specified dataset {dataset_id} is not ready for use")
+
+    auth_dir = os.path.join(download_cache_dir, "temporary-shares-auth")
+    share_root_dir = os.path.join(download_cache_dir, "temporary-shares", share_id)
+    os.makedirs(auth_dir, exist_ok=True)
+    os.makedirs(os.path.join(share_root_dir, dataset_id), exist_ok=True)
+
+    htpasswd_path = os.path.join(auth_dir, f"{share_id}.htpasswd")
+    subprocess.run(
+        ["htpasswd", "-b", "-c", htpasswd_path, share_id, share_token],
+        check=True,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE
+    )
+
+    htaccess_path = os.path.join(share_root_dir, ".htaccess")
+    with open(htaccess_path, "w") as f:
+        f.write(
+            f'AuthType Basic\n'
+            f'AuthName "{dataset_id}"\n'
+            f'AuthUserFile {htpasswd_path}\n'
+            f'Require valid-user\n'
+        )
+
+    htexp_path = os.path.join(auth_dir, f"{share_id}.htexp")
+    with open(htexp_path, "w") as f:
+        f.write(str(expiration))
+
+    apache_gid = grp.getgrnam("apache").gr_gid
+
+    paths_to_chgrp = [
+        htpasswd_path,
+        htexp_path,
+        htaccess_path,
+        share_root_dir,
+        os.path.join(share_root_dir, dataset_id)
+    ]
+    for path in paths_to_chgrp:
+        if os.path.exists(path):
+            os.chown(path, -1, apache_gid)
+
+    perms_map = {
+        htpasswd_path: 0o640,
+        htexp_path: 0o640,
+        htaccess_path: 0o640,
+        share_root_dir: 0o750
+    }
+    for path, mode in perms_map.items():
+        if os.path.exists(path):
+            os.chmod(path, mode)
+
+    mount_target = os.path.join(share_root_dir, dataset_id)
+    subprocess.run([
+        "sudo", "bindfs",
+        "-o", "ro,force-user=download,force-group=apache",
+        "--perms=u=rX,g=rX,o=",
+        "--resolve-symlinks",
+        dataset_share_dir,
+        mount_target
+    ], check=True)
+
+    return {
+        "dataset_id": dataset_id,
+        "share_id": share_id,
+        "share_token": share_token,
+        "expiration": expiration,
+        "temporary_share_root": share_root_dir
+    }
+
+
+def generate_temporary_dataset_share_details(dataset_id: str, scope: str, share_id: str, share_token: str):
+
+    expiration = validate_temporary_dataset_share_token(share_id, share_token)
+    expires_utc = datetime.fromtimestamp(expiration, timezone.utc)
+    expires_iso = expires_utc.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+    # Construct URLs and commands
+
+    download_host = get_required_env_var("DOWNLOAD_HOST")
+    download_url = f"https://{download_host}/api/download?share_id={share_id}&share_token={share_token}"
+    
+    if scope:
+        encoded_scope = urllib.parse.quote(scope, safe="")
+        download_url += f"&scope={encoded_scope}"
+        share_path = f"{dataset_id}/content/data/dataset{scope}"
+        target = scope.split("/")[-1]
+    else:
+        share_path = dataset_id
+        target = dataset_id
+
+    curl_cmd = (
+        f"curl -C - -O --retry 999 --retry-delay 5 --connect-timeout 30 "
+        f"--progress-bar '{download_url}'"
+    )
+    wget_cmd = (
+        f"wget -c --timeout=30 --tries=0 --retry-connrefused --waitretry=5 "
+        f"--show-progress '{download_url}'"
+    )
+    rclone_ls = (
+        f"rclone ls ':webdav:{share_path}' --webdav-url '{download_host}/{share_id}' "
+        f"--webdav-user {share_id} --webdav-pass {share_token} --config /dev/null"
+    )
+    rclone_copy = (
+        f"rclone copy ':webdav:{share_path}' ./{target} --webdav-url '{download_host}/{share_id}' "
+        f"--webdav-user {share_id} --webdav-pass {share_token} "
+        f"--config /dev/null --progress --no-traverse --log-level NOTICE"
+    )
+    rclone_mount = (
+        f"mkdir ./{target}; rclone mount ':webdav:{share_path}' ./{target} "
+        f"--webdav-url '{download_host}/{share_id}' --webdav-user {share_id} "
+        f"--webdav-pass {share_token} --config /dev/null "
+        f"--dir-cache-time 60s --vfs-cache-mode full --vfs-cache-max-age 1h "
+        f"--vfs-cache-max-size 2G --poll-interval 0 --read-only "
+        f"--no-modtime --umask 022 --allow-other; umount ./{target}; rmdir ./{target}"
+    )
+
+    # Mount instructions (specific to share)
+
+    windows_mount_en = f"""
+<p>
+    To mount the dataset share locally in Windows:
+</p>
+<p>
+    <ol>
+        <li>Open File Explorer</li>
+        <li>In the address bar, type <tt>\\\\{download_host}@SSL\\webdav\\{share_id}</tt> and press Enter<br>
+            (If this does not work, open the "Map Network Drive" dialog and use the same address there)</li>
+        <li>When prompted for credentials, enter the following:<br>
+            <b>Username:</b> {share_id}<br>
+            <b>Password:</b> {share_token}</li>
+    </ol>
+</p>
+<p>
+    The successfully mounted dataset package will appear under <tt>This&nbsp;PC</tt> with the chosen drive letter and
+    the dataset package will be available in the subfolder <tt>{dataset_id}</tt>.
+</p>
+"""
+    windows_mount_fi = f"""
+<p>
+    Dataset-jaon liittäminen paikallisesti Windowsissa:
+</p>
+<p>
+    <ol>
+        <li>Avaa File Explorer</li>
+        <li>Kirjoita osoiteriville <tt>\\\\{download_host}@SSL\\webdav\\{share_id}</tt> ja paina Enter<br>
+            (Jos tämä ei toimi, avaa "Map Network Drive" -valintaikkuna ja käytä samaa osoitetta siellä)</li>
+        <li>Kirjautumista pyydettäessä anna seuraavat tiedot:<br>
+            <b>Käyttäjätunnus:</b> {share_id}<br>
+            <b>Salasana:</b> {share_token}</li>
+    </ol>
+</p>
+<p>
+    Liitetty dataset-paketti näkyy <tt>Tämä&nbsp;PC</tt> -kohdassa valitulla asemakirjaimella ja dataset on
+    saatavilla alikansiossa <tt>{dataset_id}</tt>.
+</p>
+"""
+    windows_mount_sv = f"""
+<p>
+    För att montera en datasetdelning lokalt i Windows:
+</p>
+<p>
+    <ol>
+        <li>Öppna Filutforskaren</li>
+        <li>I adressfältet, skriv <tt>\\\\{download_host}@SSL\\webdav\\{share_id}</tt> och tryck Enter<br>
+            (Om detta inte fungerar, öppna dialogrutan ”Map Network Drive” och använd samma adress där)</li>
+        <li>När du blir ombedd om inloggningsuppgifter, ange följande:<br>
+            <b>Användarnamn:</b> {share_id}<br>
+            <b>Lösenord:</b> {share_token}</li>
+    </ol>
+</p>
+<p>
+    Den monterade datasetpaketet visas under <tt>Den&nbsp;här&nbsp;datorn</tt> med den valda enhetsbeteckningen
+    och datasetpaketet finns tillgängligt i undermappen <tt>{dataset_id}</tt>.
+</p>
+"""
+
+    macos_mount_en = f"""
+<p>
+    To mount the dataset share locally in MacOS:
+</p>
+<p>
+    <ol>
+        <li>Open the Finder and type Command-K or from the "Go" menu select "Connect to Server"</li>
+        <li>In the server URL input field, enter <tt>https://{download_host}/webdav/{share_id}</tt> and click "Connect"</li>
+        <li>When prompted for credentials, enter the following:<br>
+            <b>Name:</b> {share_id}<br>
+            <b>Password:</b> {share_token}</li>
+    </ol>
+</p>
+<p>
+    The successfully mounted dataset package will be accessible as <tt>/Volumes/{share_id}/{dataset_id}</tt>
+</p>
+"""
+    macos_mount_fi = f"""
+<p>
+    Dataset-jaon liittäminen paikallisesti MacOS:ssa:
+</p>
+<p>
+    <ol>
+        <li>Avaa Finder ja paina Command-K tai valitse "Go" → "Connect to Server"</li>
+        <li>Kirjoita palvelimen URL-kenttään <tt>https://{download_host}/webdav/{share_id}</tt> ja napsauta
+            "Connect"</li>
+        <li>Kirjautumista pyydettäessä anna seuraavat tiedot:<br>
+            <b>Nimi:</b> {share_id}<br>
+            <b>Salasana:</b> {share_token}</li>
+    </ol>
+</p>
+<p>
+    Liitetty dataset-paketti on käytettävissä polussa <tt>/Volumes/{share_id}/{dataset_id}</tt>
+</p>
+"""
+    macos_mount_sv = f"""
+<p>
+    För att montera en datasetdelning lokalt i MacOS:
+</p>
+<p>
+    <ol>
+        <li>Öppna Finder och tryck Kommando-K eller välj ”Anslut till server” från menyn ”Gå”</li>
+        <li>I fältet för server-URL, ange <tt>https://{download_host}/webdav/{share_id}</tt> och klicka på
+            ”Anslut”</li>
+        <li>När du blir ombedd om inloggningsuppgifter, ange följande:<br>
+            <b>Namn:</b> {share_id}<br>
+            <b>Lösenord:</b> {share_token}</li>
+    </ol>
+</p>
+<p>
+    Det monterade datasetpaketet kommer att vara tillgängligt som <tt>/Volumes/{share_id}/{dataset_id}</tt>
+</p>
+"""
+
+    linux_mount_en = f"""
+<p>
+    To mount the dataset share locally in Linux Ubuntu (GNOME/Nautilus):
+</p>
+<p>
+    <ol>
+        <li>Open the <b>Files</b> application (Nautilus)</li>
+        <li>From the left sidebar, click <b>Other Locations</b></li>
+        <li>At the bottom, in the "Connect to Server" field, enter<br>
+            <tt>davs://{download_host}/webdav/{share_id}</tt><br>
+            and click <b>Connect</b></li>
+        <li>When prompted, choose <b>Registered User</b> and enter:<br>
+            <b>Username:</b> {share_id}<br>
+            <b>Password:</b> {share_token}</li>
+    </ol>
+</p>
+<p>
+    The mounted dataset package will appear in the left sidebar under "Other Locations" as <tt>{share_id}</tt> and can be
+    accessed under <tt>/run/user/&lt;uid&gt;/gvfs/dav:host={download_host},ssl=true,prefix=%2Fwebdav/{share_id}/{dataset_id}</tt>.
+</p>
+<p>
+    Other variants of Linux should work similarly. Consult the user documentation for your specific variant of
+    Linux or Linux windowing environment for specific instructions regarding how to mount remote shares over WebDAV.
+</p>
+"""
+    linux_mount_fi = f"""
+<p>
+    Dataset-jaon liittäminen paikallisesti Linux Ubuntussa (GNOME/Nautilus):
+</p>
+<p>
+    <ol>
+        <li>Avaa <b>Files</b>-sovellus (Nautilus)</li>
+        <li>Vasemman sivupalkin kautta valitse <b>Other Locations</b></li>
+        <li>Alareunassa "Connect to Server" -kenttään kirjoita<br>
+            <tt>davs://{download_host}/webdav/{share_id}</tt><br>
+            ja napsauta <b>Connect</b></li>
+        <li>Kirjautumista pyydettäessä valitse <b>Registered User</b> ja anna:<br>
+            <b>Käyttäjätunnus:</b> {share_id}<br>
+            <b>Salasana:</b> {share_token}</li>
+    </ol>
+</p>
+<p>
+    Liitetty dataset-paketti näkyy vasemmassa sivupalkissa "Other Locations" -kohdassa nimellä <tt>{share_id}</tt>
+    ja siihen pääsee käsiksi polusta
+    <tt>/run/user/&lt;uid&gt;/gvfs/dav:host={download_host},ssl=true,prefix=%2Fwebdav/{share_id}/{dataset_id}</tt>.
+</p>
+<p>
+    Muiden Linux-jakeluiden tulisi toimia samankaltaisesti. Katso käyttöohjeet omalle Linux-variantillesi tai
+    työpöytäympäristöllesi WebDAV-jaon liittämistä varten.
+</p>
+"""
+    linux_mount_sv = f"""
+<p>
+    För att montera en datasetdelning lokalt i Linux Ubuntu (GNOME/Nautilus):
+</p>
+<p>
+    <ol>
+        <li>Öppna programmet <b>Filer</b> (Nautilus)</li>
+        <li>Klicka på <b>Andra platser</b> i sidofältet till vänster</li>
+        <li>Längst ned, i fältet ”Anslut till server”, ange<br>
+            <tt>davs://{download_host}/webdav/{share_id}</tt><br>
+            och klicka på <b>Anslut</b></li>
+        <li>När du blir ombedd, välj <b>Registrerad användare</b> och ange:<br>
+            <b>Användarnamn:</b> {share_id}<br>
+            <b>Lösenord:</b> {share_token}</li>
+    </ol>
+</p>
+<p>
+    Det monterade datasetpaketet visas i sidofältet under ”Andra platser” som <tt>{share_id}</tt> och kan nås
+    under
+    <tt>/run/user/&lt;uid&gt;/gvfs/dav:host={download_host},ssl=true,prefix=%2Fwebdav/{share_id}/{dataset_id}</tt>.
+</p>
+<p>
+    Andra Linux-varianter bör fungera på liknande sätt. Se användardokumentationen för din specifika
+    Linux-variant eller skrivbordsmiljö för instruktioner om hur man monterar fjärrdelningar via WebDAV.
+</p>
+"""
+
+    return {
+        "dataset_id": dataset_id,
+        "scope": scope,
+        "share_id": share_id,
+        "share_token": share_token,
+        "expires": expires_iso,
+        "download_url": download_url,
+        "curl": curl_cmd,
+        "wget": wget_cmd,
+        "rclone_ls": rclone_ls,
+        "rclone_copy": rclone_copy,
+        "rclone_mount": rclone_mount,
+        "windows_mount_en": windows_mount_en,
+        "windows_mount_fi": windows_mount_fi,
+        "windows_mount_sv": windows_mount_sv,
+        "macos_mount_en": macos_mount_en,
+        "macos_mount_fi": macos_mount_fi,
+        "macos_mount_sv": macos_mount_sv,
+        "linux_mount_en": linux_mount_en,
+        "linux_mount_fi": linux_mount_fi,
+        "linux_mount_sv": linux_mount_sv
+    }
+
+
+def authorize_temporary_dataset_share(dataset_id: str, scope: str = None, share_id: str = None, share_token: str = None, lifespan: int = None):
+
+    if not lifespan:
+        lifespan_env = get_required_env_var("DATASET_SHARE_TOKEN_LIFESPAN")
+        lifespan = int(lifespan_env)
+
+    expiration = None
+
+    if share_id and share_token:
+        try:
+            expiration = validate_temporary_dataset_share_token(share_id, share_token)
+        except:
+            expiration = None
+
+    # if no share_id + share_token were provided, or the provided share_id + share_token are invalid (no expiration obtained)
+    # then generate a new temporary dataset share
+
+    if not expiration:
+        share_details = generate_temporary_dataset_share(dataset_id, lifespan)
+        share_id = share_details['share_id']
+        share_token= share_details['share_token']
+        expiration = validate_temporary_dataset_share_token(share_id, share_token)
+
+    if not (share_id and share_token and expiration):
+        raise Exception (f"Failed to create new temporary dataset share for dataset {dataset_id}")
+
+    return (generate_temporary_dataset_share_details(dataset_id, scope, share_id, share_token))
+
+
+def generate_bagit(path: str, dataset_files: List):
+    """
+    Generate a BagIt manifest and bagit.txt in the given directory
+    - Uses provided dataset_files for all files within the dataset subdirectory
+    - Computes checksums for all other files in the 'data' directory
+    - Sorts manifest entries alphanumerically by path
+    - Fails if any files in dataset_files are missing from dataset subdirectory or if there are any extra files
+    """
+
+    path = os.path.abspath(path)
+    data_dir = os.path.join(path, "data")
+    dataset_dir = os.path.join(data_dir, "dataset")
+
+    if not os.path.isdir(data_dir):
+        raise FileNotFoundError(f"No 'data' directory under: {path}")
+    if not os.path.isdir(dataset_dir):
+        raise FileNotFoundError(f"No 'data/dataset' directory under: {path}")
+    if not dataset_files or len(dataset_files) == 0:
+        raise ValueError("No dataset files provided")
+
+    manifest_path = os.path.join(path, "manifest-sha256.txt")
+
+    manifest_entries = {}
+
+    # Add checksums from dataset_files
+
+    for f in dataset_files:
+        checksum = f.get("checksum")
+        rel_ds_path = f.get("pathname")
+        if not rel_ds_path or not checksum or not checksum.startswith("sha256:"):
+            continue
+
+        # Compute relative and absolute paths
+        rel_path = os.path.join("data", "dataset", rel_ds_path.lstrip("/"))
+        abs_path = os.path.join(path, rel_path)
+
+        if os.path.isfile(abs_path):
+            manifest_entries[rel_path] = checksum.split("sha256:")[1]
+            print(f"Recording checksum for dataset file {rel_path}")
+        else:
+            raise Exception(f"No dataset file found at path {rel_path}")
+
+    # Compute checksums for files not in dataset
+
+    result = subprocess.run(
+        ["bash", "-c", "find data -type f | sort"],
+        cwd=path,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
+        check=True,
+    )
+
+    for rel_path in result.stdout.splitlines():
+        if not rel_path.strip():
+            continue
+        if rel_path.startswith("data/dataset/"):
+            # Skip dataset/ files already covered by metadata, but fail if unexpected dataset file with no metadata
+            if rel_path not in manifest_entries:
+                raise Exception(f"Unexpected dataset file with no metadata found at path {rel_path}")
+        else:
+            # Outside dataset/: always compute
+            print(f"Generating checksum for dataset share file {rel_path}")
+            abs_path = os.path.join(path, rel_path)
+            if os.path.isfile(abs_path):
+                csum_result = subprocess.run(
+                    ["sha256sum", rel_path],
+                    cwd=path,
+                    stdout=subprocess.PIPE,
+                    stderr=subprocess.PIPE,
+                    text=True,
+                    check=True,
+                )
+                checksum, _ = csum_result.stdout.strip().split(maxsplit=1)
+                manifest_entries[rel_path] = checksum
+
+    # Write manifest sorted by path
+
+    with open(manifest_path, "w") as manifest:
+        for rel_path in sorted(manifest_entries.keys()):
+            manifest.write(f"{manifest_entries[rel_path]}  {rel_path}\n")
+
+    # Write bagit.txt
+
+    with open(os.path.join(path, "bagit.txt"), "w") as f:
+        f.write("BagIt-Version: 0.97\nTag-File-Character-Encoding: UTF-8\n")
+
+
+def make_executable(path):
+    st = os.stat(path)
+    os.chmod(path, st.st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
+
+
+def mirror_dataset_files(dataset_id, dataset_files, frozen_area_root, dataset_share_root):
+    test_dataset_id = os.environ.get("TEST_DATASET_ID")
+    simulate_links = os.environ.get("SIMULATE_DATASET_SHARE_FILE_LINKS") == "true" and dataset_id != test_dataset_id
+    if dataset_id == test_dataset_id:
+        frozen_area_root = os.environ.get("TEST_DATASET_FROZEN_AREA_ROOT", "")
+    dataset_content_root = f"{dataset_share_root}/content/data/dataset"
+    os.makedirs(dataset_content_root, exist_ok=True)
+    for dataset_file in dataset_files:
+        relative_pathname = dataset_file.get("pathname").lstrip(os.sep)
+        if not relative_pathname:
+            raise Exception("Error: Dataset file does not have a relative pathname")
+        source_pathname = os.path.join(frozen_area_root, relative_pathname)
+        target_pathname = os.path.join(dataset_content_root, relative_pathname)
+        if simulate_links or os.path.exists(source_pathname):
+            os.makedirs(os.path.dirname(target_pathname), exist_ok=True)
+            if simulate_links:
+                sys.stdout.write(f"Simulating mirrored file: /{relative_pathname}\n")
+                pathlib.Path(target_pathname).touch()
+            else:
+                sys.stdout.write(f"Mirroring file: /{relative_pathname}\n")
+                if os.path.lexists(target_pathname):
+                    os.remove(target_pathname)
+                os.symlink(source_pathname, target_pathname)
+        else:
+            raise Exception(f"Source file {source_pathname} does not exist")
+
+
+def convert_metax_to_dcat3(dataset):
+    # TODO (NOTE: may be provided by Metax in future)
+    return None
+
+
+def convert_metax_to_rocrate(dataset, dataset_files):
+    """
+    Create an RO-Crate metadata description from Metax dataset and file metadata.
+    
+    Args:
+        dataset (dict):       Metax v3 dataset metadata.
+        dataset_files (dict): Metax v3 file metadata.
+    
+    Returns:
+        dict: RO-Crate metadata description as a Python dictionary.
+    """
+    # Basic dataset
+    ro_dataset = {
+        "@id": "dataset/",
+        "@type": "Dataset",
+        "name": dataset.get("title", {}).get("en", "Dataset"),
+        "description": dataset.get("description", {}).get("en", ""),
+        "creator": [],
+        "distribution": []
+    }
+
+    # License
+    licenses = dataset.get("access_rights", {}).get("license", [])
+    if licenses:
+        # take first license URL
+        license_url = licenses[0].get("url")
+        if license_url:
+            ro_dataset["license"] = {"@id": license_url}
+
+    # Dates
+    if "issued" in dataset:
+        ro_dataset["datePublished"] = dataset["issued"]
+    if "modified" in dataset:
+        ro_dataset["dateModified"] = dataset["modified"]
+
+    # Identifier
+    if "persistent_identifier" in dataset:
+        ro_dataset["identifier"] = dataset["persistent_identifier"]
+
+    # Creators
+    for actor in dataset.get("actors", []):
+        roles = actor.get("roles", [])
+        if "creator" in roles:
+            org = actor.get("organization", {})
+            name = org.get("pref_label", {}).get("en") or actor.get("id")
+            ro_dataset["creator"].append({"@type": "Organization", "name": name})
+
+   # Distributions (use dataset_files)
+    for f in dataset_files:
+        # Use relative path as @id
+        pathname = f.get("pathname", "").lstrip("/")
+        encoding_format = "application/octet-stream"
+        checksum = f.get("checksum")
+        ro_file = {
+            "@id": f"dataset/{pathname}",
+            "@type": "DataDownload",
+            "encodingFormat": encoding_format
+        }
+        if checksum:
+            ro_file["sha256"] = checksum.replace("sha256:", "")
+        if "size" in f:
+            ro_file["contentSize"] = f["size"]
+        ro_dataset["distribution"].append(ro_file)
+
+    # Build RO-Crate graph
+    rocrate = {
+        "@context": "https://w3id.org/ro/crate/1.1/context",
+        "@graph": [
+            {
+                "@id": "ro-crate-metadata.json",
+                "@type": "CreativeWork",
+                "conformsTo": {"@id": "https://w3id.org/ro/crate/1.1"},
+                "about": {"@id": "dataset/"}
+            },
+            ro_dataset
+        ]
+    }
+
+    return rocrate
+
+
+def get_first_label(pref_label_obj: Dict[str, Any], lang: str) -> Optional[str]:
+    if not pref_label_obj:
+        return None
+    if isinstance(pref_label_obj, dict):
+        if lang in pref_label_obj:
+            return pref_label_obj[lang]
+        if "en" in pref_label_obj:
+            return pref_label_obj["en"]
+        for v in pref_label_obj.values():
+            if isinstance(v, str) and v:
+                return v
+    return None
+
+
+def convert_iso_timestamp_to_date(s: Optional[str]) -> str:
+    if not s:
+        return ""
+    try:
+        if s.endswith("Z"):
+            s2 = s[:-1] + "+00:00"
+        else:
+            s2 = s
+        dt = datetime.fromisoformat(s2)
+        return dt.strftime("%Y-%m-%d")
+    except Exception:
+        return str(s)[:10]
+
+
+def convert_bytes_to_human_friendly_string(n_bytes: int) -> str:
+    """
+    Convert a number of bytes to a human-friendly string using binary prefixes
+    (P, T, G, M, K). Always show one decimal place if needed.
+    """
+    suffixes = [
+        (1024**5, 'P'),
+        (1024**4, 'T'),
+        (1024**3, 'G'),
+        (1024**2, 'M'),
+        (1024**1, 'K'),
+    ]
+
+    for factor, suffix in suffixes:
+        if n_bytes >= factor:
+            value = n_bytes / factor
+            # Show no decimals if integer, else one decimal
+            if value.is_integer():
+                return f"{int(value)}{suffix}"
+            else:
+                return f"{value:.1f}{suffix}"
+    
+    return f"{n_bytes}B"  # smaller than 1K
+
+
+def extract_template_values_from_dataset(dataset: Dict[str, Any], lang: str = "en") -> Dict[str, Any]:
+    """
+    Return a dict of label and value strings to be injected into a template.
+    """
+    values_by_lang = {
+        "en": {
+            "details": "Dataset Details",
+            "identifier": "Identifier",
+            "dataset_id": "Dataset identifier",
+            "description": "Description",
+            "version": "Version",
+            "issued": "Published",
+            "published_on": "Published on",
+            "modified": "Last modified",
+            "modified_on": "Modified on",
+            "access": "Access",
+            "license": "License",
+            "keywords": "Keywords",
+            "creators": "Creators",
+            "catalog_publisher": "Catalog publisher",
+            "ministry_of_education": "Ministry of Education, Finland",
+            "dataset_publisher": "Dataset publisher",
+            "files": "Files",
+            "files_none": "No file information available",
+            "metadata_owner": "Metadata owner",
+            "total_files": "Total files",
+            "total_size": "Total size",
+        },
+        "fi": {
+            "details": "Aineiston tiedot",
+            "identifier": "Tunniste",
+            "dataset_id": "Aineiston tunniste",
+            "description": "Kuvaus",
+            "version": "Versio",
+            "issued": "Julkaistu",
+            "published_on": "Julkaisupäivä",
+            "modified": "Viimeksi muokattu",
+            "modified_on": "Muokattu",
+            "access": "Saatavuus",
+            "license": "Lisenssi",
+            "keywords": "Avainsanat",
+            "creators": "Tekijät",
+            "catalog_publisher": "Katalogin julkaisija",
+            "ministry_of_education": "Opetus- ja Kulttuuriministeriö, Suomi",
+            "dataset_publisher": "Aineiston julkaisija",
+            "files": "Tiedostot",
+            "files_none": "Tiedostotietoja ei saatavilla",
+            "metadata_owner": "Metatietojen omistaja",
+            "total_files": "Kokonaistiedostot",
+            "total_size": "Kokonaiskoko",
+        },
+        "sv": {
+            "details": "Datasetsdetaljer",
+            "identifier": "Identifierare",
+            "dataset_id": "Dataset identifierare",
+            "description": "Beskrivning",
+            "version": "Version",
+            "issued": "Publicerad",
+            "published_on": "Publicerad",
+            "modified": "Senast ändrad",
+            "modified_on": "Ändrad",
+            "access": "Tillgänglighet",
+            "license": "Licens",
+            "keywords": "Nyckelord",
+            "creators": "Upphovsmän",
+            "catalog_publisher": "Katalogutgivare",
+            "ministry_of_education": "Utbildnings- och kulturministeriet, Finland",
+            "dataset_publisher": "Datasettets utgivare",
+            "files": "Filer",
+            "files_none": "Ingen filinformation tillgänglig",
+            "metadata_owner": "Metadataägare",
+            "total_files": "Total Filer",
+            "total_size": "Total storlek",
+        },
+    }
+
+    # Get specified language labels, defaulting to "en"
+    labels = values_by_lang.get(lang, values_by_lang["en"])
+
+    # Prefix all labels with 'label_' and use that as the initial returned dict
+    values: Dict[str, Any] = {f"lang_{k}": v for k, v in labels.items()}
+
+    # Extract id, title, description, and publication details
+    dataset_id = dataset.get("id") or "" 
+    title_obj = dataset.get("title") or {}
+    if isinstance(title_obj, dict):
+        title_text = title_obj.get(lang) or title_obj.get("en") or next(iter(title_obj.values()), "Untitled dataset")
+    else:
+        title_text = str(title_obj or "Untitled dataset")
+    desc_obj = dataset.get("description") or {}
+    description = desc_obj.get(lang) or desc_obj.get("en") or ""
+    pid = dataset.get("persistent_identifier", "") or dataset.get("id", "")
+    version = dataset.get("version") or ""
+    if not version and isinstance(dataset.get("dataset_versions"), list) and dataset["dataset_versions"]:
+        version = dataset["dataset_versions"][0].get("version", version)
+    issued = convert_iso_timestamp_to_date(dataset.get("issued") or dataset.get("created"))
+    modified = convert_iso_timestamp_to_date(dataset.get("modified") or "")
+
+    # Extract access rights + license
+    ar = dataset.get("access_rights") or {}
+    at = ar.get("access_type") or {}
+    access_rights_label = get_first_label(at.get("pref_label") or {}, lang) or at.get("pref_label") or at.get("url") or ""
+    access_rights_url = at.get("url", "")
+    license_label = ""
+    license_url = ""
+    licenses = ar.get("license") or []
+    if licenses and isinstance(licenses, list):
+        lic = licenses[0]
+        license_label = get_first_label(lic.get("pref_label") or {}, lang) or lic.get("pref_label") or lic.get("url") or ""
+        license_url = lic.get("url", "") or ""
+
+    # Extract actors
+    creators = None
+    creators_list: List[str] = []
+    publisher = ""
+    for actor in dataset.get("actors", []) or []:
+        org = actor.get("organization") or {}
+        org_label = get_first_label(org.get("pref_label") or {}, lang) or org.get("pref_label") or org.get("id") or ""
+        roles = actor.get("roles") or []
+        if "creator" in roles:
+            creators_list.append(org_label)
+        if "publisher" in roles or "owner" in roles:
+            publisher = org_label
+    if len(creators_list) > 0:
+        creators = ", ".join(creators_list)
+    metadata_owner = ""
+    mo = dataset.get("metadata_owner") or {}
+    metadata_owner = mo.get("organization") or mo.get("admin_organization") or ""
+
+    # Extract fileset info
+    fs = dataset.get("fileset") or {}
+    total_files = fs.get("total_files_count")
+    total_size = convert_bytes_to_human_friendly_string(fs.get("total_files_size", 0))
+
+    # Extract keywords
+    keywords = None
+    keywords_list: List[str] = []
+    for kw in dataset.get("keyword") or []:
+        parts = [p.strip() for p in str(kw).split(";") if p.strip()]
+        if parts:
+            keywords_list.extend(parts)
+        else:
+            if kw:
+                keywords_list.append(str(kw))
+    if len(keywords_list) > 0:
+        keywords = ", ".join(keywords_list)
+
+    # Extract organization
+    organization_name = publisher or metadata_owner or "Fairdata / Etsin"
+    current_year = datetime.utcnow().year
+
+    # Extend the initial 'label_' values with dataset derived values
+    values.update({
+        "id": dataset_id,
+        "lang": lang,
+        "title": title_text,
+        "description": description,
+        "pid": pid,
+        "version": version,
+        "issued": issued,
+        "modified": modified,
+        "access_rights": access_rights_label,
+        "access_rights_url": access_rights_url,
+        "license": license_label,
+        "license_url": license_url,
+        "creators": creators,
+        "publisher": publisher,
+        "metadata_owner": metadata_owner,
+        "keywords": keywords,
+        "total_files": total_files,
+        "total_size": total_size,
+        "current_year": current_year,
+        "organization_name": organization_name,
+    })
+
+    return values
+
+
+def add_file_pathnames_to_template_values(values: dict, dataset_files: list) -> dict:
+    """
+    Add an array of file pathname strings from the given file metadata objects
+    to the provided values dict under key 'file_pathnames'.
+
+    Args:
+        values (dict): The dictionary to update (for Jinja2 template context).
+        dataset_files (list): A list of file metadata dicts, each with a 'pathname' key.
+
+    Returns:
+        dict: The updated values dict with 'file_pathnames' added.
+    """
+
+    if not isinstance(values, dict):
+        raise TypeError("values must be a dictionary")
+    if not isinstance(dataset_files, list):
+        raise TypeError("files must be a list")
+
+    pathnames = sorted(
+        f["pathname"]
+        for f in dataset_files
+        if isinstance(f, dict) and "pathname" in f
+    )
+
+    values["file_pathnames"] = pathnames
+
+    return values
+
+
+def create_file_from_template(values: dict, target_pathname: str, template_pathname: str):
+    if not target_pathname:
+        raise Exception(f"Target pathname missing")
+    if not os.path.exists(template_pathname):
+        raise Exception(f"Template file {template_pathname} does not exist")
+    template_dir = os.path.dirname(os.path.abspath(template_pathname))
+    template_file = os.path.basename(template_pathname)
+    env = Environment(
+        loader=FileSystemLoader(template_dir),
+        autoescape=select_autoescape(["html"]),
+        undefined=StrictUndefined
+    )
+    template = env.get_template(template_file)
+    print(f"Generating {target_pathname} ...")
+    content = template.render(values)
+    create_output_file(target_pathname, content)
+
+
+def create_output_file(target_pathname: str, content: str):
+    if not target_pathname:
+        raise Exception(f"Target pathname missing")
+    if content is None:
+        raise Exception(f"Content missing")
+    os.makedirs(os.path.dirname(target_pathname), exist_ok=True)
+    with open(target_pathname, 'w', encoding='utf-8') as f:
+        if content:
+           if not content.endswith('\n'):
+                content += '\n'
+           f.write(content)
+        else:
+            f.write("")
+
+
+def link_shared_file(target_pathname: str, source_pathname: str):
+    os.makedirs(os.path.dirname(target_pathname), exist_ok=True)
+    if not os.path.exists(source_pathname):
+        raise Exception(f"Shared file {source_pathname} does not exist")
+    # Remove any existing link
+    if os.path.islink(target_pathname):
+        os.remove(target_pathname)
+    os.symlink(source_pathname, target_pathname)
+
+
+def generate_dataset_share(dataset_id: str, force: bool = False):
+
+    try:
+
+        root = get_required_env_var("ROOT")
+        appsupport_root = get_required_env_var("APPSUPPORT_ROOT")
+        download_cache_root = get_required_env_var("DOWNLOAD_CACHE_DIR")
+        ida_data_root = get_required_env_var("IDA_DATA_ROOT")
+        dataset_id = get_required_env_var("DATASET_ID")
+
+        if not os.path.exists(download_cache_root):
+            raise Exception(f"Download cache root directory {download_cache_root} does not exist")
+
+        if not os.path.exists(ida_data_root):
+            raise Exception(f"IDA data root directory {ida_data_root} does not exist")
+
+        dataset_share_root = f"{download_cache_root}/dataset-shares/{dataset_id}"
+
+        if os.path.exists(dataset_share_root):
+            if os.environ.get("FORCE", 0) == 0:
+                raise Exception(f"Dataset share directory {dataset_share_root} already exists and generation not forced")
+            #make_tree_writable(dataset_share_root)
+            shutil.rmtree(dataset_share_root)
+
+        sys.stdout.write("Verifying dataset exists, is not deprecated, and has files in IDA ...\n")
+
+        result = subprocess.run([f"{appsupport_root}/fetch-dataset", str(dataset_id)], check=True, capture_output=True, text=True)
+
+        dataset = json.loads(result.stdout)
+
+        if not dataset:
+            raise Exception("The specified dataset does not exist")
+
+        template_values_en = extract_template_values_from_dataset(dataset, 'en')
+        template_values_fi = extract_template_values_from_dataset(dataset, 'fi')
+        template_values_sv = extract_template_values_from_dataset(dataset, 'sv')
+
+        download_host = get_required_env_var('DOWNLOAD_HOST')
+        template_values_en['download_host'] = download_host
+        template_values_fi['download_host'] = download_host
+        template_values_sv['download_host'] = download_host
+
+        result = subprocess.run([f"{appsupport_root}/fetch-dataset", str(dataset_id), '--datacite'], check=True, capture_output=True, text=True)
+
+        if result.returncode == 0:
+            datacite = result.stdout
+        else:
+            datacite = None
+
+        dcat3 = convert_metax_to_dcat3(dataset)
+
+        if dataset.get("state") != "published":
+            raise Exception("The specified dataset is not published")
+
+        fileset = dataset.get("fileset")
+
+        if not fileset:
+            raise Exception("The specified dataset does not have any files")
+
+        if fileset.get("storage_service") != "ida":
+            raise Exception("The specified dataset does not have its files stored in IDA")
+
+        project = fileset.get("csc_project")
+
+        if not project:
+            raise Exception("The specified dataset does not have a CSC project associated with it")
+
+        sys.stdout.write("Verifying project exists ...\n")
+
+        frozen_area_root = f"{ida_data_root}/{PROJECT_USER_PREFIX}{project}/files/{project}"
+
+        sys.stdout.write("Mirroring dataset files ...\n")
+        result = subprocess.run([f"{appsupport_root}/fetch-dataset-files", str(dataset_id)], check=True, capture_output=True, text=True)
+        dataset_files = json.loads(result.stdout)
+        sys.stdout.write(f"Dataset file count: {len(dataset_files)}\n")
+        mirror_dataset_files(dataset_id, dataset_files, frozen_area_root, dataset_share_root)
+
+        sys.stdout.write(f"Adding metadata files ...\n")
+        create_output_file(f"{dataset_share_root}/content/data/metadata/fairdata_metax_dataset.json", json.dumps(dataset, indent=4))
+        create_output_file(f"{dataset_share_root}/content/data/metadata/fairdata_metax_files.json", json.dumps(dataset_files, indent=4))
+        if datacite:
+            create_output_file(f"{dataset_share_root}/content/data/metadata/datacite.xml", datacite)
+        if dcat3:
+            create_output_file(f"{dataset_share_root}/content/data/metadata/dcat3.json", json.dumps(dcat3, indent=4))
+
+        sys.stdout.write(f"Generating RO-Crate ...\n")
+        create_output_file(f"{dataset_share_root}/content/data/ro-crate-metadata.json", json.dumps(convert_metax_to_rocrate(dataset, dataset_files), indent=4))
+        template_values_en = add_file_pathnames_to_template_values(template_values_en, dataset_files)
+        create_file_from_template(template_values_en, f"{dataset_share_root}/content/data/ro-crate-preview.html", f"{appsupport_root}/lib/templates/ro-crate-preview.html")
+
+        sys.stdout.write(f"Generating BagIT manifest ...\n")
+        generate_bagit(f"{dataset_share_root}/content", dataset_files)
+        
+        sys.stdout.write(f"Adding shared resources ...\n")
+        link_shared_file(f"{dataset_share_root}/resources/html/style.css", f"{root}/guide/style.css")
+        link_shared_file(f"{dataset_share_root}/resources/html/Dataset_Package_Guide_en.html", f"{root}/guide/Dataset_Package_Guide_en.html")
+        link_shared_file(f"{dataset_share_root}/resources/html/Dataset_Package_Guide_fi.html", f"{root}/guide/Dataset_Package_Guide_fi.html")
+        link_shared_file(f"{dataset_share_root}/resources/html/Dataset_Package_Guide_sv.html", f"{root}/guide/Dataset_Package_Guide_sv.html")
+        link_shared_file(f"{dataset_share_root}/resources/html/Dataset_Download_Guide_en.html", f"{root}/guide/Dataset_Download_Guide_en.html")
+        link_shared_file(f"{dataset_share_root}/resources/html/Dataset_Download_Guide_fi.html", f"{root}/guide/Dataset_Download_Guide_fi.html")
+        link_shared_file(f"{dataset_share_root}/resources/html/Dataset_Download_Guide_sv.html", f"{root}/guide/Dataset_Download_Guide_sv.html")
+        link_shared_file(f"{dataset_share_root}/resources/bin/validate", f"{appsupport_root}/lib/static/validate")
+        make_executable(f"{appsupport_root}/lib/static/validate")
+
+        sys.stdout.write(f"Generating documentation files ...\n")
+        create_file_from_template(template_values_en, f"{dataset_share_root}/resources/html/README_en.html", f"{appsupport_root}/lib/templates/README_en.html")
+        create_file_from_template(template_values_fi, f"{dataset_share_root}/resources/html/README_fi.html", f"{appsupport_root}/lib/templates/README_fi.html")
+        create_file_from_template(template_values_sv, f"{dataset_share_root}/resources/html/README_sv.html", f"{appsupport_root}/lib/templates/README_sv.html")
+        create_file_from_template(template_values_en, f"{dataset_share_root}/resources/html/api_redirect.html", f"{appsupport_root}/lib/templates/api_redirect.html")
+        # NOTE: the root level 'README.html' file is the very last file added to the dataset share and is used as a
+        # sentinel file, indicating that the dataset share generation is complete and ready for consumption by users.
+        link_shared_file(f"{dataset_share_root}/README.html", f"{appsupport_root}/lib/static/README.html")
+
+        sys.stdout.write(f"Dataset share: {dataset_share_root}\n")
+
+    except BaseException as e:
+        sys.stderr.write("Error: %s\n" % e)
+        exit(1)

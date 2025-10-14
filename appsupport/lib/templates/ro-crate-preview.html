@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ title }}</title>
+    <meta name="description" content="{{ description | default('', true) }}">
+    <!-- Ignore VSCode errors about Jinja2 include statement -->
+    <style>
+        {% include "style.css" %}
+    </style>
+</head>
+
+<body>
+    <main>
+        {% include "dataset_details.html" %}
+
+        <h2>Dataset Files:</h2>
+
+        <pre style="font-family: monospace;">
+{% for pathname in file_pathnames -%}
+{{ pathname }}
+{% endfor %}
+        </pre>
+
+    </main>
+</body>
+
+</html>
+
+<!-- Copyright (C) 2025 Ministry of Education and Culture, Finland -->

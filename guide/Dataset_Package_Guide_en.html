@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fairdata Dataset Package Guide</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <table style="width: 100%;">
+        <tr>
+            <td style="font-size: smaller; text-align: center;">
+                <a href="Dataset_Package_Guide_en.html">English</a>
+                &mdash;
+                <a href="Dataset_Package_Guide_fi.html">Suomi</a>
+                &mdash;
+                <a href="Dataset_Package_Guide_sv.html">Svenska</a>
+            </td>
+        </tr>
+    </table>
+
+    <main>
+
+        <h1>Fairdata Dataset Package Guide</h1>
+
+        <nav id="toc" style="font-size: smaller; margin-bottom: 1em;">
+            <ul style="list-style: none; margin: 0;">
+                <li><a href="#package">Dataset Package Organization</a>
+                    <ul style="list-style: none; padding-left: 1em; margin: 0;">
+                        <li><a href="#resources">Documentation and Utilities</a></li>
+                        <li><a href="#bagit">BagIt Bag</a></li>
+                        <li><a href="#rocrate">Research Object Crate</a></li>
+                        <li><a href="#metadata">Metadata</a></li>
+                        <li><a href="#dataset_files">Dataset Files</a></li>
+                    </ul>
+                </li>
+                <li><a href="#validation">Dataset Package Validation</a></li>
+            </ul>
+        </nav>
+
+        <h2 id="package">Dataset Package Organization</h2>
+        <p>A Fairdata dataset package is organized into several functional scopes:</p>
+        <ul>
+            <li>
+                The top scope is comprised of two parts: documentation and utilities, and a
+                <a href="#bagit">BagIt Bag</a>.
+            </li>
+            <li>
+                The BagIt Bag contains a manifest used for package validation, and a
+                <a href="#rocrate">Research Object Crate (RO-Crate)</a>.
+            </li>
+            <li>
+                The Research Object Crate contains the dataset metadata and a subdirectory <tt>/dataset</tt> which
+                contains the actual dataset files.
+            </li>
+        </ul>
+        <div class="package-diagram">
+            <table>
+                <tr>
+                    <td class="label" colspan="2">Fairdata Dataset Package</td>
+                </tr>
+                <tr>
+                    <td colspan="2">
+                        <table>
+                            <tr>
+                                <td style="width: 20em;" class="label" rowspan="9">Documentation and Utilities</td>
+                                <td>/README.html</td>
+                            </tr>
+                            <tr>
+                                <td>/resources/...</td>
+                            </tr>
+                            <tr>
+                                <td>/resources/bin/validate</td>
+                            </tr>
+                        </table>
+                        <table>
+                            <tr>
+                                <td style="width: 20em;" class="label" rowspan="2">BagIt Bag</td>
+                                <td>/content/bagit.txt</td>
+                            </tr>
+                            <tr>
+                                <td>/content/manifest-sha256.txt</td>
+                            </tr>
+                            <tr>
+                                <td colspan="2">
+                                    <table>
+                                        <tr>
+                                            <td style="width: 18em;" class="label" rowspan="6">Research Object Crate</td>
+                                            <td>/content/data/ro-crate-metadata.json</td>
+                                        </tr>
+                                        <tr>
+                                            <td>/content/data/ro-crate-preview.html</td>
+                                        </tr>
+                                        <tr>
+                                            <td>/content/data/metadata</td>
+                                        </tr>
+                                        <tr>
+                                            <td>/content/data/metadata/fairdata_metax_dataset.json</td>
+                                        </tr>
+                                        <tr>
+                                            <td>/content/data/metadata/fairdata_metax_files.json</td>
+                                        </tr>
+                                        <tr>
+                                            <td>/content/data/metadata/datacite.xml</td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="2">
+                                                <table>
+                                                    <tr>
+                                                        <td style="width: 16em;" class="label" rowspan="3">Dataset Files</td>
+                                                        <td>/content/data/dataset/...</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>/content/data/dataset/.../...</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>/content/data/dataset/.../.../...</td>
+                                                    </tr>
+                                                </table>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+        <h3 id="resources">Documentation and Utilities</h3>
+        <p>
+            Every Fairdata dataset package contains documentation describing the dataset itself, as well as how the dataset
+            package is organized and can be most effectively consumed.
+        </p>
+        <p>
+            Instructions are also provided for the various ways in which the dataset package can be accessed, either by
+            downloading the package fully or partially, or mounting the package remotely.
+            See the <a href="Dataset_Download_Guide_en.html" target="_blank">Dataset Download Guide</a> for more information.
+        </p>
+        <p>
+            There are also platform portable utilities provided for validating a dataset
+            package which has been downloaded to local storage.
+        </p>
+        <p>
+            All documentation and utilities are entirely independent of any network connection and are fully functional
+            offline (though links to external sites are utilized and will not function without a network connection); and
+            have been designed to be as portable as possible across the broadest range of operating systems and browsers.
+        </p>
+        <p>
+            Most documentation included in the dataset package is available in three languages, English, Finnish, and Swedish,
+            which can be selected at the top of each web page as desired, if the default selection made by the browser
+            is not the preferred language to use.
+        </p>
+
+        <h3 id="bagit">BagIt Bag</h3>
+        <p>
+            BagIt is a set of hierarchical file layout conventions for the storage and transfer of arbitrary digital content. 
+            A "bag" has just enough structure to enclose descriptive metadata "tags" and a file "payload" but does not require
+            knowledge of the payload's internal semantics. In this way, BagIt format is an excellent tool for the reliable
+            storage and transfer of digital content; and as such, has broad adoption and tool support across a wide range
+            of disciplines.
+        </p>
+        <p>
+            A BagIt manifest, consisting of a set of file checksum and file pathname pairs, is used to validate a Fairdata
+            dataset package that has been downloaded to local storage; enabling one to verify at any given time that
+            all dataset files are present and unchanged, and that there are no unexpected files in the dataset package space
+            that do not belong to the dataset package and could affect reliable utilization of the dataset.
+        </p>
+        <p>
+            A platform portable validation script is provided as part of every Fairdata dataset package. See the
+            <a href="#validation">Dataset Package Validation</a> section below for details about how to
+            validate a Fairdata dataset package.
+        </p>
+        <p>
+            See the <a href="https://www.rfc-editor.org/rfc/rfc8493.html" target="_blank">BagIt specification</a>
+            for more information.
+        </p>
+
+        <h3 id="rocrate">Research Object Crate</h3>
+        <p>
+            A Research Object Crate (RO-Crate) is a standardized package structure that bundles digital data together
+            with rich metadata; ensuring that datasets are portable, interoperable, and fully aligned with the
+            <a href="https://www.fairdata.fi/en/about-fairdata/fair-principles/" target="_blank">FAIR</a>
+            principles. This structure makes research data easier to share, understand, and reuse across systems and
+            disciplines.
+        </p>
+        <p>
+            See the <a href="https://www.researchobject.org/ro-crate/specification/1.1/index.html" target="_blank">Research
+            Object Crate specification</a> for more information.
+        </p>
+
+        <h3 id="metadata">Metadata</h3>
+        <p>
+            Several metadata files are included in every Fairdata dataset package. The primary metadata file is the
+            Research Object Create metadata file <tt>/content/data/ro-crate-metadata.json</tt> which is a
+            <a href="https://www.w3.org/TR/json-ld/" target="_blank">JSON-LD</a> encoded description of both the
+            dataset and all files included in the dataset.
+        </p>
+        <p>
+            In addition, there are service specific metadata files containing dataset and file metadata exported from
+            the <a href="https://metax.fairdata.fi" target="_blank">Fairdata Metax</a> service where Fairdata dataset
+            metadata is managed, <tt>/content/data/metadata/fairdata_metax_dataset.json</tt> and
+            <tt>/content/data/metadata/fairdata_metax_files.json</tt>, for users who may require them.
+        </p>
+        <p>
+            Finally, if the dataset has an associated <a href="https://doi.org/" target="_blank">DOI</a> identifier,
+            there will be the official Datacite metadata XML <tt>/content/data/metadata/datacite.xml</tt> which has been
+            published under the associated dataset DOI.
+        </p>
+
+        <h3 id="dataset_files">Dataset Files</h3>
+        <p>
+            The actual files belonging to the published dataset are contained within the Fairdata dataset package structure
+            in the <tt>/content/data/dataset/</tt> subdirectory. Only files within that subdirectory are part of the dataset.
+            All other content and structure included within the Fairdata dataset package is only provided to facilitate the
+            effective distribution and utilization of the dataset.
+        </p>
+
+        <h2 id="validation">Dataset Package Validation</h3>
+        <p>
+            A platform portable validation script is provided as part of every Fairdata dataset package, comprised
+            of a <a href="https://www.gnu.org/software/bash/" target="_blank">Bash</a> script, which can be executed
+            against the downloaded dataset package.
+        </p>
+        <p>
+            The script can only be executed against copies of dataset packages which have been downloaded to local
+            storage. It cannot be used to validate dataset packages which are mounted as a read-only share, nor is
+            validation necessary for mounted read-only shares as they cannot be modified by external clients and
+            their validity is ensured by the Fairdata Download Service.
+        </p>
+        <p>
+            To validate a locally stored Fairdata dataset package, simply execute the <tt>/resources/bin/validate</tt> script
+            within the package, with no arguments. The script will:
+        </p>
+        <ul>
+            <li>
+                verify that all files listed in the BagIt manifest are present within the local copy of the dataset package
+            </li>
+            <li>
+                verify that each file within the local copy of the dataset package matches the checksum specified in the manifest
+            </li>
+            <li>
+                verify that there are no unexpected files present in the local dataset package space  which are not included in the manifest
+            </li>
+        </ul>
+        <p>
+            Any errors will be reported by the script accordingly, else the script will report that the
+            local copy of the dataset package is valid.
+        </p>
+
+    </main>
+
+</body>
+
+</html>
+
+<!-- Copyright (C) 2025 Ministry of Education and Culture, Finland -->

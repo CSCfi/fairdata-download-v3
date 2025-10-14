@@ -1,0 +1,111 @@
+#!/usr/bin/env bash
+#--------------------------------------------------------------------------------
+# This file is part of the Fairdata Download Service - Version 2
+#
+# Copyright (C) 2025 CSC - IT Center for Science Ltd.
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU Affero General Public License as published
+# by the Free Software Foundation, either version 3 of the License,
+# or (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful, but
+# WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+# or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero General Public
+# License for more details.
+#
+# You should have received a copy of the GNU Affero General Public License
+# along with this program. If not, see <http://www.gnu.org/licenses/>.
+#
+# @author CSC - IT Center for Science Ltd., Espoo Finland <servicedesk@csc.fi>
+# @license GNU Affero General Public License, version 3
+# @link https://www.csc.fi/
+#--------------------------------------------------------------------------------
+
+SCRIPT_PATHNAME=$(realpath "$0")
+SCRIPT_DIR=$(dirname "$SCRIPT_PATHNAME")
+SCRIPT=$(basename "$SCRIPT_PATHNAME")
+ROOT=$(dirname "$SCRIPT_DIR")
+
+USAGE="
+Authorize a temporary dataset share. If SHARE_ID and SHARE_TOKEN are provided, verify that
+the share exists and the token is not expired; else, generate new temporary dataset share
+and token. Output the currently valid or new SHARE_ID and SHARE_TOKEN values. Output is a
+whitespace separated list of values 'DATASET_ID SHARE_ID SHARE_TOKEN EXPIRATION'.
+
+Usage: $SCRIPT DATASET_ID [SCOPE] [SHARE_ID SHARE_TOKEN] [LIFESPAN]
+       $SCRIPT -h
+
+DATASET_ID   the ID of the dataset
+SCOPE        optional scope pathname
+SHARE_ID     optional identifier of an existing temporary dataset share
+SHARE_TOKEN  optional authentication token for the temporary dataset share
+LIFESPAN     optional lifespan of the new share, in days (default lifespan used if undefined)
+-h           display this message
+"
+
+source "$SCRIPT_DIR/lib/init_appsupport_script.sh"
+
+DATASET_ID="$1"
+verify_required_value "DATASET_ID"
+shift
+
+# Process remaining arguments
+while [[ $# -gt 0 ]]; do
+    case "$1" in
+        /*)
+            # Starts with / → SCOPE
+            if [[ -n "$SCOPE" ]]; then
+                echo "Error: Multiple SCOPE values specified" >&2
+                exit 1
+            fi
+            SCOPE="$1"
+            shift
+            ;;
+        ''|*[!0-9]*)
+            # Not a pure integer → might be SHARE_ID and SHARE_TOKEN
+            if [[ $# -ge 2 ]]; then
+                SHARE_ID="$1"
+                SHARE_TOKEN="$2"
+                shift 2
+            else
+                echo "Error: SHARE_ID requires SHARE_TOKEN" >&2
+                exit 1
+            fi
+            ;;
+        *)
+            # Pure integer → LIFESPAN
+            if [[ -n "$LIFESPAN" ]]; then
+                echo "Error: Multiple LIFESPAN values specified" >&2
+                exit 1
+            fi
+            LIFESPAN=$(echo "$1" | tr -dc '0-9' | sed -e 's/^0*//')
+            shift
+            ;;
+    esac
+done
+
+if { [[ -n "$SHARE_ID" && -z "$SHARE_TOKEN" ]] || [[ -z "$SHARE_ID" && -n "$SHARE_TOKEN" ]]; }; then
+    echo "Error: SHARE_ID and SHARE_TOKEN must be specified together" >&2
+    exit 1
+fi
+
+if [ "$DEBUG" = "true" ]; then
+    echo "DATASET_ID:            $DATASET_ID" >&2
+    echo "SCOPE:                 $SCOPE" >&2
+    echo "SHARE_ID:              $SHARE_ID" >&2
+    echo "SHARE_TOKEN:           $SHARE_TOKEN" >&2
+    echo "LIFESPAN:              $LIFESPAN" >&2
+fi
+
+#--------------------------------------------------------------------------------
+
+export DATASET_ID
+export SCOPE
+export SHARE_ID
+export SHARE_TOKEN
+export LIFESPAN
+
+cd "$ROOT"
+source "$DOWNLOAD_VENV/bin/activate"
+python -u "$ROOT/appsupport/lib/authorize_temporary_dataset_share.py" | jq --indent 4 

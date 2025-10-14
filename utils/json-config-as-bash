@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+
+jq -r '
+  # Recursively walk the JSON object to flatten nested keys
+  def flatten(prefix):
+    . as $in
+    | if type == "object" then
+        reduce keys[] as $key (
+          {};
+          . + ($in[$key] | flatten(prefix + [$key]))
+        )
+      else
+        { (prefix | map(ascii_upcase) | join("_")): . }
+      end;
+
+  flatten([]) 
+  | to_entries[]
+  | "\(.key)=\(.value | if type=="string" then @sh else tostring end)"
+'
+

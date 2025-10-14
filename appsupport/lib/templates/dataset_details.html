@@ -1,0 +1,90 @@
+<div class="border-section">
+    <table class="main-table">
+        <tr>
+            <td>
+
+                <div class="border-section">
+                    <h1>{{ title }}</h1>
+                </div>
+
+                <div class="section">
+                    <table class="meta-table">
+                        {% if creators %}
+                        <tr>
+                            <th>{{ lang_creators }}</th>
+                            <td>{{ creators }}</td>
+                        </tr>
+                        {% endif %}
+                        <tr>
+                            <th>{{ lang_issued }}</th>
+                            <td>{{ issued }}</td>
+                        </tr>
+                        <tr>
+                            <th>{{ lang_modified }}</th>
+                            <td>{{ modified }}</td>
+                        </tr>
+                        <tr>
+                            <th>{{ lang_total_files }}</th>
+                            <td>{{ total_files }}</td>
+                        </tr>
+                        <tr>
+                            <th>{{ lang_total_size }}</th>
+                            <td>{{ total_size }}</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="section">
+                    <h2>{{ lang_description }}</h2>
+                    <p>{{ description | replace('\n', '<br>') | safe }}</p>
+                </div>
+
+                <div class="section">
+                    <h2>{{ lang_keywords }}</h2>
+                    <p>{{ keywords }}</p>
+                </div>
+
+            </td>
+
+            <td class="sidebar">
+
+                <div class="section">
+                    <div style="text-align: center; padding-bottom: 5px;">
+                        {% if lang == 'fi' %}
+                        <a href="https://www.fairdata.fi" target="_blank">{% include "fairdata-logo.svg" %}</a>
+                        {% else %}
+                        <a href="https://www.fairdata.fi/en" target="_blank">{% include "fairdata-logo.svg" %}</a>
+                        {% endif %}
+                    </div>
+                    <h2>{{ lang_catalog_publisher }}</h2>
+                    <p>{{ lang_ministry_of_education }}</p>
+                </div>
+
+                <div class="section">
+                    <h2>{{ lang_identifier }}</th>
+                        <p><a href="https://etsin.fairdata.fi/dataset/{{id}}" target="_blank">{{ pid }}</a></p>
+                </div>
+
+                <div class="section">
+                    {% if license %}
+                    <h2>{{ lang_license }}</h2>
+                    <p>{{ license }}</p>
+                    {% endif %}
+
+                    {% if access_rights %}
+                    <h2 style="padding-top: 10px;">{{ lang_access }}</h2>
+                    <p>{{ access_rights }}</p>
+                    {% endif %}
+                </div>
+
+                {% if publisher %}
+                <div class="section">
+                    <h2>{{ lang_dataset_publisher }}</h2>
+                    <p>{{ publisher }}</p>
+                </div>
+                {% endif %}
+
+            </td>
+        </tr>
+    </table>
+</div>

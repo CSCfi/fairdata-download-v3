@@ -1,0 +1,79 @@
+#!/usr/bin/env bash
+#--------------------------------------------------------------------------------
+# This file is part of the Fairdata Download Service - Version 2
+#
+# Copyright (C) 2025 CSC - IT Center for Science Ltd.
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU Affero General Public License as published
+# by the Free Software Foundation, either version 3 of the License,
+# or (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful, but
+# WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+# or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero General Public
+# License for more details.
+#
+# You should have received a copy of the GNU Affero General Public License
+# along with this program. If not, see <http://www.gnu.org/licenses/>.
+#
+# @author CSC - IT Center for Science Ltd., Espoo Finland <servicedesk@csc.fi>
+# @license GNU Affero General Public License, version 3
+# @link https://www.csc.fi/
+#--------------------------------------------------------------------------------
+#
+# Install fuse3 and bindfs:
+#
+# sudo dnf install fuse3 fuse3-libs
+# sudo dnf install epel-release
+# sudo dnf install bindfs
+#
+# Add to /etc/sudoers:
+# download ALL=(root) NOPASSWD: /bin/bindfs /mnt/download-cache/dataset-shares/* /mnt/download-cache/temporary-shares/*
+# download ALL=(root) NOPASSWD: /usr/bin/umount /mnt/download-cache/temporary-shares/*
+#
+#--------------------------------------------------------------------------------
+
+SCRIPT_PATHNAME=$(realpath "$0")
+SCRIPT_DIR=$(dirname "$SCRIPT_PATHNAME")
+SCRIPT=$(basename "$SCRIPT_PATHNAME")
+ROOT=$(dirname "$SCRIPT_DIR")
+
+USAGE="
+Generate a new temporary dataset share for the specified dataset, with optional lifespan
+in days, returning the new temporary dataset share details as JSON.
+
+Usage: $SCRIPT DATASET_ID [LIFESPAN]
+       $SCRIPT -h
+
+DATASET_ID  the ID of the dataset
+LIFESPAN    optional lifespan of the new share, in days (default lifespan used if undefined)
+-h          display this message
+"
+
+source "$SCRIPT_DIR/lib/init_appsupport_script.sh"
+
+DATASET_ID="$1"
+LIFESPAN="$2"
+
+verify_required_value "DATASET_ID"
+
+LIFESPAN=$(echo "$LIFESPAN" | tr -dc '0-9' | sed -e 's/^0*//')
+
+if [ -z "$LIFESPAN" ]; then
+    LIFESPAN="$DATASET_SHARE_TOKEN_LIFESPAN"    
+fi
+
+if [ "$DEBUG" = "true" ]; then
+    echo "DATASET_ID:            $DATASET_ID" >&2
+    echo "LIFESPAN:              $LIFESPAN" >&2
+fi
+
+#--------------------------------------------------------------------------------
+
+export DATASET_ID
+export LIFESPAN
+
+cd "$ROOT"
+source "$DOWNLOAD_VENV/bin/activate"
+python -u "$ROOT/appsupport/lib/generate_temporary_dataset_share.py" | jq --indent 4 

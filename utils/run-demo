@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+
+SCRIPT_DIR=$(dirname "$(realpath "$0")")
+ROOT=$(dirname "$SCRIPT_DIR")
+
+#--------------------------------------------------------------------------------
+# Load configuration
+
+CONFIG_JSON="$ROOT/config.json"
+CONVERT_CONFIG_SCRIPT="$ROOT/utils/json-config-as-bash"
+
+if [[ ! -f "$CONFIG_JSON" ]]; then
+    echo "Error: config.json not found at $CONFIG_JSON"
+    exit 1
+fi
+
+if [[ ! -x "$CONVERT_CONFIG_SCRIPT" ]]; then
+    echo "Error: json-config-to-bash utility not found or not executable at $CONVERT_CONFIG_SCRIPT"
+    exit 1
+fi
+
+source <("$CONVERT_CONFIG_SCRIPT" < "$CONFIG_JSON")
+
+#--------------------------------------------------------------------------------
+
+if [ "$HOST" = "" ]; then
+    HOST="0.0.0.0"
+fi
+
+if [ "$PORT" = "" ]; then
+    PORT="8042"
+fi
+
+if [ "$SSL_KEYFILE" = "" ]; then
+    SSL_KEYFILE="${ROOT}/.ssl/local-demo-key.pem"
+fi
+
+if [ "$SSL_CERTFILE" = "" ]; then
+    SSL_CERTFILE="${ROOT}/.ssl/local-demo-cert.pem"
+fi
+
+if [ ! -d "${ROOT}/venv" ]; then
+    echo "Could not find python virtual environment ${ROOT}/venv"
+    exit 1
+fi
+
+source "${ROOT}/venv/bin/activate"
+
+trap "deactivate" EXIT
+
+uvicorn core.api:app \
+    --reload \
+    --host "$HOST" \
+    --port "$PORT" \
+    --ssl-keyfile="$SSL_KEYFILE" \
+    --ssl-certfile="$SSL_CERTFILE"

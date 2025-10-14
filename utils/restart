@@ -1,0 +1,6 @@
+systemctl stop fairdata-download-v2
+systemctl stop httpd
+systemctl start fairdata-download-v2
+systemctl start httpd
+systemctl status fairdata-download-v2
+systemctl status httpd

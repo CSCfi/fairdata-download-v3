@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fairdata Dataset Download Guide</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <table style="width: 100%;">
+        <tr>
+            <td style="font-size: smaller; text-align: center;">
+                <a href="Dataset_Download_Guide_en.html">English</a>
+                &mdash;
+                <a href="Dataset_Download_Guide_fi.html">Suomi</a>
+                &mdash;
+                <a href="Dataset_Download_Guide_sv.html">Svenska</a>
+            </td>
+        </tr>
+    </table>
+
+    <main>
+
+        <h1>Fairdata Dataset Download Guide</h1>
+
+        <p>
+            This guide provides instructions for accessing and downloading dataset content from the Fairdata Download Service,
+            via either the <a href="api_redirect.html" target="_blank">Fairdata Download Service API</a> or
+            <a href="https://datatracker.ietf.org/doc/html/rfc4918" target="_blank">WebDAV</a>, either fully or partially.
+        </p>
+
+        <nav id="toc" style="font-size: smaller; margin-bottom: 1em;">
+            <ul style="list-style: none; margin: 0;">
+                <li><a href="#downloading">Dataset Package Shares</a></li>
+                <li><a href="#mounting_share">Mounting a Dataset Package Share</a></li>
+                    <ul style="list-style: none; padding-left: 1em; margin: 0;">
+                        <li><a href="#mounting_share_windows">Windows</a></li>
+                        <li><a href="#mounting_share_mac">MacOS</a></li>
+                        <li><a href="#mounting_share_linux">Linux (Ubuntu)</a></li>
+                        <li><a href="#mounting_share_rclone">Rclone</a></li>
+                    </ul>
+                <li><a href="#downloading">Downloading a Dataset Package</a>
+                    <ul style="list-style: none; padding-left: 1em; margin: 0;">
+                        <li><a href="#downloading_share">Local copy from mounted share</a></li>
+                        <li><a href="#downloading_zip">Zip package download using download URL</a></li>
+                        <li><a href="#downloading_rclone">Rclone copy over WebDAV</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+
+        <h2 id="shares">Dataset Package Shares</h2>
+        <p>
+            Fairdata dataset packages are provided via time-limited temporary shares which are created for each request
+            to access the dataset package.
+        </p>
+        <p>
+            See the <a href="Dataset_Package_Guide_en.html">Dataset Package Guide</a> for more information about the organization
+            and characteristics of Fairdata dataset packages.
+        </p>
+        <p>
+            To request access to a dataset package, navigate your browser to the data tab of the dataset in
+            <a href="https://etsin.fairdata.fi" target="_blank">Etsin</a> and click on the "Download" button.
+        </p>
+        <p>
+            Each dataset package share will have a unique share ID and an authentication token, and can be accessed both via
+            a download URL as well as via WebDAV, using any of a broad range of supported methods, as detailed below.
+        </p>
+        <p>
+            Dataset package shares are time-limited and will expire after a pre-set period of time. If a share expires, one
+            must again request access to the dataset package, for which a new share will be created with a new share ID
+            and token.
+        </p>
+
+        <h3 id="mounting_share">Mounting a Dataset Package Share</h3>
+        <p>
+            The most efficient way to access a dataset package is to mount the dataset package share locally on your computer.
+        </p>
+        <p>
+            Mounting a dataset package share locally does not consume any local disk space and ensures that the dataset
+            package content always remains valid, because mounted dataset package shares are read-only and cannot be modified
+            on the local client.
+        </p>
+
+        <h4 id="mounting_share_windows">Windows</h4>
+        <p>
+            To mount a dataset share locally in Windows:
+        </p>
+        <p>
+            <ol>
+                <li>Open File Explorer</li>
+                <li>In the address bar, type <tt>\\download.fairdata.fi@SSL\webdav\SHARE_ID</tt> and press Enter<br>
+                    (If this does not work, open the "Map Network Drive" dialog and use the same address there)</li>
+                <li>When prompted for credentials, enter the following:<br>
+                    <b>Username:</b> SHARE_ID<br>
+                    <b>Password:</b> SHARE_TOKEN</li>
+            </ol>
+        </p>
+        <p>
+            The successfully mounted dataset package will appear under <tt>This&nbsp;PC</tt> with the chosen drive letter and
+            the dataset package will be available in the subfolder <tt>DATASET_ID</tt>.
+        </p>
+
+        <h4 id="mounting_share_mac">MacOS</h4>
+        <p>
+            To mount a dataset share locally in MacOS:
+        </p>
+        <p>
+            <ol>
+                <li>Open the Finder and type Command-K or from the "Go" menu select "Connect to Server"</li>
+                <li>In the server URL input field, enter <tt>https://download.fairdata.fi/webdav/SHARE_ID</tt> and click "Connect"</li>
+                <li>When prompted for credentials, enter the following:<br>
+                    <b>Name:</b> SHARE_ID<br>
+                    <b>Password:</b> SHARE_TOKEN</li>
+            </ol>
+        </p>
+        <p>
+            The successfully mounted dataset package will be accessible as <tt>/Volumes/SHARE_ID/DATASET_ID</tt>
+        </p>
+
+        <h4 id="mounting_share_linux">Linux (Ubuntu GNOME/Nautilus)</h4>
+        <p>
+            To mount a dataset share locally in Linux Ubuntu:
+        </p>
+        <p>
+            <ol>
+                <li>Open the <b>Files</b> application (Nautilus)</li>
+                <li>From the left sidebar, click <b>Other Locations</b></li>
+                <li>At the bottom, in the "Connect to Server" field, enter<br>
+                    <tt>davs://download.fairdata.fi/webdav/SHARE_ID</tt><br>
+                    and click <b>Connect</b></li>
+                <li>When prompted, choose <b>Registered User</b> and enter:<br>
+                    <b>Username:</b> SHARE_ID<br>
+                    <b>Password:</b> SHARE_TOKEN</li>
+            </ol>
+        </p>
+        <p>
+            The mounted dataset package will appear in the left sidebar under "Other Locations" as <tt>SHARE_ID</tt> and can be
+            accessed under <tt>/run/user/&lt;uid&gt;/gvfs/dav:host=download.fairdata.fi,ssl=true,prefix=%2Fwebdav/SHARE_ID/DATASET_ID</tt>.
+        </p>
+        <p>
+            Other variants of Linux should work similarly. Consult the user documentation for your specific variant of
+            Linux or Linux windowing environment for specific instructions regarding how to mount remote shares over WebDAV.
+        </p>
+
+        <h4 id="mounting_share_rclone">Rclone</h4>
+        <p>
+            To mount a dataset share locally using Rclone, execute the following local commands:
+        </p>
+        <pre class="literal-example">
+cd LOCAL_TARGET_DIRECTORY
+mkdir ./DATASET_ID
+rclone mount ':webdav:DATASET_ID' ./DATASET_ID \
+    --webdav-url 'https://download.fairdata.fi/webdav/SHARE_ID' 
+    --webdav-user SHARE_ID --webdav-pass $(rclone obscure SHARE_TOKEN) \
+    --config /dev/null --dir-cache-time 60s --vfs-cache-mode full --vfs-cache-max-age 1h --vfs-cache-max-size 2G \
+    --poll-interval 0 --read-only --no-modtime --umask 022 --allow-other</pre>
+        <p>
+            The mount will remain active in that shell until <tt>Ctrl-C</tt> is entered.
+        </p>
+
+        <h2 id="downloading">Downloading a Dataset Package</h2>
+        <p>
+            Dataset packages can be downloaded via either the Fairdata Download Service API or WebDAV,
+            either fully or partially.
+        </p>
+        <p>
+            When downloading a complete dataset package or a specific dataset folder via the API, the
+            content will be returned as a single Zip file. When downloading a single dataset file via the API,
+            the individual file will be returned as an attachment using the basename of the file for
+            local storage. 
+        </p>
+        <p>
+            When downloading via WebDAV, whether a complete or partial download, the content is saved to
+            the local storage without any Zip packaging following the filesystem organization of the
+            package contents.
+        </p>
+
+        <h3 id="downloading_share">Local copy from mounted share</h3>
+        <p>
+            If the dataset package share has been mounted locally over WebDAV, you can copy the complete dataset package
+            by simply copying the mounted dataset package folder to some other location in your local
+            storage, using the native operating system copy functions, either via drag-and-drop, menu options,
+            or the command line.
+        </p>
+        <p>
+            If only a particular dataset folder or file is needed, the specific folder or file can be copied from
+            the mounted share to local storage.
+        </p>
+
+        <h3 id="downloading_zip">Zip package download using download URL</h3>
+        <p>
+            A complete dataset package can be downloaded as a Zip package using the download service using a download
+            URL with the following parameters:
+        </p>
+        <p class="literal-example">
+            <tt>https://download.fairdata.fi/download?share_id=SHARE_ID?share_token=SHARE_TOKEN</tt>
+        </p>
+        <p>
+            A specific dataset folder can be downloaded as a Zip package using the download service using a
+            download URL with the following parameters:
+        </p>
+        <p class="literal-example">
+            <tt>https://download.fairdata.fi/download?share_id=SHARE_ID?share_token=SHARE_TOKEN?scope=RELATIVE_FOLDER_PATHNAME</tt>
+        </p>
+        <p>
+            where the RELATIVE_FOLDER_PATHNAME corresponds to the URL encoded relative pathname of the folder within the dataset.
+        </p>
+        <p>
+            Note that the downloading of Zip packages is not recommended for larger datasets or folders, and may fail due
+            to network interruptions or timeouts. It is recommended that other download options are used in such cases,
+            such as <a href="#downloading_share">copying from a mounted dataset package share locally</a> or using
+            <a href="#downloading_rclone">Rclone over WebDAV</a>. There are also many third party applications
+            which provide efficient download of content from WebDAV shares, if the methods detailed in this guide
+            do not meet a user's particular needs or preferences.
+        </p>
+
+        <h3 id="downloading_zip">Individual file download using download URL</h3>
+        <p>
+            A specific dataset file can be downloaded using the download service using a
+            download URL with the following parameters:
+        </p>
+        <p class="literal-example">
+            <tt>https://download.fairdata.fi/download?share_id=SHARE_ID?share_token=SHARE_TOKEN?scope=RELATIVE_FILE_PATHNAME</tt>
+        </p>
+        <p>
+            where the RELATIVE_FILE_PATHNAME corresponds to the URL encoded relative pathname of the file within the dataset.
+        </p>
+
+        <h3 id="downloading_curl">Using curl with download URL</h3>
+        </h3>
+        <p>
+            When downloading using a download URL with curl, the recommended command with optimal parameters is the following:
+        </p>
+        <p class="literal-example">
+            <tt>curl -C - -O --retry 999 --retry-delay 5 --connect-timeout 30 --progress-bar 'DOWNLOAD_URL'</tt>
+        </p>
+
+        <h3 id="downloading_curl">Using wget with download URL</h3>
+        </h3>
+        <p>
+            When downloading using a download URL with wget, the recommended command with optimal parameters is the following:
+        </p>
+        <p class="literal-example">
+            <tt>wget -c --timeout=30 --tries=0 --retry-connrefused --waitretry=5 --show-progress 'DOWNLOAD_URL'</tt>
+        </p>
+
+        <h3 id="downloading_rclone">Rclone copy over WebDAV</h3>
+        <p>
+            A complete dataset package can be downloaded using Rclone over WebDAV as follows:
+        </p>
+        <pre class="literal-example">
+cd LOCAL_TARGET_DIRECTORY
+rclone copy ':webdav:DATASET_ID' ./DATASET_ID \
+    --webdav-url 'https://download.fairdata.fi/webdav/SHARE_ID' \
+    --webdav-user SHARE_ID --webdav-pass $(rclone obscure SHARE_TOKEN) \
+    --config /dev/null --progress --no-traverse</pre>
+        <p>
+            A specific dataset folder can be downloaded using Rclone over WebDAV as follows:
+        </p>
+        <pre class="literal-example">
+cd LOCAL_TARGET_DIRECTORY
+rclone copy ':webdav:DATASET_ID/content/data/dataset/RELATIVE_FOLDER_PATHNAME' ./FOLDER_NAME \
+    --webdav-url 'https://download.fairdata.fi/webdav/SHARE_ID' \
+    --webdav-user SHARE_ID --webdav-pass $(rclone obscure SHARE_TOKEN) \
+    --config /dev/null --progress --no-traverse</pre>
+        <p>
+            where the RELATIVE_FOLDER_PATHNAME corresponds to the encoded relative pathname of the folder within the dataset
+            and FOLDER_NAME corresponds to the basename of the folder.
+        </p>
+        <p>
+            A specific dataset file can be downloaded using Rclone over WebDAV as follows:
+        </p>
+        <pre class="literal-example">
+cd LOCAL_TARGET_DIRECTORY
+rclone copy ':webdav:DATASET_ID/content/data/dataset/RELATIVE_FILE_PATHNAME' ./FILENAME \
+    --webdav-url 'https://download.fairdata.fi/webdav/SHARE_ID' \
+    --webdav-user SHARE_ID --webdav-pass $(rclone obscure SHARE_TOKEN) \
+    --config /dev/null --progress --no-traverse</pre>
+        <p>
+            where the RELATIVE_FILE_PATHNAME corresponds to the encoded relative pathname of the file within the dataset and
+            FILENAME corresponds to the basename of the file.
+        </p>
+        <p>
+            Note that the above Rclone commands can be executed as frequently as necessary, in the case of interrupted downloads,
+            and will resume download where an interruption occurred, and thus will not download any data redundantly.
+        </p>
+
+    </main>
+
+</body>
+
+</html>
+
+<!-- Copyright (C) 2025 Ministry of Education and Culture, Finland -->

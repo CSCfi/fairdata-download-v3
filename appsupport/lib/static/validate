@@ -1,0 +1,209 @@
+#!/usr/bin/env bash
+# ------------------------------------------------------------------------------
+# validate — Validate the dataset BagIt bag using manifest-sha256.txt
+#
+# Reports only problems:
+#   - MISSING: files listed in manifest but not found
+#   - FAIL:    checksum mismatch
+#   - EXTRA:   files present but not listed in manifest
+#
+# Compatible with Linux and MacOS/Darwin
+# ------------------------------------------------------------------------------
+
+OS_TYPE=$(uname)
+
+# Determine Bash version and decide whether to use associative arrays
+USE_ASSOC_ARRAYS=0
+if [ "${BASH_VERSINFO:-0}" -ge 4 ]; then
+    USE_ASSOC_ARRAYS=1
+else
+    echo "
+*** Warning: Bash version < 4 detected ($BASH_VERSION)
+*** This script may fail or run slowly on very large datasets when using
+*** older versions of Bash. Consider upgrading to version 4 or higher." >&2
+fi
+
+realpath_script() {
+    # Resolve the absolute, canonical path of the parent directory of the
+    # currently running script. Works on Linux and MacOS/Darwin, with or
+    # without symlinks. Returns the fully resolved path via echo.
+
+    local SOURCE="${BASH_SOURCE[0]}"
+    while [ -h "$SOURCE" ]; do
+        local DIR
+        DIR="$(cd -P "$(dirname "$SOURCE")" >/dev/null 2>&1 && pwd)"
+        SOURCE="$(readlink "$SOURCE")"
+        [[ $SOURCE != /* ]] && SOURCE="$DIR/$SOURCE"
+    done
+    cd -P "$(dirname "$SOURCE")" >/dev/null 2>&1 && pwd
+}
+
+# /DATASET_PACKAGE_ROOT/resources/bin/validate
+# /DATASET_PACKAGE_ROOT/content/manifest-sha256.txt
+# /DATASET_PACKAGE_ROOT/content/data/
+
+BIN_DIR=$(realpath_script)
+RESOURCES_DIR=$(dirname "$BIN_DIR")
+DATASET_PACKAGE_ROOT=$(dirname "$RESOURCES_DIR")
+
+# Check if dataset package is read-only mounted share, and if so, exit with message
+
+OS_TYPE=$(uname)
+
+is_mounted=0
+
+if [ "$OS_TYPE" = "Darwin" ]; then
+    # macOS
+    if [[ "$DATASET_PACKAGE_ROOT" == /Volumes/* ]]; then
+        is_mounted=1
+    else
+        # Non-/Volumes mounts: just check if writable, assume if not writable, is mounted
+        if [ ! -w "$DATASET_PACKAGE_ROOT" ]; then
+            is_mounted=1
+        fi
+    fi
+else
+    # Linux
+    if mountpoint -q "$DATASET_PACKAGE_ROOT"; then
+        mount_opts=$(mount | grep " on $DATASET_PACKAGE_ROOT " | awk -F'[(|)]' '{print $2}')
+        if echo "$mount_opts" | grep -qw "ro"; then
+            is_mounted=1
+        fi
+    else
+        # Not a mountpoint, check writability as fallback, assume if not writable, is mounted
+        if [ ! -w "$DATASET_PACKAGE_ROOT" ]; then
+            is_mounted=1
+        fi
+    fi
+fi
+
+if [ "$is_mounted" -eq 1 ]; then
+    if [ "$FORCE_VALIDATION" != "true" ]; then
+        echo "Dataset package validation does not need to be run on read-only mounted dataset package shares"
+        exit 1
+    fi
+fi
+
+MANIFEST="$DATASET_PACKAGE_ROOT/content/manifest-sha256.txt"
+BAG="$DATASET_PACKAGE_ROOT/content"
+
+if [ ! -d "$BAG" ]; then
+    echo "Error: The directory $BAG does not exist" >&2
+    exit 1
+fi
+
+if [ ! -f "$MANIFEST" ]; then
+    echo "Error: The file $MANIFEST does not exist" >&2
+    exit 1
+fi
+
+cd "$BAG" || {
+    echo "Error: Unable to change to directory $BAG" >&2
+    exit 1
+}
+
+# Choose appropriate hashing tool
+
+if [ "$OS_TYPE" = "Darwin" ]; then
+    HASHCMD="shasum -a 256"
+else
+    HASHCMD="sha256sum"
+fi
+
+# Initialize counters
+FILES=0
+VALIDATED=0
+MISSING=0
+INVALID=0
+EXTRA=0
+UNEXPECTED=0
+ERRORS=0
+
+echo
+echo "Dataset package root:  $DATASET_PACKAGE_ROOT"
+echo "Dataset file manifest: $MANIFEST"
+echo "Dataset content data:  $BAG/data"
+echo
+echo "Validating all files listed in manifest ..."
+echo "Using $HASHCMD"
+
+# Initialize manifest tracking
+if [ "$USE_ASSOC_ARRAYS" -eq 1 ]; then
+    declare -A manifest_files
+else
+    manifest_files_string=""
+fi
+
+while IFS= read -r line; do
+
+    echo -n "."
+
+    # Format: "<hash><2 spaces><filename>"
+    hash=$(echo "$line" | awk '{print $1}')
+    file=$(echo "$line" | awk '{$1=""; sub(/^ /,""); print}')
+
+    if [ "$USE_ASSOC_ARRAYS" -eq 1 ]; then
+        manifest_files["$file"]=1
+    else
+        # Store filenames in a pipe-delimited string for lookup
+        manifest_files_string="${manifest_files_string}|$file|"
+    fi
+
+    ((FILES++))
+
+    if [ ! -f "$file" ]; then
+        echo
+        echo "MISSING: $file"
+        ((MISSING++))
+        continue
+    fi
+
+    calc=$($HASHCMD "$file" | awk '{print $1}')
+
+    if [ "$calc" != "$hash" ]; then
+        echo
+        echo "INVALID: $file"
+        ((INVALID++))
+    fi
+
+done < "$MANIFEST"
+
+echo
+echo "Checking for files not listed in manifest ..."
+
+while IFS= read -r f; do
+    rel=${f#./}
+    if [[ $rel == data/* ]]; then
+        if [ "$USE_ASSOC_ARRAYS" -eq 1 ]; then
+            if [ -z "${manifest_files[$rel]+found}" ]; then
+                echo
+                echo "UNEXPECTED: $rel"
+                ((UNEXPECTED++))
+            fi
+        else
+            if [[ "$manifest_files_string" != *"|$rel|"* ]]; then
+                echo
+                echo "UNEXPECTED: $rel"
+                ((UNEXPECTED++))
+            fi
+        fi
+    fi
+done < <(find . -type f | sort)
+
+ERRORS=$((MISSING + INVALID + UNEXPECTED))
+
+echo
+echo "Total files validated:  $FILES"
+echo "Total invalid files:    $INVALID"
+echo "Total missing files:    $MISSING"
+echo "Total unexpected files: $UNEXPECTED"
+echo
+if [ "$ERRORS" -gt 0 ]; then
+    echo "Dataset package is NOT valid" >&2
+    echo "Errors detected: $ERRORS" >&2
+else
+    echo "Dataset package is valid"
+fi
+echo
+
+exit $ERRORS

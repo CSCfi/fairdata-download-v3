@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ title }}</title>
+    <meta name="description" content="{{ description | default('', true) }}">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <table style="width: 100%;">
+        <tr>
+            <td style="font-size: smaller; text-align: center;">
+                <a href="README_en.html">English</a>
+                &mdash;
+                <a href="README_fi.html">Suomi</a>
+                &mdash;
+                <a href="README_sv.html">Svenska</a>
+            </td>
+        </tr>
+    </table>
+    <main>
+        {% include "dataset_details.html" %}
+        <h2>How this dataset package is organized</h2>
+        <p>This dataset package is organized into several functional scopes:</p>
+        <ul>
+            <li>
+                The top scope is comprised of two parts: documentation and utilities, and a
+                <a href="Dataset_Package_Guide_en.html#bagit" target="_blank">BagIt Bag</a>.
+            </li>
+            <li>
+                The BagIt Bag contains a manifest used for package validation, and a
+                <a href="Dataset_Package_Guide_en.html#rocrate" target="_blank">Research Object Crate (RO-Crate)</a>.
+            </li>
+            <li>
+                The Research Object Crate contains the dataset metadata and a subdirectory <tt>/dataset</tt> which
+                contains the actual dataset
+                files.
+            </li>
+        </ul>
+        <div class="package-diagram">
+            <table>
+                <tr>
+                    <td class="label" colspan="2">Fairdata Dataset Package</td>
+                </tr>
+                <tr>
+                    <td colspan="2">
+                        <table>
+                            <tr>
+                                <td style="width: 20em;" class="label" rowspan="9">Documentation and Utilities</td>
+                                <td>/README.html</td>
+                            </tr>
+                            <tr>
+                                <td>/resources/...</td>
+                            </tr>
+                            <tr>
+                                <td>/resources/bin/validate</td>
+                            </tr>
+                        </table>
+                        <table>
+                            <tr>
+                                <td style="width: 20em;" class="label" rowspan="2">BagIt Bag</td>
+                                <td>/content/bagit.txt</td>
+                            </tr>
+                            <tr>
+                                <td>/content/manifest-sha256.txt</td>
+                            </tr>
+                            <tr>
+                                <td colspan="2">
+                                    <table>
+                                        <tr>
+                                            <td style="width: 18em;" class="label" rowspan="6">Research Object Crate</td>
+                                            <td>/content/data/ro-crate-metadata.json</td>
+                                        </tr>
+                                        <tr>
+                                            <td>/content/data/ro-crate-preview.html</td>
+                                        </tr>
+                                        <tr>
+                                            <td>/content/data/metadata</td>
+                                        </tr>
+                                        <tr>
+                                            <td>/content/data/metadata/fairdata_metax_dataset.json</td>
+                                        </tr>
+                                        <tr>
+                                            <td>/content/data/metadata/fairdata_metax_files.json</td>
+                                        </tr>
+                                        <tr>
+                                            <td>/content/data/metadata/datacite.xml</td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="2">
+                                                <table>
+                                                    <tr>
+                                                        <td style="width: 16em;" class="label" rowspan="3">Dataset Files</td>
+                                                        <td>/content/data/dataset/...</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>/content/data/dataset/.../...</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>/content/data/dataset/.../.../...</td>
+                                                    </tr>
+                                                </table>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>See the <a href="Dataset_Package_Guide_en.html" target="_blank">Fairdata Dataset Package Guide</a> for more details.</p>
+    </main>
+</body>
+
+</html>
+
+<!-- Copyright (C) 2025 Ministry of Education and Culture, Finland -->
