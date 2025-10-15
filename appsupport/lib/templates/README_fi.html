@@ -28,11 +28,7 @@
         <ul>
             <li>
                 Ylin taso koostuu kahdesta osasta: dokumentaatiosta ja työkaluista sekä
-                <a href="Dataset_Package_Guide_fi.html#bagit" target="_blank">BagIt Bag</a>.
-            </li>
-            <li>
-                BagIt-paketti sisältää manifestin paketin validointia varten sekä
-                <a href="Dataset_Package_Guide_fi.html#rocrate" target="_blank">Research Object Crate (RO-Crate)</a>.
+                <a href="#rocrate">Research Object Crate (RO-Crate)</a> -rakenteen.
             </li>
             <li>
                 Research Object Crate sisältää aineiston metatiedot ja alihakemiston <tt>/dataset</tt>, jossa
@@ -42,69 +38,55 @@
         <div class="package-diagram">
             <table>
                 <tr>
-                    <td class="label" colspan="2">Fairdata Dataset Package</td>
+                    <td class="label" colspan="2">Fairdata aineistopaketti</td>
                 </tr>
                 <tr>
                     <td colspan="2">
                         <table>
                             <tr>
-                                <td style="width: 20em;" class="label" rowspan="9">Documentation and Utilities</td>
+                                <td style="width: 18em;" class="label" rowspan="10">Dokumentaatio ja työkalut</td>
                                 <td>/README.html</td>
                             </tr>
                             <tr>
-                                <td>/resources/...</td>
+                                <td>/resources/manifest-sha256.txt</td>
                             </tr>
                             <tr>
                                 <td>/resources/bin/validate</td>
                             </tr>
+                            <tr>
+                                <td>/resources/...</td>
+                            </tr>
                         </table>
                         <table>
                             <tr>
-                                <td style="width: 20em;" class="label" rowspan="2">BagIt Bag</td>
-                                <td>/content/bagit.txt</td>
+                                <td style="width: 18em;" class="label" rowspan="5">Research Object Crate</td>
+                                <td>/content/ro-crate-preview.html</td>
                             </tr>
                             <tr>
-                                <td>/content/manifest-sha256.txt</td>
+                                <td>/content/ro-crate-metadata.json</td>
+                            </tr>
+                            <tr>
+                                <td>/content/datacite.xml</td>
+                            </tr>
+                            <tr>
+                                <td>/content/fairdata-metax-dataset.json</td>
+                            </tr>
+                            <tr>
+                                <td>/content/fairdata-metax-files.json</td>
                             </tr>
                             <tr>
                                 <td colspan="2">
                                     <table>
                                         <tr>
-                                            <td style="width: 18em;" class="label" rowspan="6">Research Object Crate</td>
-                                            <td>/content/data/ro-crate-metadata.json</td>
+                                            <td style="width: 16em;" class="label" rowspan="3">Aineistotiedostot</td>
+                                            <td>/content/dataset/...</td>
                                         </tr>
                                         <tr>
-                                            <td>/content/data/ro-crate-preview.html</td>
+                                            <td>/content/dataset/.../...</td>
                                         </tr>
                                         <tr>
-                                            <td>/content/data/metadata</td>
+                                            <td>/content/dataset/.../.../...</td>
                                         </tr>
-                                        <tr>
-                                            <td>/content/data/metadata/fairdata_metax_dataset.json</td>
-                                        </tr>
-                                        <tr>
-                                            <td>/content/data/metadata/fairdata_metax_files.json</td>
-                                        </tr>
-                                        <tr>
-                                            <td>/content/data/metadata/datacite.xml</td>
-                                        </tr>
-                                        <tr>
-                                            <td colspan="2">
-                                                <table>
-                                                    <tr>
-                                                        <td style="width: 16em;" class="label" rowspan="3">Aineistotiedostot</td>
-                                                        <td>/content/data/dataset/...</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td>/content/data/dataset/.../...</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td>/content/data/dataset/.../.../...</td>
-                                                    </tr>
-                                                </table>
-                                            </td>
-                                        </tr>
-
                                     </table>
                                 </td>
                             </tr>

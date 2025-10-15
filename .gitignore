@@ -5,9 +5,6 @@
 .vscode
 .gitignore
 .psql_history
-config.json
-config.sh
-settings.cfg
 *~
 *.log
 *.pyc
@@ -18,6 +15,8 @@ NOTES
 tags
 project.sublime-project
 .ssl/
+/settings.cfg
+/config
 /data
 /cache
 /log

@@ -326,7 +326,7 @@ def generate_temporary_dataset_share_details(dataset_id: str, scope: str, share_
     if scope:
         encoded_scope = urllib.parse.quote(scope, safe="")
         download_url += f"&scope={encoded_scope}"
-        share_path = f"{dataset_id}/content/data/dataset{scope}"
+        share_path = f"{dataset_id}/content/dataset{scope}"
         target = scope.split("/")[-1]
     else:
         share_path = dataset_id
@@ -341,18 +341,18 @@ def generate_temporary_dataset_share_details(dataset_id: str, scope: str, share_
         f"--show-progress '{download_url}'"
     )
     rclone_ls = (
-        f"rclone ls ':webdav:{share_path}' --webdav-url '{download_host}/{share_id}' "
-        f"--webdav-user {share_id} --webdav-pass {share_token} --config /dev/null"
+        f"rclone ls ':webdav:{share_path}' --webdav-url 'https://{download_host}/webdav/{share_id}' "
+        f"--webdav-user {share_id} --webdav-pass $(rclone obscure {share_token}) --config /dev/null"
     )
     rclone_copy = (
-        f"rclone copy ':webdav:{share_path}' ./{target} --webdav-url '{download_host}/{share_id}' "
-        f"--webdav-user {share_id} --webdav-pass {share_token} "
+        f"rclone copy ':webdav:{share_path}' ./{target} --webdav-url 'https://{download_host}/webdav/{share_id}' "
+        f"--webdav-user {share_id} --webdav-pass $(rclone obscure {share_token}) "
         f"--config /dev/null --progress --no-traverse --log-level NOTICE"
     )
     rclone_mount = (
         f"mkdir ./{target}; rclone mount ':webdav:{share_path}' ./{target} "
-        f"--webdav-url '{download_host}/{share_id}' --webdav-user {share_id} "
-        f"--webdav-pass {share_token} --config /dev/null "
+        f"--webdav-url 'https://{download_host}/webdav/{share_id}' --webdav-user {share_id} "
+        f"--webdav-pass $(rclone obscure {share_token}) --config /dev/null "
         f"--dir-cache-time 60s --vfs-cache-mode full --vfs-cache-max-age 1h "
         f"--vfs-cache-max-size 2G --poll-interval 0 --read-only "
         f"--no-modtime --umask 022 --allow-other; umount ./{target}; rmdir ./{target}"
@@ -360,194 +360,214 @@ def generate_temporary_dataset_share_details(dataset_id: str, scope: str, share_
 
     # Mount instructions (specific to share)
 
+    snippet = 'style="font-family: Arial, Helvetica, sans-serif; font-weight: 100; font-style: normal; line-height: 1.5;"'
+    label_bold = 'style="display: inline-block; width: 8ch; text-align: left; margin-right: 0.5em;"'
+    label_bold_long = 'style="display: inline-block; width: 12ch; text-align: left; margin-right: 0.5em;"'
+
     windows_mount_en = f"""
-<p>
-    To mount the dataset share locally in Windows:
-</p>
-<p>
-    <ol>
-        <li>Open File Explorer</li>
-        <li>In the address bar, type <tt>\\\\{download_host}@SSL\\webdav\\{share_id}</tt> and press Enter<br>
-            (If this does not work, open the "Map Network Drive" dialog and use the same address there)</li>
-        <li>When prompted for credentials, enter the following:<br>
-            <b>Username:</b> {share_id}<br>
-            <b>Password:</b> {share_token}</li>
-    </ol>
-</p>
-<p>
-    The successfully mounted dataset package will appear under <tt>This&nbsp;PC</tt> with the chosen drive letter and
-    the dataset package will be available in the subfolder <tt>{dataset_id}</tt>.
-</p>
+<div {snippet}>
+    <p>
+        To mount the dataset share locally in Windows:
+    </p>
+    <p>
+        <ol>
+            <li>Open File Explorer</li>
+            <li>In the address bar, type <tt>\\\\{download_host}@SSL\\webdav\\{share_id}</tt> and press Enter<br>
+                (If this does not work, open the "Map Network Drive" dialog and use the same address there)</li>
+            <li>When prompted for credentials, enter the following:<br>
+                <b {label_bold}>Username:</b> <tt>{share_id}</tt><br>
+                <b {label_bold}>Password:</b> <tt>{share_token}</tt></li>
+        </ol>
+    </p>
+    <p>
+        The successfully mounted dataset package will appear under <tt>This&nbsp;PC</tt> with the chosen drive letter and
+        the dataset package will be available in the subfolder <tt>{dataset_id}</tt>.
+    </p>
+</div>
 """
     windows_mount_fi = f"""
-<p>
-    Dataset-jaon liittäminen paikallisesti Windowsissa:
-</p>
-<p>
-    <ol>
-        <li>Avaa File Explorer</li>
-        <li>Kirjoita osoiteriville <tt>\\\\{download_host}@SSL\\webdav\\{share_id}</tt> ja paina Enter<br>
-            (Jos tämä ei toimi, avaa "Map Network Drive" -valintaikkuna ja käytä samaa osoitetta siellä)</li>
-        <li>Kirjautumista pyydettäessä anna seuraavat tiedot:<br>
-            <b>Käyttäjätunnus:</b> {share_id}<br>
-            <b>Salasana:</b> {share_token}</li>
-    </ol>
-</p>
-<p>
-    Liitetty dataset-paketti näkyy <tt>Tämä&nbsp;PC</tt> -kohdassa valitulla asemakirjaimella ja dataset on
-    saatavilla alikansiossa <tt>{dataset_id}</tt>.
-</p>
+<div {snippet}>
+    <p>
+        Dataset-jaon liittäminen paikallisesti Windowsissa:
+    </p>
+    <p>
+        <ol>
+            <li>Avaa File Explorer</li>
+            <li>Kirjoita osoiteriville <tt>\\\\{download_host}@SSL\\webdav\\{share_id}</tt> ja paina Enter<br>
+                (Jos tämä ei toimi, avaa "Map Network Drive" -valintaikkuna ja käytä samaa osoitetta siellä)</li>
+            <li>Kirjautumista pyydettäessä anna seuraavat tiedot:<br>
+                <b {label_bold_long}>Käyttäjätunnus:</b> <tt>{share_id}</tt><br>
+                <b {label_bold_long}>Salasana:</b> <tt>{share_token}</tt></li>
+        </ol>
+    </p>
+    <p>
+        Liitetty dataset-paketti näkyy <tt>Tämä&nbsp;PC</tt> -kohdassa valitulla asemakirjaimella ja dataset on
+        saatavilla alikansiossa <tt>{dataset_id}</tt>.
+    </p>
+</div>
 """
     windows_mount_sv = f"""
-<p>
-    För att montera en datasetdelning lokalt i Windows:
-</p>
-<p>
-    <ol>
-        <li>Öppna Filutforskaren</li>
-        <li>I adressfältet, skriv <tt>\\\\{download_host}@SSL\\webdav\\{share_id}</tt> och tryck Enter<br>
-            (Om detta inte fungerar, öppna dialogrutan ”Map Network Drive” och använd samma adress där)</li>
-        <li>När du blir ombedd om inloggningsuppgifter, ange följande:<br>
-            <b>Användarnamn:</b> {share_id}<br>
-            <b>Lösenord:</b> {share_token}</li>
-    </ol>
-</p>
-<p>
-    Den monterade datasetpaketet visas under <tt>Den&nbsp;här&nbsp;datorn</tt> med den valda enhetsbeteckningen
-    och datasetpaketet finns tillgängligt i undermappen <tt>{dataset_id}</tt>.
-</p>
+<div {snippet}>
+    <p>
+        För att montera en datasetdelning lokalt i Windows:
+    </p>
+    <p>
+        <ol>
+            <li>Öppna Filutforskaren</li>
+            <li>I adressfältet, skriv <tt>\\\\{download_host}@SSL\\webdav\\{share_id}</tt> och tryck Enter<br>
+                (Om detta inte fungerar, öppna dialogrutan ”Map Network Drive” och använd samma adress där)</li>
+            <li>När du blir ombedd om inloggningsuppgifter, ange följande:<br>
+                <b {label_bold_long}>Användarnamn:</b> <tt>{share_id}</tt><br>
+                <b {label_bold_long}>Lösenord:</b> <tt>{share_token}</tt></li>
+        </ol>
+    </p>
+    <p>
+        Den monterade datasetpaketet visas under <tt>Den&nbsp;här&nbsp;datorn</tt> med den valda enhetsbeteckningen
+        och datasetpaketet finns tillgängligt i undermappen <tt>{dataset_id}</tt>.
+    </p>
+</div>
 """
 
     macos_mount_en = f"""
-<p>
-    To mount the dataset share locally in MacOS:
-</p>
-<p>
-    <ol>
-        <li>Open the Finder and type Command-K or from the "Go" menu select "Connect to Server"</li>
-        <li>In the server URL input field, enter <tt>https://{download_host}/webdav/{share_id}</tt> and click "Connect"</li>
-        <li>When prompted for credentials, enter the following:<br>
-            <b>Name:</b> {share_id}<br>
-            <b>Password:</b> {share_token}</li>
-    </ol>
-</p>
-<p>
-    The successfully mounted dataset package will be accessible as <tt>/Volumes/{share_id}/{dataset_id}</tt>
-</p>
+<div {snippet}>
+    <p>
+        To mount the dataset share locally in MacOS:
+    </p>
+    <p>
+        <ol>
+            <li>Open the Finder and type Command-K or from the "Go" menu select "Connect to Server"</li>
+            <li>In the server URL input field, enter <tt>https://{download_host}/webdav/{share_id}</tt> and click "Connect"</li>
+            <li>When prompted for credentials, enter the following:<br>
+                <b {label_bold}>Name:</b> <tt>{share_id}</tt><br>
+                <b {label_bold}>Password:</b> <tt>{share_token}</tt></li>
+        </ol>
+    </p>
+    <p>
+        The successfully mounted dataset package will be accessible as <tt>/Volumes/{share_id}/{dataset_id}</tt>
+    </p>
+</div>
 """
     macos_mount_fi = f"""
-<p>
-    Dataset-jaon liittäminen paikallisesti MacOS:ssa:
-</p>
-<p>
-    <ol>
-        <li>Avaa Finder ja paina Command-K tai valitse "Go" → "Connect to Server"</li>
-        <li>Kirjoita palvelimen URL-kenttään <tt>https://{download_host}/webdav/{share_id}</tt> ja napsauta
-            "Connect"</li>
-        <li>Kirjautumista pyydettäessä anna seuraavat tiedot:<br>
-            <b>Nimi:</b> {share_id}<br>
-            <b>Salasana:</b> {share_token}</li>
-    </ol>
-</p>
-<p>
-    Liitetty dataset-paketti on käytettävissä polussa <tt>/Volumes/{share_id}/{dataset_id}</tt>
-</p>
+<div {snippet}>
+    <p>
+        Dataset-jaon liittäminen paikallisesti MacOS:ssa:
+    </p>
+    <p>
+        <ol>
+            <li>Avaa Finder ja paina Command-K tai valitse "Go" → "Connect to Server"</li>
+            <li>Kirjoita palvelimen URL-kenttään <tt>https://{download_host}/webdav/{share_id}</tt> ja napsauta "Connect"</li>
+            <li>Kirjautumista pyydettäessä anna seuraavat tiedot:<br>
+                <b {label_bold}>Nimi:</b> <tt>{share_id}</tt><br>
+                <b {label_bold}>Salasana:</b> <tt>{share_token}</tt></li>
+        </ol>
+    </p>
+    <p>
+        Liitetty dataset-paketti on käytettävissä polussa <tt>/Volumes/{share_id}/{dataset_id}</tt>
+    </p>
+</div>
 """
     macos_mount_sv = f"""
-<p>
-    För att montera en datasetdelning lokalt i MacOS:
-</p>
-<p>
-    <ol>
-        <li>Öppna Finder och tryck Kommando-K eller välj ”Anslut till server” från menyn ”Gå”</li>
-        <li>I fältet för server-URL, ange <tt>https://{download_host}/webdav/{share_id}</tt> och klicka på
-            ”Anslut”</li>
-        <li>När du blir ombedd om inloggningsuppgifter, ange följande:<br>
-            <b>Namn:</b> {share_id}<br>
-            <b>Lösenord:</b> {share_token}</li>
-    </ol>
-</p>
-<p>
-    Det monterade datasetpaketet kommer att vara tillgängligt som <tt>/Volumes/{share_id}/{dataset_id}</tt>
-</p>
+<div {snippet}>
+    <p>
+        För att montera en datasetdelning lokalt i MacOS:
+    </p>
+    <p>
+        <ol>
+            <li>Öppna Finder och tryck Kommando-K eller välj ”Anslut till server” från menyn ”Gå”</li>
+            <li>I fältet för server-URL, ange <tt>https://{download_host}/webdav/{share_id}</tt> och klicka på ”Anslut”</li>
+            <li>När du blir ombedd om inloggningsuppgifter, ange följande:<br>
+                <b {label_bold}>Namn:</b> <tt>{share_id}</tt><br>
+                <b {label_bold}>Lösenord:</b> <tt>{share_token}</tt></li>
+        </ol>
+    </p>
+    <p>
+        Det monterade datasetpaketet kommer att vara tillgängligt som <tt>/Volumes/{share_id}/{dataset_id}</tt>
+    </p>
+</div>
 """
 
     linux_mount_en = f"""
-<p>
-    To mount the dataset share locally in Linux Ubuntu (GNOME/Nautilus):
-</p>
-<p>
-    <ol>
-        <li>Open the <b>Files</b> application (Nautilus)</li>
-        <li>From the left sidebar, click <b>Other Locations</b></li>
-        <li>At the bottom, in the "Connect to Server" field, enter<br>
-            <tt>davs://{download_host}/webdav/{share_id}</tt><br>
+<div {snippet}>
+    <p>
+        To mount the dataset share locally in Linux Ubuntu (GNOME/Nautilus):
+    </p>
+    <p>
+        <ol>
+            <li>Open the <b>Files</b> application (Nautilus)</li>
+            <li>From the left sidebar, click <b>Other Locations</b></li>
+            <li>At the bottom, in the "Connect to Server" field, enter
+            <tt>davs://{download_host}/webdav/{share_id}</tt>
             and click <b>Connect</b></li>
-        <li>When prompted, choose <b>Registered User</b> and enter:<br>
-            <b>Username:</b> {share_id}<br>
-            <b>Password:</b> {share_token}</li>
-    </ol>
-</p>
-<p>
-    The mounted dataset package will appear in the left sidebar under "Other Locations" as <tt>{share_id}</tt> and can be
-    accessed under <tt>/run/user/&lt;uid&gt;/gvfs/dav:host={download_host},ssl=true,prefix=%2Fwebdav/{share_id}/{dataset_id}</tt>.
-</p>
-<p>
-    Other variants of Linux should work similarly. Consult the user documentation for your specific variant of
-    Linux or Linux windowing environment for specific instructions regarding how to mount remote shares over WebDAV.
-</p>
+            <li>When prompted, choose <b>Registered User</b> and enter:<br>
+                <b {label_bold}>Username:</b> <tt>{share_id}</tt><br>
+                <b {label_bold}>Password:</b> <tt>{share_token}</tt></li>
+        </ol>
+    </p>
+    <p>
+        The mounted dataset package will appear in the left sidebar under "Other Locations" as <tt>{share_id}</tt> and can be
+        accessed under <tt>/run/user/&lt;uid&gt;/gvfs/dav:host={download_host},ssl=true,prefix=%2Fwebdav/{share_id}/{dataset_id}</tt>.
+    </p>
+    <p>
+        Other variants of Linux should work similarly. Consult the user documentation for your specific variant of
+        Linux or Linux windowing environment for specific instructions regarding how to mount remote shares over WebDAV.
+    </p>
+</div>
 """
     linux_mount_fi = f"""
-<p>
-    Dataset-jaon liittäminen paikallisesti Linux Ubuntussa (GNOME/Nautilus):
-</p>
-<p>
-    <ol>
-        <li>Avaa <b>Files</b>-sovellus (Nautilus)</li>
-        <li>Vasemman sivupalkin kautta valitse <b>Other Locations</b></li>
-        <li>Alareunassa "Connect to Server" -kenttään kirjoita<br>
-            <tt>davs://{download_host}/webdav/{share_id}</tt><br>
-            ja napsauta <b>Connect</b></li>
-        <li>Kirjautumista pyydettäessä valitse <b>Registered User</b> ja anna:<br>
-            <b>Käyttäjätunnus:</b> {share_id}<br>
-            <b>Salasana:</b> {share_token}</li>
-    </ol>
-</p>
-<p>
-    Liitetty dataset-paketti näkyy vasemmassa sivupalkissa "Other Locations" -kohdassa nimellä <tt>{share_id}</tt>
-    ja siihen pääsee käsiksi polusta
-    <tt>/run/user/&lt;uid&gt;/gvfs/dav:host={download_host},ssl=true,prefix=%2Fwebdav/{share_id}/{dataset_id}</tt>.
-</p>
-<p>
-    Muiden Linux-jakeluiden tulisi toimia samankaltaisesti. Katso käyttöohjeet omalle Linux-variantillesi tai
-    työpöytäympäristöllesi WebDAV-jaon liittämistä varten.
-</p>
+<div {snippet}>
+    <p>
+        Dataset-jaon liittäminen paikallisesti Linux Ubuntussa (GNOME/Nautilus):
+    </p>
+    <p>
+        <ol>
+            <li>Avaa <b>Files</b>-sovellus (Nautilus)</li>
+            <li>Vasemman sivupalkin kautta valitse <b>Other Locations</b></li>
+            <li>Alareunassa "Connect to Server" -kenttään kirjoita
+                <tt>davs://{download_host}/webdav/{share_id}</tt>
+                ja napsauta <b>Connect</b></li>
+            <li>Kirjautumista pyydettäessä valitse <b>Registered User</b> ja anna:<br>
+                <b {label_bold_long}>Käyttäjätunnus:</b> <tt>{share_id}</tt><br>
+                <b {label_bold_long}>Salasana:</b> <tt>{share_token}</tt></li>
+        </ol>
+    </p>
+    <p>
+        Liitetty dataset-paketti näkyy vasemmassa sivupalkissa "Other Locations" -kohdassa nimellä <tt>{share_id}</tt>
+        ja siihen pääsee käsiksi polusta
+        <tt>/run/user/&lt;uid&gt;/gvfs/dav:host={download_host},ssl=true,prefix=%2Fwebdav/{share_id}/{dataset_id}</tt>.
+    </p>
+    <p>
+        Muiden Linux-jakeluiden tulisi toimia samankaltaisesti. Katso käyttöohjeet omalle Linux-variantillesi tai
+        työpöytäympäristöllesi WebDAV-jaon liittämistä varten.
+    </p>
+</div>
 """
     linux_mount_sv = f"""
-<p>
-    För att montera en datasetdelning lokalt i Linux Ubuntu (GNOME/Nautilus):
-</p>
-<p>
-    <ol>
-        <li>Öppna programmet <b>Filer</b> (Nautilus)</li>
-        <li>Klicka på <b>Andra platser</b> i sidofältet till vänster</li>
-        <li>Längst ned, i fältet ”Anslut till server”, ange<br>
-            <tt>davs://{download_host}/webdav/{share_id}</tt><br>
-            och klicka på <b>Anslut</b></li>
-        <li>När du blir ombedd, välj <b>Registrerad användare</b> och ange:<br>
-            <b>Användarnamn:</b> {share_id}<br>
-            <b>Lösenord:</b> {share_token}</li>
-    </ol>
-</p>
-<p>
-    Det monterade datasetpaketet visas i sidofältet under ”Andra platser” som <tt>{share_id}</tt> och kan nås
-    under
-    <tt>/run/user/&lt;uid&gt;/gvfs/dav:host={download_host},ssl=true,prefix=%2Fwebdav/{share_id}/{dataset_id}</tt>.
-</p>
-<p>
-    Andra Linux-varianter bör fungera på liknande sätt. Se användardokumentationen för din specifika
-    Linux-variant eller skrivbordsmiljö för instruktioner om hur man monterar fjärrdelningar via WebDAV.
-</p>
+<div {snippet}>
+    <p>
+        För att montera en datasetdelning lokalt i Linux Ubuntu (GNOME/Nautilus):
+    </p>
+    <p>
+        <ol>
+            <li>Öppna programmet <b>Filer</b> (Nautilus)</li>
+            <li>Klicka på <b>Andra platser</b> i sidofältet till vänster</li>
+            <li>Längst ned, i fältet ”Anslut till server”, ange
+                <tt>davs://{download_host}/webdav/{share_id}</tt>
+                och klicka på <b>Anslut</b></li>
+            <li>När du blir ombedd, välj <b>Registrerad användare</b> och ange:<br>
+                <b {label_bold_long}>Användarnamn:</b> <tt>{share_id}</tt><br>
+                <b {label_bold_long}>Lösenord:</b> <tt>{share_token}</tt></li>
+        </ol>
+    </p>
+    <p>
+        Det monterade datasetpaketet visas i sidofältet under ”Andra platser” som <tt>{share_id}</tt> och kan nås
+        under
+        <tt>/run/user/&lt;uid&gt;/gvfs/dav:host={download_host},ssl=true,prefix=%2Fwebdav/{share_id}/{dataset_id}</tt>.
+    </p>
+    <p>
+        Andra Linux-varianter bör fungera på liknande sätt. Se användardokumentationen för din specifika
+        Linux-variant eller skrivbordsmiljö för instruktioner om hur man monterar fjärrdelningar via WebDAV.
+    </p>
+</div>
 """
 
     return {
@@ -603,27 +623,23 @@ def authorize_temporary_dataset_share(dataset_id: str, scope: str = None, share_
     return (generate_temporary_dataset_share_details(dataset_id, scope, share_id, share_token))
 
 
-def generate_bagit(path: str, dataset_files: List):
+def generate_manifest(appsupport_root: str, dataset_share_root: str, dataset_files: List):
     """
-    Generate a BagIt manifest and bagit.txt in the given directory
+    Generate a manifest containing SHA256 checksums for all files in the package and a checksum
+    for the manifest itself.
     - Uses provided dataset_files for all files within the dataset subdirectory
-    - Computes checksums for all other files in the 'data' directory
+    - Computes checksums for all other files in the package
     - Sorts manifest entries alphanumerically by path
     - Fails if any files in dataset_files are missing from dataset subdirectory or if there are any extra files
     """
 
-    path = os.path.abspath(path)
-    data_dir = os.path.join(path, "data")
-    dataset_dir = os.path.join(data_dir, "dataset")
+    dataset_share_root = os.path.abspath(dataset_share_root)
+    dataset_dir = os.path.join(dataset_share_root, "content/dataset")
 
-    if not os.path.isdir(data_dir):
-        raise FileNotFoundError(f"No 'data' directory under: {path}")
     if not os.path.isdir(dataset_dir):
-        raise FileNotFoundError(f"No 'data/dataset' directory under: {path}")
+        raise FileNotFoundError(f"No 'content/dataset' directory under: {dataset_share_root}")
     if not dataset_files or len(dataset_files) == 0:
         raise ValueError("No dataset files provided")
-
-    manifest_path = os.path.join(path, "manifest-sha256.txt")
 
     manifest_entries = {}
 
@@ -636,8 +652,8 @@ def generate_bagit(path: str, dataset_files: List):
             continue
 
         # Compute relative and absolute paths
-        rel_path = os.path.join("data", "dataset", rel_ds_path.lstrip("/"))
-        abs_path = os.path.join(path, rel_path)
+        rel_path = os.path.join("content", "dataset", rel_ds_path.lstrip("/"))
+        abs_path = os.path.join(dataset_share_root, rel_path)
 
         if os.path.isfile(abs_path):
             manifest_entries[rel_path] = checksum.split("sha256:")[1]
@@ -648,8 +664,8 @@ def generate_bagit(path: str, dataset_files: List):
     # Compute checksums for files not in dataset
 
     result = subprocess.run(
-        ["bash", "-c", "find data -type f | sort"],
-        cwd=path,
+        ["bash", "-c", "find . \\( -type f -o -type l \\) | sort"],
+        cwd=dataset_share_root,
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
         text=True,
@@ -659,18 +675,19 @@ def generate_bagit(path: str, dataset_files: List):
     for rel_path in result.stdout.splitlines():
         if not rel_path.strip():
             continue
-        if rel_path.startswith("data/dataset/"):
+        rel_path = rel_path[2:]
+        if rel_path.startswith("content/dataset/"):
             # Skip dataset/ files already covered by metadata, but fail if unexpected dataset file with no metadata
             if rel_path not in manifest_entries:
                 raise Exception(f"Unexpected dataset file with no metadata found at path {rel_path}")
         else:
             # Outside dataset/: always compute
             print(f"Generating checksum for dataset share file {rel_path}")
-            abs_path = os.path.join(path, rel_path)
+            abs_path = os.path.join(dataset_share_root, rel_path)
             if os.path.isfile(abs_path):
                 csum_result = subprocess.run(
                     ["sha256sum", rel_path],
-                    cwd=path,
+                    cwd=dataset_share_root,
                     stdout=subprocess.PIPE,
                     stderr=subprocess.PIPE,
                     text=True,
@@ -679,16 +696,40 @@ def generate_bagit(path: str, dataset_files: List):
                 checksum, _ = csum_result.stdout.strip().split(maxsplit=1)
                 manifest_entries[rel_path] = checksum
 
+    # Add README.html entry to manifest
+
+    csum_result = subprocess.run(
+        ["sha256sum", os.path.join(appsupport_root, "lib/static/README.html")],
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
+        check=True,
+    )
+    checksum, _ = csum_result.stdout.strip().split(maxsplit=1)
+    manifest_entries["README.html"] = checksum
+
     # Write manifest sorted by path
+
+    manifest_path = os.path.join(dataset_share_root, "resources/manifest-sha256.txt")
+    os.makedirs(os.path.dirname(manifest_path), exist_ok=True)
 
     with open(manifest_path, "w") as manifest:
         for rel_path in sorted(manifest_entries.keys()):
             manifest.write(f"{manifest_entries[rel_path]}  {rel_path}\n")
 
-    # Write bagit.txt
+    # Write manifest checksum
 
-    with open(os.path.join(path, "bagit.txt"), "w") as f:
-        f.write("BagIt-Version: 0.97\nTag-File-Character-Encoding: UTF-8\n")
+    csum_result = subprocess.run(
+        ["sha256sum", manifest_path],
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
+        check=True,
+    )
+    checksum, _ = csum_result.stdout.strip().split(maxsplit=1)
+
+    with open(f"{manifest_path}.checksum", "w") as manifest_checksum:
+        manifest_checksum.write(f"{checksum}\n")
 
 
 def make_executable(path):
@@ -701,7 +742,7 @@ def mirror_dataset_files(dataset_id, dataset_files, frozen_area_root, dataset_sh
     simulate_links = os.environ.get("SIMULATE_DATASET_SHARE_FILE_LINKS") == "true" and dataset_id != test_dataset_id
     if dataset_id == test_dataset_id:
         frozen_area_root = os.environ.get("TEST_DATASET_FROZEN_AREA_ROOT", "")
-    dataset_content_root = f"{dataset_share_root}/content/data/dataset"
+    dataset_content_root = f"{dataset_share_root}/content/dataset"
     os.makedirs(dataset_content_root, exist_ok=True)
     for dataset_file in dataset_files:
         relative_pathname = dataset_file.get("pathname").lstrip(os.sep)
@@ -739,7 +780,7 @@ def convert_metax_to_rocrate(dataset, dataset_files):
     Returns:
         dict: RO-Crate metadata description as a Python dictionary.
     """
-    # Basic dataset
+
     ro_dataset = {
         "@id": "dataset/",
         "@type": "Dataset",
@@ -1190,21 +1231,18 @@ def generate_dataset_share(dataset_id: str, force: bool = False):
         mirror_dataset_files(dataset_id, dataset_files, frozen_area_root, dataset_share_root)
 
         sys.stdout.write(f"Adding metadata files ...\n")
-        create_output_file(f"{dataset_share_root}/content/data/metadata/fairdata_metax_dataset.json", json.dumps(dataset, indent=4))
-        create_output_file(f"{dataset_share_root}/content/data/metadata/fairdata_metax_files.json", json.dumps(dataset_files, indent=4))
+        create_output_file(f"{dataset_share_root}/content/fairdata-metax-dataset.json", json.dumps(dataset, indent=4))
+        create_output_file(f"{dataset_share_root}/content/fairdata-metax-files.json", json.dumps(dataset_files, indent=4))
         if datacite:
-            create_output_file(f"{dataset_share_root}/content/data/metadata/datacite.xml", datacite)
+            create_output_file(f"{dataset_share_root}/content/datacite.xml", datacite)
         if dcat3:
-            create_output_file(f"{dataset_share_root}/content/data/metadata/dcat3.json", json.dumps(dcat3, indent=4))
+            create_output_file(f"{dataset_share_root}/content/dcat3.json", json.dumps(dcat3, indent=4))
 
         sys.stdout.write(f"Generating RO-Crate ...\n")
-        create_output_file(f"{dataset_share_root}/content/data/ro-crate-metadata.json", json.dumps(convert_metax_to_rocrate(dataset, dataset_files), indent=4))
+        create_output_file(f"{dataset_share_root}/content/ro-crate-metadata.json", json.dumps(convert_metax_to_rocrate(dataset, dataset_files), indent=4))
         template_values_en = add_file_pathnames_to_template_values(template_values_en, dataset_files)
-        create_file_from_template(template_values_en, f"{dataset_share_root}/content/data/ro-crate-preview.html", f"{appsupport_root}/lib/templates/ro-crate-preview.html")
+        create_file_from_template(template_values_en, f"{dataset_share_root}/content/ro-crate-preview.html", f"{appsupport_root}/lib/templates/ro-crate-preview.html")
 
-        sys.stdout.write(f"Generating BagIT manifest ...\n")
-        generate_bagit(f"{dataset_share_root}/content", dataset_files)
-        
         sys.stdout.write(f"Adding shared resources ...\n")
         link_shared_file(f"{dataset_share_root}/resources/html/style.css", f"{root}/guide/style.css")
         link_shared_file(f"{dataset_share_root}/resources/html/Dataset_Package_Guide_en.html", f"{root}/guide/Dataset_Package_Guide_en.html")
@@ -1221,6 +1259,10 @@ def generate_dataset_share(dataset_id: str, force: bool = False):
         create_file_from_template(template_values_fi, f"{dataset_share_root}/resources/html/README_fi.html", f"{appsupport_root}/lib/templates/README_fi.html")
         create_file_from_template(template_values_sv, f"{dataset_share_root}/resources/html/README_sv.html", f"{appsupport_root}/lib/templates/README_sv.html")
         create_file_from_template(template_values_en, f"{dataset_share_root}/resources/html/api_redirect.html", f"{appsupport_root}/lib/templates/api_redirect.html")
+
+        sys.stdout.write(f"Generating manifest ...\n")
+        generate_manifest(appsupport_root, dataset_share_root, dataset_files)
+        
         # NOTE: the root level 'README.html' file is the very last file added to the dataset share and is used as a
         # sentinel file, indicating that the dataset share generation is complete and ready for consumption by users.
         link_shared_file(f"{dataset_share_root}/README.html", f"{appsupport_root}/lib/static/README.html")

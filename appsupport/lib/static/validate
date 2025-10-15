@@ -39,8 +39,8 @@ realpath_script() {
 }
 
 # /DATASET_PACKAGE_ROOT/resources/bin/validate
-# /DATASET_PACKAGE_ROOT/content/manifest-sha256.txt
-# /DATASET_PACKAGE_ROOT/content/data/
+# /DATASET_PACKAGE_ROOT/resources/manifest-sha256.txt
+# /DATASET_PACKAGE_ROOT/resources/manifest-sha256.txt.checksum
 
 BIN_DIR=$(realpath_script)
 RESOURCES_DIR=$(dirname "$BIN_DIR")
@@ -84,21 +84,21 @@ if [ "$is_mounted" -eq 1 ]; then
     fi
 fi
 
-MANIFEST="$DATASET_PACKAGE_ROOT/content/manifest-sha256.txt"
-BAG="$DATASET_PACKAGE_ROOT/content"
+MANIFEST_FILE="$DATASET_PACKAGE_ROOT/resources/manifest-sha256.txt"
+MANIFEST_CHECKSUM="$DATASET_PACKAGE_ROOT/resources/manifest-sha256.txt.checksum"
 
-if [ ! -d "$BAG" ]; then
-    echo "Error: The directory $BAG does not exist" >&2
+if [ ! -f "$MANIFEST_FILE" ]; then
+    echo "Error: The file $MANIFEST_FILE does not exist" >&2
     exit 1
 fi
 
-if [ ! -f "$MANIFEST" ]; then
-    echo "Error: The file $MANIFEST does not exist" >&2
+if [ ! -f "$MANIFEST_CHECKSUM" ]; then
+    echo "Error: The file $MANIFEST_CHECKSUM does not exist" >&2
     exit 1
 fi
 
-cd "$BAG" || {
-    echo "Error: Unable to change to directory $BAG" >&2
+cd "$DATASET_PACKAGE_ROOT" || {
+    echo "Error: Unable to change to directory $DATASET_PACKAGE_ROOT" >&2
     exit 1
 }
 
@@ -108,6 +108,16 @@ if [ "$OS_TYPE" = "Darwin" ]; then
     HASHCMD="shasum -a 256"
 else
     HASHCMD="sha256sum"
+fi
+
+# Check validity of manifest file
+
+hash=$(cat "$MANIFEST_CHECKSUM" | xargs)
+calc=$($HASHCMD "$MANIFEST_FILE" | awk '{print $1}')
+
+if [ "$calc" != "$hash" ]; then
+    echo "Error: Invalid manifest file $MANIFEST_FILE" >&2
+    exit 1
 fi
 
 # Initialize counters
@@ -121,8 +131,7 @@ ERRORS=0
 
 echo
 echo "Dataset package root:  $DATASET_PACKAGE_ROOT"
-echo "Dataset file manifest: $MANIFEST"
-echo "Dataset content data:  $BAG/data"
+echo "Dataset file manifest: $MANIFEST_FILE"
 echo
 echo "Validating all files listed in manifest ..."
 echo "Using $HASHCMD"
@@ -166,7 +175,7 @@ while IFS= read -r line; do
         ((INVALID++))
     fi
 
-done < "$MANIFEST"
+done < "$MANIFEST_FILE"
 
 echo
 echo "Checking for files not listed in manifest ..."

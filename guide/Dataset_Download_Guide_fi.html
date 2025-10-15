@@ -59,7 +59,7 @@
             jokaiselle pyynnölle dataset-paketin käyttöön.
         </p>
         <p>
-            Katso <a href="Dataset_Package_Guide_en.html">Dataset Package Guide</a> saadaksesi lisätietoja
+            Katso <a href="Dataset_Package_Guide_en.html" target="_blank">Dataset Package Guide</a> saadaksesi lisätietoja
             Fairdata-dataset-pakettien järjestelystä ja ominaisuuksista.
         </p>
         <p>
@@ -96,8 +96,8 @@
                 <li>Kirjoita osoiteriville <tt>\\download.fairdata.fi@SSL\webdav\SHARE_ID</tt> ja paina Enter<br>
                     (Jos tämä ei toimi, avaa "Map Network Drive" -valintaikkuna ja käytä samaa osoitetta siellä)</li>
                 <li>Kirjautumista pyydettäessä anna seuraavat tiedot:<br>
-                    <b>Käyttäjätunnus:</b> SHARE_ID<br>
-                    <b>Salasana:</b> SHARE_TOKEN
+                    <b class="prompt-long">Käyttäjätunnus:</b> <tt>SHARE_ID</tt><br>
+                    <b class="prompt-long">Salasana:</b> <tt>SHARE_TOKEN</tt>
                 </li>
             </ol>
         </p>
@@ -116,8 +116,8 @@
                 <li>Kirjoita palvelimen URL-kenttään <tt>https://download.fairdata.fi/webdav/SHARE_ID</tt> ja napsauta
                     "Connect"</li>
                 <li>Kirjautumista pyydettäessä anna seuraavat tiedot:<br>
-                    <b>Nimi:</b> SHARE_ID<br>
-                    <b>Salasana:</b> SHARE_TOKEN
+                    <b class="prompt">Nimi:</b> <tt>SHARE_ID</tt><br>
+                    <b class="prompt">Salasana:</b> <tt>SHARE_TOKEN</tt>
                 </li>
             </ol>
         </p>
@@ -133,13 +133,13 @@
             <ol>
                 <li>Avaa <b>Files</b>-sovellus (Nautilus)</li>
                 <li>Vasemman sivupalkin kautta valitse <b>Other Locations</b></li>
-                <li>Alareunassa "Connect to Server" -kenttään kirjoita<br>
-                    <tt>davs://download.fairdata.fi/webdav/SHARE_ID</tt><br>
+                <li>Alareunassa "Connect to Server" -kenttään kirjoita
+                    <tt>davs://download.fairdata.fi/webdav/SHARE_ID</tt>
                     ja napsauta <b>Connect</b>
                 </li>
                 <li>Kirjautumista pyydettäessä valitse <b>Registered User</b> ja anna:<br>
-                    <b>Käyttäjätunnus:</b> SHARE_ID<br>
-                    <b>Salasana:</b> SHARE_TOKEN
+                    <b class="prompt-long">Käyttäjätunnus:</b> <tt>SHARE_ID</tt><br>
+                    <b class="prompt-long">Salasana:</b> <tt>SHARE_TOKEN</tt>
                 </li>
             </ol>
         </p>
@@ -209,7 +209,7 @@ rclone mount ':webdav:DATASET_ID' ./DATASET_ID \
             <tt>https://download.fairdata.fi/download?share_id=SHARE_ID?share_token=SHARE_TOKEN?scope=RELATIVE_FOLDER_PATHNAME</tt>
         </p>
         <p>
-            jossa RELATIVE_FOLDER_PATHNAME vastaa kansion suhteellista polkua datasetin sisällä.
+            jossa <tt>RELATIVE_FOLDER_PATHNAME</tt> vastaa kansion suhteellista polkua datasetin sisällä.
         </p>
         <p>
             Huom: Zip-pakettien lataamista ei suositella suurille dataset-paketeille tai kansioille, koska lataus voi
@@ -226,7 +226,7 @@ rclone mount ':webdav:DATASET_ID' ./DATASET_ID \
             <tt>https://download.fairdata.fi/download?share_id=SHARE_ID?share_token=SHARE_TOKEN?scope=RELATIVE_FILE_PATHNAME</tt>
         </p>
         <p>
-            jossa RELATIVE_FILE_PATHNAME vastaa tiedoston suhteellista polkua datasetin sisällä.
+            jossa <tt>RELATIVE_FILE_PATHNAME</tt> vastaa tiedoston suhteellista polkua datasetin sisällä.
         </p>
 
         <h3 id="downloading_curl">curl-komennon käyttö lataus-URL:n kanssa</h3>
@@ -265,7 +265,7 @@ rclone copy ':webdav:DATASET_ID/content/data/dataset/RELATIVE_FOLDER_PATHNAME' .
     --webdav-user SHARE_ID --webdav-pass $(rclone obscure SHARE_TOKEN) \
     --config /dev/null --progress --no-traverse</pre>
         <p>
-            jossa RELATIVE_FOLDER_PATHNAME vastaa kansion suhteellista polkua datasetin sisällä ja FOLDER_NAME on
+            jossa <tt>RELATIVE_FOLDER_PATHNAME</tt> vastaa kansion suhteellista polkua datasetin sisällä ja <tt>FOLDER_NAME</tt> on
             kansion alkuperäinen nimi.
         </p>
         <p>
@@ -278,7 +278,7 @@ rclone copy ':webdav:DATASET_ID/content/data/dataset/RELATIVE_FILE_PATHNAME' ./F
     --webdav-user SHARE_ID --webdav-pass $(rclone obscure SHARE_TOKEN) \
     --config /dev/null --progress --no-traverse</pre>
         <p>
-            jossa RELATIVE_FILE_PATHNAME vastaa tiedoston suhteellista polkua datasetin sisällä ja FILENAME on tiedoston
+            jossa <tt>RELATIVE_FILE_PATHNAME</tt> vastaa tiedoston suhteellista polkua datasetin sisällä ja <tt>FILENAME</tt> on tiedoston
             alkuperäinen nimi.
         </p>
         <p>

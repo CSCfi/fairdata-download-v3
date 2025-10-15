@@ -28,16 +28,11 @@
         <ul>
             <li>
                 The top scope is comprised of two parts: documentation and utilities, and a
-                <a href="Dataset_Package_Guide_en.html#bagit" target="_blank">BagIt Bag</a>.
-            </li>
-            <li>
-                The BagIt Bag contains a manifest used for package validation, and a
-                <a href="Dataset_Package_Guide_en.html#rocrate" target="_blank">Research Object Crate (RO-Crate)</a>.
+                <a href="#rocrate">Research Object Crate (RO-Crate)</a>.
             </li>
             <li>
                 The Research Object Crate contains the dataset metadata and a subdirectory <tt>/dataset</tt> which
-                contains the actual dataset
-                files.
+                contains the actual dataset files.
             </li>
         </ul>
         <div class="package-diagram">
@@ -49,66 +44,53 @@
                     <td colspan="2">
                         <table>
                             <tr>
-                                <td style="width: 20em;" class="label" rowspan="9">Documentation and Utilities</td>
+                                <td style="width: 18em;" class="label" rowspan="10">Documentation and Utilities</td>
                                 <td>/README.html</td>
                             </tr>
                             <tr>
-                                <td>/resources/...</td>
+                                <td>/resources/manifest-sha256.txt</td>
                             </tr>
                             <tr>
                                 <td>/resources/bin/validate</td>
                             </tr>
+                            <tr>
+                                <td>/resources/...</td>
+                            </tr>
                         </table>
                         <table>
                             <tr>
-                                <td style="width: 20em;" class="label" rowspan="2">BagIt Bag</td>
-                                <td>/content/bagit.txt</td>
+                                <td style="width: 18em;" class="label" rowspan="5">Research Object Crate</td>
+                                <td>/content/ro-crate-preview.html</td>
                             </tr>
                             <tr>
-                                <td>/content/manifest-sha256.txt</td>
+                                <td>/content/ro-crate-metadata.json</td>
+                            </tr>
+                            <tr>
+                                <td>/content/datacite.xml</td>
+                            </tr>
+                            <tr>
+                                <td>/content/fairdata-metax-dataset.json</td>
+                            </tr>
+                            <tr>
+                                <td>/content/fairdata-metax-files.json</td>
                             </tr>
                             <tr>
                                 <td colspan="2">
                                     <table>
                                         <tr>
-                                            <td style="width: 18em;" class="label" rowspan="6">Research Object Crate</td>
-                                            <td>/content/data/ro-crate-metadata.json</td>
+                                            <td style="width: 16em;" class="label" rowspan="3">Dataset Files</td>
+                                            <td>/content/dataset/...</td>
                                         </tr>
                                         <tr>
-                                            <td>/content/data/ro-crate-preview.html</td>
+                                            <td>/content/dataset/.../...</td>
                                         </tr>
                                         <tr>
-                                            <td>/content/data/metadata</td>
-                                        </tr>
-                                        <tr>
-                                            <td>/content/data/metadata/fairdata_metax_dataset.json</td>
-                                        </tr>
-                                        <tr>
-                                            <td>/content/data/metadata/fairdata_metax_files.json</td>
-                                        </tr>
-                                        <tr>
-                                            <td>/content/data/metadata/datacite.xml</td>
-                                        </tr>
-                                        <tr>
-                                            <td colspan="2">
-                                                <table>
-                                                    <tr>
-                                                        <td style="width: 16em;" class="label" rowspan="3">Dataset Files</td>
-                                                        <td>/content/data/dataset/...</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td>/content/data/dataset/.../...</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td>/content/data/dataset/.../.../...</td>
-                                                    </tr>
-                                                </table>
-                                            </td>
+                                            <td>/content/dataset/.../.../...</td>
                                         </tr>
                                     </table>
                                 </td>
                             </tr>
-                        </table>
+                         </table>
                     </td>
                 </tr>
             </table>

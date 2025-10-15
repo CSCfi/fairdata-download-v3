@@ -171,7 +171,7 @@ async def api_download(
     target = f"{get_required_env_var('DOWNLOAD_CACHE_DIR')}/temporary-shares/{share_id}/{dataset_id}"
 
     if scope:
-        target = os.path.join(f"{target}/content/data/dataset", scope.lstrip('/'))
+        target = os.path.join(f"{target}/content/dataset", scope.lstrip('/'))
 
     logger.info(f"ZIP DOWNLOAD TARGET: {target}")
 
@@ -224,16 +224,26 @@ async def api_download(
     },
     summary="Provides web form for testing behavior of authorize endpoint, with results shown in user-friendly web page for evaluating service behavior",
 )
-async def api_test_form() -> HTMLResponse:
+async def api_test_form(request: Request) -> HTMLResponse:
 
     if os.environ.get("ENVIRONMENT") == "PRODUCTION":
         raise HTTPException(status_code=403, detail="Forbidden")
 
     dataset_id = "18999f09-64d0-449d-8abd-83951da3019a"
     scope = ""
-    share_id = "j8d851"
-    share_token = "3fV00CQETy1ZcfgveKcoKLujNst2kCF6vJfClr6uXWmptQCLNpHWKEBu8VJFMsIIx"
-    lifespan = 90
+    share_id = ""
+    share_token = ""
+    lifespan = ""
+
+    share_id_cookie_name = f"{dataset_id}_share_id"
+    share_token_cookie_name = f"{dataset_id}_share_token"
+
+    share_id = request.cookies.get(share_id_cookie_name)
+    share_token = request.cookies.get(share_token_cookie_name)
+
+    if not (share_id and share_token):
+        share_id = ""
+        share_token = ""
 
     html_content = f"""
 <!doctype html>
@@ -264,7 +274,7 @@ async def api_test_form() -> HTMLResponse:
         }}
         .buttons {{
             text-align: center;
-            margin-top: 1em;
+            margin-top: 2em;
         }}
     </style>
 </head>
@@ -295,10 +305,45 @@ async def api_test_form() -> HTMLResponse:
                 <td><label for="new_share">New share</label></td>
                 <td><input type="checkbox" id="new_share" name="new_share"/></td>
             </tr>
+            <tr>
+                <td><label for="options">Show</label></td>
+                <td>
+                    All details
+                    <input type="checkbox" id="show_all" name="show_all"/>
+                    &nbsp;&nbsp;&nbsp;
+                    <select id="language" name="language">
+                        <option value="" selected disabled>language</option>
+                        <option value="en">English</option>
+                        <option value="fi">Suomi</option>
+                        <option value="sv">Svenska</option>
+                    </select>
+                    &nbsp;&nbsp;&nbsp;
+                    <select id="platform" name="platform">
+                        <option value="" selected disabled>platform</option>
+                        <option value="windows">Windows</option>
+                        <option value="macos">MacOS</option>
+                        <option value="linux">Linux</option>
+                        <option value="other">Other</option>
+                    </select>
+                </td>
+            </tr>
         </table>
         <p class="buttons">
             <button type="submit">Submit</button>
-            <button type="reset">Clear</button>
+            &nbsp;&nbsp;&nbsp;
+            <button type="button" onclick="
+                document.getElementById('dataset_id').value='';
+                document.getElementById('scope').value='';
+                document.getElementById('share_id').value='';
+                document.getElementById('share_token').value='';
+                document.getElementById('lifespan').value='';
+                document.getElementById('new_share').checked=false;
+                document.getElementById('show_all').checked=false;
+                document.getElementById('language').value='';
+                document.getElementById('platform').value='';
+            ">Clear</button>
+            &nbsp;&nbsp;&nbsp;
+            <button type="button" onclick="window.location.href = window.location.pathname + '?_=' + Date.now();">Reset</button>
         </p>
     </form>
 </body>
@@ -325,15 +370,22 @@ async def api_test(request: Request) -> RedirectResponse:
 
     form_data = await request.form()
 
-    dataset_id = form_data.get("dataset_id")
-    scope = form_data.get("scope")
-    share_id = form_data.get("share_id")
-    share_token = form_data.get("share_token")
-    lifespan = form_data.get("lifespan")
-    new_share = form_data.get("new_share")
+    dataset_id = form_data.get("dataset_id", '')
+    scope = form_data.get("scope", '')
+    share_id = form_data.get("share_id", '')
+    share_token = form_data.get("share_token", '')
+    lifespan = form_data.get("lifespan", '')
+    new_share = form_data.get("new_share", '')
+    show_all = form_data.get("show_all", '')
+    language = form_data.get("language", '')
+    platform = form_data.get("platform", '')
 
     if lifespan:
         lifespan = int(lifespan)
+
+    if show_all:
+        language = ''
+        platform = ''
 
     share_id_cookie_name = f"{dataset_id}_share_id"
     share_token_cookie_name = f"{dataset_id}_share_token"
@@ -357,11 +409,19 @@ async def api_test(request: Request) -> RedirectResponse:
     share_token = authorization.get("share_token")
     url_encoded_scope = urllib.parse.quote(scope, safe="")
 
-    guidance_url = f"/api/guidance?dataset_id={dataset_id}&scope={url_encoded_scope}&share_id={share_id}&share_token={share_token}"
+    guidance_url = "".join([
+        f"/api/guidance?dataset_id={dataset_id}",
+        f"&scope={url_encoded_scope}",
+        f"&share_id={share_id}",
+        f"&share_token={share_token}",
+        f"&show_all={show_all}",
+        f"&language={language}",
+        f"&platform={platform}"
+    ])
 
     response = RedirectResponse(url=guidance_url, status_code=303)
-    response.set_cookie(key=share_id_cookie_name, value=share_id, httponly=True, max_age=lifespan)
-    response.set_cookie(key=share_token_cookie_name, value=share_token, httponly=True, max_age=lifespan)
+    response.set_cookie(key=share_id_cookie_name, value=share_id, path="/", httponly=True, max_age=lifespan)
+    response.set_cookie(key=share_token_cookie_name, value=share_token, path="/", httponly=True, max_age=lifespan)
 
     return response
 
@@ -378,16 +438,39 @@ async def api_test(request: Request) -> RedirectResponse:
     summary="Returns temporary dataset share access guidance as user-friendly web page",
 )
 async def api_guidance(
+    request: Request,
     dataset_id: DatasetId = Query(..., description="Dataset id"),
     scope: Pathname = Query(..., description="Scope corresponding to a folder or file relative pathname"),
     share_id: SimpleToken = Query(..., description="Temporary dataset share id"),
-    share_token: Base62Token = Query(..., description="Temporary dataset share token")
+    share_token: Base62Token = Query(..., description="Temporary dataset share token"),
+    show_all: Optional[str] = Query(False, description="Show all details"),
+    language: Optional[str] = Query(None, description="Show specified language options"),
+    platform: Optional[str] = Query(None, description="Show specified platform options")
 ) -> HTMLResponse:
 
     if os.environ.get("ENVIRONMENT") == "PRODUCTION":
         raise HTTPException(status_code=403, detail="Forbidden")
 
     details = generate_temporary_dataset_share_details(dataset_id, scope, share_id, share_token)
+
+    if not language:
+        accept_language = request.headers.get("accept-language", "")
+        detected_lang = None
+        if accept_language:
+            detected_lang = accept_language.split(",")[0].split("-")[0].strip().lower()
+        if detected_lang in ("en", "fi", "sv"):
+            language = detected_lang
+        else:
+            language = "en"
+
+    if not platform:
+        ua = request.headers.get("user-agent", "").lower()
+        if "mac" in ua:
+            platform = "macos"
+        elif "win" in ua:
+            platform = "windows"
+        elif "linux" in ua:
+            platform = "linux"
 
     html_content = f"""
 <!doctype html>
@@ -397,10 +480,13 @@ async def api_guidance(
     <title>Temporary Dataset Share Details</title>
     <style>
         body {{
-            font-family: sans-serif;
-            text-align: center;  /* horizontal centering */
+            font-family: Arial, Helvetica, sans-serif;
+            font-weight: 100;
+            font-style: normal;
+            font-size: 1em;
+            text-align: center;
             margin: 2em;
-            background-color: #f9f9f9;
+            background-color: #ffffff;
         }}
         table {{
             border-collapse: collapse;
@@ -419,31 +505,73 @@ async def api_guidance(
         a:hover {{
             text-decoration: underline;
         }}
+        tt {{
+            color: #595959;
+            font-size: 1em;
+        }}
     </style>
 </head>
 <body>
-    <table>
+    <table>"""
+
+#            color: #228B22;
+
+    if show_all:
+        html_content = f"""{html_content}
         <tr><th>dataset_id</th><td><tt>{details.get('dataset_id')}</tt></td></tr>
         <tr><th>scope</td><td><tt>{details.get('scope')}</tt></td></tr>
         <tr><th>share_id</th><td><tt>{details.get('share_id')}</tt></td></tr>
         <tr><th>share_token</th><td><tt>{details.get('share_token')}</tt></td></tr>
-        <tr><th>expires</th><td><tt>{details.get('expires')}</tt></td></tr>
+        <tr><th>expires</th><td><tt>{details.get('expires')}</tt></td></tr>"""
+
+    html_content = f"""{html_content}
         <tr><th>download_url</th><td><tt><a href="{details.get('download_url')}">{details.get('download_url')}</a></tt></td></tr>
         <tr><th>curl</th><td><tt>{details.get('curl')}</tt></td></tr>
         <tr><th>wget</th><td><tt>{details.get('wget')}</tt></td></tr>
-        <tr><th>rclone_ls</th><td><tt>{details.get('rclone_ls')}</tt></td></tr>
-        <tr><th>rclone_copy</th><td><tt>{details.get('rclone_copy')}</tt></td></tr>
-        <tr><th>rclone_mount</th><td><tt>{details.get('rclone_mount')}</tt></td></tr>
-        <tr><th>windows_mount_en</th><td>{details.get('windows_mount_en')}</td></tr>
-        <tr><th>macos_mount_en</th><td>{details.get('macos_mount_en')}</td></tr>
-        <tr><th>linux_mount_en</th><td>{details.get('linux_mount_en')}</td></tr>
-        <tr><th>windows_mount_fi</th><td>{details.get('windows_mount_fi')}</td></tr>
-        <tr><th>macos_mount_fi</th><td>{details.get('macos_mount_fi')}</td></tr>
-        <tr><th>linux_mount_fi</th><td>{details.get('linux_mount_fi')}</td></tr>
-        <tr><th>windows_mount_sv</th><td>{details.get('windows_mount_sv')}</td></tr>
-        <tr><th>macos_mount_sv</th><td>{details.get('macos_mount_sv')}</td></tr>
-        <tr><th>linux_mount_sv</th><td>{details.get('linux_mount_sv')}</td></tr>
+        <tr><th>rclone_copy</th><td><tt>{details.get('rclone_copy')}</tt></td></tr>"""
 
+    if show_all:
+        html_content = f"""{html_content}
+        <tr><th>rclone_ls</th><td><tt>{details.get('rclone_ls')}</tt></td></tr>
+        <tr><th>rclone_mount</th><td><tt>{details.get('rclone_mount')}</tt></td></tr>"""
+
+    if show_all or (language == 'en' and platform == 'windows'):
+            html_content = f"""{html_content}
+        <tr><th>windows_mount_en</th><td>{details.get('windows_mount_en')}</td></tr>"""
+
+    if show_all or (language == 'en' and platform == 'macos'):
+            html_content = f"""{html_content}
+        <tr><th>macos_mount_en</th><td>{details.get('macos_mount_en')}</td></tr>"""
+
+    if show_all or (language == 'en' and platform == 'linux'):
+            html_content = f"""{html_content}
+        <tr><th>linux_mount_en</th><td>{details.get('linux_mount_en')}</td></tr>"""
+
+    if show_all or (language == 'fi' and platform == 'windows'):
+            html_content = f"""{html_content}
+        <tr><th>windows_mount_fi</th><td>{details.get('windows_mount_fi')}</td></tr>"""
+
+    if show_all or (language == 'fi' and platform == 'macos'):
+            html_content = f"""{html_content}
+        <tr><th>macos_mount_fi</th><td>{details.get('macos_mount_fi')}</td></tr>"""
+
+    if show_all or (language == 'fi' and platform == 'linux'):
+            html_content = f"""{html_content}
+        <tr><th>linux_mount_fi</th><td>{details.get('linux_mount_fi')}</td></tr>"""
+
+    if show_all or (language == 'sv' and platform == 'windows'):
+            html_content = f"""{html_content}
+        <tr><th>windows_mount_sv</th><td>{details.get('windows_mount_sv')}</td></tr>"""
+
+    if show_all or (language == 'sv' and platform == 'macos'):
+            html_content = f"""{html_content}
+        <tr><th>macos_mount_sv</th><td>{details.get('macos_mount_sv')}</td></tr>"""
+
+    if show_all or (language == 'sv' and platform == 'linux'):
+            html_content = f"""{html_content}
+        <tr><th>linux_mount_sv</th><td>{details.get('linux_mount_sv')}</td></tr>"""
+
+    html_content = f"""{html_content}
     </table>
 </body>
 </html>

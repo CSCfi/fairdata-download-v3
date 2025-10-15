@@ -59,7 +59,7 @@
             åtkomst till datasetpaketet.
         </p>
         <p>
-            Se <a href="Dataset_Package_Guide_en.html">Dataset Package Guide</a> för mer information om organisationen
+            Se <a href="Dataset_Package_Guide_en.html" target="_blank">Dataset Package Guide</a> för mer information om organisationen
             och egenskaperna hos Fairdata-datasetpaket.
         </p>
         <p>
@@ -97,8 +97,8 @@
                 <li>I adressfältet, skriv <tt>\\download.fairdata.fi@SSL\webdav\SHARE_ID</tt> och tryck Enter<br>
                     (Om detta inte fungerar, öppna dialogrutan ”Map Network Drive” och använd samma adress där)</li>
                 <li>När du blir ombedd om inloggningsuppgifter, ange följande:<br>
-                    <b>Användarnamn:</b> SHARE_ID<br>
-                    <b>Lösenord:</b> SHARE_TOKEN
+                    <b class="prompt-long">Användarnamn:</b> <tt>SHARE_ID</tt><br>
+                    <b class="prompt-long">Lösenord:</b> <tt>SHARE_TOKEN</tt>
                 </li>
             </ol>
         </p>
@@ -114,11 +114,10 @@
         <p>
             <ol>
                 <li>Öppna Finder och tryck Kommando-K eller välj ”Anslut till server” från menyn ”Gå”</li>
-                <li>I fältet för server-URL, ange <tt>https://download.fairdata.fi/webdav/SHARE_ID</tt> och klicka på
-                    ”Anslut”</li>
+                <li>I fältet för server-URL, ange <tt>https://download.fairdata.fi/webdav/SHARE_ID</tt> och klicka på ”Anslut”</li>
                 <li>När du blir ombedd om inloggningsuppgifter, ange följande:<br>
-                    <b>Namn:</b> SHARE_ID<br>
-                    <b>Lösenord:</b> SHARE_TOKEN
+                    <b class="prompt">Namn:</b> <tt>SHARE_ID</tt><br>
+                    <b class="prompt">Lösenord:</b> <tt>SHARE_TOKEN</tt>
                 </li>
             </ol>
         </p>
@@ -134,13 +133,13 @@
             <ol>
                 <li>Öppna programmet <b>Filer</b> (Nautilus)</li>
                 <li>Klicka på <b>Andra platser</b> i sidofältet till vänster</li>
-                <li>Längst ned, i fältet ”Anslut till server”, ange<br>
-                    <tt>davs://download.fairdata.fi/webdav/SHARE_ID</tt><br>
+                <li>Längst ned, i fältet ”Anslut till server”, ange
+                    <tt>davs://download.fairdata.fi/webdav/SHARE_ID</tt>
                     och klicka på <b>Anslut</b>
                 </li>
                 <li>När du blir ombedd, välj <b>Registrerad användare</b> och ange:<br>
-                    <b>Användarnamn:</b> SHARE_ID<br>
-                    <b>Lösenord:</b> SHARE_TOKEN
+                    <b class="prompt-long">Användarnamn:</b> <tt>SHARE_ID</tt><br>
+                    <b class="prompt-long">Lösenord:</b> <tt>SHARE_TOKEN</tt>
                 </li>
             </ol>
         </p>
@@ -210,7 +209,7 @@ rclone mount ':webdav:DATASET_ID' ./DATASET_ID \
             <tt>https://download.fairdata.fi/download?share_id=SHARE_ID?share_token=SHARE_TOKEN?scope=RELATIVE_FOLDER_PATHNAME</tt>
         </p>
         <p>
-            där RELATIVE_FOLDER_PATHNAME motsvarar den URL-kodade relativa sökvägen till mappen inom datasetet.
+            där <tt>RELATIVE_FOLDER_PATHNAME</tt> motsvarar den URL-kodade relativa sökvägen till mappen inom datasetet.
         </p>
         <p>
             Observera att nedladdning av Zip-paket inte rekommenderas för större dataset eller mappar, och kan
@@ -227,7 +226,7 @@ rclone mount ':webdav:DATASET_ID' ./DATASET_ID \
             <tt>https://download.fairdata.fi/download?share_id=SHARE_ID?share_token=SHARE_TOKEN?scope=RELATIVE_FILE_PATHNAME</tt>
         </p>
         <p>
-            där RELATIVE_FILE_PATHNAME motsvarar den URL-kodade relativa sökvägen till filen inom datasetet.
+            där <tt>RELATIVE_FILE_PATHNAME</tt> motsvarar den URL-kodade relativa sökvägen till filen inom datasetet.
         </p>
 
         <h3 id="downloading_curl">Använda curl med nedladdnings-URL</h3>
@@ -270,8 +269,8 @@ rclone copy ':webdav:DATASET_ID/content/data/dataset/RELATIVE_FOLDER_PATHNAME' .
 --config /dev/null --progress --no-traverse
 </pre>
         <p>
-            där RELATIVE_FOLDER_PATHNAME motsvarar den kodade relativa sökvägen till mappen inom datasetet och
-            FOLDER_NAME motsvarar mappens grundnamn.
+            där <tt>RELATIVE_FOLDER_PATHNAME</tt> motsvarar den kodade relativa sökvägen till mappen inom datasetet och
+            <tt>FOLDER_NAME</tt> motsvarar mappens grundnamn.
         </p>
         <p> En specifik datasetfil kan laddas ner med Rclone via WebDAV enligt följande:
 
@@ -284,8 +283,8 @@ rclone copy ':webdav:DATASET_ID/content/data/dataset/RELATIVE_FILE_PATHNAME' ./F
 --config /dev/null --progress --no-traverse
 </pre>
         <p>
-            där RELATIVE_FILE_PATHNAME motsvarar den kodade relativa sökvägen till filen inom datasetet och FILENAME
-            motsvarar filens grundnamn.
+            där <tt>RELATIVE_FILE_PATHNAME</tt> motsvarar den kodade relativa sökvägen till filen inom datasetet och
+            <tt>FILENAME</tt> motsvarar filens grundnamn.
             </p>
         <p>
             Observera att ovanstående Rclone-kommandon kan köras så ofta som behövs vid avbrutna nedladdningar och
