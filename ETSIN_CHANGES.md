@@ -17,8 +17,7 @@ Show link <a href="https://download.fairdata.fi:4321/guide" target="_blank">Data
 ### When generating dataset Data tab:
 
     if cookie use_download_service_v2:
-        if {DOWNLOAD_SERVICE_V2}/api/status == 200 OK
-            and {DOWNLOAD_SERVICE_V2}/api/available/{DATASET_ID} == 200 OK
+        if {DOWNLOAD_SERVICE_V2}/api/status == 200 OK and {DOWNLOAD_SERVICE_V2}/api/available/{DATASET_ID} == 200 OK
             All "Download" buttons are green / active
         else
             All "Download" buttons are gray / disabled
