@@ -35,8 +35,8 @@ from starlette.background import BackgroundTask
 from download.models import *
 from download.core import *
 
-if sys.version_info < (3, 8):
-    raise ImportError("This implementation requires Python 3.8 or later.")
+if sys.version_info < (3, 12):
+    raise ImportError("This implementation requires Python 3.12 or later.")
 
 
 # === Setup basic logging ===
@@ -134,9 +134,21 @@ async def api_status() -> PrettyJSONResponse:
     summary="Returns a zip file of a dataset share or dataset folder, or attachment with dataset file"
 )
 async def api_download(
-    share_id: SimpleToken = Query(..., description="Temporary dataset share id"),
-    share_token: Base62Token = Query(..., description="Temporary dataset share token"),
-    scope: Optional[Pathname] = Query('', description="Scope pathname of dataset folder or file"),
+    share_id: SimpleToken = Query(
+         ...,
+         description="Temporary dataset share id",
+         example="j8d851"
+    ),
+    share_token: Base62Token = Query(
+         ...,
+         description="Temporary dataset share token",
+         example="3fV00CQETy1ZcfgveKcoKLujNst2kCF6vJfClr6uXWmptQCLNpHWKEBu8VJFMsIIx"
+    ),
+    scope: Optional[Pathname] = Query(
+         '',
+         description="Scope pathname of dataset folder or file",
+         example="/2025/10/results/run11.csv",
+    ),
     partial_share: Optional[bool] = Query(False, description="Partial share flag"),
 ):
 
@@ -383,10 +395,6 @@ async def api_test(request: Request) -> RedirectResponse:
     if lifespan:
         lifespan = int(lifespan)
 
-    if show_all:
-        language = ''
-        platform = ''
-
     share_id_cookie_name = f"{dataset_id}_share_id"
     share_token_cookie_name = f"{dataset_id}_share_token"
 
@@ -439,13 +447,40 @@ async def api_test(request: Request) -> RedirectResponse:
 )
 async def api_guidance(
     request: Request,
-    dataset_id: DatasetId = Query(..., description="Dataset id"),
-    scope: Pathname = Query(..., description="Scope corresponding to a folder or file relative pathname"),
-    share_id: SimpleToken = Query(..., description="Temporary dataset share id"),
-    share_token: Base62Token = Query(..., description="Temporary dataset share token"),
-    show_all: Optional[str] = Query(False, description="Show all details"),
-    language: Optional[str] = Query(None, description="Show specified language options"),
-    platform: Optional[str] = Query(None, description="Show specified platform options")
+    dataset_id: DatasetId = Query(
+         ...,
+         description="Dataset id",
+         example="18999f09-64d0-449d-8abd-83951da3019a"
+    ),
+    scope: Pathname = Query(
+         ...,
+         description="Scope corresponding to a folder or file relative pathname",
+         example="/2025/10/results/run11.csv",
+    ),
+    share_id: SimpleToken = Query(
+         ...,
+         description="Temporary dataset share id",
+         example="j8d851"
+    ),
+    share_token: Base62Token = Query(
+         ...,
+         description="Temporary dataset share token",
+         example="3fV00CQETy1ZcfgveKcoKLujNst2kCF6vJfClr6uXWmptQCLNpHWKEBu8VJFMsIIx"
+    ),
+    show_all: Optional[str] = Query(
+         False,
+         description="Show all details"
+    ),
+    language: Optional[str] = Query(
+         None,
+         description="Show specified language options",
+         example="fi"
+    ),
+    platform: Optional[str] = Query(
+         None,
+         description="Show specified platform options",
+         example="windows"
+    )
 ) -> HTMLResponse:
 
     if os.environ.get("ENVIRONMENT") == "PRODUCTION":
@@ -511,10 +546,26 @@ async def api_guidance(
         }}
     </style>
 </head>
-<body>
-    <table>"""
+<body>"""
 
-#            color: #228B22;
+    if language == 'fi':
+        html_content = f"""{html_content}
+    <p>
+        <a href="https://{get_required_env_var('DOWNLOAD_HOST')}/guide/Dataset_Download_Guide_fi.html">Fairdata Aineiston Latausopas</a>
+    </p>"""
+    elif language == 'sv':
+        html_content = f"""{html_content}
+    <p>
+        <a href="https://{get_required_env_var('DOWNLOAD_HOST')}/guide/Dataset_Download_Guide_sv.html">Fairdata Dataset Nedladdningsguide</a>
+    </p>"""
+    else:
+        html_content = f"""{html_content}
+    <p>
+        <a href="https://{get_required_env_var('DOWNLOAD_HOST')}/guide/Dataset_Download_Guide_en.html">Fairdata Dataset Download Guide</a>
+    </p>"""
+
+    html_content = f"""{html_content}
+    <table>"""
 
     if show_all:
         html_content = f"""{html_content}
@@ -621,7 +672,11 @@ async def api_authorize(payload: Authorize_POST):
     summary="Check dataset availability",
     dependencies=[Depends(require_bearer_token)],
 )
-async def api_available(dataset_id: DatasetId = Path(..., description="Dataset id")):
+async def api_available(dataset_id: DatasetId = Path(
+         ...,
+         description="Dataset id",
+         example="18999f09-64d0-449d-8abd-83951da3019a"
+     )):
     if not os.path.exists(f"{get_required_env_var('DOWNLOAD_CACHE_DIR')}/dataset-shares/{dataset_id}/README.html"):
         raise HTTPException(status_code=404, detail="Dataset share not found or not ready")
     return PlainTextResponse("Dataset share exists and is available for access", status_code=200)

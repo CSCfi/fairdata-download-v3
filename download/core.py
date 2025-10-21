@@ -31,6 +31,7 @@ import time
 import urllib
 import json
 import subprocess
+import pwd
 import grp
 import stat
 import shutil
@@ -42,8 +43,8 @@ from datetime import datetime, timezone
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
 
-if sys.version_info < (3, 8):
-    raise ImportError("This implementation requires Python 3.8 or later.")
+if sys.version_info < (3, 12):
+    raise ImportError("This implementation requires Python 3.12 or later.")
 
 
 PROJECT_USER_PREFIX = 'PSO_'
@@ -145,17 +146,18 @@ def generate_temporary_dataset_share_id() -> str:
     Generate a new temporary dataset share id which is not in use for any other share.
     """
 
-    download_cache_dir = get_required_env_var("DOWNLOAD_CACHE_DIR")
+    download_cache_root = get_required_env_var("DOWNLOAD_CACHE_DIR")
 
-    if not download_cache_dir:
+    if not download_cache_root:
         raise Exception("DOWNLOAD_CACHE_DIR is not defined in the configuration")
 
+    temporary_shares_root = os.path.join(download_cache_root, "temporary-shares")
+
     chars = string.ascii_lowercase + string.digits
-    temp_shares_dir = os.path.join(download_cache_dir, "temporary-shares")
 
     while True:
         share_id = ''.join(random.choices(chars, k=6))
-        share_path = os.path.join(temp_shares_dir, share_id)
+        share_path = os.path.join(temporary_shares_root, share_id)
         if not os.path.isdir(share_path):
             return share_id
 
@@ -208,7 +210,18 @@ def validate_temporary_dataset_share_token(share_id: str, share_token: str):
 
 def generate_temporary_dataset_share(dataset_id: str, lifespan: int = None):
 
-    download_cache_dir = get_required_env_var("DOWNLOAD_CACHE_DIR")
+    download_cache_root = get_required_env_var("DOWNLOAD_CACHE_DIR")
+
+    temporary_shares_root = os.path.join(download_cache_root, "temporary-shares")
+    temporary_shares_auth_root = os.path.join(download_cache_root, "temporary-shares-auth")
+
+    if not os.path.exists(temporary_shares_root):
+        os.makedirs(temporary_shares_root, exist_ok=True)
+        fix_permissions(temporary_shares_root)
+
+    if not os.path.exists(temporary_shares_auth_root):
+        os.makedirs(temporary_shares_auth_root, exist_ok=True)
+        fix_permissions(temporary_shares_auth_root)
 
     try:
         share_id = generate_temporary_dataset_share_id()
@@ -235,7 +248,7 @@ def generate_temporary_dataset_share(dataset_id: str, lifespan: int = None):
     except Exception:
         raise Exception("Failed to extract expiration timestamp from new temporary dataset share token")
 
-    dataset_share_dir = os.path.join(download_cache_dir, "dataset-shares", dataset_id)
+    dataset_share_dir = os.path.join(download_cache_root, "dataset-shares", dataset_id)
     readme_path = os.path.join(dataset_share_dir, "README.html")
 
     if not os.path.isdir(dataset_share_dir):
@@ -244,8 +257,8 @@ def generate_temporary_dataset_share(dataset_id: str, lifespan: int = None):
     if not os.path.isfile(readme_path):
         raise Exception(f"The dataset share for the specified dataset {dataset_id} is not ready for use")
 
-    auth_dir = os.path.join(download_cache_dir, "temporary-shares-auth")
-    share_root_dir = os.path.join(download_cache_dir, "temporary-shares", share_id)
+    auth_dir = os.path.join(download_cache_root, "temporary-shares-auth")
+    share_root_dir = os.path.join(download_cache_root, "temporary-shares", share_id)
     os.makedirs(auth_dir, exist_ok=True)
     os.makedirs(os.path.join(share_root_dir, dataset_id), exist_ok=True)
 
@@ -256,6 +269,7 @@ def generate_temporary_dataset_share(dataset_id: str, lifespan: int = None):
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE
     )
+    fix_permissions(htpasswd_path)
 
     htaccess_path = os.path.join(share_root_dir, ".htaccess")
     with open(htaccess_path, "w") as f:
@@ -265,33 +279,14 @@ def generate_temporary_dataset_share(dataset_id: str, lifespan: int = None):
             f'AuthUserFile {htpasswd_path}\n'
             f'Require valid-user\n'
         )
+    fix_permissions(htaccess_path)
 
     htexp_path = os.path.join(auth_dir, f"{share_id}.htexp")
     with open(htexp_path, "w") as f:
         f.write(str(expiration))
+    fix_permissions(htexp_path)
 
-    apache_gid = grp.getgrnam("apache").gr_gid
-
-    paths_to_chgrp = [
-        htpasswd_path,
-        htexp_path,
-        htaccess_path,
-        share_root_dir,
-        os.path.join(share_root_dir, dataset_id)
-    ]
-    for path in paths_to_chgrp:
-        if os.path.exists(path):
-            os.chown(path, -1, apache_gid)
-
-    perms_map = {
-        htpasswd_path: 0o640,
-        htexp_path: 0o640,
-        htaccess_path: 0o640,
-        share_root_dir: 0o750
-    }
-    for path, mode in perms_map.items():
-        if os.path.exists(path):
-            os.chmod(path, mode)
+    fix_permissions(share_root_dir)
 
     mount_target = os.path.join(share_root_dir, dataset_id)
     subprocess.run([
@@ -1153,6 +1148,47 @@ def link_shared_file(target_pathname: str, source_pathname: str):
     os.symlink(source_pathname, target_pathname)
 
 
+def fix_permissions(pathname: str):
+    """
+    Recursively set ownership and permissions under pathname
+    - Owner: download
+    - Group: apache
+    - Permissions:
+        Directories: u+rwx, g+rx, o-rwx  (750)
+        Files:       u+rw,  g+r,  o-rwx  (640)
+    If pathname is a file, apply only to that file, else set
+    ownership and permissions recursively.
+    """
+    uid = pwd.getpwnam("download").pw_uid
+    gid = grp.getgrnam("apache").gr_gid
+
+    if os.path.isfile(pathname):
+        try:
+            os.chown(pathname, uid, gid)
+            os.chmod(pathname, stat.S_IRUSR | stat.S_IWUSR | stat.S_IRGRP)
+        except Exception as e:
+            print(f"Warning: could not update file {pathname}: {e}")
+        return
+
+    for dirpath, dirnames, filenames in os.walk(pathname):
+        # Fix directory itself
+        try:
+            os.chown(dirpath, uid, gid)
+            os.chmod(dirpath, stat.S_IRUSR | stat.S_IWUSR | stat.S_IXUSR |
+                               stat.S_IRGRP | stat.S_IXGRP)
+        except Exception as e:
+            print(f"Warning: could not update directory {dirpath}: {e}")
+
+        # Fix file children
+        for name in filenames:
+            path = os.path.join(dirpath, name)
+            try:
+                os.chown(path, uid, gid)
+                os.chmod(path, stat.S_IRUSR | stat.S_IWUSR | stat.S_IRGRP)
+            except Exception as e:
+                print(f"Warning: could not update file {path}: {e}")
+
+
 def generate_dataset_share(dataset_id: str, force: bool = False):
 
     try:
@@ -1160,6 +1196,7 @@ def generate_dataset_share(dataset_id: str, force: bool = False):
         root = get_required_env_var("ROOT")
         appsupport_root = get_required_env_var("APPSUPPORT_ROOT")
         download_cache_root = get_required_env_var("DOWNLOAD_CACHE_DIR")
+        dataset_shares_root = os.path.join(download_cache_root, "dataset-shares")
         ida_data_root = get_required_env_var("IDA_DATA_ROOT")
         dataset_id = get_required_env_var("DATASET_ID")
 
@@ -1169,19 +1206,26 @@ def generate_dataset_share(dataset_id: str, force: bool = False):
         if not os.path.exists(ida_data_root):
             raise Exception(f"IDA data root directory {ida_data_root} does not exist")
 
+        if not os.path.exists(dataset_shares_root):
+            os.makedirs(dataset_shares_root, exist_ok=True)
+            fix_permissions(dataset_shares_root)
+
         dataset_share_root = f"{download_cache_root}/dataset-shares/{dataset_id}"
 
         if os.path.exists(dataset_share_root):
             if os.environ.get("FORCE", 0) == 0:
                 raise Exception(f"Dataset share directory {dataset_share_root} already exists and generation not forced")
-            #make_tree_writable(dataset_share_root)
             shutil.rmtree(dataset_share_root)
 
         sys.stdout.write("Verifying dataset exists, is not deprecated, and has files in IDA ...\n")
 
-        result = subprocess.run([f"{appsupport_root}/fetch-dataset", str(dataset_id)], check=True, capture_output=True, text=True)
+        dataset = None
 
-        dataset = json.loads(result.stdout)
+        try:
+            result = subprocess.run([f"{appsupport_root}/fetch-dataset", str(dataset_id)], check=True, capture_output=True, text=True)
+            dataset = json.loads(result.stdout)
+        except:
+            pass
 
         if not dataset:
             raise Exception("The specified dataset does not exist")
@@ -1195,9 +1239,12 @@ def generate_dataset_share(dataset_id: str, force: bool = False):
         template_values_fi['download_host'] = download_host
         template_values_sv['download_host'] = download_host
 
-        result = subprocess.run([f"{appsupport_root}/fetch-dataset", str(dataset_id), '--datacite'], check=True, capture_output=True, text=True)
+        try:
+            result = subprocess.run([f"{appsupport_root}/fetch-dataset", str(dataset_id), '--datacite'], check=True, capture_output=True, text=True)
+        except:
+            pass
 
-        if result.returncode == 0:
+        if result and result.returncode == 0:
             datacite = result.stdout
         else:
             datacite = None
@@ -1266,6 +1313,8 @@ def generate_dataset_share(dataset_id: str, force: bool = False):
         # NOTE: the root level 'README.html' file is the very last file added to the dataset share and is used as a
         # sentinel file, indicating that the dataset share generation is complete and ready for consumption by users.
         link_shared_file(f"{dataset_share_root}/README.html", f"{appsupport_root}/lib/static/README.html")
+
+        fix_permissions(dataset_share_root)
 
         sys.stdout.write(f"Dataset share: {dataset_share_root}\n")
 

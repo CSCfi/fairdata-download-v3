@@ -20,8 +20,8 @@ project.sublime-project
 /data
 /cache
 /log
-tmp/
-venv/
-venv
+/tmp/
+/venv/
+/venv
 __pycache__/
 !/.gitignore

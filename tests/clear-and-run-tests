@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+#--------------------------------------------------------------------------------
+# This file is part of the Fairdata Download Service - Version 2
+#
+# Copyright (C) 2025 CSC - IT Center for Science Ltd.
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU Affero General Public License as published
+# by the Free Software Foundation, either version 3 of the License,
+# or (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful, but
+# WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+# or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero General Public
+# License for more details.
+#
+# You should have received a copy of the GNU Affero General Public License
+# along with this program. If not, see <http://www.gnu.org/licenses/>.
+#
+# @author CSC - IT Center for Science Ltd., Espoo Finland <servicedesk@csc.fi>
+# @license GNU Affero General Public License, version 3
+# @link https://www.csc.fi/
+#--------------------------------------------------------------------------------
+
+TEST_ROOT=$(dirname "$(realpath $0)")
+SERVICE_ROOT=$(dirname "$TEST_ROOT")
+
+export TEST_ROOT
+export SERVICE_ROOT
+
+source $SERVICE_ROOT/settings.cfg
+
+#--------------------------------------------------------------------------------
+# Verify that we are in a non-production environment
+
+if [ "$ENVIRONMENT" == "PRODUCTION" ]; then
+    echo "This script can not be run in a production environment. Aborting." >&2
+    exit 1
+fi
+
+#--------------------------------------------------------------------------------
+
+rm -f /var/log/fairdata-download-v2/*.log 2>/dev/null
+$SERVICE_ROOT/utils/restart
+$SERVICE_ROOT/tests/run-tests $*
+

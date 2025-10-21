@@ -76,6 +76,21 @@ SERVICE_ROOT=$(dirname "$TEST_ROOT")
 export TEST_ROOT
 export SERVICE_ROOT
 
+source $SERVICE_ROOT/settings.cfg
+
+METAX_URL=$(echo "$METAX_URL" | sed -e 's/\/$//')
+
+export TRUSTED_SERVICE_TOKEN
+export DOWNLOAD_HOST
+export IDA_URL
+export IDA_TEST_PROJECT
+export IDA_TEST_USER
+export IDA_TEST_PASS
+export IDA_ADMIN_USER
+export IDA_ADMIN_PASS
+export METAX_URL
+export METAX_PASS
+
 #--------------------------------------------------------------------------------
 # Verify that we are not in production
 
