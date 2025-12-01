@@ -24,7 +24,12 @@
 
     <main>
 
-        <h1>Fairdata Aineistopaketin Opas</h1>
+        <h1 style="display: flex; align-items: center; gap: 10px;">
+            <a href="https://www.fairdata.fi" target="_blank">
+                <img src="fairdata-logo.svg" alt="Fairdata Logo" style="height: 50px;">
+            </a>
+            Fairdata Aineistopaketin Opas
+        </h1>
 
         <nav id="toc" style="font-size: smaller; margin-bottom: 1em;">
             <ul style="list-style: none; margin: 0;">
@@ -33,7 +38,7 @@
                         <li><a href="#resources">Dokumentaatio ja apuohjelmat</a></li>
                         <li><a href="#rocrate">Research Object Crate</a></li>
                         <li><a href="#metadata">Metatiedot</a></li>
-                        <li><a href="#dataset_files">Aineistotiedostot</a></li>
+                        <li><a href="#data_files">Aineistotiedostot</a></li>
                     </ul>
                 </li>
                 <li><a href="#validation">Aineistopaketin validointi</a></li>
@@ -42,16 +47,6 @@
 
         <h2>Aineistopaketin järjestely</h2>
         <p>Fairdata aineistopaketti on jaettu useisiin toiminnallisiin osiin:</p>
-        <ul>
-            <li>
-                Ylin taso koostuu kahdesta osasta: dokumentaatiosta ja työkaluista sekä
-                <a href="#rocrate">Research Object Crate (RO-Crate)</a> -rakenteen.
-            </li>
-            <li>
-                Research Object Crate sisältää aineiston metatiedot ja alihakemiston <tt>/dataset</tt>, jossa
-                varsinaiset aineistotiedostot sijaitsevat.
-            </li>
-        </ul>
         <div class="package-diagram">
             <table>
                 <tr>
@@ -59,24 +54,15 @@
                 </tr>
                 <tr>
                     <td colspan="2">
-                        <table>
+                        <table style="border: 0">
                             <tr>
-                                <td style="width: 18em;" class="label" rowspan="10">Dokumentaatio ja työkalut</td>
+                                <td style="width: 18em;" rowspan="11"></td>
                                 <td>/README.html</td>
-                            </tr>
-                            <tr>
-                                <td>/resources/manifest-sha256.txt</td>
-                            </tr>
-                            <tr>
-                                <td>/resources/bin/validate</td>
-                            </tr>
-                            <tr>
-                                <td>/resources/...</td>
                             </tr>
                         </table>
                         <table>
                             <tr>
-                                <td style="width: 18em;" class="label" rowspan="5">Research Object Crate</td>
+                                <td style="width: 18em;" class="label" rowspan="8">Research Object Crate</td>
                                 <td>/content/ro-crate-preview.html</td>
                             </tr>
                             <tr>
@@ -92,17 +78,26 @@
                                 <td>/content/fairdata-metax-files.json</td>
                             </tr>
                             <tr>
+                                <td>/content/manifest.txt</td>
+                            </tr>
+                            <tr>
+                                <td>/content/validate.sh</td>
+                            </tr>
+                            <tr>
+                                <td>/content/documentation/...</td>
+                            </tr>
+                            <tr>
                                 <td colspan="2">
                                     <table>
                                         <tr>
                                             <td style="width: 16em;" class="label" rowspan="3">Aineistotiedostot</td>
-                                            <td>/content/dataset/...</td>
+                                            <td>/content/data/...</td>
                                         </tr>
                                         <tr>
-                                            <td>/content/dataset/.../...</td>
+                                            <td>/content/data/.../...</td>
                                         </tr>
                                         <tr>
-                                            <td>/content/dataset/.../.../...</td>
+                                            <td>/content/data/.../.../...</td>
                                         </tr>
                                     </table>
                                 </td>
@@ -177,10 +172,10 @@
             ja <tt>/content/fairdata-metax-files.json</tt>.
         </p>
 
-        <h3 id="dataset_files">Aineiston tiedostot</h3>
+        <h3 id="data_files">Aineiston tiedostot</h3>
         <p>
             Julkaistuun aineistoon kuuluvat varsinaiset tiedostot sijaitsevat Fairdata-aineistopaketin rakenteessa
-            alihakemistossa <tt>/content/dataset/</tt>. Vain tämän alihakemiston tiedostot kuuluvat aineistoon.
+            alihakemistossa <tt>/content/data/</tt>. Vain tämän alihakemiston tiedostot kuuluvat aineistoon.
             Kaikki muu aineistopaketin sisältö on mukana ainoastaan aineiston jakelun ja käytön helpottamiseksi.
         </p>
 
@@ -200,7 +195,7 @@
             seuraavalla komennolla datasarjapaketin juurihakemistosta:
         </p>
         <p>
-            <tt>bash resources/bin/validate</tt>
+            <tt>bash content/validate.sh</tt>
         </p>
         <p>
             Skripti:

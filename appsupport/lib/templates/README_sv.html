@@ -25,20 +25,6 @@
         {% include "dataset_details.html" %}
         <h2>Hur detta datamängdspaket är organiserat</h2>
         <p>Detta datamängdspaket är organiserat i flera funktionella områden:</p>
-        <ul>
-            <li>
-                Den översta nivån består av två delar: dokumentation och verktyg samt en
-                <a href="Dataset_Package_Guide_sv.html#bagit" target="_blank">BagIt Bag</a>.
-            </li>
-            <li>
-                BagIt-väskan innehåller en manifestfil som används för paketvalidering samt en
-                <a href="Dataset_Package_Guide_sv.html#rocrate" target="_blank">Research Object Crate (RO-Crate)</a>.
-            </li>
-            <li>
-                Research Object Crate innehåller datamängdens metadata och en underkatalog <tt>/dataset</tt> som
-                innehåller de faktiska datamängdsfilerna.
-            </li>
-        </ul>
         <div class="package-diagram">
             <table>
                 <tr>
@@ -46,63 +32,50 @@
                 </tr>
                 <tr>
                     <td colspan="2">
-                        <table>
+                        <table style="border: 0">
                             <tr>
-                                <td style="width: 20em;" class="label" rowspan="10">Dokumentation och verktyg</td>
+                                <td style="width: 18em;" rowspan="11"></td>
                                 <td>/README.html</td>
-                            </tr>
-                            <tr>
-                                <td>/resources/manifest-sha256.txt</td>
-                            </tr>
-                            <tr>
-                                <td>/resources/bin/validate</td>
-                            </tr>
-                            <tr>
-                                <td>/resources/...</td>
                             </tr>
                         </table>
                         <table>
                             <tr>
-                                <td style="width: 20em;" class="label" rowspan="2">BagIt Bag</td>
-                                <td>/content/bagit.txt</td>
+                                <td style="width: 18em;" class="label" rowspan="8">Research Object Crate</td>
+                                <td>/content/ro-crate-preview.html</td>
                             </tr>
                             <tr>
-                                <td>/content/manifest-sha256.txt</td>
+                                <td>/content/ro-crate-metadata.json</td>
+                            </tr>
+                            <tr>
+                                <td>/content/datacite.xml</td>
+                            </tr>
+                            <tr>
+                                <td>/content/fairdata-metax-dataset.json</td>
+                            </tr>
+                            <tr>
+                                <td>/content/fairdata-metax-files.json</td>
+                            </tr>
+                            <tr>
+                                <td>/content/manifest.txt</td>
+                            </tr>
+                            <tr>
+                                <td>/content/validate.sh</td>
+                            </tr>
+                            <tr>
+                                <td>/content/documentation/...</td>
                             </tr>
                             <tr>
                                 <td colspan="2">
                                     <table>
                                         <tr>
-                                            <td style="width: 18em;" class="label" rowspan="5">Research Object Crate</td>
-                                            <td>/content/ro-crate-preview.html</td>
+                                            <td style="width: 16em;" class="label" rowspan="3">Datafiler</td>
+                                            <td>/content/data/...</td>
                                         </tr>
                                         <tr>
-                                            <td>/content/ro-crate-metadata.json</td>
+                                            <td>/content/data/.../...</td>
                                         </tr>
                                         <tr>
-                                            <td>/content/datacite.xml</td>
-                                        </tr>
-                                        <tr>
-                                            <td>/content/fairdata-metax-dataset.json</td>
-                                        </tr>
-                                        <tr>
-                                            <td>/content/fairdata-metax-files.json</td>
-                                        </tr>
-                                        <tr>
-                                            <td colspan="2">
-                                                <table>
-                                                    <tr>
-                                                        <td style="width: 16em;" class="label" rowspan="3">Datamängdsfiler</td>
-                                                        <td>/content/dataset/...</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td>/content/dataset/.../...</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td>/content/dataset/.../.../...</td>
-                                                    </tr>
-                                                </table>
-                                            </td>
+                                            <td>/content/data/.../.../...</td>
                                         </tr>
                                     </table>
                                 </td>
@@ -115,6 +88,12 @@
         <p>Se <a href="Dataset_Package_Guide_sv.html" target="_blank">Fairdata datasettpaketguiden</a> för mer information.
         </p>
     </main>
+
+    {% if generated %}
+    <footer>
+        Genererad: {{ generated }}
+    </footer>
+    {% endif %}
 </body>
 
 </html>

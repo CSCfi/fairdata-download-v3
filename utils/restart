@@ -1,7 +1,27 @@
+#!/usr/bin/env bash
+#--------------------------------------------------------------------------------
+# This script is used to configure and manage a local development instance of
+# the download service. It should NOT be used in production.
+#--------------------------------------------------------------------------------
+# Ensure script is run as root
+
+ID=$(id -u -n)
+if [ "$ID" != "root" ]; then
+    sudo "$0" "$@"
+    exit
+fi
+
+#--------------------------------------------------------------------------------
+
+SCRIPT_DIR=$(dirname $(realpath "$0"))
+ROOT=$(dirname "$SCRIPT_DIR")
+
+$ROOT/utils/fix-permissions
+
 systemctl daemon-reload
 systemctl stop fairdata-download-v2
 systemctl stop httpd
 systemctl start fairdata-download-v2
 systemctl start httpd
-systemctl status fairdata-download-v2
-systemctl status httpd
+systemctl status --no-pager --plain --no-legend fairdata-download-v2
+systemctl status --no-pager --plain --no-legend httpd

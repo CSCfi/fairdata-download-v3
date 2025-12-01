@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # ------------------------------------------------------------------------------
-# validate — Validate the dataset BagIt bag using manifest-sha256.txt
+# validate — Validate the dataset using manifest.txt
 #
 # Reports only problems:
 #   - MISSING: files listed in manifest but not found
-#   - FAIL:    checksum mismatch
+#   - FAIL:    size or checksum mismatch
 #   - EXTRA:   files present but not listed in manifest
 #
 # Compatible with Linux and MacOS/Darwin
@@ -23,28 +23,7 @@ else
 *** older versions of Bash. Consider upgrading to version 4 or higher." >&2
 fi
 
-realpath_script() {
-    # Resolve the absolute, canonical path of the parent directory of the
-    # currently running script. Works on Linux and MacOS/Darwin, with or
-    # without symlinks. Returns the fully resolved path via echo.
-
-    local SOURCE="${BASH_SOURCE[0]}"
-    while [ -h "$SOURCE" ]; do
-        local DIR
-        DIR="$(cd -P "$(dirname "$SOURCE")" >/dev/null 2>&1 && pwd)"
-        SOURCE="$(readlink "$SOURCE")"
-        [[ $SOURCE != /* ]] && SOURCE="$DIR/$SOURCE"
-    done
-    cd -P "$(dirname "$SOURCE")" >/dev/null 2>&1 && pwd
-}
-
-# /DATASET_PACKAGE_ROOT/resources/bin/validate
-# /DATASET_PACKAGE_ROOT/resources/manifest-sha256.txt
-# /DATASET_PACKAGE_ROOT/resources/manifest-sha256.txt.checksum
-
-BIN_DIR=$(realpath_script)
-RESOURCES_DIR=$(dirname "$BIN_DIR")
-DATASET_PACKAGE_ROOT=$(dirname "$RESOURCES_DIR")
+VALIDATION_DIR="$( cd -- "$( dirname -- "$0" )" &> /dev/null && pwd )"
 
 # Check if dataset package is read-only mounted share, and if so, exit with message
 
@@ -54,24 +33,24 @@ is_mounted=0
 
 if [ "$OS_TYPE" = "Darwin" ]; then
     # macOS
-    if [[ "$DATASET_PACKAGE_ROOT" == /Volumes/* ]]; then
+    if [[ "$VALIDATION_DIR" == /Volumes/* ]]; then
         is_mounted=1
     else
         # Non-/Volumes mounts: just check if writable, assume if not writable, is mounted
-        if [ ! -w "$DATASET_PACKAGE_ROOT" ]; then
+        if [ ! -w "$VALIDATION_DIR" ]; then
             is_mounted=1
         fi
     fi
 else
     # Linux
-    if mountpoint -q "$DATASET_PACKAGE_ROOT"; then
-        mount_opts=$(mount | grep " on $DATASET_PACKAGE_ROOT " | awk -F'[(|)]' '{print $2}')
+    if mountpoint -q "$VALIDATION_DIR"; then
+        mount_opts=$(mount | grep " on $VALIDATION_DIR " | awk -F'[(|)]' '{print $2}')
         if echo "$mount_opts" | grep -qw "ro"; then
             is_mounted=1
         fi
     else
         # Not a mountpoint, check writability as fallback, assume if not writable, is mounted
-        if [ ! -w "$DATASET_PACKAGE_ROOT" ]; then
+        if [ ! -w "$VALIDATION_DIR" ]; then
             is_mounted=1
         fi
     fi
@@ -84,21 +63,15 @@ if [ "$is_mounted" -eq 1 ]; then
     fi
 fi
 
-MANIFEST_FILE="$DATASET_PACKAGE_ROOT/resources/manifest-sha256.txt"
-MANIFEST_CHECKSUM="$DATASET_PACKAGE_ROOT/resources/manifest-sha256.txt.checksum"
+MANIFEST_FILE="$VALIDATION_DIR/manifest.txt"
 
 if [ ! -f "$MANIFEST_FILE" ]; then
     echo "Error: The file $MANIFEST_FILE does not exist" >&2
     exit 1
 fi
 
-if [ ! -f "$MANIFEST_CHECKSUM" ]; then
-    echo "Error: The file $MANIFEST_CHECKSUM does not exist" >&2
-    exit 1
-fi
-
-cd "$DATASET_PACKAGE_ROOT" || {
-    echo "Error: Unable to change to directory $DATASET_PACKAGE_ROOT" >&2
+cd "$VALIDATION_DIR" || {
+    echo "Error: Unable to change to directory $VALIDATION_DIR" >&2
     exit 1
 }
 
@@ -108,16 +81,6 @@ if [ "$OS_TYPE" = "Darwin" ]; then
     HASHCMD="shasum -a 256"
 else
     HASHCMD="sha256sum"
-fi
-
-# Check validity of manifest file
-
-hash=$(cat "$MANIFEST_CHECKSUM" | xargs)
-calc=$($HASHCMD "$MANIFEST_FILE" | awk '{print $1}')
-
-if [ "$calc" != "$hash" ]; then
-    echo "Error: Invalid manifest file $MANIFEST_FILE" >&2
-    exit 1
 fi
 
 # Initialize counters
@@ -130,8 +93,8 @@ UNEXPECTED=0
 ERRORS=0
 
 echo
-echo "Dataset package root:  $DATASET_PACKAGE_ROOT"
-echo "Dataset file manifest: $MANIFEST_FILE"
+echo "Package content:  $VALIDATION_DIR"
+echo "Package manifest: $MANIFEST_FILE"
 echo
 echo "Validating all files listed in manifest ..."
 echo "Using $HASHCMD"
@@ -147,9 +110,10 @@ while IFS= read -r line; do
 
     echo -n "."
 
-    # Format: "<hash><2 spaces><filename>"
-    hash=$(echo "$line" | awk '{print $1}')
-    file=$(echo "$line" | awk '{$1=""; sub(/^ /,""); print}')
+    # Format: "<size><space><hash><space><pathname>"
+    size=$(echo "$line" | awk '{print $1}')
+    hash=$(echo "$line" | awk '{print $2}')
+    file=$(echo "$line" | awk '{$1=$2=""; sub(/^  /,""); print}')
 
     if [ "$USE_ASSOC_ARRAYS" -eq 1 ]; then
         manifest_files["$file"]=1
@@ -166,6 +130,19 @@ while IFS= read -r line; do
         ((MISSING++))
         continue
     fi
+
+    # Compare size
+
+    actual_size=$(wc -c < "$file" | awk '{print $1}')
+
+    if [ "$actual_size" != "$size" ]; then
+        echo
+        echo "INVALID SIZE: $file (Manifest: $size bytes, Actual: $actual_size bytes)"
+        ((INVALID++))
+        continue # skip checksum comparison
+    fi
+
+    # Compare checksum
 
     calc=$($HASHCMD "$file" | awk '{print $1}')
 

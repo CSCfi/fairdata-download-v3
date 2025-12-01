@@ -25,16 +25,6 @@
         {% include "dataset_details.html" %}
         <h2>How this dataset package is organized</h2>
         <p>This dataset package is organized into several functional scopes:</p>
-        <ul>
-            <li>
-                The top scope is comprised of two parts: documentation and utilities, and a
-                <a href="#rocrate">Research Object Crate (RO-Crate)</a>.
-            </li>
-            <li>
-                The Research Object Crate contains the dataset metadata and a subdirectory <tt>/dataset</tt> which
-                contains the actual dataset files.
-            </li>
-        </ul>
         <div class="package-diagram">
             <table>
                 <tr>
@@ -42,24 +32,15 @@
                 </tr>
                 <tr>
                     <td colspan="2">
-                        <table>
+                        <table style="border: 0">
                             <tr>
-                                <td style="width: 18em;" class="label" rowspan="10">Documentation and Utilities</td>
+                                <td style="width: 18em;" rowspan="11"></td>
                                 <td>/README.html</td>
-                            </tr>
-                            <tr>
-                                <td>/resources/manifest-sha256.txt</td>
-                            </tr>
-                            <tr>
-                                <td>/resources/bin/validate</td>
-                            </tr>
-                            <tr>
-                                <td>/resources/...</td>
                             </tr>
                         </table>
                         <table>
                             <tr>
-                                <td style="width: 18em;" class="label" rowspan="5">Research Object Crate</td>
+                                <td style="width: 18em;" class="label" rowspan="8">Research Object Crate</td>
                                 <td>/content/ro-crate-preview.html</td>
                             </tr>
                             <tr>
@@ -75,17 +56,26 @@
                                 <td>/content/fairdata-metax-files.json</td>
                             </tr>
                             <tr>
+                                <td>/content/manifest.txt</td>
+                            </tr>
+                            <tr>
+                                <td>/content/validate.sh</td>
+                            </tr>
+                            <tr>
+                                <td>/content/documentation/...</td>
+                            </tr>
+                            <tr>
                                 <td colspan="2">
                                     <table>
                                         <tr>
-                                            <td style="width: 16em;" class="label" rowspan="3">Dataset Files</td>
-                                            <td>/content/dataset/...</td>
+                                            <td style="width: 16em;" class="label" rowspan="3">Data Files</td>
+                                            <td>/content/data/...</td>
                                         </tr>
                                         <tr>
-                                            <td>/content/dataset/.../...</td>
+                                            <td>/content/data/.../...</td>
                                         </tr>
                                         <tr>
-                                            <td>/content/dataset/.../.../...</td>
+                                            <td>/content/data/.../.../...</td>
                                         </tr>
                                     </table>
                                 </td>
@@ -97,6 +87,12 @@
         </div>
         <p>See the <a href="Dataset_Package_Guide_en.html" target="_blank">Fairdata Dataset Package Guide</a> for more details.</p>
     </main>
+
+    {% if generated %}
+    <footer>
+        Generated: {{ generated }}
+    </footer>
+    {% endif %}
 </body>
 
 </html>

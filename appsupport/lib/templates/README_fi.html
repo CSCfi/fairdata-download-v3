@@ -25,16 +25,6 @@
         {% include "dataset_details.html" %}
         <h2>Kuinka tämä aineistopaketti on järjestetty</h2>
         <p>Tämä aineistopaketti on jaettu useisiin toiminnallisiin osiin:</p>
-        <ul>
-            <li>
-                Ylin taso koostuu kahdesta osasta: dokumentaatiosta ja työkaluista sekä
-                <a href="#rocrate">Research Object Crate (RO-Crate)</a> -rakenteen.
-            </li>
-            <li>
-                Research Object Crate sisältää aineiston metatiedot ja alihakemiston <tt>/dataset</tt>, jossa
-                varsinaiset aineistotiedostot sijaitsevat.
-            </li>
-        </ul>
         <div class="package-diagram">
             <table>
                 <tr>
@@ -42,24 +32,15 @@
                 </tr>
                 <tr>
                     <td colspan="2">
-                        <table>
+                        <table style="border: 0">
                             <tr>
-                                <td style="width: 18em;" class="label" rowspan="10">Dokumentaatio ja työkalut</td>
+                                <td style="width: 18em;" rowspan="11"></td>
                                 <td>/README.html</td>
-                            </tr>
-                            <tr>
-                                <td>/resources/manifest-sha256.txt</td>
-                            </tr>
-                            <tr>
-                                <td>/resources/bin/validate</td>
-                            </tr>
-                            <tr>
-                                <td>/resources/...</td>
                             </tr>
                         </table>
                         <table>
                             <tr>
-                                <td style="width: 18em;" class="label" rowspan="5">Research Object Crate</td>
+                                <td style="width: 18em;" class="label" rowspan="8">Research Object Crate</td>
                                 <td>/content/ro-crate-preview.html</td>
                             </tr>
                             <tr>
@@ -75,17 +56,26 @@
                                 <td>/content/fairdata-metax-files.json</td>
                             </tr>
                             <tr>
+                                <td>/content/manifest.txt</td>
+                            </tr>
+                            <tr>
+                                <td>/content/validate.sh</td>
+                            </tr>
+                            <tr>
+                                <td>/content/documentation/...</td>
+                            </tr>
+                            <tr>
                                 <td colspan="2">
                                     <table>
                                         <tr>
                                             <td style="width: 16em;" class="label" rowspan="3">Aineistotiedostot</td>
-                                            <td>/content/dataset/...</td>
+                                            <td>/content/data/...</td>
                                         </tr>
                                         <tr>
-                                            <td>/content/dataset/.../...</td>
+                                            <td>/content/data/.../...</td>
                                         </tr>
                                         <tr>
-                                            <td>/content/dataset/.../.../...</td>
+                                            <td>/content/data/.../.../...</td>
                                         </tr>
                                     </table>
                                 </td>
@@ -97,6 +87,12 @@
         </div>
         <p>Katso lisätietoja <a href="Dataset_Package_Guide_fi.html" target="_blank">Fairdata aineistopaketin oppaasta</a>.</p>
     </main>
+
+    {% if generated %}
+    <footer>
+        Luotu: {{ generated }}
+    </footer>
+    {% endif %}
 </body>
 
 </html>

@@ -37,14 +37,19 @@ import stat
 import shutil
 import urllib3
 import pathlib
+import logging
 from typing import Any, Dict, List, Optional
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
 from datetime import datetime, timezone
+from json_canonical import canonicalize
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
 
 if sys.version_info < (3, 12):
     raise ImportError("This implementation requires Python 3.12 or later.")
+
+
+logger = logging.getLogger("api")
 
 
 PROJECT_USER_PREFIX = 'PSO_'
@@ -307,7 +312,9 @@ def generate_temporary_dataset_share(dataset_id: str, lifespan: int = None):
     }
 
 
-def generate_temporary_dataset_share_details(dataset_id: str, scope: str, share_id: str, share_token: str):
+def generate_temporary_dataset_share_details(dataset_id: str, scope: str, share_id: str, share_token: str, dataset_only: bool = False):
+
+    logger.debug(f"GENERATE DETAILS PARAMETERS dataset_id={dataset_id}, scope={scope}, share_id={share_id}, share_token={share_token}, dataset_only={dataset_only}")
 
     expiration = validate_temporary_dataset_share_token(share_id, share_token)
     expires_utc = datetime.fromtimestamp(expiration, timezone.utc)
@@ -321,29 +328,39 @@ def generate_temporary_dataset_share_details(dataset_id: str, scope: str, share_
     if scope:
         encoded_scope = urllib.parse.quote(scope, safe="")
         download_url += f"&scope={encoded_scope}"
-        share_path = f"{dataset_id}/content/dataset{scope}"
+        share_path = f"{dataset_id}/content/data{scope}"
         target = scope.split("/")[-1]
     else:
         share_path = dataset_id
         target = dataset_id
 
-    curl_cmd = (
-        f"curl -C - -O --retry 999 --retry-delay 5 --connect-timeout 30 "
-        f"--progress-bar '{download_url}'"
-    )
-    wget_cmd = (
-        f"wget -c --timeout=30 --tries=0 --retry-connrefused --waitretry=5 "
-        f"--show-progress '{download_url}'"
-    )
-    rclone_ls = (
-        f"rclone ls ':webdav:{share_path}' --webdav-url 'https://{download_host}/webdav/{share_id}' "
-        f"--webdav-user {share_id} --webdav-pass $(rclone obscure {share_token}) --config /dev/null"
-    )
-    rclone_copy = (
-        f"rclone copy ':webdav:{share_path}' ./{target} --webdav-url 'https://{download_host}/webdav/{share_id}' "
-        f"--webdav-user {share_id} --webdav-pass $(rclone obscure {share_token}) "
-        f"--config /dev/null --progress --no-traverse --log-level NOTICE"
-    )
+    if dataset_only:
+        download_url += "&dataset_only=true"
+
+    curl_cmd = f"curl -OJ --progress-bar '{download_url}'"
+    wget_cmd = f"wget --content-disposition --show-progress '{download_url}'"
+    if dataset_only:
+        rclone_ls = (
+            f"rclone ls ':webdav:{share_path}/content/data/' --webdav-url 'https://{download_host}/webdav/{share_id}' "
+            f"--webdav-user {share_id} --webdav-pass $(rclone obscure {share_token}) --config /dev/null"
+        )
+        rclone_copy = (
+            f"rclone copy ':webdav:{share_path}/content/data/' './{target}' "
+            f"--webdav-url 'https://{download_host}/webdav/{share_id}' "
+            f"--webdav-user {share_id} --webdav-pass $(rclone obscure {share_token}) "
+            f"--config /dev/null --progress --no-traverse --log-level NOTICE"
+        )
+    else:
+        rclone_ls = (
+            f"rclone ls ':webdav:{share_path}' --webdav-url 'https://{download_host}/webdav/{share_id}' "
+            f"--webdav-user {share_id} --webdav-pass $(rclone obscure {share_token}) --config /dev/null"
+        )
+        rclone_copy = (
+            f"rclone copy ':webdav:{share_path}' './{target}' "
+            f"--webdav-url 'https://{download_host}/webdav/{share_id}' "
+            f"--webdav-user {share_id} --webdav-pass $(rclone obscure {share_token}) "
+            f"--config /dev/null --progress --no-traverse --log-level NOTICE"
+        )
     rclone_mount = (
         f"mkdir ./{target}; rclone mount ':webdav:{share_path}' ./{target} "
         f"--webdav-url 'https://{download_host}/webdav/{share_id}' --webdav-user {share_id} "
@@ -589,7 +606,16 @@ def generate_temporary_dataset_share_details(dataset_id: str, scope: str, share_
     }
 
 
-def authorize_temporary_dataset_share(dataset_id: str, scope: str = None, share_id: str = None, share_token: str = None, lifespan: int = None):
+def authorize_temporary_dataset_share(
+        dataset_id: str,
+        scope: str = None,
+        share_id: str = None,
+        share_token: str = None,
+        lifespan: int = None,
+        dataset_only: bool = False
+    ):
+
+    logger.debug(f"AUTHORIZE PARAMETERS dataset_id={dataset_id}, scope={scope}, share_id={share_id}, share_token={share_token}, lifespan={lifespan}, dataset_only={dataset_only}")
 
     if not lifespan:
         lifespan_env = get_required_env_var("DATASET_SHARE_TOKEN_LIFESPAN")
@@ -615,13 +641,12 @@ def authorize_temporary_dataset_share(dataset_id: str, scope: str = None, share_
     if not (share_id and share_token and expiration):
         raise Exception (f"Failed to create new temporary dataset share for dataset {dataset_id}")
 
-    return (generate_temporary_dataset_share_details(dataset_id, scope, share_id, share_token))
+    return (generate_temporary_dataset_share_details(dataset_id, scope, share_id, share_token, dataset_only))
 
 
 def generate_manifest(appsupport_root: str, dataset_share_root: str, dataset_files: List):
     """
-    Generate a manifest containing SHA256 checksums for all files in the package and a checksum
-    for the manifest itself.
+    Generate a manifest containing sizes in bytes and SHA256 checksums for all files in the package.
     - Uses provided dataset_files for all files within the dataset subdirectory
     - Computes checksums for all other files in the package
     - Sorts manifest entries alphanumerically by path
@@ -629,10 +654,10 @@ def generate_manifest(appsupport_root: str, dataset_share_root: str, dataset_fil
     """
 
     dataset_share_root = os.path.abspath(dataset_share_root)
-    dataset_dir = os.path.join(dataset_share_root, "content/dataset")
+    dataset_dir = os.path.join(dataset_share_root, "content")
 
     if not os.path.isdir(dataset_dir):
-        raise FileNotFoundError(f"No 'content/dataset' directory under: {dataset_share_root}")
+        raise FileNotFoundError(f"No 'content' directory under: {dataset_share_root}")
     if not dataset_files or len(dataset_files) == 0:
         raise ValueError("No dataset files provided")
 
@@ -642,25 +667,26 @@ def generate_manifest(appsupport_root: str, dataset_share_root: str, dataset_fil
 
     for f in dataset_files:
         checksum = f.get("checksum")
+        size = f.get("size")
         rel_ds_path = f.get("pathname")
         if not rel_ds_path or not checksum or not checksum.startswith("sha256:"):
             continue
 
         # Compute relative and absolute paths
-        rel_path = os.path.join("content", "dataset", rel_ds_path.lstrip("/"))
-        abs_path = os.path.join(dataset_share_root, rel_path)
+        rel_path = os.path.join("data", rel_ds_path.lstrip("/"))
+        abs_path = os.path.join(dataset_share_root, "content", rel_path)
 
         if os.path.isfile(abs_path):
-            manifest_entries[rel_path] = checksum.split("sha256:")[1]
-            print(f"Recording checksum for dataset file {rel_path}")
+            manifest_entries[rel_path] = [size, checksum.split("sha256:")[1]]
+            print(f"Recording size and checksum for dataset file {rel_path}")
         else:
-            raise Exception(f"No dataset file found at path {rel_path}")
+            raise Exception(f"No dataset file found at path {abs_path}")
 
-    # Compute checksums for files not in dataset
+    # Get sizes and compute checksums for files in content/ subdirectory which are not in dataset_files
 
     result = subprocess.run(
         ["bash", "-c", "find . \\( -type f -o -type l \\) | sort"],
-        cwd=dataset_share_root,
+        cwd=os.path.join(dataset_share_root, "content"),
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
         text=True,
@@ -671,60 +697,35 @@ def generate_manifest(appsupport_root: str, dataset_share_root: str, dataset_fil
         if not rel_path.strip():
             continue
         rel_path = rel_path[2:]
-        if rel_path.startswith("content/dataset/"):
-            # Skip dataset/ files already covered by metadata, but fail if unexpected dataset file with no metadata
+        if rel_path.startswith("data/"):
+            # Skip data files already covered by dataset_files metadata, but fail if unexpected dataset file with no metadata
             if rel_path not in manifest_entries:
                 raise Exception(f"Unexpected dataset file with no metadata found at path {rel_path}")
         else:
-            # Outside dataset/: always compute
+            # If not in dataset_files, always compute
+            abs_path = os.path.join(dataset_share_root, "content", rel_path)
             print(f"Generating checksum for dataset share file {rel_path}")
-            abs_path = os.path.join(dataset_share_root, rel_path)
             if os.path.isfile(abs_path):
                 csum_result = subprocess.run(
                     ["sha256sum", rel_path],
-                    cwd=dataset_share_root,
+                    cwd=os.path.join(dataset_share_root, "content"),
                     stdout=subprocess.PIPE,
                     stderr=subprocess.PIPE,
                     text=True,
                     check=True,
                 )
                 checksum, _ = csum_result.stdout.strip().split(maxsplit=1)
-                manifest_entries[rel_path] = checksum
+                manifest_entries[rel_path] = [os.path.getsize(abs_path), checksum]
 
-    # Add README.html entry to manifest
+    # Write manifest file sorted by path
 
-    csum_result = subprocess.run(
-        ["sha256sum", os.path.join(appsupport_root, "lib/static/README.html")],
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
-        text=True,
-        check=True,
-    )
-    checksum, _ = csum_result.stdout.strip().split(maxsplit=1)
-    manifest_entries["README.html"] = checksum
-
-    # Write manifest sorted by path
-
-    manifest_path = os.path.join(dataset_share_root, "resources/manifest-sha256.txt")
+    manifest_path = os.path.join(dataset_share_root, "content/manifest.txt")
     os.makedirs(os.path.dirname(manifest_path), exist_ok=True)
 
     with open(manifest_path, "w") as manifest:
         for rel_path in sorted(manifest_entries.keys()):
-            manifest.write(f"{manifest_entries[rel_path]}  {rel_path}\n")
-
-    # Write manifest checksum
-
-    csum_result = subprocess.run(
-        ["sha256sum", manifest_path],
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
-        text=True,
-        check=True,
-    )
-    checksum, _ = csum_result.stdout.strip().split(maxsplit=1)
-
-    with open(f"{manifest_path}.checksum", "w") as manifest_checksum:
-        manifest_checksum.write(f"{checksum}\n")
+            size, checksum = manifest_entries[rel_path]
+            manifest.write(f"{size} {checksum} {rel_path}\n")
 
 
 def make_executable(path):
@@ -737,7 +738,7 @@ def mirror_dataset_files(dataset_id, dataset_files, frozen_area_root, dataset_sh
     simulate_links = os.environ.get("SIMULATE_DATASET_SHARE_FILE_LINKS") == "true" and dataset_id != test_dataset_id
     if dataset_id == test_dataset_id:
         frozen_area_root = os.environ.get("TEST_DATASET_FROZEN_AREA_ROOT", "")
-    dataset_content_root = f"{dataset_share_root}/content/dataset"
+    dataset_content_root = f"{dataset_share_root}/content/data"
     os.makedirs(dataset_content_root, exist_ok=True)
     for dataset_file in dataset_files:
         relative_pathname = dataset_file.get("pathname").lstrip(os.sep)
@@ -777,7 +778,7 @@ def convert_metax_to_rocrate(dataset, dataset_files):
     """
 
     ro_dataset = {
-        "@id": "dataset/",
+        "@id": "data/",
         "@type": "Dataset",
         "name": dataset.get("title", {}).get("en", "Dataset"),
         "description": dataset.get("description", {}).get("en", ""),
@@ -818,7 +819,7 @@ def convert_metax_to_rocrate(dataset, dataset_files):
         encoding_format = "application/octet-stream"
         checksum = f.get("checksum")
         ro_file = {
-            "@id": f"dataset/{pathname}",
+            "@id": f"data/{pathname}",
             "@type": "DataDownload",
             "encodingFormat": encoding_format
         }
@@ -836,7 +837,7 @@ def convert_metax_to_rocrate(dataset, dataset_files):
                 "@id": "ro-crate-metadata.json",
                 "@type": "CreativeWork",
                 "conformsTo": {"@id": "https://w3id.org/ro/crate/1.1"},
-                "about": {"@id": "dataset/"}
+                "about": {"@id": "data/"}
             },
             ro_dataset
         ]
@@ -1105,6 +1106,17 @@ def add_file_pathnames_to_template_values(values: dict, dataset_files: list) -> 
     return values
 
 
+def serialize_json(object) -> str:
+    """
+        Produce an RFC-8785 compliant canonical JSON serialization, except using indentation
+        of 4 spaces, which makes the serialization much more user-friendly while still providing
+        a consistent (albeit slightly non-standard) canonical form.
+    """
+    if object is None:
+        return ""
+    return json.dumps(json.loads(canonicalize(object).decode("utf-8")), indent=4)
+
+
 def create_file_from_template(values: dict, target_pathname: str, template_pathname: str):
     if not target_pathname:
         raise Exception(f"Target pathname missing")
@@ -1239,6 +1251,11 @@ def generate_dataset_share(dataset_id: str, force: bool = False):
         template_values_fi['download_host'] = download_host
         template_values_sv['download_host'] = download_host
 
+        generated = new_timestamp()
+        template_values_en['generated'] = generated
+        template_values_fi['generated'] = generated
+        template_values_sv['generated'] = generated
+
         try:
             result = subprocess.run([f"{appsupport_root}/fetch-dataset", str(dataset_id), '--datacite'], check=True, capture_output=True, text=True)
         except:
@@ -1278,34 +1295,35 @@ def generate_dataset_share(dataset_id: str, force: bool = False):
         mirror_dataset_files(dataset_id, dataset_files, frozen_area_root, dataset_share_root)
 
         sys.stdout.write(f"Adding metadata files ...\n")
-        create_output_file(f"{dataset_share_root}/content/fairdata-metax-dataset.json", json.dumps(dataset, indent=4))
-        create_output_file(f"{dataset_share_root}/content/fairdata-metax-files.json", json.dumps(dataset_files, indent=4))
+        create_output_file(f"{dataset_share_root}/content/fairdata-metax-dataset.json", serialize_json(dataset))
+        create_output_file(f"{dataset_share_root}/content/fairdata-metax-files.json", serialize_json(dataset_files))
         if datacite:
             create_output_file(f"{dataset_share_root}/content/datacite.xml", datacite)
         if dcat3:
-            create_output_file(f"{dataset_share_root}/content/dcat3.json", json.dumps(dcat3, indent=4))
+            create_output_file(f"{dataset_share_root}/content/dcat3.json", serialize_json(dcat3))
 
         sys.stdout.write(f"Generating RO-Crate ...\n")
-        create_output_file(f"{dataset_share_root}/content/ro-crate-metadata.json", json.dumps(convert_metax_to_rocrate(dataset, dataset_files), indent=4))
+        create_output_file(f"{dataset_share_root}/content/ro-crate-metadata.json", serialize_json(convert_metax_to_rocrate(dataset, dataset_files)))
         template_values_en = add_file_pathnames_to_template_values(template_values_en, dataset_files)
         create_file_from_template(template_values_en, f"{dataset_share_root}/content/ro-crate-preview.html", f"{appsupport_root}/lib/templates/ro-crate-preview.html")
 
         sys.stdout.write(f"Adding shared resources ...\n")
-        link_shared_file(f"{dataset_share_root}/resources/html/style.css", f"{root}/guide/style.css")
-        link_shared_file(f"{dataset_share_root}/resources/html/Dataset_Package_Guide_en.html", f"{root}/guide/Dataset_Package_Guide_en.html")
-        link_shared_file(f"{dataset_share_root}/resources/html/Dataset_Package_Guide_fi.html", f"{root}/guide/Dataset_Package_Guide_fi.html")
-        link_shared_file(f"{dataset_share_root}/resources/html/Dataset_Package_Guide_sv.html", f"{root}/guide/Dataset_Package_Guide_sv.html")
-        link_shared_file(f"{dataset_share_root}/resources/html/Dataset_Download_Guide_en.html", f"{root}/guide/Dataset_Download_Guide_en.html")
-        link_shared_file(f"{dataset_share_root}/resources/html/Dataset_Download_Guide_fi.html", f"{root}/guide/Dataset_Download_Guide_fi.html")
-        link_shared_file(f"{dataset_share_root}/resources/html/Dataset_Download_Guide_sv.html", f"{root}/guide/Dataset_Download_Guide_sv.html")
-        link_shared_file(f"{dataset_share_root}/resources/bin/validate", f"{appsupport_root}/lib/static/validate")
-        make_executable(f"{appsupport_root}/lib/static/validate")
+        link_shared_file(f"{dataset_share_root}/content/documentation/style.css", f"{root}/guide/style.css")
+        link_shared_file(f"{dataset_share_root}/content/documentation/fairdata-logo.svg", f"{root}/guide/fairdata-logo.svg")
+        link_shared_file(f"{dataset_share_root}/content/documentation/Dataset_Package_Guide_en.html", f"{root}/guide/Dataset_Package_Guide_en.html")
+        link_shared_file(f"{dataset_share_root}/content/documentation/Dataset_Package_Guide_fi.html", f"{root}/guide/Dataset_Package_Guide_fi.html")
+        link_shared_file(f"{dataset_share_root}/content/documentation/Dataset_Package_Guide_sv.html", f"{root}/guide/Dataset_Package_Guide_sv.html")
+        link_shared_file(f"{dataset_share_root}/content/documentation/Dataset_Download_Guide_en.html", f"{root}/guide/Dataset_Download_Guide_en.html")
+        link_shared_file(f"{dataset_share_root}/content/documentation/Dataset_Download_Guide_fi.html", f"{root}/guide/Dataset_Download_Guide_fi.html")
+        link_shared_file(f"{dataset_share_root}/content/documentation/Dataset_Download_Guide_sv.html", f"{root}/guide/Dataset_Download_Guide_sv.html")
+        link_shared_file(f"{dataset_share_root}/content/validate.sh", f"{appsupport_root}/lib/static/validate.sh")
+        make_executable(f"{appsupport_root}/lib/static/validate.sh")
 
         sys.stdout.write(f"Generating documentation files ...\n")
-        create_file_from_template(template_values_en, f"{dataset_share_root}/resources/html/README_en.html", f"{appsupport_root}/lib/templates/README_en.html")
-        create_file_from_template(template_values_fi, f"{dataset_share_root}/resources/html/README_fi.html", f"{appsupport_root}/lib/templates/README_fi.html")
-        create_file_from_template(template_values_sv, f"{dataset_share_root}/resources/html/README_sv.html", f"{appsupport_root}/lib/templates/README_sv.html")
-        create_file_from_template(template_values_en, f"{dataset_share_root}/resources/html/api_redirect.html", f"{appsupport_root}/lib/templates/api_redirect.html")
+        create_file_from_template(template_values_en, f"{dataset_share_root}/content/documentation/README_en.html", f"{appsupport_root}/lib/templates/README_en.html")
+        create_file_from_template(template_values_fi, f"{dataset_share_root}/content/documentation/README_fi.html", f"{appsupport_root}/lib/templates/README_fi.html")
+        create_file_from_template(template_values_sv, f"{dataset_share_root}/content/documentation/README_sv.html", f"{appsupport_root}/lib/templates/README_sv.html")
+        create_file_from_template(template_values_en, f"{dataset_share_root}/content/documentation/download_api.html", f"{appsupport_root}/lib/templates/download_api.html")
 
         sys.stdout.write(f"Generating manifest ...\n")
         generate_manifest(appsupport_root, dataset_share_root, dataset_files)

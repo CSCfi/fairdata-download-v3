@@ -24,23 +24,12 @@
 
 TEST_ROOT=$(dirname "$(realpath $0)")
 SERVICE_ROOT=$(dirname "$TEST_ROOT")
+LOGDIR="${SERVICE_ROOT}/log"
 
-export TEST_ROOT
-export SERVICE_ROOT
-
-source $SERVICE_ROOT/settings.cfg
-
-#--------------------------------------------------------------------------------
-# Verify that we are in a non-production environment
-
-if [ "$ENVIRONMENT" == "PRODUCTION" ]; then
-    echo "This script can not be run in a production environment. Aborting." >&2
-    exit 1
+if [ -d "$LOGDIR" ]; then
+    rm -f $LOGDIR/*.log 2>/dev/null
 fi
 
-#--------------------------------------------------------------------------------
-
-rm -f /var/log/fairdata-download-v2/*.log 2>/dev/null
 $SERVICE_ROOT/utils/restart
 $SERVICE_ROOT/tests/run-tests $*
 

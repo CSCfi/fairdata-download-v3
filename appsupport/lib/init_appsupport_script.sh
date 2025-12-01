@@ -4,17 +4,17 @@
 # down from the repository root.
 #--------------------------------------------------------------------------------
 
-ID=`id -u -n`
+ID=$(id -u -n)
 
 if [ "$RUN_AS_ROOT" = "true" ]; then
     if [ "$ID" != "root" ]; then
-        echo "You must execute this script as root" >&2
-        exit 1
+        sudo "$0" "$@"
+        exit 0
     fi
 else
     if [ "$ID" != "download" ]; then
-        echo "You must execute this script as download" >&2
-        exit 1
+        sudo -u download "$0" "$@"
+        exit 0
     fi
 fi
 

@@ -39,5 +39,12 @@ fi
 source "${SCRIPT_DIR}/venv/bin/activate"
 trap "deactivate" EXIT
 
-# REMOVE -reload IN PRODUCTION!
-exec uvicorn download.api:app --reload --uds /run/fairdata-download-v2.sock --proxy-headers
+exec gunicorn download.api:app \
+    --workers 6 \
+    --threads 1 \
+    --worker-class uvicorn.workers.UvicornWorker \
+    --bind unix:/run/fairdata-download-v2/fairdata-download-v2.sock \
+    --access-logfile - \
+    --error-logfile - \
+    --timeout 300
+

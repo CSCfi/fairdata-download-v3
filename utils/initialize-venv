@@ -21,9 +21,18 @@
 # @license GNU Affero General Public License, version 3
 # @link https://www.csc.fi/
 #--------------------------------------------------------------------------------
+# Ensure script is run as root
 
-SCRIPT_ROOT=`dirname "$(realpath $0)"`
-VENV_ROOT=`dirname "$SCRIPT_ROOT"`
+ID=$(id -u -n)
+if [ "$ID" != "root" ]; then
+    sudo "$0" "$@"
+    exit
+fi
+
+#--------------------------------------------------------------------------------
+
+SCRIPT_DIR=$(dirname $(realpath "$0"))
+ROOT=$(dirname "$SCRIPT_DIR")
 
 #--------------------------------------------------------------------------------
 
@@ -43,13 +52,13 @@ fi
 
 #--------------------------------------------------------------------------------
 
-rm -fr $VENV_ROOT/venv 2>/dev/null
+rm -fr $ROOT/venv 2>/dev/null
 
-$PYTHON -m venv $VENV_ROOT/venv
+$PYTHON -m venv $ROOT/venv
 
-source $VENV_ROOT/venv/bin/activate
+source $ROOT/venv/bin/activate
 
 pip install --upgrade pip
-pip install -r $VENV_ROOT/requirements.txt
+pip install -r $ROOT/requirements.txt
 
-chown -R download:download $VENV_ROOT
+chown -R download:apache $ROOT

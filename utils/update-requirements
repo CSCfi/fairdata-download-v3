@@ -1,6 +1,35 @@
 #!/usr/bin/env bash
 #--------------------------------------------------------------------------------
+# This file is part of the Fairdata Download Service - Version 2
+#
+# Copyright (C) 2025 CSC - IT Center for Science Ltd.
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU Affero General Public License as published
+# by the Free Software Foundation, either version 3 of the License,
+# or (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful, but
+# WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+# or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero General Public
+# License for more details.
+#
+# You should have received a copy of the GNU Affero General Public License
+# along with this program. If not, see <http://www.gnu.org/licenses/>.
+#
+# @author CSC - IT Center for Science Ltd., Espoo Finland <servicedesk@csc.fi>
+# @license GNU Affero General Public License, version 3
+# @link https://www.csc.fi/
+#--------------------------------------------------------------------------------
+# Ensure script is run as root
 
+ID=$(id -u -n)
+if [ "$ID" != "root" ]; then
+    sudo "$0" "$@"
+    exit
+fi
+
+#--------------------------------------------------------------------------------
 # Only use the core os versions of commands + pipx/poetry local bin
 
 PATH="/usr/bin:/bin:/usr/sbin:/sbin:$HOME/.local/bin"
@@ -8,20 +37,12 @@ export PATH
 
 #--------------------------------------------------------------------------------
 
-function portable_realpath() {
-    if [[ "$OSTYPE" = "darwin"* ]]; then
-        [[ $1 = /* ]] && echo "$1" || echo "$(cd "$(dirname "$1")"; pwd)/$(basename "$1")"
-    else
-        realpath "$1"
-    fi
-}
+SCRIPT_DIR=$(dirname $(realpath "$0"))
+ROOT=$(dirname "$SCRIPT_DIR")
 
-SCRIPT_ROOT=`dirname "$(portable_realpath $0)"`
-VENV_ROOT=`dirname "$SCRIPT_ROOT"`
+cd $ROOT
 
-cd $VENV_ROOT
-
-source $VENV_ROOT/venv/bin/activate
+source $ROOT/venv/bin/activate
 
 poetry lock
 poetry export -f requirements.txt --output requirements.txt --without-hashes

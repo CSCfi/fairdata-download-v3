@@ -21,32 +21,54 @@
 # @link https://www.csc.fi/
 #--------------------------------------------------------------------------------
 
-from typing import Optional, Annotated
-from pydantic import BaseModel, AnyUrl, StrictStr, Field
+from typing import Optional, Annotated, Literal
+from pydantic import BaseModel, HttpUrl, StringConstraints
 
-MAX_STRING_VALUE_LENGTH = 1000
 
-# DatasetId   example="18999f09-64d0-449d-8abd-83951da3019a"
-# SimpleToken example="j8d851"
-# Base62Token example="3fV00CQETy1ZcfgveKcoKLujNst2kCF6vJfClr6uXWmptQCLNpHWKEBu8VJFMsIIx"
-# Timestamp   example="2025-10-31T00:00:00Z"
-# Pathname    example="/data/xyz"
+# === Types ===
 
-# Types
-DatasetId = Annotated[StrictStr, Field(pattern=r'^[a-z0-9]+(-[a-z0-9]+)*$')]
-SimpleToken = Annotated[StrictStr, Field(pattern=r'^[a-z0-9]+$')]
-Base62Token = Annotated[StrictStr, Field(pattern=r'^[a-zA-Z0-9]+$')]
-Timestamp = Annotated[StrictStr, Field(pattern=r'^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$')]
-Pathname = Annotated[StrictStr, Field(pattern=r'^(/[^\x00]+)*$')]
-String = Annotated[StrictStr, Field(max_length=MAX_STRING_VALUE_LENGTH)]
-Url = AnyUrl
 
-# Models
+DATASET_ID_PATTERN = r'^[a-z0-9]+(-[a-z0-9]+)*$'
+DATASET_ID_EXAMPLE = "18999f09-64d0-449d-8abd-83951da3019a"
+DatasetId = Annotated[str, StringConstraints(pattern=DATASET_ID_PATTERN)]
+
+SIMPLE_TOKEN_PATTERN = r'^[a-z0-9]+$'
+SIMPLE_TOKEN_EXAMPLE = "j8d851"
+SimpleToken = Annotated[str, StringConstraints(pattern=SIMPLE_TOKEN_PATTERN)]
+
+BASE62_TOKEN_PATTERN = r'^[a-zA-Z0-9]+$'
+BASE62_TOKEN_EXAMPLE = "3fV00CQETy1ZcfgveKcoKLujNst2kCF6vJfClr6uXWmptQCLNpHWKEBu8VJFMsIIx"
+Base62Token = Annotated[str, StringConstraints(pattern=BASE62_TOKEN_PATTERN)]
+
+PATHNAME_PATTERN = r'^(/[^\x00]+)*$'
+PATHNAME_EXAMPLE = "/2025/10/results/run11.csv"
+Pathname = Annotated[str, StringConstraints(pattern=PATHNAME_PATTERN)]
+
+TIMESTAMP_PATTERN = r'^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):([0-5][0-9]):([0-5][0-9])Z$'
+TIMESTAMP_EXAMPLE = "2025-10-31T00:00:00Z"
+Timestamp = Annotated[str, StringConstraints(pattern=TIMESTAMP_PATTERN)]
+
+MAX_STRING_VALUE_LENGTH = 4096
+String = Annotated[str, StringConstraints(max_length=MAX_STRING_VALUE_LENGTH)]
+
+
+# === Controlled value sets ===
+
+
+BooleanString = Literal["true", "false", ""]
+Platform = Literal["windows", "macos", "linux", ""]
+Language = Literal["en", "fi", "sv", ""]
+
+
+# === Models ===
+
+
 class Authorize_POST(BaseModel):
     dataset_id: DatasetId
     scope: Optional[Pathname] = None
     share_id: Optional[SimpleToken] = None
     share_token: Optional[Base62Token] = None
+    dataset_only: Optional[BooleanString] = "false"
 
 class Authorization(BaseModel):
     dataset_id: DatasetId
@@ -55,7 +77,7 @@ class Authorization(BaseModel):
     share_token: Base62Token
     lifespan: int
     expires: Timestamp
-    download_url: Url
+    download_url: HttpUrl
     curl: String
     wget: String
     rclone_ls: String

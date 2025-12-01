@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 #--------------------------------------------------------------------------------
-# This file is part of ICE – Ingest · Check · Extract
-# The CSC Cold Storage Service for Digital Preservation
+# This file is part of the Fairdata Download Service - Version 2
 #
 # Copyright (C) 2025 CSC - IT Center for Science Ltd.
 #
@@ -22,7 +21,15 @@
 # @license GNU Affero General Public License, version 3
 # @link https://www.csc.fi/
 #--------------------------------------------------------------------------------
+# Ensure script is run as root
 
+ID=$(id -u -n)
+if [ "$ID" != "root" ]; then
+    sudo "$0" "$@"
+    exit
+fi
+
+#--------------------------------------------------------------------------------
 # Only use the core os versions of commands + pipx/poetry local bin
 
 PATH="/usr/bin:/bin:/usr/sbin:/sbin:$HOME/.local/bin"
@@ -30,20 +37,12 @@ export PATH
 
 #--------------------------------------------------------------------------------
 
-function portable_realpath() {
-    if [[ "$OSTYPE" = "darwin"* ]]; then
-        [[ $1 = /* ]] && echo "$1" || echo "$(cd "$(dirname "$1")"; pwd)/$(basename "$1")"
-    else
-        realpath "$1"
-    fi
-}
+SCRIPT_DIR=$(dirname $(realpath "$0"))
+ROOT=$(dirname "$SCRIPT_DIR")
 
-SCRIPT_ROOT=`dirname "$(portable_realpath $0)"`
-VENV_ROOT=`dirname "$SCRIPT_ROOT"`
+cd $ROOT
 
-cd $VENV_ROOT
-
-source $VENV_ROOT/venv/bin/activate
+source $ROOT/venv/bin/activate
 
 cat requirements.txt | sed -e 's/==.*$//' | xargs poetry add 
 poetry lock

@@ -3,12 +3,13 @@ Description=Fairdata Download Service v2
 After=network.target
 
 [Service]
-User=root
+User=download
 Group=apache
 WorkingDirectory=/usr/local/fd/fairdata-download-v2
 ExecStart=/usr/local/fd/fairdata-download-v2/fairdata-download-v2.sh
 StandardOutput=append:/var/log/fairdata-download-v2/download.log
 StandardError=inherit
+RuntimeDirectory=fairdata-download-v2
 Environment="PYTHONUNBUFFERED=1"
 
 [Install]
