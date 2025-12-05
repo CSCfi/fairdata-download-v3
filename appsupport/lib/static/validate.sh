@@ -1,18 +1,20 @@
 #!/usr/bin/env bash
-# ------------------------------------------------------------------------------
-# validate — Validate the dataset using manifest.txt
+# ----------------------------------------------------------------------------------
+# Validate the dataset package content using file manifest details contained in
+# the content/ro-crate-metadata.json file.
 #
 # Reports only problems:
-#   - MISSING: files listed in manifest but not found
-#   - FAIL:    size or checksum mismatch
-#   - EXTRA:   files present but not listed in manifest
+# - MISSING: files listed in the manifest but not found in the package content
+# - FAIL:    size or checksum mismatch between manifest and file on disk
+# - EXTRA:   files present in the dataset package space but not in the manifest
 #
-# Compatible with Linux and MacOS/Darwin
-# ------------------------------------------------------------------------------
+# This script is intended to be highly portable and compatible with most flavors
+# of Linux, including Windows Subsystem for Linux, as well as with MacOS/Darwin.
+# ----------------------------------------------------------------------------------
 
 OS_TYPE=$(uname)
 
-# Determine Bash version and decide whether to use associative arrays
+# Determine Bash version and decide whether to use associative arrays for better performance
 USE_ASSOC_ARRAYS=0
 if [ "${BASH_VERSINFO:-0}" -ge 4 ]; then
     USE_ASSOC_ARRAYS=1
@@ -63,7 +65,7 @@ if [ "$is_mounted" -eq 1 ]; then
     fi
 fi
 
-MANIFEST_FILE="$VALIDATION_DIR/manifest.txt"
+MANIFEST_FILE="$VALIDATION_DIR/ro-crate-metadata.json"
 
 if [ ! -f "$MANIFEST_FILE" ]; then
     echo "Error: The file $MANIFEST_FILE does not exist" >&2
@@ -75,8 +77,26 @@ cd "$VALIDATION_DIR" || {
     exit 1
 }
 
-# Choose appropriate hashing tool
+# Utility function for mapping JSON "@id" value string to valid filesystem pathname string
+decode_ro_crate_file_id() {
+    echo "$1" | \
+        # Decode escaped double quote: replace \" with "
+        sed 's/\\"/\"/g' | \
+        # Decode escaped forward slash: replace \/ with /
+        sed 's/\\\//\//g' | \
+        # Decode escaped tabs: replace \t with actual tab character 
+        sed $'s/\\\\t/\t/g' | \
+        # Strip escaped control characters (newline, carriage return, form feed, backspace)
+        sed 's/\\[nrfb]//g' | \
+        # Decode escaped literal backslash: replace \\ with \
+        sed 's/\\\\/\\/g' | \
+        # Strip any initial and final spaces
+        sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//' | \
+        # Delete all other control characters (literal newline, carriage return, form feed, backspace, null bytes, etc.)
+        tr -d '[:cntrl:]'
+}   
 
+# Choose appropriate hashing command
 if [ "$OS_TYPE" = "Darwin" ]; then
     HASHCMD="shasum -a 256"
 else
@@ -96,26 +116,48 @@ echo
 echo "Package content:  $VALIDATION_DIR"
 echo "Package manifest: $MANIFEST_FILE"
 echo
-echo "Validating all files listed in manifest ..."
+echo "Validating all files listed in the manifest ..."
 echo "Using $HASHCMD"
 
-# Initialize manifest tracking
+# Initialize manifest tracking variables
 if [ "$USE_ASSOC_ARRAYS" -eq 1 ]; then
     declare -A manifest_files
 else
     manifest_files_string=""
 fi
 
-while IFS= read -r line; do
+# We first canonicalize the ro-crate-metadata.json file into a single line with normalized
+# whitespace, and then force each object to begin on a new line. This will result in all
+# properties for each file object in the graph to be on the same line. We then select only
+# lines where the "@type" is defined as 'File' and then iterate over each line of file
+# properties, extracting the file pathname from the "@id" value, the size in bytes from the
+# "contentSize" value, and the checksum from the "sha256" value. For each file, we check that
+# the file exists and that it matches the extracted size and checksum values. 
+
+file_details=$(cat "$MANIFEST_FILE" | tr '\n\t' ' ' | tr -s ' ' | tr '{' '\n' | grep '"@type": "File"')
+
+while IFS=" " read -r line; do
+
+    id=$(echo "$line" | \
+        sed -e 's/^.*"\@id": "//' | \
+        sed -e 's/\\"/@#@#@ESCAPED_QUOTE_IN_VALUE_STRING#@#@#/g' | \
+        sed -e 's/".*$//' | \
+        sed -e 's/@#@#@ESCAPED_QUOTE_IN_VALUE_STRING#@#@#/\\"/g')
+
+    file=$(decode_ro_crate_file_id "$id")
+    size=$(echo "$line" | sed -e 's/^.*"contentSize": \([0-9][0-9]*\).*$/\1/')
+    hash=$(echo "$line" | sed -e 's/^.*"sha256": "//' | sed -e 's/".*$//')
+
+    if [ "$USE_ASSOC_ARRAYS" -eq 1 ]; then
+        manifest_files["$file"]=1
+    else
+        manifest_files_string="${manifest_files_string}|$file|"
+    fi
 
     echo -n "."
 
-    # Format: "<size><space><hash><space><pathname>"
-    size=$(echo "$line" | awk '{print $1}')
-    hash=$(echo "$line" | awk '{print $2}')
-    file=$(echo "$line" | awk '{$1=$2=""; sub(/^  /,""); print}')
-
     if [ "$USE_ASSOC_ARRAYS" -eq 1 ]; then
+        # Register filenames in an array for lookup
         manifest_files["$file"]=1
     else
         # Store filenames in a pipe-delimited string for lookup
@@ -152,7 +194,7 @@ while IFS= read -r line; do
         ((INVALID++))
     fi
 
-done < "$MANIFEST_FILE"
+done <<< "$file_details"
 
 echo
 echo "Checking for files not listed in manifest ..."

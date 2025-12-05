@@ -165,13 +165,13 @@ if [ "$DEBUG" = "true" ]; then
     echo "TOKEN_LIFESPAN:        $DATASET_SHARE_TOKEN_LIFESPAN" >&2
     echo "TOKEN_MAX_LIFESPAN:    $DATASET_SHARE_TOKEN_MAX_LIFESPAN" >&2
     echo "SIMULATE_FILE_LINKS:   $SIMULATE_DATASET_SHARE_FILE_LINKS" >&2
-    echo "TEST_DATASET:          $TEST_DATASET" >&2
+    echo "TEST_DATASET_ID:       $TEST_DATASET_ID" >&2
 fi
 
 #--------------------------------------------------------------------------------
 
-if [ "$TEST_DATASET" ]; then
-    TEST_DATASET_ID=$(basename "$TEST_DATASET")
+if [ "$TEST_DATASET_ID" ]; then
+    TEST_DATASET="${ROOT}/tests/datasets/${TEST_DATASET_ID}"
     TEST_DATASET_JSON="${TEST_DATASET}/fairdata_metax_dataset.json"
     TEST_DATASET_FILES_JSON="${TEST_DATASET}/fairdata_metax_files.json"
     TEST_DATASET_DATACITE="${TEST_DATASET}/datacite.xml"
@@ -197,8 +197,8 @@ export DATASET_SHARE_TOKEN_SECRET
 export DATASET_SHARE_TOKEN_LIFESPAN
 export DATASET_SHARE_TOKEN_MAX_LIFESPAN
 export SIMULATE_DATASET_SHARE_FILE_LINKS
-export TEST_DATASET
 export TEST_DATASET_ID
+export TEST_DATASET
 export TEST_DATASET_JSON
 export TEST_DATASET_FILES_JSON
 export TEST_DATASET_DATACITE

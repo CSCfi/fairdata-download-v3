@@ -39,10 +39,16 @@ Usage: $SCRIPT [--force]
 
 source "$SCRIPT_DIR/lib/init_appsupport_script.sh"
 
+FORCE=$(echo "$*" | grep -c -- '--force')
+
 #--------------------------------------------------------------------------------
 
 for DATASET_ID in $($SCRIPT_DIR/list-published-datasets); do
     echo "$DATASET_ID"
+    if [ -d "$DOWNLOAD_CACHE_DIR/dataset-shares/$DATASET_ID" ] && [ "$FORCE" = 0 ]; then
+        echo "Dataset share for $DATASET_ID already exists (use --force to regenerate)"
+        continue
+    fi
     $SCRIPT_DIR/generate-dataset-share "$DATASET_ID" "$*" 2>$ERR >$OUT
     if [ -s $ERR ]; then
         MSG=$(cat $ERR | tr '\n' ' ')

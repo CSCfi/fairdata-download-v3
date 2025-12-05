@@ -47,6 +47,10 @@ watchfiles = "^1.1.1"
 websockets = "^15.0.1"
 yarl = "^1.22.0"
 zipstream-ng = "^1.9.0"
+annotated-doc = "^0.0.4"
+pydantic-core = "^2.41.5"
+starlette = "^0.50.0"
+roc-validator = "^0.7.3"
 
 [build-system]
 requires = ["poetry-core"]

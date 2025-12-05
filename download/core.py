@@ -324,7 +324,7 @@ def generate_temporary_dataset_share_details(dataset_id: str, scope: str, share_
 
     download_host = get_required_env_var("DOWNLOAD_HOST")
     download_url = f"https://{download_host}/api/download?share_id={share_id}&share_token={share_token}"
-    
+
     if scope:
         encoded_scope = urllib.parse.quote(scope, safe="")
         download_url += f"&scope={encoded_scope}"
@@ -644,90 +644,6 @@ def authorize_temporary_dataset_share(
     return (generate_temporary_dataset_share_details(dataset_id, scope, share_id, share_token, dataset_only))
 
 
-def generate_manifest(appsupport_root: str, dataset_share_root: str, dataset_files: List):
-    """
-    Generate a manifest containing sizes in bytes and SHA256 checksums for all files in the package.
-    - Uses provided dataset_files for all files within the dataset subdirectory
-    - Computes checksums for all other files in the package
-    - Sorts manifest entries alphanumerically by path
-    - Fails if any files in dataset_files are missing from dataset subdirectory or if there are any extra files
-    """
-
-    dataset_share_root = os.path.abspath(dataset_share_root)
-    dataset_dir = os.path.join(dataset_share_root, "content")
-
-    if not os.path.isdir(dataset_dir):
-        raise FileNotFoundError(f"No 'content' directory under: {dataset_share_root}")
-    if not dataset_files or len(dataset_files) == 0:
-        raise ValueError("No dataset files provided")
-
-    manifest_entries = {}
-
-    # Add checksums from dataset_files
-
-    for f in dataset_files:
-        checksum = f.get("checksum")
-        size = f.get("size")
-        rel_ds_path = f.get("pathname")
-        if not rel_ds_path or not checksum or not checksum.startswith("sha256:"):
-            continue
-
-        # Compute relative and absolute paths
-        rel_path = os.path.join("data", rel_ds_path.lstrip("/"))
-        abs_path = os.path.join(dataset_share_root, "content", rel_path)
-
-        if os.path.isfile(abs_path):
-            manifest_entries[rel_path] = [size, checksum.split("sha256:")[1]]
-            print(f"Recording size and checksum for dataset file {rel_path}")
-        else:
-            raise Exception(f"No dataset file found at path {abs_path}")
-
-    # Get sizes and compute checksums for files in content/ subdirectory which are not in dataset_files
-
-    result = subprocess.run(
-        ["bash", "-c", "find . \\( -type f -o -type l \\) | sort"],
-        cwd=os.path.join(dataset_share_root, "content"),
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
-        text=True,
-        check=True,
-    )
-
-    for rel_path in result.stdout.splitlines():
-        if not rel_path.strip():
-            continue
-        rel_path = rel_path[2:]
-        if rel_path.startswith("data/"):
-            # Skip data files already covered by dataset_files metadata, but fail if unexpected dataset file with no metadata
-            if rel_path not in manifest_entries:
-                raise Exception(f"Unexpected dataset file with no metadata found at path {rel_path}")
-        else:
-            # If not in dataset_files, always compute
-            abs_path = os.path.join(dataset_share_root, "content", rel_path)
-            print(f"Generating checksum for dataset share file {rel_path}")
-            if os.path.isfile(abs_path):
-                csum_result = subprocess.run(
-                    ["sha256sum", rel_path],
-                    cwd=os.path.join(dataset_share_root, "content"),
-                    stdout=subprocess.PIPE,
-                    stderr=subprocess.PIPE,
-                    text=True,
-                    check=True,
-                )
-                checksum, _ = csum_result.stdout.strip().split(maxsplit=1)
-                manifest_entries[rel_path] = [os.path.getsize(abs_path), checksum]
-
-    # Write manifest file sorted by path
-
-    manifest_path = os.path.join(dataset_share_root, "content/manifest.txt")
-    os.makedirs(os.path.dirname(manifest_path), exist_ok=True)
-
-    with open(manifest_path, "w") as manifest:
-        for rel_path in sorted(manifest_entries.keys()):
-            size, checksum = manifest_entries[rel_path]
-            manifest.write(f"{size} {checksum} {rel_path}\n")
-
-
 def make_executable(path):
     st = os.stat(path)
     os.chmod(path, st.st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
@@ -760,31 +676,58 @@ def mirror_dataset_files(dataset_id, dataset_files, frozen_area_root, dataset_sh
             raise Exception(f"Source file {source_pathname} does not exist")
 
 
-def convert_metax_to_dcat3(dataset):
-    # TODO (NOTE: may be provided by Metax in future)
-    return None
-
-
 def convert_metax_to_rocrate(dataset, dataset_files):
     """
     Create an RO-Crate metadata description from Metax dataset and file metadata.
-    
+
     Args:
         dataset (dict):       Metax v3 dataset metadata.
         dataset_files (dict): Metax v3 file metadata.
-    
+
     Returns:
         dict: RO-Crate metadata description as a Python dictionary.
     """
 
-    ro_dataset = {
-        "@id": "data/",
+    ro_crate_dataset = {
+        "@id": "./",
         "@type": "Dataset",
-        "name": dataset.get("title", {}).get("en", "Dataset"),
-        "description": dataset.get("description", {}).get("en", ""),
-        "creator": [],
-        "distribution": []
+        "hasPart": []
     }
+
+    ro_crate = {
+        # RO-Crate File is an alias of Schema.org MediaObject and sha256 is a supported
+        # property of MediaObject, but roc-validator does not allow any properties which
+        # are not explicitly defined in the RO-Crate context, so we need to add the sha256
+        # property explicitly to the context here to keep the validator happy.
+        "@context": [
+            "https://w3id.org/ro/crate/1.1/context",
+            {
+                "sha256": "https://schema.org/sha256"
+            }
+        ],
+        "@graph": [
+            {
+                "@id": "ro-crate-metadata.json",
+                "@type": "CreativeWork",
+                "conformsTo": {"@id": "https://w3id.org/ro/crate/1.1"},
+                "about": {"@id": "./"},
+                "description": "RO-Crate Metadata File Descriptor (this file)"
+            },
+            ro_crate_dataset
+        ]
+    }
+
+    # TODO: Add all missing RO-Crate properties that can be added from Metax metadata!
+
+    # Name
+    name = dataset.get("title", {}).get("en")
+    if name:
+        ro_crate_dataset["name"] = name
+
+    # Description
+    description = dataset.get("description", {}).get("en")
+    if description:
+        ro_crate_dataset["description"] = description
 
     # License
     licenses = dataset.get("access_rights", {}).get("license", [])
@@ -792,58 +735,107 @@ def convert_metax_to_rocrate(dataset, dataset_files):
         # take first license URL
         license_url = licenses[0].get("url")
         if license_url:
-            ro_dataset["license"] = {"@id": license_url}
+            ro_crate_dataset["license"] = {"@id": license_url}
 
     # Dates
     if "issued" in dataset:
-        ro_dataset["datePublished"] = dataset["issued"]
+        ro_crate_dataset["datePublished"] = dataset["issued"]
     if "modified" in dataset:
-        ro_dataset["dateModified"] = dataset["modified"]
+        ro_crate_dataset["dateModified"] = dataset["modified"]
 
     # Identifier
     if "persistent_identifier" in dataset:
-        ro_dataset["identifier"] = dataset["persistent_identifier"]
+        ro_crate_dataset["identifier"] = dataset["persistent_identifier"]
 
     # Creators
+    creators = []
     for actor in dataset.get("actors", []):
         roles = actor.get("roles", [])
         if "creator" in roles:
             org = actor.get("organization", {})
             name = org.get("pref_label", {}).get("en") or actor.get("id")
-            ro_dataset["creator"].append({"@type": "Organization", "name": name})
+            creators.append({"@type": "Organization", "name": name})
+    # Needs to be flattened
+    #if creators:
+    #        creators.sort()
+    #        ro_crate_dataset["creator"] = creators
 
-   # Distributions (use dataset_files)
-    for f in dataset_files:
-        # Use relative path as @id
-        pathname = f.get("pathname", "").lstrip("/")
-        encoding_format = "application/octet-stream"
-        checksum = f.get("checksum")
+    # Add files in dataset_files to hasPart and graph
+    for file in dataset_files:
         ro_file = {
-            "@id": f"data/{pathname}",
-            "@type": "DataDownload",
-            "encodingFormat": encoding_format
+            "@id": f"data/{file["pathname"].lstrip("/")}",
+            "@type": "File",
+            "contentSize": file["size"],
+            "sha256": file["checksum"].replace("sha256:", "")
         }
-        if checksum:
-            ro_file["sha256"] = checksum.replace("sha256:", "")
-        if "size" in f:
-            ro_file["contentSize"] = f["size"]
-        ro_dataset["distribution"].append(ro_file)
+        ro_crate["@graph"].append(ro_file)
+        ro_crate_dataset["hasPart"].append({ "@id": ro_file["@id"] })
 
-    # Build RO-Crate graph
-    rocrate = {
-        "@context": "https://w3id.org/ro/crate/1.1/context",
-        "@graph": [
-            {
-                "@id": "ro-crate-metadata.json",
-                "@type": "CreativeWork",
-                "conformsTo": {"@id": "https://w3id.org/ro/crate/1.1"},
-                "about": {"@id": "data/"}
-            },
-            ro_dataset
-        ]
-    }
+    return ro_crate, ro_crate_dataset
 
-    return rocrate
+
+def add_missing_ro_crate_files(content_directory: str, ro_crate: dict, ro_crate_dataset: dict):
+    """
+    Crawls the files and folders in content_directory, ignoring the immediate
+    child directory 'data', and finds all files that should be registered
+    as RO-Crate File entities (excluding data files) and ignoring any existing
+    ro-crate-metadata.json file (though shouldn't exist yet).
+    """
+
+    if not os.path.isdir(content_directory):
+        raise Exception(f"No such content directory: {content_directory}")
+
+    content_directory = os.path.abspath(content_directory)
+
+    for root, dirs, files in os.walk(content_directory):
+
+        relative_root = os.path.relpath(root, content_directory)
+
+        # Check if we are at the top level (relative_root == '.') and
+        # if 'data' is one of the directories to visit.
+        if relative_root == '.' and 'data' in dirs:
+            # os.walk modifies 'dirs' in place. Removing 'data' here prevents
+            # os.walk from descending into the 'data' directory tree.
+            dirs.remove('data')
+
+        for filename in files:
+
+            # Construct the RO-Crate relative path ID
+            relative_pathname = os.path.join(relative_root, filename)
+
+            # Use forward slashes (required by RO-Crate/JSON-LD, portable)
+            relative_pathname = relative_pathname.replace(os.path.sep, '/')
+
+            # Strip the leading './' if present (only happens for files in the root)
+            if relative_pathname.startswith('./'):
+                relative_pathname = relative_pathname[2:]
+
+            # Exclude the ro-crate-metadata.json file itself and empty strings
+            if not relative_pathname or relative_pathname == 'ro-crate-metadata.json':
+                continue
+
+            print(f"Generating checksum for dataset share file {relative_pathname}")
+
+            csum_result = subprocess.run(
+                ["sha256sum", relative_pathname],
+                cwd=content_directory,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                text=True,
+                check=True,
+            )
+
+            checksum, _ = csum_result.stdout.strip().split(maxsplit=1)
+            size = os.path.getsize(os.path.join(root, filename))
+
+            ro_file = {
+                "@id": relative_pathname,
+                "@type": "File",
+                "contentSize": size,
+                "sha256": checksum.replace("sha256:", "")
+            }
+            ro_crate["@graph"].append(ro_file)
+            ro_crate_dataset["hasPart"].append({ "@id": ro_file["@id"] })
 
 
 def get_first_label(pref_label_obj: Dict[str, Any], lang: str) -> Optional[str]:
@@ -895,7 +887,7 @@ def convert_bytes_to_human_friendly_string(n_bytes: int) -> str:
                 return f"{int(value)}{suffix}"
             else:
                 return f"{value:.1f}{suffix}"
-    
+
     return f"{n_bytes}B"  # smaller than 1K
 
 
@@ -982,7 +974,7 @@ def extract_template_values_from_dataset(dataset: Dict[str, Any], lang: str = "e
     values: Dict[str, Any] = {f"lang_{k}": v for k, v in labels.items()}
 
     # Extract id, title, description, and publication details
-    dataset_id = dataset.get("id") or "" 
+    dataset_id = dataset.get("id") or ""
     title_obj = dataset.get("title") or {}
     if isinstance(title_obj, dict):
         title_text = title_obj.get(lang) or title_obj.get("en") or next(iter(title_obj.values()), "Untitled dataset")
@@ -1266,8 +1258,6 @@ def generate_dataset_share(dataset_id: str, force: bool = False):
         else:
             datacite = None
 
-        dcat3 = convert_metax_to_dcat3(dataset)
-
         if dataset.get("state") != "published":
             raise Exception("The specified dataset is not published")
 
@@ -1299,13 +1289,6 @@ def generate_dataset_share(dataset_id: str, force: bool = False):
         create_output_file(f"{dataset_share_root}/content/fairdata-metax-files.json", serialize_json(dataset_files))
         if datacite:
             create_output_file(f"{dataset_share_root}/content/datacite.xml", datacite)
-        if dcat3:
-            create_output_file(f"{dataset_share_root}/content/dcat3.json", serialize_json(dcat3))
-
-        sys.stdout.write(f"Generating RO-Crate ...\n")
-        create_output_file(f"{dataset_share_root}/content/ro-crate-metadata.json", serialize_json(convert_metax_to_rocrate(dataset, dataset_files)))
-        template_values_en = add_file_pathnames_to_template_values(template_values_en, dataset_files)
-        create_file_from_template(template_values_en, f"{dataset_share_root}/content/ro-crate-preview.html", f"{appsupport_root}/lib/templates/ro-crate-preview.html")
 
         sys.stdout.write(f"Adding shared resources ...\n")
         link_shared_file(f"{dataset_share_root}/content/documentation/style.css", f"{root}/guide/style.css")
@@ -1323,16 +1306,39 @@ def generate_dataset_share(dataset_id: str, force: bool = False):
         create_file_from_template(template_values_en, f"{dataset_share_root}/content/documentation/README_en.html", f"{appsupport_root}/lib/templates/README_en.html")
         create_file_from_template(template_values_fi, f"{dataset_share_root}/content/documentation/README_fi.html", f"{appsupport_root}/lib/templates/README_fi.html")
         create_file_from_template(template_values_sv, f"{dataset_share_root}/content/documentation/README_sv.html", f"{appsupport_root}/lib/templates/README_sv.html")
-        create_file_from_template(template_values_en, f"{dataset_share_root}/content/documentation/download_api.html", f"{appsupport_root}/lib/templates/download_api.html")
+        create_file_from_template(template_values_en, f"{dataset_share_root}/content/documentation/Download_Service_API.html", f"{appsupport_root}/lib/templates/Download_Service_API.html")
 
-        sys.stdout.write(f"Generating manifest ...\n")
-        generate_manifest(appsupport_root, dataset_share_root, dataset_files)
-        
+        sys.stdout.write(f"Generating RO-Crate ...\n")
+        template_values_en = add_file_pathnames_to_template_values(template_values_en, dataset_files)
+        create_file_from_template(template_values_en, f"{dataset_share_root}/content/ro-crate-preview.html", f"{appsupport_root}/lib/templates/ro-crate-preview.html")
+        ro_crate, ro_crate_dataset = convert_metax_to_rocrate(dataset, dataset_files)
+        add_missing_ro_crate_files(f"{dataset_share_root}/content", ro_crate, ro_crate_dataset)
+
+        # Produce canonical alphanumeric ordering of hasPart and graph arrays, but keeping ro-crate-metadata.json
+        # and the root Dataset objects at the start of the graph, to align better with common practice
+        priority_order = ["ro-crate-metadata.json", "./"]
+        def ro_crate_sort_key(obj):
+            # Give priority: 0 for metadata, 1 for dataset root, 2+ for everything else
+            if obj["@id"] in priority_order:
+                return (priority_order.index(obj["@id"]), "")
+            else:
+                return (2, obj["@id"])
+        ro_crate["@graph"].sort(key=ro_crate_sort_key)
+        ro_crate_dataset["hasPart"].sort(key=lambda x: x["@id"])
+
+        create_output_file(f"{dataset_share_root}/content/ro-crate-metadata.json", serialize_json(ro_crate))
+
+        sys.stdout.write(f"Fixing permissions ...\n")
+        fix_permissions(dataset_share_root)
+
+        # TODO validate ro-crate per https://rocrate-validator.readthedocs.io/en/latest/3_usage_api/
+        # If validation fails, the dataset share won't be available for use, as no README.html file will be created.
+
+        sys.stdout.write(f"Generating root README.html ...\n")
         # NOTE: the root level 'README.html' file is the very last file added to the dataset share and is used as a
         # sentinel file, indicating that the dataset share generation is complete and ready for consumption by users.
         link_shared_file(f"{dataset_share_root}/README.html", f"{appsupport_root}/lib/static/README.html")
-
-        fix_permissions(dataset_share_root)
+        fix_permissions(f"{dataset_share_root}/README.html")
 
         sys.stdout.write(f"Dataset share: {dataset_share_root}\n")
 

@@ -53,7 +53,7 @@ FORCE=$(echo "$*" | grep -c -- '--force')
 
 if [ -d "$DOWNLOAD_CACHE_DIR/dataset-shares/$DATASET_ID" ]; then
     if [ "$FORCE" = 0 ]; then
-        echo "Dataset share for $DATASET_ID already exists (use --force to regenerate)" >&2
+        echo "Dataset share for $DATASET_ID already exists (use --force to regenerate)"
         exit
     fi
 fi
