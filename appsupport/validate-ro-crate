@@ -50,7 +50,7 @@ JSON=$(echo "$*" | grep -c -- '--json')
 
 #--------------------------------------------------------------------------------
 
-RO_CRATE="$DOWNLOAD_CACHE_DIR/dataset-shares/$DATASET_ID/content"
+RO_CRATE="$DOWNLOAD_CACHE_DIR/dataset-shares/$DATASET_ID"
 
 if [ ! -d "$RO_CRATE" ]; then
     if [ "$FORCE" = 0 ]; then

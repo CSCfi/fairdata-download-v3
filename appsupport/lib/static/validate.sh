@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # ----------------------------------------------------------------------------------
 # Validate the dataset package content using file manifest details contained in
-# the content/ro-crate-metadata.json file.
+# the ro-crate-metadata.json and ro-crate-metadata.json.sha256 files.
 #
 # Reports only problems:
 # - MISSING: files listed in the manifest but not found in the package content
@@ -10,6 +10,9 @@
 #
 # This script is intended to be highly portable and compatible with most flavors
 # of Linux, including Windows Subsystem for Linux, as well as with MacOS/Darwin.
+#
+# Run in the root of the dataset package, using the command:
+#     bash validate.sh
 # ----------------------------------------------------------------------------------
 
 OS_TYPE=$(uname)
@@ -103,6 +106,23 @@ else
     HASHCMD="sha256sum"
 fi
 
+echo
+echo "Package content:  $VALIDATION_DIR"
+echo "Package manifest: $MANIFEST_FILE"
+echo
+echo "Using $HASHCMD"
+echo "Validating the manifest ..."
+
+# Validate manifest file
+calc=$($HASHCMD "$MANIFEST_FILE" | awk '{print $1}')
+hash=$(cat "$MANIFEST_FILE.sha256")
+if [ "$calc" != "$hash" ]; then
+    echo "The package manifest file is corrupted! Aborting" >&2
+    exit 1
+fi
+
+echo "Validating all files listed in the manifest ..."
+
 # Initialize counters
 FILES=0
 VALIDATED=0
@@ -111,13 +131,6 @@ INVALID=0
 EXTRA=0
 UNEXPECTED=0
 ERRORS=0
-
-echo
-echo "Package content:  $VALIDATION_DIR"
-echo "Package manifest: $MANIFEST_FILE"
-echo
-echo "Validating all files listed in the manifest ..."
-echo "Using $HASHCMD"
 
 # Initialize manifest tracking variables
 if [ "$USE_ASSOC_ARRAYS" -eq 1 ]; then

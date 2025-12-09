@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fairdata Aineistopaketin Opas</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
@@ -26,7 +26,7 @@
 
         <h1 style="display: flex; align-items: center; gap: 10px;">
             <a href="https://www.fairdata.fi" target="_blank">
-                <img src="fairdata-logo.svg" alt="Fairdata Logo" style="height: 50px;">
+                <img src="img/fairdata-logo.svg" alt="Fairdata Logo" style="height: 50px;">
             </a>
             Fairdata Aineistopaketin Opas
         </h1>
@@ -46,61 +46,50 @@
         </nav>
 
         <h2>Aineistopaketin järjestely</h2>
-        <p>Fairdata aineistopaketti on jaettu useisiin toiminnallisiin osiin:</p>
+        <p>
+            Fairdata-dataset-paketin sisältö on järjestetty <a href="#rocrate">Research Object Crate (RO-Crate)</a> -rakenteena,
+            joka kokoaa digitaaliset aineistot yhteen rikastetun metadatan ja olennaisen dokumentaation kanssa:
+        </p>
         <div class="package-diagram">
             <table>
                 <tr>
-                    <td class="label" colspan="2">Fairdata aineistopaketti</td>
+                    <td class="label" colspan="2">Research Object Crate</td>
                 </tr>
                 <tr>
                     <td colspan="2">
-                        <table style="border: 0">
+                        <table>
                             <tr>
-                                <td style="width: 18em;" rowspan="11"></td>
-                                <td>/README.html</td>
+                                <td style="width: 16em;" class="label" rowspan="2">Dokumentaatio</td>
+                                <td>README.html</td>
+                            </tr>
+                            <tr>
+                                <td>documentation/...</td>
+                            </tr>
+                        <table>
+                            <tr>
+                                <td style="width: 16em;" class="label" rowspan="4">Metadata ja validointi</td>
+                                <td>ro-crate-metadata.json</td>
+                            </tr>
+                            <tr>
+                                <td>ro-crate-metadata.json.sha256</td>
+                            </tr>
+                            <tr>
+                                <td>datacite.xml</td>
+                            </tr>
+                            <tr>
+                                <td>validate.sh</td>
                             </tr>
                         </table>
                         <table>
                             <tr>
-                                <td style="width: 18em;" class="label" rowspan="8">Research Object Crate</td>
-                                <td>/content/ro-crate-preview.html</td>
+                                <td style="width: 16em;" class="label" rowspan="3">Datatiedostot</td>
+                                <td>data/...</td>
                             </tr>
                             <tr>
-                                <td>/content/ro-crate-metadata.json</td>
+                                <td>data/.../...</td>
                             </tr>
                             <tr>
-                                <td>/content/datacite.xml</td>
-                            </tr>
-                            <tr>
-                                <td>/content/fairdata-metax-dataset.json</td>
-                            </tr>
-                            <tr>
-                                <td>/content/fairdata-metax-files.json</td>
-                            </tr>
-                            <tr>
-                                <td>/content/manifest.txt</td>
-                            </tr>
-                            <tr>
-                                <td>/content/validate.sh</td>
-                            </tr>
-                            <tr>
-                                <td>/content/documentation/...</td>
-                            </tr>
-                            <tr>
-                                <td colspan="2">
-                                    <table>
-                                        <tr>
-                                            <td style="width: 16em;" class="label" rowspan="3">Aineistotiedostot</td>
-                                            <td>/content/data/...</td>
-                                        </tr>
-                                        <tr>
-                                            <td>/content/data/.../...</td>
-                                        </tr>
-                                        <tr>
-                                            <td>/content/data/.../.../...</td>
-                                        </tr>
-                                    </table>
-                                </td>
+                                <td>data/.../.../...</td>
                             </tr>
                         </table>
                     </td>
@@ -154,28 +143,23 @@
         <h3 id="metadata">Metatiedot</h3>
         <p>
             Jokainen Fairdata-aineistopaketti sisältää useita metatiedostotiedostoja. Pääasiallinen metatiedostotiedosto
-            on Research Object Crate -metatiedosto <tt>/content/ro-crate-metadata.json</tt>, joka on
+            on Research Object Crate -metatiedosto <tt>ro-crate-metadata.json</tt>, joka on
             <a href="https://www.w3.org/TR/json-ld/" target="_blank">JSON-LD</a>-koodattu kuvaus sekä aineistosta että
             kaikista sen sisältämistä tiedostoista.
+            Lisäksi mukana on tiedosto <tt>ro-crate-metadata.json.sha256</tt>, joka sisältää
+            tiedoston <tt>ro-crate-metadata.json</tt> SHA-256-tarkistussumman.
         </p>
         <p>
             Jos aineistolle on annettu <a href="https://doi.org/" target="_blank">DOI</a>-tunniste, mukana on myös
-            virallinen Datacite-metatieto-XML-tiedosto <tt>/content/datacite.xml</tt>, joka on julkaistu
+            virallinen Datacite-metatieto-XML-tiedosto <tt>datacite.xml</tt>, joka on julkaistu
             aineiston
             DOI:n alla.
-        </p>
-        <p>
-            Lisäksi mukana on palvelukohtaisia metatietotiedostoja, jotka sisältävät aineisto- ja tiedostometatietoja
-            <a href="https://metax.fairdata.fi" target="_blank">Fairdata Metax</a> -palvelusta, jossa
-            Fairdata-aineistojen metatiedot hallitaan. Näitä ovat
-            <tt>/content/fairdata-metax-dataset.json</tt>
-            ja <tt>/content/fairdata-metax-files.json</tt>.
         </p>
 
         <h3 id="data_files">Aineiston tiedostot</h3>
         <p>
             Julkaistuun aineistoon kuuluvat varsinaiset tiedostot sijaitsevat Fairdata-aineistopaketin rakenteessa
-            alihakemistossa <tt>/content/data/</tt>. Vain tämän alihakemiston tiedostot kuuluvat aineistoon.
+            alihakemistossa <tt>data/</tt>. Vain tämän alihakemiston tiedostot kuuluvat aineistoon.
             Kaikki muu aineistopaketin sisältö on mukana ainoastaan aineiston jakelun ja käytön helpottamiseksi.
         </p>
 
@@ -195,15 +179,24 @@
             seuraavalla komennolla datasarjapaketin juurihakemistosta:
         </p>
         <p>
-            <tt>bash content/validate.sh</tt>
+            <tt>bash validate.sh</tt>
         </p>
         <p>
             Skripti:
         </p>
         <ul>
-            <li>tarkistaa, että kaikki manifestissa luetellut tiedostot ovat paikalla</li>
-            <li>tarkistaa, että jokaisen tiedoston tarkistussumma vastaa manifestissa määriteltyä</li>
-            <li>tarkistaa, ettei aineistopakettihakemistossa ole ylimääräisiä tiedostoja, joita ei ole manifestissa</li>
+            <li>
+                varmista, että kaikki tiedostot, jotka on lueteltu tiedostossa <tt>ro-crate-metadata.json</tt>, ovat
+                mukana dataset-paketin paikallisessa kopiassa
+            </li>
+            <li>
+                varmista, että jokainen dataset-paketin paikallisen kopion tiedosto vastaa tiedostossa
+                <tt>ro-crate-metadata.json</tt> määritettyä kokoa ja tarkistussummaa
+            </li>
+            <li>
+                varmista, ettei dataset-paketin paikallisessa tilassa ole odottamattomia tiedostoja, joita ei ole
+                sisällytetty tiedostoon <tt>ro-crate-metadata.json</tt>
+            </li>
         </ul>
         <p>
             Mahdolliset virheet raportoidaan skriptin toimesta, ja jos virheitä ei ole, ilmoitetaan että

@@ -68,7 +68,7 @@ class Authorize_POST(BaseModel):
     scope: Optional[Pathname] = None
     share_id: Optional[SimpleToken] = None
     share_token: Optional[Base62Token] = None
-    dataset_only: Optional[BooleanString] = "false"
+    data_only: Optional[BooleanString] = "false"
 
 class Authorization(BaseModel):
     dataset_id: DatasetId

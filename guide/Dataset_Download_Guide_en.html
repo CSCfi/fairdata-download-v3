@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fairdata Dataset Download Guide</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
@@ -25,7 +25,7 @@
     <main>
         <h1 style="display: flex; align-items: center; gap: 10px;">
             <a href="https://www.fairdata.fi/en" target="_blank">
-                <img src="fairdata-logo.svg" alt="Fairdata Logo" style="height: 50px;">
+                <img src="img/fairdata-logo.svg" alt="Fairdata Logo" style="height: 50px;">
             </a>
             Fairdata Dataset Download Guide
         </h1>
@@ -267,7 +267,7 @@ rclone copy ':webdav:DATASET_ID' ./DATASET_ID \
         </p>
         <pre class="literal-example">
 cd LOCAL_TARGET_DIRECTORY
-rclone copy ':webdav:DATASET_ID/content/data/dataset/RELATIVE_FOLDER_PATHNAME' ./FOLDER_NAME \
+rclone copy ':webdav:DATASET_ID/data/RELATIVE_FOLDER_PATHNAME' ./FOLDER_NAME \
     --webdav-url 'https://download.fairdata.fi/webdav/SHARE_ID' \
     --webdav-user SHARE_ID --webdav-pass $(rclone obscure SHARE_TOKEN) \
     --config /dev/null --progress --no-traverse</pre>
@@ -280,7 +280,7 @@ rclone copy ':webdav:DATASET_ID/content/data/dataset/RELATIVE_FOLDER_PATHNAME' .
         </p>
         <pre class="literal-example">
 cd LOCAL_TARGET_DIRECTORY
-rclone copy ':webdav:DATASET_ID/content/data/dataset/RELATIVE_FILE_PATHNAME' ./FILENAME \
+rclone copy ':webdav:DATASET_ID/data/RELATIVE_FILE_PATHNAME' ./FILENAME \
     --webdav-url 'https://download.fairdata.fi/webdav/SHARE_ID' \
     --webdav-user SHARE_ID --webdav-pass $(rclone obscure SHARE_TOKEN) \
     --config /dev/null --progress --no-traverse</pre>

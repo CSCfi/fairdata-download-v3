@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fairdata Dataset Package Guide</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
@@ -26,7 +26,7 @@
 
         <h1 style="display: flex; align-items: center; gap: 10px;">
             <a href="https://www.fairdata.fi/en" target="_blank">
-                <img src="fairdata-logo.svg" alt="Fairdata Logo" style="height: 50px;">
+                <img src="img/fairdata-logo.svg" alt="Fairdata Logo" style="height: 50px;">
             </a>
             Fairdata Dataset Package Guide
         </h1>
@@ -46,63 +46,52 @@
         </nav>
 
         <h2 id="package">Dataset Package Organization</h2>
-        <p>A Fairdata dataset package is organized into several functional scopes:</p>
+        <p>
+            The content of a Fairdata dataset package is organized as a <a href="#rocrate">Research Object Crate (RO-Crate)</a>, 
+            which bundles the digital data together with rich metadata and essential documentation:
+        </p>
         <div class="package-diagram">
             <table>
                 <tr>
-                    <td class="label" colspan="2">Fairdata Dataset Package</td>
+                    <td class="label" colspan="2">Research Object Crate</td>
                 </tr>
                 <tr>
                     <td colspan="2">
-                        <table style="border: 0">
+                        <table>
                             <tr>
-                                <td style="width: 18em;" rowspan="11"></td>
-                                <td>/README.html</td>
+                                <td style="width: 16em;" class="label" rowspan="2">Documentation</td>
+                                <td>README.html</td>
+                            </tr>
+                            <tr>
+                                <td>documentation/...</td>
+                            </tr>
+                        <table>
+                            <tr>
+                                <td style="width: 16em;" class="label" rowspan="4">Metadata and Validation</td>
+                                <td>ro-crate-metadata.json</td>
+                            </tr>
+                            <tr>
+                                <td>ro-crate-metadata.json.sha256</td>
+                            </tr>
+                            <tr>
+                                <td>datacite.xml</td>
+                            </tr>
+                            <tr>
+                                <td>validate.sh</td>
                             </tr>
                         </table>
                         <table>
                             <tr>
-                                <td style="width: 18em;" class="label" rowspan="8">Research Object Crate</td>
-                                <td>/content/ro-crate-preview.html</td>
+                                <td style="width: 16em;" class="label" rowspan="3">Data Files</td>
+                                <td>data/...</td>
                             </tr>
                             <tr>
-                                <td>/content/ro-crate-metadata.json</td>
+                                <td>data/.../...</td>
                             </tr>
                             <tr>
-                                <td>/content/datacite.xml</td>
+                                <td>data/.../.../...</td>
                             </tr>
-                            <tr>
-                                <td>/content/fairdata-metax-dataset.json</td>
-                            </tr>
-                            <tr>
-                                <td>/content/fairdata-metax-files.json</td>
-                            </tr>
-                            <tr>
-                                <td>/content/manifest.txt</td>
-                            </tr>
-                            <tr>
-                                <td>/content/validate.sh</td>
-                            </tr>
-                            <tr>
-                                <td>/content/documentation/...</td>
-                            </tr>
-                            <tr>
-                                <td colspan="2">
-                                    <table>
-                                        <tr>
-                                            <td style="width: 16em;" class="label" rowspan="3">Data Files</td>
-                                            <td>/content/data/...</td>
-                                        </tr>
-                                        <tr>
-                                            <td>/content/data/.../...</td>
-                                        </tr>
-                                        <tr>
-                                            <td>/content/data/.../.../...</td>
-                                        </tr>
-                                    </table>
-                                </td>
-                            </tr>
-                         </table>
+                        </table>
                     </td>
                 </tr>
             </table>
@@ -150,26 +139,22 @@
         <h3 id="metadata">Metadata</h3>
         <p>
             Several metadata files are included in every Fairdata dataset package. The primary metadata file is the
-            Research Object Create metadata file <tt>/content/ro-crate-metadata.json</tt> which is a
+            Research Object Create metadata file <tt>ro-crate-metadata.json</tt> which is a
             <a href="https://www.w3.org/TR/json-ld/" target="_blank">JSON-LD</a> encoded description of both the
             dataset and all files included in the dataset.
+            Additionally there will be the file <tt>ro-crate-metadata.json.sha256</tt> which contains the SHA-256
+            checksum for the <tt>ro-crate-metadata.json</tt> file.
         </p>
         <p>
             If the dataset has an associated <a href="https://doi.org/" target="_blank">DOI</a> identifier,
-            there will be the official Datacite metadata XML <tt>/content/datacite.xml</tt> which has been
+            there will be the official Datacite metadata XML <tt>datacite.xml</tt> which has been
             published under the associated dataset DOI.
-        </p>
-        <p>
-            In addition, there are service specific metadata files containing dataset and file metadata exported from
-            the <a href="https://metax.fairdata.fi" target="_blank">Fairdata Metax</a> service where Fairdata dataset
-            metadata is managed, <tt>/content/fairdata-metax-dataset.json</tt> and
-            <tt>/content/fairdata-metax-files.json</tt>, for users who may require them.
         </p>
 
         <h3 id="data_files">Dataset Files</h3>
         <p>
             The actual files belonging to the published dataset are contained within the Fairdata dataset package structure
-            in the <tt>/content/data/</tt> subdirectory. Only files within that subdirectory are part of the dataset.
+            in the <tt>data/</tt> subdirectory. Only files within that subdirectory are part of the dataset.
             All other content and structure included within the Fairdata dataset package is only provided to facilitate the
             effective distribution and utilization of the dataset.
         </p>
@@ -191,20 +176,23 @@
             command from the root of the dataset package:
         </p>
         <p>
-            <tt>bash content/validate.sh</tt>
+            <tt>bash validate.sh</tt>
         </p>
         <p>
             The script will:
         </p>
         <ul>
             <li>
-                verify that all files listed in the manifest are present within the local copy of the dataset package
+                verify that all files listed in <tt>ro-crate-metadata.json</tt> are present within the local copy
+                of the dataset package
             </li>
             <li>
-                verify that each file within the local copy of the dataset package matches the checksum specified in the manifest
+                verify that each file within the local copy of the dataset package matches the size and checksum specified
+                in <tt>ro-crate-metadata.json</tt>
             </li>
             <li>
-                verify that there are no unexpected files present in the local dataset package space  which are not included in the manifest
+                verify that there are no unexpected files present in the local dataset package space which are not
+                included in <tt>ro-crate-metadata.json</tt>
             </li>
         </ul>
         <p>

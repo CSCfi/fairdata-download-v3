@@ -195,6 +195,8 @@ class TestApi(unittest.TestCase):
         self.assertIsNotNone(details.get('linux_mount_fi'))
         self.assertIsNotNone(details.get('linux_mount_sv'))
         self.share_ids.append(share_id)
+        print(f"Share Id: {share_id} Token: {share_token}")
+        print(f"Downoad URL: {download_url}")
 
         print("Download the complete dataset using the download URL")
         response = requests.get(download_url)

@@ -312,9 +312,9 @@ def generate_temporary_dataset_share(dataset_id: str, lifespan: int = None):
     }
 
 
-def generate_temporary_dataset_share_details(dataset_id: str, scope: str, share_id: str, share_token: str, dataset_only: bool = False):
+def generate_temporary_dataset_share_details(dataset_id: str, scope: str, share_id: str, share_token: str, data_only: bool = False):
 
-    logger.debug(f"GENERATE DETAILS PARAMETERS dataset_id={dataset_id}, scope={scope}, share_id={share_id}, share_token={share_token}, dataset_only={dataset_only}")
+    logger.debug(f"GENERATE DETAILS PARAMETERS dataset_id={dataset_id}, scope={scope}, share_id={share_id}, share_token={share_token}, data_only={data_only}")
 
     expiration = validate_temporary_dataset_share_token(share_id, share_token)
     expires_utc = datetime.fromtimestamp(expiration, timezone.utc)
@@ -328,24 +328,24 @@ def generate_temporary_dataset_share_details(dataset_id: str, scope: str, share_
     if scope:
         encoded_scope = urllib.parse.quote(scope, safe="")
         download_url += f"&scope={encoded_scope}"
-        share_path = f"{dataset_id}/content/data{scope}"
+        share_path = f"{dataset_id}/data{scope}"
         target = scope.split("/")[-1]
     else:
         share_path = dataset_id
         target = dataset_id
 
-    if dataset_only:
-        download_url += "&dataset_only=true"
+    if data_only:
+        download_url += "&data_only=true"
 
     curl_cmd = f"curl -OJ --progress-bar '{download_url}'"
     wget_cmd = f"wget --content-disposition --show-progress '{download_url}'"
-    if dataset_only:
+    if data_only:
         rclone_ls = (
-            f"rclone ls ':webdav:{share_path}/content/data/' --webdav-url 'https://{download_host}/webdav/{share_id}' "
+            f"rclone ls ':webdav:{share_path}/data/' --webdav-url 'https://{download_host}/webdav/{share_id}' "
             f"--webdav-user {share_id} --webdav-pass $(rclone obscure {share_token}) --config /dev/null"
         )
         rclone_copy = (
-            f"rclone copy ':webdav:{share_path}/content/data/' './{target}' "
+            f"rclone copy ':webdav:{share_path}/data/' './{target}' "
             f"--webdav-url 'https://{download_host}/webdav/{share_id}' "
             f"--webdav-user {share_id} --webdav-pass $(rclone obscure {share_token}) "
             f"--config /dev/null --progress --no-traverse --log-level NOTICE"
@@ -612,10 +612,10 @@ def authorize_temporary_dataset_share(
         share_id: str = None,
         share_token: str = None,
         lifespan: int = None,
-        dataset_only: bool = False
+        data_only: bool = False
     ):
 
-    logger.debug(f"AUTHORIZE PARAMETERS dataset_id={dataset_id}, scope={scope}, share_id={share_id}, share_token={share_token}, lifespan={lifespan}, dataset_only={dataset_only}")
+    logger.debug(f"AUTHORIZE PARAMETERS dataset_id={dataset_id}, scope={scope}, share_id={share_id}, share_token={share_token}, lifespan={lifespan}, data_only={data_only}")
 
     if not lifespan:
         lifespan_env = get_required_env_var("DATASET_SHARE_TOKEN_LIFESPAN")
@@ -641,7 +641,7 @@ def authorize_temporary_dataset_share(
     if not (share_id and share_token and expiration):
         raise Exception (f"Failed to create new temporary dataset share for dataset {dataset_id}")
 
-    return (generate_temporary_dataset_share_details(dataset_id, scope, share_id, share_token, dataset_only))
+    return (generate_temporary_dataset_share_details(dataset_id, scope, share_id, share_token, data_only))
 
 
 def make_executable(path):
@@ -654,7 +654,7 @@ def mirror_dataset_files(dataset_id, dataset_files, frozen_area_root, dataset_sh
     simulate_links = os.environ.get("SIMULATE_DATASET_SHARE_FILE_LINKS") == "true" and dataset_id != test_dataset_id
     if dataset_id == test_dataset_id:
         frozen_area_root = os.environ.get("TEST_DATASET_FROZEN_AREA_ROOT", "")
-    dataset_content_root = f"{dataset_share_root}/content/data"
+    dataset_content_root = f"{dataset_share_root}/data"
     os.makedirs(dataset_content_root, exist_ok=True)
     for dataset_file in dataset_files:
         relative_pathname = dataset_file.get("pathname").lstrip(os.sep)
@@ -1284,36 +1284,32 @@ def generate_dataset_share(dataset_id: str, force: bool = False):
         sys.stdout.write(f"Dataset file count: {len(dataset_files)}\n")
         mirror_dataset_files(dataset_id, dataset_files, frozen_area_root, dataset_share_root)
 
-        sys.stdout.write(f"Adding metadata files ...\n")
-        create_output_file(f"{dataset_share_root}/content/fairdata-metax-dataset.json", serialize_json(dataset))
-        create_output_file(f"{dataset_share_root}/content/fairdata-metax-files.json", serialize_json(dataset_files))
         if datacite:
-            create_output_file(f"{dataset_share_root}/content/datacite.xml", datacite)
+            sys.stdout.write(f"Adding datacite metadata file ...\n")
+            create_output_file(f"{dataset_share_root}/datacite.xml", datacite)
 
         sys.stdout.write(f"Adding shared resources ...\n")
-        link_shared_file(f"{dataset_share_root}/content/documentation/style.css", f"{root}/guide/style.css")
-        link_shared_file(f"{dataset_share_root}/content/documentation/fairdata-logo.svg", f"{root}/guide/fairdata-logo.svg")
-        link_shared_file(f"{dataset_share_root}/content/documentation/Dataset_Package_Guide_en.html", f"{root}/guide/Dataset_Package_Guide_en.html")
-        link_shared_file(f"{dataset_share_root}/content/documentation/Dataset_Package_Guide_fi.html", f"{root}/guide/Dataset_Package_Guide_fi.html")
-        link_shared_file(f"{dataset_share_root}/content/documentation/Dataset_Package_Guide_sv.html", f"{root}/guide/Dataset_Package_Guide_sv.html")
-        link_shared_file(f"{dataset_share_root}/content/documentation/Dataset_Download_Guide_en.html", f"{root}/guide/Dataset_Download_Guide_en.html")
-        link_shared_file(f"{dataset_share_root}/content/documentation/Dataset_Download_Guide_fi.html", f"{root}/guide/Dataset_Download_Guide_fi.html")
-        link_shared_file(f"{dataset_share_root}/content/documentation/Dataset_Download_Guide_sv.html", f"{root}/guide/Dataset_Download_Guide_sv.html")
-        link_shared_file(f"{dataset_share_root}/content/validate.sh", f"{appsupport_root}/lib/static/validate.sh")
+        link_shared_file(f"{dataset_share_root}/documentation/css/style.css", f"{root}/guide/css/style.css")
+        link_shared_file(f"{dataset_share_root}/documentation/img/fairdata-logo.svg", f"{root}/guide/img/fairdata-logo.svg")
+        link_shared_file(f"{dataset_share_root}/documentation/Dataset_Package_Guide_en.html", f"{root}/guide/Dataset_Package_Guide_en.html")
+        link_shared_file(f"{dataset_share_root}/documentation/Dataset_Package_Guide_fi.html", f"{root}/guide/Dataset_Package_Guide_fi.html")
+        link_shared_file(f"{dataset_share_root}/documentation/Dataset_Package_Guide_sv.html", f"{root}/guide/Dataset_Package_Guide_sv.html")
+        link_shared_file(f"{dataset_share_root}/documentation/Dataset_Download_Guide_en.html", f"{root}/guide/Dataset_Download_Guide_en.html")
+        link_shared_file(f"{dataset_share_root}/documentation/Dataset_Download_Guide_fi.html", f"{root}/guide/Dataset_Download_Guide_fi.html")
+        link_shared_file(f"{dataset_share_root}/documentation/Dataset_Download_Guide_sv.html", f"{root}/guide/Dataset_Download_Guide_sv.html")
+        link_shared_file(f"{dataset_share_root}/validate.sh", f"{appsupport_root}/lib/static/validate.sh")
         make_executable(f"{appsupport_root}/lib/static/validate.sh")
 
         sys.stdout.write(f"Generating documentation files ...\n")
-        create_file_from_template(template_values_en, f"{dataset_share_root}/content/documentation/README_en.html", f"{appsupport_root}/lib/templates/README_en.html")
-        create_file_from_template(template_values_fi, f"{dataset_share_root}/content/documentation/README_fi.html", f"{appsupport_root}/lib/templates/README_fi.html")
-        create_file_from_template(template_values_sv, f"{dataset_share_root}/content/documentation/README_sv.html", f"{appsupport_root}/lib/templates/README_sv.html")
-        create_file_from_template(template_values_en, f"{dataset_share_root}/content/documentation/Download_Service_API.html", f"{appsupport_root}/lib/templates/Download_Service_API.html")
+        create_file_from_template(template_values_en, f"{dataset_share_root}/documentation/README_en.html", f"{appsupport_root}/lib/templates/README_en.html")
+        create_file_from_template(template_values_fi, f"{dataset_share_root}/documentation/README_fi.html", f"{appsupport_root}/lib/templates/README_fi.html")
+        create_file_from_template(template_values_sv, f"{dataset_share_root}/documentation/README_sv.html", f"{appsupport_root}/lib/templates/README_sv.html")
+        create_file_from_template(template_values_en, f"{dataset_share_root}/documentation/Download_Service_API.html", f"{appsupport_root}/lib/templates/Download_Service_API.html")
 
         sys.stdout.write(f"Generating RO-Crate ...\n")
         template_values_en = add_file_pathnames_to_template_values(template_values_en, dataset_files)
-        create_file_from_template(template_values_en, f"{dataset_share_root}/content/ro-crate-preview.html", f"{appsupport_root}/lib/templates/ro-crate-preview.html")
         ro_crate, ro_crate_dataset = convert_metax_to_rocrate(dataset, dataset_files)
-        add_missing_ro_crate_files(f"{dataset_share_root}/content", ro_crate, ro_crate_dataset)
-
+        add_missing_ro_crate_files(f"{dataset_share_root}", ro_crate, ro_crate_dataset)
         # Produce canonical alphanumeric ordering of hasPart and graph arrays, but keeping ro-crate-metadata.json
         # and the root Dataset objects at the start of the graph, to align better with common practice
         priority_order = ["ro-crate-metadata.json", "./"]
@@ -1325,8 +1321,19 @@ def generate_dataset_share(dataset_id: str, force: bool = False):
                 return (2, obj["@id"])
         ro_crate["@graph"].sort(key=ro_crate_sort_key)
         ro_crate_dataset["hasPart"].sort(key=lambda x: x["@id"])
-
-        create_output_file(f"{dataset_share_root}/content/ro-crate-metadata.json", serialize_json(ro_crate))
+        ro_crate_serialization = serialize_json(ro_crate)
+        create_output_file(f"{dataset_share_root}/ro-crate-metadata.json", ro_crate_serialization)
+        # Create ro-crate-metadata.json.sha256
+        csum_result = subprocess.run(
+            ["sha256sum", "ro-crate-metadata.json"],
+            cwd=dataset_share_root,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+            check=True,
+        )
+        checksum, _ = csum_result.stdout.strip().split(maxsplit=1)
+        create_output_file(f"{dataset_share_root}/ro-crate-metadata.json.sha256", checksum)
 
         sys.stdout.write(f"Fixing permissions ...\n")
         fix_permissions(dataset_share_root)
