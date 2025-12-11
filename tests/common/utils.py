@@ -93,12 +93,6 @@ def flush_ida(self):
     response = requests.post(url, auth=self.ida_admin_auth, verify=False)
     self.assertTrue(response.status_code in [ 200, 404 ],  "%s %s" % (response.status_code, response.content.decode(sys.stdout.encoding)[:1000]))
 
-    # TODO: Investigate why this second flush is needed to avoid subsequent freeze action collision (lag in Nextcloud housekeeping?)
-    time.sleep(5)
-    url = "%s/apps/ida/api/flush?project=%s" % (os.environ['IDA_URL'], os.environ['IDA_TEST_PROJECT'])
-    response = requests.post(url, auth=self.ida_admin_auth, verify=False)
-    self.assertTrue(response.status_code in [ 200, 404 ],  "%s %s" % (response.status_code, response.content.decode(sys.stdout.encoding)[:1000]))
-
 
 def flush_metax(self):
 

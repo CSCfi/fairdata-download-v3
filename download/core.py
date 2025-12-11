@@ -42,6 +42,7 @@ from typing import Any, Dict, List, Optional
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
 from datetime import datetime, timezone
 from json_canonical import canonicalize
+from rocrate_validator import services, models
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
 
@@ -67,6 +68,64 @@ def get_required_env_var(var_name: str):
     if not value:
         raise Exception(f"Error: {var_name} is undefined")
     return value
+
+
+def get_first_key_value(obj: dict, keys: list) -> str | None:
+    """Return the value of the first key which exists in the dict, else None"""
+    if not obj:
+        return None
+    return next((obj[k] for k in keys if obj.get(k)), None)
+
+
+def get_lang_string(obj: dict) -> str | None:
+    """Returns the first language string which exists based on a prioritized list of options"""
+    if not obj:
+        return None
+    return get_first_key_value(obj, [ "en", "fi", "sv", "und" ])
+
+
+def get_iso_datetime(datetime_string: str) -> str:
+    """Returns ISO 8601 UTC Zulu datetime based on specified datatime string
+       Naive datetimes are interpreted as UTC."""
+    # First try built-in datetime ISO parser
+    try:
+        dt = datetime.fromisoformat(datetime_string)
+    except ValueError:
+        # Fallback to dateutil if datetime parse fails
+        try:
+            from dateutil.parser import isoparse
+            dt = isoparse(datetime_string)
+        except Exception as exc:
+            raise ValueError(f"Failed to parse datetime string: {datetime_string}") from exc
+    # If naive timezone, assume UTC
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    # Convert to UTC
+    dt = dt.astimezone(timezone.utc)
+    # Output in strict ISO-8601 Zulu form
+    return dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def generate_local_graph_id() -> str:
+    """Return a dynamically generated token for use as a local graph identifier"""
+    chars = string.ascii_lowercase + string.digits
+    token = ''.join(random.choices(chars, k=6))
+    return f"#{token}"
+
+
+def purge_none_values(obj):
+    """Recursively remove (in place) all fields with value None, and all None values in lists"""
+    if isinstance(obj, dict):
+        for key in list(obj.keys()):
+            value = obj[key]
+            if value is None:
+                del obj[key]
+            else:
+                purge_none_values(value)
+    elif isinstance(obj, list):
+        # Process each item in place
+        for i, value in enumerate(obj):
+            purge_none_values(value)
 
 
 def base62_encode(b: bytes) -> str:
@@ -312,9 +371,12 @@ def generate_temporary_dataset_share(dataset_id: str, lifespan: int = None):
     }
 
 
-def generate_temporary_dataset_share_details(dataset_id: str, scope: str, share_id: str, share_token: str, data_only: bool = False):
+def generate_temporary_dataset_share_details(dataset_id: str, scope: str, share_id: str, share_token: str):
 
-    logger.debug(f"GENERATE DETAILS PARAMETERS dataset_id={dataset_id}, scope={scope}, share_id={share_id}, share_token={share_token}, data_only={data_only}")
+    if scope:
+        scope = scope.lstrip('/')
+
+    logger.debug(f"GENERATE DETAILS PARAMETERS dataset_id={dataset_id}, scope={scope}, share_id={share_id}, share_token={share_token}")
 
     expiration = validate_temporary_dataset_share_token(share_id, share_token)
     expires_utc = datetime.fromtimestamp(expiration, timezone.utc)
@@ -328,39 +390,24 @@ def generate_temporary_dataset_share_details(dataset_id: str, scope: str, share_
     if scope:
         encoded_scope = urllib.parse.quote(scope, safe="")
         download_url += f"&scope={encoded_scope}"
-        share_path = f"{dataset_id}/data{scope}"
+        share_path = f"{dataset_id}/{scope}"
         target = scope.split("/")[-1]
     else:
         share_path = dataset_id
         target = dataset_id
 
-    if data_only:
-        download_url += "&data_only=true"
-
-    curl_cmd = f"curl -OJ --progress-bar '{download_url}'"
+    curl_cmd = f"curl -f -O -J --progress-bar '{download_url}'"
     wget_cmd = f"wget --content-disposition --show-progress '{download_url}'"
-    if data_only:
-        rclone_ls = (
-            f"rclone ls ':webdav:{share_path}/data/' --webdav-url 'https://{download_host}/webdav/{share_id}' "
-            f"--webdav-user {share_id} --webdav-pass $(rclone obscure {share_token}) --config /dev/null"
-        )
-        rclone_copy = (
-            f"rclone copy ':webdav:{share_path}/data/' './{target}' "
-            f"--webdav-url 'https://{download_host}/webdav/{share_id}' "
-            f"--webdav-user {share_id} --webdav-pass $(rclone obscure {share_token}) "
-            f"--config /dev/null --progress --no-traverse --log-level NOTICE"
-        )
-    else:
-        rclone_ls = (
-            f"rclone ls ':webdav:{share_path}' --webdav-url 'https://{download_host}/webdav/{share_id}' "
-            f"--webdav-user {share_id} --webdav-pass $(rclone obscure {share_token}) --config /dev/null"
-        )
-        rclone_copy = (
-            f"rclone copy ':webdav:{share_path}' './{target}' "
-            f"--webdav-url 'https://{download_host}/webdav/{share_id}' "
-            f"--webdav-user {share_id} --webdav-pass $(rclone obscure {share_token}) "
-            f"--config /dev/null --progress --no-traverse --log-level NOTICE"
-        )
+    rclone_ls = (
+        f"rclone ls ':webdav:{share_path}' --webdav-url 'https://{download_host}/webdav/{share_id}' "
+        f"--webdav-user {share_id} --webdav-pass $(rclone obscure {share_token}) --config /dev/null"
+    )
+    rclone_copy = (
+        f"rclone copy ':webdav:{share_path}' './{target}' "
+        f"--webdav-url 'https://{download_host}/webdav/{share_id}' "
+        f"--webdav-user {share_id} --webdav-pass $(rclone obscure {share_token}) "
+        f"--config /dev/null --progress --no-traverse --log-level NOTICE"
+    )
     rclone_mount = (
         f"mkdir ./{target}; rclone mount ':webdav:{share_path}' ./{target} "
         f"--webdav-url 'https://{download_host}/webdav/{share_id}' --webdav-user {share_id} "
@@ -611,11 +658,13 @@ def authorize_temporary_dataset_share(
         scope: str = None,
         share_id: str = None,
         share_token: str = None,
-        lifespan: int = None,
-        data_only: bool = False
+        lifespan: int = None
     ):
 
-    logger.debug(f"AUTHORIZE PARAMETERS dataset_id={dataset_id}, scope={scope}, share_id={share_id}, share_token={share_token}, lifespan={lifespan}, data_only={data_only}")
+    if scope:
+        scope = scope.lstrip('/')
+
+    logger.debug(f"AUTHORIZE PARAMETERS dataset_id={dataset_id}, scope={scope}, share_id={share_id}, share_token={share_token}, lifespan={lifespan}")
 
     if not lifespan:
         lifespan_env = get_required_env_var("DATASET_SHARE_TOKEN_LIFESPAN")
@@ -641,7 +690,7 @@ def authorize_temporary_dataset_share(
     if not (share_id and share_token and expiration):
         raise Exception (f"Failed to create new temporary dataset share for dataset {dataset_id}")
 
-    return (generate_temporary_dataset_share_details(dataset_id, scope, share_id, share_token, data_only))
+    return (generate_temporary_dataset_share_details(dataset_id, scope, share_id, share_token))
 
 
 def make_executable(path):
@@ -685,7 +734,7 @@ def convert_metax_to_rocrate(dataset, dataset_files):
         dataset_files (dict): Metax v3 file metadata.
 
     Returns:
-        dict: RO-Crate metadata description as a Python dictionary.
+        dict, dict: Tuple of RO-Crate object and dataset object as Python dictionaries.
     """
 
     ro_crate_dataset = {
@@ -694,71 +743,179 @@ def convert_metax_to_rocrate(dataset, dataset_files):
         "hasPart": []
     }
 
-    ro_crate = {
-        # RO-Crate File is an alias of Schema.org MediaObject and sha256 is a supported
-        # property of MediaObject, but roc-validator does not allow any properties which
-        # are not explicitly defined in the RO-Crate context, so we need to add the sha256
-        # property explicitly to the context here to keep the validator happy.
-        "@context": [
-            "https://w3id.org/ro/crate/1.1/context",
-            {
-                "sha256": "https://schema.org/sha256"
-            }
-        ],
-        "@graph": [
-            {
-                "@id": "ro-crate-metadata.json",
-                "@type": "CreativeWork",
-                "conformsTo": {"@id": "https://w3id.org/ro/crate/1.1"},
-                "about": {"@id": "./"},
-                "description": "RO-Crate Metadata File Descriptor (this file)"
-            },
-            ro_crate_dataset
-        ]
-    }
+    ro_crate_graph = [
+        {
+            "@id": "ro-crate-metadata.json",
+            "@type": "CreativeWork",
+            "conformsTo": {"@id": "https://w3id.org/ro/crate/1.1"},
+            "about": {"@id": "./"},
+            "description": "RO-Crate Metadata File Descriptor (this file)"
+        },
+        ro_crate_dataset
+    ]
 
-    # TODO: Add all missing RO-Crate properties that can be added from Metax metadata!
+    # URL
+    download_host = get_required_env_var("DOWNLOAD_HOST")
+    fqdn_no_port = download_host.split(':', 1)[0]
+    parts = fqdn_no_port.split('.')
+    domain = '.'.join(parts[1:]) if parts and len(parts) > 1 else fqdn_no_port
+    ro_crate_dataset["url"] = f"https://etsin.{domain}/dataset/{dataset["id"]}"
 
     # Name
-    name = dataset.get("title", {}).get("en")
-    if name:
-        ro_crate_dataset["name"] = name
+    ro_crate_dataset["name"] = get_lang_string(dataset.get("title"))
 
     # Description
-    description = dataset.get("description", {}).get("en")
-    if description:
-        ro_crate_dataset["description"] = description
+    ro_crate_dataset["description"] = get_lang_string(dataset.get("description"))
 
-    # License
-    licenses = dataset.get("access_rights", {}).get("license", [])
-    if licenses:
-        # take first license URL
-        license_url = licenses[0].get("url")
-        if license_url:
-            ro_crate_dataset["license"] = {"@id": license_url}
-
-    # Dates
-    if "issued" in dataset:
-        ro_crate_dataset["datePublished"] = dataset["issued"]
-    if "modified" in dataset:
-        ro_crate_dataset["dateModified"] = dataset["modified"]
+    # Licenses
+    licenses = []
+    added_to_graph = {}
+    for license in dataset.get("access_rights", {}).get("license", []):
+        id = get_first_key_value(license, [ "custom_url", "url", "id" ])
+        licenses.append({ "@id": id })
+        if not added_to_graph.get(id): 
+            ro_crate_graph.append({
+                "@id": id,
+                "@type": "CreativeWork",
+                "description": get_lang_string(license.get("description")),
+                "name": get_lang_string(license.get("pref_label"))
+            })
+    ro_crate_dataset["license"] = licenses[0] if licenses and len(licenses) == 1 else (licenses or None)
+    
+    # Published
+    ro_crate_dataset["datePublished"] = dataset.get("issued")
 
     # Identifier
-    if "persistent_identifier" in dataset:
-        ro_crate_dataset["identifier"] = dataset["persistent_identifier"]
+    ro_crate_dataset["identifier"] = dataset.get("persistent_identifier")
 
-    # Creators
+    # Actors
     creators = []
+    contributors = []
+    publishers = []
+    editors = []
+    holders = []
+    added_to_graph = {}
     for actor in dataset.get("actors", []):
-        roles = actor.get("roles", [])
-        if "creator" in roles:
-            org = actor.get("organization", {})
-            name = org.get("pref_label", {}).get("en") or actor.get("id")
-            creators.append({"@type": "Organization", "name": name})
-    # Needs to be flattened
-    #if creators:
-    #        creators.sort()
-    #        ro_crate_dataset["creator"] = creators
+        person = actor.get("person")
+        org = actor.get("organization")
+        if person:
+            id = get_first_key_value(person, [ "external_identifier", "id" ])
+            if org:
+                orgid = get_first_key_value(org, [ "url", "id" ])
+                affiliation = { "@id": orgid }
+            else:
+                affiliation = None
+            roles = actor["roles"]
+            if "creator" in roles:
+                creators.append({ "@id": id })
+            if "contributor" in roles:
+                contributors.append({ "@id": id })
+            if "publisher" in roles:
+                publishers.append({ "@id": id })
+            if "curator" in roles:
+                editors.append({ "@id": id })
+            if "rights_holder" in roles:
+                holders.append({ "@id": id })
+            if not added_to_graph.get(id): 
+                ro_crate_graph.append({
+                    "@id": id,
+                    "@type": "Person",
+                    "name": person.get("name"),
+                    "affiliation": affiliation
+                })
+                added_to_graph[id] = True
+            if affiliation and not added_to_graph.get(orgid):
+                ro_crate_graph.append({
+                    "@id": orgid,
+                    "@type": "Organization",
+                    "name": get_lang_string(org.get("pref_label"))
+                })
+                added_to_graph[orgid] = True
+    ro_crate_dataset["creator"] = creators[0] if creators and len(creators) == 1 else (creators or None)
+    ro_crate_dataset["contributor"] = contributors[0] if contributors and len(contributors) == 1 else (contributors or None)
+    ro_crate_dataset["publisher"] = publishers[0] if publishers and len(publishers) == 1 else (publishers or None)
+    ro_crate_dataset["editor"] = editors[0] if editors and len(editors) == 1 else (editors or None)
+    ro_crate_dataset["copyrightHolder"] = holders[0] if holders and len(holders) == 1 else (holders or None)
+
+    # Keywords
+    ro_crate_dataset["keywords"] = dataset.get("keyword")
+
+    # Field of Science
+    audiences = []
+    added_to_graph = {}
+    for field in dataset.get("field_of_science", []):
+        id = get_first_key_value(field, [ "url", "id" ])
+        audiences.append({ "@id": id })
+        if not added_to_graph.get(id): 
+            ro_crate_graph.append({
+                "@id": id,
+                "@type": "Audience",
+                "description": get_lang_string(field.get("description")),
+                "name": get_lang_string(field.get("pref_label"))
+            })
+    ro_crate_dataset["audience"] = audiences[0] if audiences and len(audiences) == 1 else (audiences or None)
+
+    # Themes
+    themes = []
+    added_to_graph = {}
+    for theme in dataset.get("theme", []):
+        id = get_first_key_value(theme, [ "url", "id" ])
+        themes.append({ "@id": id })
+        if not added_to_graph.get(id): 
+            ro_crate_graph.append({
+                "@id": id,
+                "@type": "Topic",
+                "name": get_lang_string(theme.get("pref_label"))
+            })
+    ro_crate_dataset["about"] = themes[0] if themes and len(themes) == 1 else (themes or None)
+
+    # Spatial coverage
+    locations = []
+    added_to_graph = {}
+    for spatial in dataset.get("spatial", []):
+        ref = spatial.get("reference", {})
+        id = ref.get("url") or generate_local_graph_id()
+        name = get_lang_string(ref.get("pref_label")) or spatial.get("geographic_name")
+        address = spatial.get("full_address")
+        geo = None
+        geoid = None
+        wkt = spatial.get("custom_wkt")
+        if wkt:
+           geoid = generate_local_graph_id()
+           geo = {
+               "@id": geoid,
+               "@type": "GeoShape",
+               "wkt": wkt
+           }
+        locations.append({ "@id": id })
+        ro_crate_graph.append({
+            "@id": id,
+            "@type": "Place",
+            "address": address,
+            "name": name,
+            "geo": { "@id": geoid }
+        })
+        if geo:
+            ro_crate_graph.append(geo)
+    ro_crate_dataset["contentLocation"] = locations[0] if locations and len(locations) == 1 else (locations or None)
+
+    # Temporal coverage
+    periods = []
+    for temporal in dataset.get("temporal", []):
+        start = temporal.get("start_date")
+        if start:
+            end = temporal.get("end_date", "..")
+            periods.append(f"{start}/{end}")
+    ro_crate_dataset["temporalCoverage"] = periods
+
+    # NOTE: The following Metax dataset properties are ignored (at least for now):
+    # data_catalog
+    # language
+    # infrastructure
+    # other_identifiers
+    # provenance
+    # remote_resources
+    # metadata_owner
 
     # Add files in dataset_files to hasPart and graph
     for file in dataset_files:
@@ -768,8 +925,29 @@ def convert_metax_to_rocrate(dataset, dataset_files):
             "contentSize": file["size"],
             "sha256": file["checksum"].replace("sha256:", "")
         }
-        ro_crate["@graph"].append(ro_file)
         ro_crate_dataset["hasPart"].append({ "@id": ro_file["@id"] })
+        ro_crate_graph.append(ro_file)
+
+    # Construct RO-Crate object
+    ro_crate = {
+        "@context": [
+            "https://w3id.org/ro/crate/1.1/context",
+            {
+                # RO-Crate File is an alias of Schema.org MediaObject and sha256 is a supported
+                # property of MediaObject, but roc-validator does not allow any properties which
+                # are not explicitly defined in the RO-Crate context, so we need to add the sha256
+                # property explicitly to the context here to keep the validator happy.
+                "sha256": "https://schema.org/sha256",
+                # The "wkt" property for defining the content location GeoShape is not included
+                # in either the RO-Crate context nor Schema.org vocabulary, so we reference the
+                # property definition in the OpenGIS ontology (isn't JSON-LD nice).
+                "wkt": "http://www.opengis.net/ont/geosparql#asWKT"
+            }
+        ],
+        "@graph": ro_crate_graph
+    }
+
+    purge_none_values(ro_crate)
 
     return ro_crate, ro_crate_dataset
 
@@ -838,7 +1016,7 @@ def add_missing_ro_crate_files(content_directory: str, ro_crate: dict, ro_crate_
             ro_crate_dataset["hasPart"].append({ "@id": ro_file["@id"] })
 
 
-def get_first_label(pref_label_obj: Dict[str, Any], lang: str) -> Optional[str]:
+def get_pref_label(pref_label_obj: Dict[str, Any], lang: str) -> Optional[str]:
     if not pref_label_obj:
         return None
     if isinstance(pref_label_obj, dict):
@@ -899,25 +1077,29 @@ def extract_template_values_from_dataset(dataset: Dict[str, Any], lang: str = "e
         "en": {
             "details": "Dataset Details",
             "identifier": "Identifier",
-            "dataset_id": "Dataset identifier",
+            "dataset_id": "Dataset Identifier",
             "description": "Description",
             "version": "Version",
-            "issued": "Published",
-            "published_on": "Published on",
-            "modified": "Last modified",
-            "modified_on": "Modified on",
+            "published": "Published",
             "access": "Access",
             "license": "License",
             "keywords": "Keywords",
-            "creators": "Creators",
-            "catalog_publisher": "Catalog publisher",
+            "fields": "Fields of Science",
+            "subject_headings": "Subject Headings",
+            "catalog_publisher": "Catalog Publisher",
             "ministry_of_education": "Ministry of Education, Finland",
-            "dataset_publisher": "Dataset publisher",
+            "creators": "Creators",
+            "contributors": "Contributors",
+            "publisher": "Publisher",
+            "curator": "Curator",
+            "rights_holder": "Rights Holder",
             "files": "Files",
             "files_none": "No file information available",
-            "metadata_owner": "Metadata owner",
-            "total_files": "Total files",
-            "total_size": "Total size",
+            "metadata_owner": "Metadata Owner",
+            "total_files": "Total Files",
+            "total_size": "Total Size",
+            "temporal_coverage": "Temporal Coverage",
+            "spatial_coverage": "Spatial Coverage",
         },
         "fi": {
             "details": "Aineiston tiedot",
@@ -925,45 +1107,55 @@ def extract_template_values_from_dataset(dataset: Dict[str, Any], lang: str = "e
             "dataset_id": "Aineiston tunniste",
             "description": "Kuvaus",
             "version": "Versio",
-            "issued": "Julkaistu",
-            "published_on": "Julkaisupäivä",
+            "published": "Julkaistu",
             "modified": "Viimeksi muokattu",
-            "modified_on": "Muokattu",
             "access": "Saatavuus",
             "license": "Lisenssi",
             "keywords": "Avainsanat",
-            "creators": "Tekijät",
+            "fields": "Tieteenalat",
+            "subject_headings": "Aiheasiasanat",
             "catalog_publisher": "Katalogin julkaisija",
             "ministry_of_education": "Opetus- ja Kulttuuriministeriö, Suomi",
-            "dataset_publisher": "Aineiston julkaisija",
+            "creators": "Tekijät",
+            "contributors": "Avustajat",
+            "publisher": "Julkaisija",
+            "curator": "Kuratoija",
+            "rights_holder": "Oikeudenhaltija",
             "files": "Tiedostot",
             "files_none": "Tiedostotietoja ei saatavilla",
             "metadata_owner": "Metatietojen omistaja",
             "total_files": "Kokonaistiedostot",
             "total_size": "Kokonaiskoko",
+            "temporal_coverage": "Ajallinen kattavuus",
+            "spatial_coverage": "Alueellinen kattavuus",
         },
         "sv": {
             "details": "Datasetsdetaljer",
             "identifier": "Identifierare",
-            "dataset_id": "Dataset identifierare",
+            "dataset_id": "Dataset Identifierare",
             "description": "Beskrivning",
             "version": "Version",
-            "issued": "Publicerad",
-            "published_on": "Publicerad",
-            "modified": "Senast ändrad",
-            "modified_on": "Ändrad",
+            "published": "Publicerad",
+            "modified": "Senast Ändrad",
             "access": "Tillgänglighet",
             "license": "Licens",
             "keywords": "Nyckelord",
-            "creators": "Upphovsmän",
+            "fields": "Vetenskapsområden",
+            "subject_headings": "Ämnesrubriker",
             "catalog_publisher": "Katalogutgivare",
-            "ministry_of_education": "Utbildnings- och kulturministeriet, Finland",
-            "dataset_publisher": "Datasettets utgivare",
+            "ministry_of_education": "Utbildnings- och Kulturministeriet, Finland",
+            "creators": "Upphovsmän",
+            "contributors": "Medverkande",
+            "publisher": "Utgivare",
+            "curator": "Kurator",
+            "rights_holder": "Rättighetsinnehavare",
             "files": "Filer",
             "files_none": "Ingen filinformation tillgänglig",
             "metadata_owner": "Metadataägare",
             "total_files": "Total Filer",
-            "total_size": "Total storlek",
+            "total_size": "Total Storlek",
+            "temporal_coverage": "Tidsmässig Täckning",
+            "spatial_coverage": "Rumslig Täckning",
         },
     }
 
@@ -974,96 +1166,303 @@ def extract_template_values_from_dataset(dataset: Dict[str, Any], lang: str = "e
     values: Dict[str, Any] = {f"lang_{k}": v for k, v in labels.items()}
 
     # Extract id, title, description, and publication details
-    dataset_id = dataset.get("id") or ""
-    title_obj = dataset.get("title") or {}
+    dataset_id = dataset.get("id", "")
+    title_obj = dataset.get("title", {})
     if isinstance(title_obj, dict):
-        title_text = title_obj.get(lang) or title_obj.get("en") or next(iter(title_obj.values()), "Untitled dataset")
+        title = title_obj.get(lang) or title_obj.get("en") or next(iter(title_obj.values()), "Untitled dataset")
     else:
-        title_text = str(title_obj or "Untitled dataset")
+        title = str(title_obj or "Untitled dataset")
     desc_obj = dataset.get("description") or {}
     description = desc_obj.get(lang) or desc_obj.get("en") or ""
     pid = dataset.get("persistent_identifier", "") or dataset.get("id", "")
     version = dataset.get("version") or ""
     if not version and isinstance(dataset.get("dataset_versions"), list) and dataset["dataset_versions"]:
         version = dataset["dataset_versions"][0].get("version", version)
-    issued = convert_iso_timestamp_to_date(dataset.get("issued") or dataset.get("created"))
-    modified = convert_iso_timestamp_to_date(dataset.get("modified") or "")
+    published = convert_iso_timestamp_to_date(dataset.get("issued") or dataset.get("created"))
 
-    # Extract access rights + license
-    ar = dataset.get("access_rights") or {}
-    at = ar.get("access_type") or {}
-    access_rights_label = get_first_label(at.get("pref_label") or {}, lang) or at.get("pref_label") or at.get("url") or ""
-    access_rights_url = at.get("url", "")
-    license_label = ""
-    license_url = ""
-    licenses = ar.get("license") or []
-    if licenses and isinstance(licenses, list):
-        lic = licenses[0]
-        license_label = get_first_label(lic.get("pref_label") or {}, lang) or lic.get("pref_label") or lic.get("url") or ""
-        license_url = lic.get("url", "") or ""
+    # Extract access rights
+    access_rights = dataset.get("access_rights", {})
+    access_type = access_rights.get("access_type", {})
+    access_rights_label = get_pref_label(access_type.get("pref_label"), lang) or access_type.get("url") or "Unknown"
+    access_rights_url = access_type.get("url")
+    if access_rights_url:
+        access_rights_snippet = f'<a href="{access_rights_url}" target="_blank">{access_rights_label}</a>'
+    else:
+        access_rights_snippet = {access_rights_label}
+
+    # Extract license(s)
+    licenses = []
+    for license in access_rights.get("license", []):
+        license_details = {
+            "name": get_pref_label(license.get("pref_label"), lang) or license.get("url") or None,
+            "url": license.get("url")
+        }
+        purge_none_values(license_details)
+        if license_details:
+            licenses.append(license_details)
+    license_snippet = ""
+    if licenses:
+        first = True
+        for license in licenses:
+            name = license.get("name")
+            url = license.get("url")
+            if name:
+                if not first:
+                    license_snippet += ", "
+                if url:
+                    license_snippet += f'<a href="{url}" target="_blank">{name}</a>'
+                else:
+                    license_snippet += name
+    else:
+        license_snippet = "Unknown"
+
+    # Extract metadata owner
+    metadata_owner_obj = dataset.get("metadata_owner") or {}
+    metadata_owner = metadata_owner_obj.get("organization") or metadata_owner_obj.get("admin_organization") or "Unknown"
 
     # Extract actors
-    creators = None
-    creators_list: List[str] = []
-    publisher = ""
-    for actor in dataset.get("actors", []) or []:
-        org = actor.get("organization") or {}
-        org_label = get_first_label(org.get("pref_label") or {}, lang) or org.get("pref_label") or org.get("id") or ""
-        roles = actor.get("roles") or []
-        if "creator" in roles:
-            creators_list.append(org_label)
-        if "publisher" in roles or "owner" in roles:
-            publisher = org_label
-    if len(creators_list) > 0:
-        creators = ", ".join(creators_list)
-    metadata_owner = ""
-    mo = dataset.get("metadata_owner") or {}
-    metadata_owner = mo.get("organization") or mo.get("admin_organization") or ""
+    creators = []
+    contributors = []
+    publishers = []
+    curators = []
+    holders = []
+    for actor in dataset.get("actors", []):
+        person = actor.get("person")
+        org = actor.get("organization")
+        if person:
+            person_details = {
+                "name": person.get("name"),
+                "url": person.get("external_identifier")
+            }
+            if org:
+                org_details = {
+                    "name": get_pref_label(org.get("pref_label"), lang) or org.get("url") or None,
+                    "url": org.get("url")
+                }
+                purge_none_values(org_details)
+                if org_details:
+                    person_details["organization"] = org_details
+            purge_none_values(person_details)
+            if person_details:
+                roles = actor["roles"]
+                if "creator" in roles:
+                    creators.append(person_details)
+                if "contributor" in roles:
+                    contributors.append(person_details)
+                if "publisher" in roles:
+                    publishers.append(person_details)
+                if "curator" in roles:
+                    curators.append(person_details)
+                if "rights_holder" in roles:
+                    holders.append(person_details)
+    creators_snippet = ""
+    contributors_snippet = ""
+    publishers_snippet = ""
+    curators_snippet = ""
+    holders_snippet = ""
+    if creators:
+        first = True
+        for creator in creators:
+            name = creator.get("name")
+            url = creator.get("url")
+            if name:
+                if not first:
+                    creators_snippet += ", "
+                if url:
+                    creators_snippet += f'<a href="{url}" target="_blank">{name}</a>'
+                else:
+                    creators_snippet += name
+            first = False
+    if contributors:
+        first = True
+        for contributor in contributors:
+            name = contributor.get("name")
+            url = contributor.get("url")
+            if name:
+                if not first:
+                    contributors_snippet += ", "
+                if url:
+                    contributors_snippet += f'<a href="{url}" target="_blank">{name}</a>'
+                else:
+                    contributors_snippet += name
+            first = False
+    if publishers:
+        first = True
+        for publisher in publishers:
+            name = publisher.get("name")
+            url = publisher.get("url")
+            if name:
+                if not first:
+                    publishers_snippet += ", "
+                if url:
+                    publishers_snippet += f'<a href="{url}" target="_blank">{name}</a>'
+                else:
+                    publishers_snippet += name
+            first = False
+    if curators:
+        first = True
+        for curator in curators:
+            name = curator.get("name")
+            url = curator.get("url")
+            if name:
+                if not first:
+                    curators_snippet += ", "
+                if url:
+                    curators_snippet += f'<a href="{url}" target="_blank">{name}</a>'
+                else:
+                    curators_snippet += name
+            first = False
+    if holders:
+        first = True
+        for holder in holders:
+            name = holder.get("name")
+            url = holder.get("url")
+            if name:
+                if not first:
+                    holders_snippet += ", "
+                if url:
+                    holders_snippet += f'<a href="{url}" target="_blank">{name}</a>'
+                else:
+                    holders_snippet += name
+            first = False
 
     # Extract fileset info
     fs = dataset.get("fileset") or {}
     total_files = fs.get("total_files_count")
     total_size = convert_bytes_to_human_friendly_string(fs.get("total_files_size", 0))
 
-    # Extract keywords
-    keywords = None
-    keywords_list: List[str] = []
-    for kw in dataset.get("keyword") or []:
-        parts = [p.strip() for p in str(kw).split(";") if p.strip()]
-        if parts:
-            keywords_list.extend(parts)
-        else:
-            if kw:
-                keywords_list.append(str(kw))
-    if len(keywords_list) > 0:
-        keywords = ", ".join(keywords_list)
+    # Extract fields of science
+    fields = []
+    for field in dataset.get("field_of_science", []):
+        details = {
+            "name": get_pref_label(field.get("pref_label"), lang) or field.get("url") or None,
+            "url": field.get("url")
+        }
+        purge_none_values(details)
+        if details:
+            fields.append(details)
+    fields_snippet = ""
+    if fields:
+        first = True
+        for field in fields:
+            name = field.get("name")
+            url = field.get("url")
+            if name:
+                if not first:
+                    fields_snippet += ", "
+                if url:
+                    fields_snippet += f'<a href="{url}" target="_blank">{name}</a>'
+                else:
+                    fields_snippet += name
+            first = False
 
-    # Extract organization
-    organization_name = publisher or metadata_owner or "Fairdata / Etsin"
-    current_year = datetime.utcnow().year
+    # Extract subjects
+    subjects = []
+    for theme in dataset.get("theme", []):
+        details = {
+            "name": get_pref_label(theme.get("pref_label"), lang) or theme.get("url") or None,
+            "url": theme.get("url")
+        }
+        purge_none_values(details)
+        if details:
+            subjects.append(details)
+    subjects_snippet = ""
+    if subjects:
+        first = True
+        for subject in subjects:
+            name = subject.get("name")
+            url = subject.get("url")
+            if name:
+                if not first:
+                    subjects_snippet += ", "
+                if url:
+                    subjects_snippet += f'<a href="{url}" target="_blank">{name}</a>'
+                else:
+                    subjects_snippet += name
+            first = False
+
+    # Extract keywords
+    keywords_snippet = ""
+    keywords = []
+    for keyword in dataset.get("keyword") or []:
+        parts = [p.strip() for p in str(keyword).split(";") if p.strip()]
+        if parts:
+            keywords.extend(parts)
+        else:
+            keywords.append(keyword)
+    if keywords:
+        keywords_snippet = ", ".join(keywords)
+
+    # Extract temporal coverage
+    periods = []
+    for temporal in dataset.get("temporal", []):
+        start = temporal.get("start_date")
+        if start:
+            end = temporal.get("end_date", "..")
+            periods.append(f"{start}/{end}")
+    temporal_coverage_snippet = ""
+    if periods:
+        first = True
+        for period in periods:
+            if not first:
+                temporal_coverage_snippet += ", "
+            temporal_coverage_snippet += period
+            first = False
+
+    # Extract spatial coverage
+    locations = []
+    for spatial in dataset.get("spatial", []):
+        ref = spatial.get("reference", {})
+        details = {
+            "name": get_pref_label(ref.get("pref_label"), lang) or spatial.get("geographic_name") or spatial.get("full_address") or None,
+            "url": ref.get("url"),
+            "wkt": spatial.get("custom_wkt")
+        }
+        purge_none_values(details)
+        if details:
+            locations.append(details)
+    spatial_coverage_snippet = ""
+    if locations:
+        first = True
+        for location in locations:
+            name = location.get("name")
+            url = location.get("url")
+            if name:
+                if not first:
+                    spatial_coverage_snippet += ", "
+                if url:
+                    spatial_coverage_snippet += f'<a href="{url}" target="_blank">{name}</a>'
+                else:
+                    spatial_coverage_snippet += name
+            first = False
+    if locations and spatial_coverage_snippet == "":
+        spatial_coverage_snippet = "(see ro-crate-metadata.json)"
 
     # Extend the initial 'label_' values with dataset derived values
     values.update({
         "id": dataset_id,
         "lang": lang,
-        "title": title_text,
+        "title": title,
         "description": description,
         "pid": pid,
         "version": version,
-        "issued": issued,
-        "modified": modified,
-        "access_rights": access_rights_label,
-        "access_rights_url": access_rights_url,
-        "license": license_label,
-        "license_url": license_url,
-        "creators": creators,
-        "publisher": publisher,
+        "published": published,
+        "access_rights": access_rights_snippet,
         "metadata_owner": metadata_owner,
-        "keywords": keywords,
         "total_files": total_files,
         "total_size": total_size,
-        "current_year": current_year,
-        "organization_name": organization_name,
+        "licenses": license_snippet,
+        "creators": creators_snippet,
+        "publishers": publishers_snippet,
+        "curators": curators_snippet,
+        "contributors": contributors_snippet,
+        "holders": holders_snippet,
+        "keywords": keywords_snippet,
+        "fields": fields_snippet,
+        "subjects": subjects_snippet,
+        "temporal_coverage": temporal_coverage_snippet,
+        "spatial_coverage": spatial_coverage_snippet,
+        "current_year": datetime.utcnow().year
     })
 
     return values
@@ -1106,7 +1505,7 @@ def serialize_json(object) -> str:
     """
     if object is None:
         return ""
-    return json.dumps(json.loads(canonicalize(object).decode("utf-8")), indent=4)
+    return json.dumps(json.loads(canonicalize(object).decode("utf-8")), indent=4, ensure_ascii=False)
 
 
 def create_file_from_template(values: dict, target_pathname: str, template_pathname: str):
@@ -1338,8 +1737,19 @@ def generate_dataset_share(dataset_id: str, force: bool = False):
         sys.stdout.write(f"Fixing permissions ...\n")
         fix_permissions(dataset_share_root)
 
-        # TODO validate ro-crate per https://rocrate-validator.readthedocs.io/en/latest/3_usage_api/
+        sys.stdout.write(f"Validating RO-Crate...\n")
+        # Validate ro-crate per https://rocrate-validator.readthedocs.io/en/latest/3_usage_api/
         # If validation fails, the dataset share won't be available for use, as no README.html file will be created.
+        settings = services.ValidationSettings(
+            rocrate_uri=dataset_share_root,
+            profile_identifier='ro-crate-1.1',
+            requirement_severity=models.Severity.REQUIRED,
+        )
+        result = services.validate(settings)
+        if result.has_issues():
+            for issue in result.get_issues():
+                sys.stderr.write(f"Detected RO-Crate {issue.severity.name} issue with check \"{issue.check.identifier}\": {issue.message}\n")
+            raise Exception("RO-Crate is invalid!")
 
         sys.stdout.write(f"Generating root README.html ...\n")
         # NOTE: the root level 'README.html' file is the very last file added to the dataset share and is used as a

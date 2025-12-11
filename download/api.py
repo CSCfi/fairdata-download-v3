@@ -159,15 +159,11 @@ async def api_download(
          description="Temporary dataset share token",
          example=BASE62_TOKEN_EXAMPLE
     ),
-    scope: Optional[Pathname] = Query(
+    scope: Optional[RelativePathname] = Query(
          "",
-         description="Scope pathname of dataset folder or file",
+         description="Scope corresponding to a relative pathname of a folder or file",
          example=PATHNAME_EXAMPLE
-    ),
-    data_only: Optional[bool] = Query(
-        False, description="Return only dataset content without packaging",
-        example="true"
-    ),
+    )
 ):
 
     try:
@@ -196,12 +192,9 @@ async def api_download(
         raise HTTPException(status_code=500, detail="Dataset id not found in .htaccess AuthName")
 
     share_package_root = f"{get_required_env_var('DOWNLOAD_CACHE_DIR')}/temporary-shares/{share_id}/{dataset_id}"
-    dataset_content_root = os.path.join(share_package_root, "data")
 
     if scope:
-        target = os.path.join(dataset_content_root, scope.lstrip('/'))
-    elif data_only:
-        target = dataset_content_root
+        target = os.path.join(share_package_root, scope.lstrip('/'))
     else:
         target = share_package_root
 
@@ -222,11 +215,11 @@ async def api_download(
         zs = ZipStream()
         open_files = []
 
-        # If target is share_package_root or dataset_content_root, use dataset_id as top-level folder name
+        # If target is share_package_root, use dataset_id as top-level folder name
         # in geneated zip file; otherwise, use target basename as top-level folder name; and add contents
         # of target folder recursively to zip
 
-        if target == share_package_root or target == dataset_content_root:
+        if target == share_package_root:
             zip_root = target
             topname = dataset_id
         else:
@@ -242,10 +235,7 @@ async def api_download(
                 open_files.append(fh)
                 zs.add(fh, arcname=arcname)
 
-        if scope:
-            filename = f"{topname}.zip"
-        else:
-            filename = f"{dataset_id}.zip"
+        filename = f"{topname}.zip"
 
         headers = {"Content-Disposition": f'attachment; filename="{filename}"'}
 
@@ -353,14 +343,6 @@ async def api_test_form(request: Request) -> HTMLResponse:
                 <td><tt><input type="text" id="lifespan" name="lifespan" value="{lifespan}"/></tt></td>
             </tr>
             <tr>
-                <td><label for="new_share">New share</label></td>
-                <td><input type="checkbox" id="new_share" name="new_share" value="true"/></td>
-            </tr>
-            <tr>
-                <td><label for="data_only">Dataset content only</label></td>
-                <td><input type="checkbox" id="data_only" name="data_only" value="true"/></td>
-            </tr>
-            <tr>
                 <td><label for="options">Show</label></td>
                 <td>
                     All details
@@ -382,6 +364,10 @@ async def api_test_form(request: Request) -> HTMLResponse:
                     </select>
                 </td>
             </tr>
+            <tr>
+                <td><label for="new_share">New share</label></td>
+                <td><input type="checkbox" id="new_share" name="new_share" value="true"/></td>
+            </tr>
         </table>
         <p class="buttons">
             <button type="submit">Submit</button>
@@ -393,7 +379,6 @@ async def api_test_form(request: Request) -> HTMLResponse:
                 document.getElementById('share_token').value='';
                 document.getElementById('lifespan').value='';
                 document.getElementById('new_share').checked=false;
-                document.getElementById('data_only').checked=false;
                 document.getElementById('show_all').checked=false;
                 document.getElementById('language').value='';
                 document.getElementById('platform').value='';
@@ -433,12 +418,11 @@ async def api_test(request: Request) -> RedirectResponse:
     share_token = form_data.get("share_token", '')
     lifespan = form_data.get("lifespan", '')
     new_share = form_data.get("new_share", '')
-    data_only = form_data.get("data_only", '')
     show_all = form_data.get("show_all", '')
     language = form_data.get("language", '')
     platform = form_data.get("platform", '')
 
-    logger.debug(f"TEST FORM DATA: dataset_id={dataset_id}, scope={scope}, share_id={share_id}, share_token={share_token}, lifespan={lifespan}, new_share={new_share}, data_only={data_only}, show_all={show_all}, language={language}, platform={platform}")
+    logger.debug(f"TEST FORM DATA: dataset_id={dataset_id}, scope={scope}, share_id={share_id}, share_token={share_token}, lifespan={lifespan}, new_share={new_share}, show_all={show_all}, language={language}, platform={platform}")
 
     if lifespan:
         lifespan = int(lifespan)
@@ -457,7 +441,7 @@ async def api_test(request: Request) -> RedirectResponse:
         share_id = None
         share_token = None
 
-    authorization = authorize_temporary_dataset_share(dataset_id, scope, share_id, share_token, lifespan, data_only=(data_only == 'true'))
+    authorization = authorize_temporary_dataset_share(dataset_id, scope, share_id, share_token, lifespan)
 
     dataset_id = authorization.get("dataset_id")
     scope = authorization.get("scope")
@@ -470,7 +454,6 @@ async def api_test(request: Request) -> RedirectResponse:
         f"&scope={url_encoded_scope}",
         f"&share_id={share_id}",
         f"&share_token={share_token}",
-        f"&data_only={data_only}",
         f"&show_all={show_all}",
         f"&language={language}",
         f"&platform={platform}"
@@ -504,7 +487,7 @@ async def api_guidance(
     ),
     scope: Pathname = Query(
          ...,
-         description="Scope corresponding to a folder or file relative pathname",
+         description="Scope corresponding to a relative pathname of a folder or file",
          example=PATHNAME_EXAMPLE
     ),
     share_id: SimpleToken = Query(
@@ -516,11 +499,6 @@ async def api_guidance(
          ...,
          description="Temporary dataset share token",
          example=BASE62_TOKEN_EXAMPLE
-    ),
-    data_only: Optional[BooleanString] = Query(
-         "",
-         description="Return only dataset content without packaging",
-         example="true"
     ),
     show_all: Optional[BooleanString] = Query(
          "",
@@ -542,7 +520,7 @@ async def api_guidance(
     if os.environ.get("ENVIRONMENT") == "PRODUCTION":
         raise HTTPException(status_code=403, detail="Forbidden")
 
-    details = generate_temporary_dataset_share_details(dataset_id, scope, share_id, share_token, data_only)
+    details = generate_temporary_dataset_share_details(dataset_id, scope, share_id, share_token)
 
     if not language:
         accept_language = request.headers.get("accept-language")
@@ -607,17 +585,17 @@ async def api_guidance(
     if language == 'fi':
         html_content = f"""{html_content}
     <p>
-        <a href="https://{get_required_env_var('DOWNLOAD_HOST')}/guide/Dataset_Download_Guide_fi.html">Fairdata Aineiston Latausopas</a>
+        <a href="https://{get_required_env_var('DOWNLOAD_HOST')}/guide/Dataset_Download_Guide_fi.html" target="_blank">Fairdata Aineiston Latausopas</a>
     </p>"""
     elif language == 'sv':
         html_content = f"""{html_content}
     <p>
-        <a href="https://{get_required_env_var('DOWNLOAD_HOST')}/guide/Dataset_Download_Guide_sv.html">Fairdata Dataset Nedladdningsguide</a>
+        <a href="https://{get_required_env_var('DOWNLOAD_HOST')}/guide/Dataset_Download_Guide_sv.html" target="_blank">Fairdata Dataset Nedladdningsguide</a>
     </p>"""
     else:
         html_content = f"""{html_content}
     <p>
-        <a href="https://{get_required_env_var('DOWNLOAD_HOST')}/guide/Dataset_Download_Guide_en.html">Fairdata Dataset Download Guide</a>
+        <a href="https://{get_required_env_var('DOWNLOAD_HOST')}/guide/Dataset_Download_Guide_en.html" target="_blank">Fairdata Dataset Download Guide</a>
     </p>"""
 
     html_content = f"""{html_content}
@@ -712,8 +690,7 @@ async def api_authorize(payload: Authorize_POST):
     scope = payload.scope
     share_id = payload.share_id
     share_token = payload.share_token
-    data_only = payload.data_only
-    return PrettyJSONResponse(authorize_temporary_dataset_share(dataset_id, scope, share_id, share_token, data_only=data_only))
+    return PrettyJSONResponse(authorize_temporary_dataset_share(dataset_id, scope, share_id, share_token))
 
 
 @app.get(

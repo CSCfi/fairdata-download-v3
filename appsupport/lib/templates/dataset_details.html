@@ -9,28 +9,42 @@
 
                 <div class="section">
                     <table class="meta-table">
+
                         {% if creators %}
                         <tr>
                             <th>{{ lang_creators }}</th>
-                            <td>{{ creators }}</td>
+                            <td>{{ creators | safe }}</td>
                         </tr>
                         {% endif %}
+
+                        {% if contributors %}
                         <tr>
-                            <th>{{ lang_issued }}</th>
-                            <td>{{ issued }}</td>
+                            <th>{{ lang_contributors }}</th>
+                            <td>{{ contributors | safe }}</td>
                         </tr>
+                        {% endif %}
+
+                        {% if published %}
                         <tr>
-                            <th>{{ lang_modified }}</th>
-                            <td>{{ modified }}</td>
+                            <th>{{ lang_published }}</th>
+                            <td>{{ published }}</td>
                         </tr>
+                        {% endif %}
+
+                        {% if total_files %}
                         <tr>
                             <th>{{ lang_total_files }}</th>
                             <td>{{ total_files }}</td>
                         </tr>
+                        {% endif %}
+
+                        {% if total_size %}
                         <tr>
                             <th>{{ lang_total_size }}</th>
                             <td>{{ total_size }}</td>
                         </tr>
+                        {% endif %}
+
                     </table>
                 </div>
 
@@ -39,10 +53,40 @@
                     <p>{{ description | replace('\n', '<br>') | safe }}</p>
                 </div>
 
+                {% if temporal_coverage %}
                 <div class="section">
-                    <h2>{{ lang_keywords }}</h2>
-                    <p>{{ keywords }}</p>
+                    <h3>{{ lang_temporal_coverage }}</h3>
+                    <p>{{ temporal_coverage | safe }}</p>
                 </div>
+                {% endif %}
+
+                {% if spatial_coverage %}
+                <div class="section">
+                    <h3>{{ lang_spatial_coverage }}</h3>
+                    <p>{{ spatial_coverage | safe }}</p>
+                </div>
+                {% endif %}
+
+                {% if fields %}
+                <div class="section">
+                    <h3>{{ lang_fields }}</h3>
+                    <p>{{ fields | safe }}</p>
+                </div>
+                {% endif %}
+
+                {% if subjects %}
+                <div class="section">
+                    <h3>{{ lang_subject_headings }}</h3>
+                    <p>{{ subjects | safe }}</p>
+                </div>
+                {% endif %}
+
+                {% if keywords %}
+                <div class="section">
+                    <h3>{{ lang_keywords }}</h3>
+                    <p>{{ keywords | safe }}</p>
+                </div>
+                {% endif %}
 
             </td>
 
@@ -65,22 +109,40 @@
                         <p><a href="https://etsin.fairdata.fi/dataset/{{id}}" target="_blank">{{ pid }}</a></p>
                 </div>
 
+                {% if licenses or access_rights %}
                 <div class="section">
-                    {% if license %}
+
+                    {% if licenses %}
                     <h2>{{ lang_license }}</h2>
-                    <p>{{ license }}</p>
+                    <p>{{ licenses | safe }}</p>
                     {% endif %}
 
                     {% if access_rights %}
-                    <h2 style="padding-top: 10px;">{{ lang_access }}</h2>
-                    <p>{{ access_rights }}</p>
+                    <h2>{{ lang_access }}</h2>
+                    <p>{{ access_rights | safe }}</p>
                     {% endif %}
-                </div>
 
-                {% if publisher %}
+                </div>
+                {% endif %}
+
+                {% if publishers or curators or holders %}
                 <div class="section">
-                    <h2>{{ lang_dataset_publisher }}</h2>
-                    <p>{{ publisher }}</p>
+
+                    {% if publishers %}
+                    <h2>{{ lang_publisher }}</h2>
+                    <p>{{ publishers | safe }}</p>
+                    {% endif %}
+
+                    {% if curators %}
+                    <h2>{{ lang_curator }}</h2>
+                    <p>{{ curators | safe }}</p>
+                    {% endif %}
+
+                    {% if holders %}
+                    <h2>{{ lang_rights_holder }}</h2>
+                    <p>{{ holders | safe }}</p>
+                    {% endif %}
+
                 </div>
                 {% endif %}
 

@@ -44,6 +44,10 @@ PATHNAME_PATTERN = r'^(/[^\x00]+)*$'
 PATHNAME_EXAMPLE = "/2025/10/results/run11.csv"
 Pathname = Annotated[str, StringConstraints(pattern=PATHNAME_PATTERN)]
 
+RELATIVE_PATHNAME_PATTERN = r'^([^/][^\x00]+)*$'
+RELATIVE_PATHNAME_EXAMPLE = "documentation/README_en.html"
+RelativePathname = Annotated[str, StringConstraints(pattern=RELATIVE_PATHNAME_PATTERN)]
+
 TIMESTAMP_PATTERN = r'^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):([0-5][0-9]):([0-5][0-9])Z$'
 TIMESTAMP_EXAMPLE = "2025-10-31T00:00:00Z"
 Timestamp = Annotated[str, StringConstraints(pattern=TIMESTAMP_PATTERN)]
@@ -65,14 +69,13 @@ Language = Literal["en", "fi", "sv", ""]
 
 class Authorize_POST(BaseModel):
     dataset_id: DatasetId
-    scope: Optional[Pathname] = None
+    scope: Optional[RelativePathname] = None
     share_id: Optional[SimpleToken] = None
     share_token: Optional[Base62Token] = None
-    data_only: Optional[BooleanString] = "false"
 
 class Authorization(BaseModel):
     dataset_id: DatasetId
-    scope: Optional[Pathname] = None
+    scope: Optional[RelativePathname] = None
     share_id: SimpleToken
     share_token: Base62Token
     lifespan: int

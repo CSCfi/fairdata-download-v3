@@ -116,7 +116,7 @@
     table.meta-table th {
         width: 28%;
         color: #555;
-        font-weight: normal;
+        font-weight: bold;
     }
 
     a {
@@ -149,6 +149,7 @@
     td.sidebar .section h2,
     td.sidebar .last-section h2 {
         margin-top: 0;
+        padding-top: 10px;
         font-size: 1em;
     }
 
