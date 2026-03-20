@@ -21,15 +21,20 @@
 # @license GNU Affero General Public License, version 3
 # @link https://www.csc.fi/
 #--------------------------------------------------------------------------------
+# Ensure script is run as root
+
+ID=$(id -u -n)
+if [ "$ID" != "root" ]; then
+    sudo "$0" "$@"
+    exit
+fi
+
+#--------------------------------------------------------------------------------
 
 TEST_ROOT=$(dirname "$(realpath $0)")
 SERVICE_ROOT=$(dirname "$TEST_ROOT")
-LOGDIR="${SERVICE_ROOT}/log"
 
-if [ -d "$LOGDIR" ]; then
-    rm -f $LOGDIR/*.log 2>/dev/null
-fi
+rm -f $SERVICE_ROOT/.coverage 2>/dev/null
+rm -f $SERVICE_ROOT/log/*.log 2>/dev/null
 
-$SERVICE_ROOT/utils/restart
 $SERVICE_ROOT/tests/run-tests $*
-

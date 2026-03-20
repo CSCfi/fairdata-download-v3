@@ -63,4 +63,9 @@ export FORCE
 
 cd $ROOT
 source $DOWNLOAD_VENV/bin/activate
-python $SCRIPT_DIR/lib/generate_dataset_share.py
+
+if [ "$ENVIRONMENT" != "PRODUCTION" ]; then
+    python -m coverage run --parallel-mode "$SCRIPT_DIR/lib/generate_dataset_share.py"
+else
+    python "$SCRIPT_DIR/lib/generate_dataset_share.py"
+fi

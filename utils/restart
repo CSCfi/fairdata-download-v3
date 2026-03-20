@@ -25,3 +25,28 @@ systemctl start fairdata-download-v2
 systemctl start httpd
 systemctl status --no-pager --plain --no-legend fairdata-download-v2
 systemctl status --no-pager --plain --no-legend httpd
+
+echo ""
+
+EXPECTED_PROCESSES=7 # total workers + 1
+MAX_ATTEMPTS=30
+ATTEMPT=1
+
+echo "Waiting for $EXPECTED_PROCESSES Gunicorn processes to initialize..."
+
+while [ $ATTEMPT -le $MAX_ATTEMPTS ]; do
+    CURRENT_PROCESSES=$(pgrep -f "gunicorn.*download.api:app" | wc -l)
+    if [ "$CURRENT_PROCESSES" -eq "$EXPECTED_PROCESSES" ]; then
+        echo "Found all $EXPECTED_PROCESSES processes."
+        sleep 2
+        break
+    fi
+    echo "Attempt $ATTEMPT/$MAX_ATTEMPTS: Found $CURRENT_PROCESSES processes. Waiting..."
+    sleep 1
+    ((ATTEMPT++))
+done
+
+if [ $ATTEMPT -gt $MAX_ATTEMPTS ]; then
+    echo "Error: Gunicorn processes failed to reach expected count ($EXPECTED_PROCESSES) in time." >&2
+    exit 1
+fi

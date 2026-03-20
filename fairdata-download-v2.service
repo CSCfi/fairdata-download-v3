@@ -11,6 +11,8 @@ StandardOutput=append:/var/log/fairdata-download-v2/download.log
 StandardError=inherit
 RuntimeDirectory=fairdata-download-v2
 Environment="PYTHONUNBUFFERED=1"
+Environment="COVERAGE_PROCESS_START=/usr/local/fd/fairdata-download-v2/.coveragerc"
+Environment="COVERAGE_FILE=/usr/local/fd/fairdata-download-v2/.coverage"
 
 [Install]
 WantedBy=multi-user.target

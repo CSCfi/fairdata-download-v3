@@ -45,6 +45,29 @@ export PATH
 
 START_TIME=$(date +%s)
 
+TEST_ROOT=$(dirname "$(realpath $0)")
+SERVICE_ROOT=$(dirname "$TEST_ROOT")
+
+export TEST_ROOT
+export SERVICE_ROOT
+
+source $SERVICE_ROOT/settings.cfg
+
+METAX_URL=$(echo "$METAX_URL" | sed -e 's/\/$//')
+
+export TRUSTED_SERVICE_TOKEN
+export DOWNLOAD_HOST
+export IDA_URL
+export IDA_TEST_PROJECT
+export IDA_TEST_USER
+export IDA_TEST_PASS
+export IDA_ADMIN_USER
+export IDA_ADMIN_PASS
+export METAX_URL
+export METAX_PASS
+
+#--------------------------------------------------------------------------------
+
 function report_success {
     echo ""
     echo "======================================"
@@ -70,26 +93,20 @@ function report_success {
     echo ""
 }
 
-TEST_ROOT=$(dirname "$(realpath $0)")
-SERVICE_ROOT=$(dirname "$TEST_ROOT")
-
-export TEST_ROOT
-export SERVICE_ROOT
-
-source $SERVICE_ROOT/settings.cfg
-
-METAX_URL=$(echo "$METAX_URL" | sed -e 's/\/$//')
-
-export TRUSTED_SERVICE_TOKEN
-export DOWNLOAD_HOST
-export IDA_URL
-export IDA_TEST_PROJECT
-export IDA_TEST_USER
-export IDA_TEST_PASS
-export IDA_ADMIN_USER
-export IDA_ADMIN_PASS
-export METAX_URL
-export METAX_PASS
+function report_coverage {
+    systemctl stop fairdata-download-v2
+    sleep 3
+    cd $SERVICE_ROOT
+    find "$TEST_ROOT" -name ".coverage.*" -exec mv {} "$SERVICE_ROOT/.coverage/" \; 2>/dev/null
+    python -m coverage combine -q
+    python -m coverage report
+    python -m coverage xml -o "$SERVICE_ROOT/.coverage/coverage.xml"
+    echo ""
+    python -m coverage report --format=text | grep -E "TOTAL|Name"
+    echo ""
+    systemctl start fairdata-download-v2
+    sleep 3
+}
 
 #--------------------------------------------------------------------------------
 # Verify that we are not in production
@@ -99,10 +116,47 @@ if [ "$ENVIRONMENT" == "PRODUCTION" ]; then
     exit 1
 fi
 
+if [[ "$METAX_URL" == *"metax.fairdata.fi"* ]]; then
+    echo "This script can not be run when integrated with the Metax production instance. Aborting." >&2
+    exit 1
+fi
+
 #--------------------------------------------------------------------------------
-# Ensure test python environment is properly configured and active
+# Ensure script is run as root
+
+ID=$(id -u -n)
+if [ "$ID" != "root" ]; then
+    sudo "$0" "$@"
+    exit
+fi
+
+#--------------------------------------------------------------------------------
+# Ensure test python environment is properly configured and active 
 
 source $SERVICE_ROOT/venv/bin/activate
+
+#--------------------------------------------------------------------------------
+# Ensure latest version of service is running
+
+$SERVICE_ROOT/utils/restart >/dev/null
+
+# CRITICAL: Wait for the socket to be ready and workers to spawn
+echo "Waiting for Gunicorn to stabilize..."
+for i in {1..10}; do
+    if [ -S /run/fairdata-download-v2/fairdata-download-v2.sock ]; then
+        echo "Service socket found."
+        break
+    fi
+    sleep 1
+done
+
+sleep 2 # Extra buffer for workers to hook into coverage
+
+#--------------------------------------------------------------------------------
+# Clean up any existing coverage data from previous test runs
+
+cd $SERVICE_ROOT
+python -m coverage erase
 
 #--------------------------------------------------------------------------------
 # Execute tests per the provided command line arguments
@@ -110,6 +164,7 @@ source $SERVICE_ROOT/venv/bin/activate
 cd $TEST_ROOT
 
 MODULES="api"
+export PYTHONWARNINGS="ignore"
 
 if [ $# -ge 1 ]; then
     MODULES="$*"
@@ -117,7 +172,7 @@ fi
 
 for MODULE in $MODULES; do
 
-    python -W ignore -m unittest discover -f -q $MODULE
+    python -m coverage run --rcfile="${SERVICE_ROOT}/.coveragerc" --parallel-mode -m unittest discover -f -q $MODULE
 
     if [ $? -ne 0 ]; then
         exit 1
@@ -125,5 +180,8 @@ for MODULE in $MODULES; do
 
 done
 
-report_success
+#--------------------------------------------------------------------------------
+# Report results
 
+report_coverage
+report_success

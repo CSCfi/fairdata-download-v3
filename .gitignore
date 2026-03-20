@@ -5,6 +5,9 @@
 .vscode
 .gitignore
 .psql_history
+.coverage
+.coverage.*
+coverage.xml
 *~
 *.log
 *.pyc

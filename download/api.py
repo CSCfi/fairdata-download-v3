@@ -23,6 +23,7 @@
 
 import sys
 import os
+import signal
 import re
 import json
 import logging
@@ -38,6 +39,22 @@ from download.core import *
 
 if sys.version_info < (3, 12):
     raise ImportError("This implementation requires Python 3.12 or later.")
+
+
+# === Ensure coverage details written on sighup, when coverage is being used ===
+
+try:
+    import coverage
+    _cov = coverage.Coverage.current()
+except ImportError:
+    _cov = None
+
+def save_coverage(signum, frame):
+    if _cov:
+        _cov.save()
+    
+if _cov:
+    signal.signal(signal.SIGTERM, save_coverage)
 
 
 # === Setup basic logging ===
@@ -441,7 +458,10 @@ async def api_test(request: Request) -> RedirectResponse:
         share_id = None
         share_token = None
 
-    authorization = authorize_temporary_dataset_share(dataset_id, scope, share_id, share_token, lifespan)
+    try:
+        authorization = authorize_temporary_dataset_share(dataset_id, scope, share_id, share_token, lifespan)
+    except Exception as e:
+        raise HTTPException(status_code=404)
 
     dataset_id = authorization.get("dataset_id")
     scope = authorization.get("scope")

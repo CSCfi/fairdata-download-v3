@@ -38,7 +38,7 @@
                         <li><a href="#resources">Documentation and Utilities</a></li>
                         <li><a href="#rocrate">Research Object Crate</a></li>
                         <li><a href="#metadata">Metadata</a></li>
-                        <li><a href="#data_files">Data Files</a></li>
+                        <li><a href="#content">Dataset Content</a></li>
                     </ul>
                 </li>
                 <li><a href="#validation">Dataset Package Validation</a></li>
@@ -47,8 +47,8 @@
 
         <h2 id="package">Dataset Package Organization</h2>
         <p>
-            The content of a Fairdata dataset package is organized as a <a href="#rocrate">Research Object Crate (RO-Crate)</a>, 
-            which bundles the digital data together with rich metadata and essential documentation:
+            A Fairdata dataset package is organized as a <a href="#rocrate">Research Object Crate (RO-Crate)</a>, 
+            which bundles the digital content together with rich metadata and essential documentation:
         </p>
         <div class="package-diagram">
             <table>
@@ -82,14 +82,14 @@
                         </table>
                         <table>
                             <tr>
-                                <td style="width: 16em;" class="label" rowspan="3">Data Files</td>
-                                <td>data/...</td>
+                                <td style="width: 16em;" class="label" rowspan="3">Dataset Content</td>
+                                <td>content/...</td>
                             </tr>
                             <tr>
-                                <td>data/.../...</td>
+                                <td>content/.../...</td>
                             </tr>
                             <tr>
-                                <td>data/.../.../...</td>
+                                <td>content/.../.../...</td>
                             </tr>
                         </table>
                     </td>
@@ -151,12 +151,12 @@
             published under the associated dataset DOI.
         </p>
 
-        <h3 id="data_files">Dataset Files</h3>
+        <h3 id="content">Dataset Content</h3>
         <p>
-            The actual files belonging to the published dataset are contained within the Fairdata dataset package structure
-            in the <tt>data/</tt> subdirectory. Only files within that subdirectory are part of the dataset.
-            All other content and structure included within the Fairdata dataset package is only provided to facilitate the
-            effective distribution and utilization of the dataset.
+            The actual files belonging to the published dataset content are contained within the Fairdata dataset package structure
+            in the <tt>content/</tt> subdirectory. Only files within that subdirectory are part of the published dataset.
+            All other information and files included within the Fairdata dataset package outside of the content subdirectory
+            are provided solely to facilitate the effective distribution and utilization of the dataset content.
         </p>
 
         <h2 id="validation">Dataset Package Validation</h3>

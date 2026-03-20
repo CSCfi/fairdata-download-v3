@@ -39,4 +39,9 @@ source "$SCRIPT_DIR/lib/init_appsupport_script.sh"
 
 cd "$ROOT"
 source "$DOWNLOAD_VENV/bin/activate"
-python -u "$ROOT/appsupport/lib/generate_temporary_dataset_share_id.py" 
+
+if [ "$ENVIRONMENT" != "PRODUCTION" ]; then
+    python -m coverage run --parallel-mode "$ROOT/appsupport/lib/generate_temporary_dataset_share_id.py" 
+else
+    python "$ROOT/appsupport/lib/generate_temporary_dataset_share_id.py" 
+fi

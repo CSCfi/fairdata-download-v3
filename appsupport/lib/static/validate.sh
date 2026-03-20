@@ -214,7 +214,7 @@ echo "Checking for files not listed in manifest ..."
 
 while IFS= read -r f; do
     rel=${f#./}
-    if [[ $rel == data/* ]]; then
+    if [[ $rel == content/* ]]; then
         if [ "$USE_ASSOC_ARRAYS" -eq 1 ]; then
             if [ -z "${manifest_files[$rel]+found}" ]; then
                 echo

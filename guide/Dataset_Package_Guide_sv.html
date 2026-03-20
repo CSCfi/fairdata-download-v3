@@ -38,7 +38,7 @@
                         <li><a href="#resources">Dokumentation och verktyg</a></li>
                         <li><a href="#rocrate">Research Object Crate</a></li>
                         <li><a href="#metadata">Metadata</a></li>
-                        <li><a href="#data_files">Datailer</a></li>
+                        <li><a href="#content">Datasetets innehåll</a></li>
                     </ul>
                 </li>
                 <li><a href="#validation">Validering av datasettpaket</a></li>
@@ -47,8 +47,8 @@
 
         <h2>Organisation av datamängdspaket</h2>
         <p>
-            Innehållet i ett Fairdata-datasetpaket är organiserat som en <a href="#rocrate">Research Object Crate (RO-Crate)</a>,
-            som samlar de digitala data tillsammans med rik metadata och nödvändig dokumentation:
+            Fairdata-datasetpaket är organiserat som en <a href="#rocrate">Research Object Crate (RO-Crate)</a>,
+            vilket sammanfogar det digitala innehållet med rik metadata och nödvändig dokumentation:
         </p>
         <div class="package-diagram">
             <table>
@@ -82,14 +82,14 @@
                         </table>
                         <table>
                             <tr>
-                                <td style="width: 16em;" class="label" rowspan="3">Datafiler</td>
-                                <td>data/...</td>
+                                <td style="width: 16em;" class="label" rowspan="3">Datasetets innehåll</td>
+                                <td>content/...</td>
                             </tr>
                             <tr>
-                                <td>data/.../...</td>
+                                <td>content/.../...</td>
                             </tr>
                             <tr>
-                                <td>data/.../.../...</td>
+                                <td>content/.../.../...</td>
                             </tr>
                         </table>
                     </td>
@@ -151,12 +151,12 @@
             under den tillhörande datasetets DOI.
         </p>
 
-        <h3 id="data_files">Datafiler</h3>
+        <h3 id="content">Datasetets innehåll</h3>
         <p>
-            De faktiska filer som tillhör det publicerade datasetet finns i Fairdata-datasetpaketets struktur i
-            underkatalogen <tt>data/</tt>. Endast filer i denna underkatalog ingår i datasetet. All
-            annan struktur och innehåll i datasetpaketet tillhandahålls enbart för att underlätta distribution och
-            användning av datasetet.
+            De faktiska filerna som tillhor det publicerade datasetet finns i Fairdata-datasetpaketets struktur
+            i underkatalogen <tt>content/</tt>. Endast filer i denna underkatalog ar en del av det publicerade datasetet.
+            All annan information och alla andra filer som ingar i Fairdata-datasetpaketet utanfor content-underkatalogen
+            tillhandahalls enbart for att underlatta effektiv distribution och anvandning av datasetet.
         </p>
 
         <h2 id="validation">Validering av datasetpaket</h2>

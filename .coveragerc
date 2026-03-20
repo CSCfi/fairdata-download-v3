@@ -1,0 +1,31 @@
+[run]
+source =
+    download
+    appsupport
+    common
+data_file = .coverage/coverage
+branch = True
+parallel = True
+concurrency = multiprocessing
+disable_warnings = module-not-imported
+
+[paths]
+source =
+    /usr/local/fd/fairdata-download-v2/
+    /usr/local/fd/fairdata-download-v2/download/
+    /usr/local/fd/fairdata-download-v2/appsupport/
+    /usr/local/fd/fairdata-download-v2/common/
+    ./
+    download/
+    appsupport/
+    common/    
+
+[report]
+include =
+    download/*
+    appsupport/*
+    common/*
+omit =
+    tests/*
+show_missing = False
+skip_empty = True

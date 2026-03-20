@@ -267,7 +267,7 @@ rclone copy ':webdav:DATASET_ID' ./DATASET_ID \
         </p>
         <pre class="literal-example">
 cd LOCAL_TARGET_DIRECTORY
-rclone copy ':webdav:DATASET_ID/data/RELATIVE_FOLDER_PATHNAME' ./FOLDER_NAME \
+rclone copy ':webdav:DATASET_ID/content/RELATIVE_FOLDER_PATHNAME' ./FOLDER_NAME \
     --webdav-url 'https://download.fairdata.fi/webdav/SHARE_ID' \
     --webdav-user SHARE_ID --webdav-pass $(rclone obscure SHARE_TOKEN) \
     --config /dev/null --progress --no-traverse</pre>
@@ -280,7 +280,7 @@ rclone copy ':webdav:DATASET_ID/data/RELATIVE_FOLDER_PATHNAME' ./FOLDER_NAME \
         </p>
         <pre class="literal-example">
 cd LOCAL_TARGET_DIRECTORY
-rclone copy ':webdav:DATASET_ID/data/RELATIVE_FILE_PATHNAME' ./FILENAME \
+rclone copy ':webdav:DATASET_ID/content/RELATIVE_FILE_PATHNAME' ./FILENAME \
     --webdav-url 'https://download.fairdata.fi/webdav/SHARE_ID' \
     --webdav-user SHARE_ID --webdav-pass $(rclone obscure SHARE_TOKEN) \
     --config /dev/null --progress --no-traverse</pre>

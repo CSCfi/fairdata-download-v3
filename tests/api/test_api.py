@@ -206,7 +206,7 @@ class TestApi(unittest.TestCase):
         # size = ???
 
         print("Authorize download of a dataset file using the existing temporary dataset share")
-        scope = "data/testdata/License.txt"
+        scope = "content/testdata/License.txt"
         data = { "dataset_id": dataset_id_1, "scope": scope, "share_id": share_id, "share_token": share_token, "testing": True }
         response = requests.post(f"https://{self.host}/api/authorize", json=data, headers=self.headers)
         self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
@@ -224,7 +224,7 @@ class TestApi(unittest.TestCase):
         # size = ???
 
         print("Authorize download of a dataset folder using the existing temporary dataset share")
-        scope = "data/testdata/2017-08/baseline"
+        scope = "content/testdata/2017-08/baseline"
         data = { "dataset_id": dataset_id_1, "scope": scope, "share_id": share_id, "share_token": share_token, "testing": True }
         response = requests.post(f"https://{self.host}/api/authorize", json=data, headers=self.headers)
         self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")

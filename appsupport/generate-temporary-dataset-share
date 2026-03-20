@@ -29,8 +29,8 @@
 # sudo dnf install bindfs
 #
 # Add to /etc/sudoers:
-# download ALL=(root) NOPASSWD: /bin/bindfs /mnt/download-cache/dataset-shares/* /mnt/download-cache/temporary-shares/*
-# download ALL=(root) NOPASSWD: /usr/bin/umount /mnt/download-cache/temporary-shares/*
+# download ALL=(root) NOPASSWD: /bin/bindfs * /mnt/download-cache/dataset-shares/* /mnt/download-cache/temporary-shares/*
+# download ALL=(root) NOPASSWD: /usr/bin/umount * /mnt/download-cache/temporary-shares/*
 #
 #--------------------------------------------------------------------------------
 
@@ -76,4 +76,9 @@ export LIFESPAN
 
 cd "$ROOT"
 source "$DOWNLOAD_VENV/bin/activate"
-python -u "$ROOT/appsupport/lib/generate_temporary_dataset_share.py" | jq --indent 4 
+
+if [ "$ENVIRONMENT" != "PRODUCTION" ]; then
+    python -m coverage run --parallel-mode "$ROOT/appsupport/lib/generate_temporary_dataset_share.py" | jq --indent 4 
+else
+    exec python -u "$ROOT/appsupport/lib/generate_temporary_dataset_share.py" | jq --indent 4 
+fi

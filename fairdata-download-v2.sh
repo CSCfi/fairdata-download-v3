@@ -21,10 +21,13 @@
 # @license GNU Affero General Public License, version 3
 # @link https://www.csc.fi/
 #--------------------------------------------------------------------------------
+# NOTE: When executed in a non-production enviroment, coverage data is collected
+# for the service as part of the testing and QA process.
+#--------------------------------------------------------------------------------
 
-SCRIPT_DIR=$(dirname "$(realpath "$0")")
+SERVICE_ROOT=$(dirname "$(realpath "$0")")
 
-SETTINGS_FILE="${SCRIPT_DIR}/settings.cfg"
+SETTINGS_FILE="${SERVICE_ROOT}/settings.cfg"
 
 if [[ -f "$SETTINGS_FILE" ]]; then
     # Export all variables defined in the settings file
@@ -36,15 +39,34 @@ else
     exit 1
 fi
 
-source "${SCRIPT_DIR}/venv/bin/activate"
+source "${SERVICE_ROOT}/venv/bin/activate"
 trap "deactivate" EXIT
 
-exec gunicorn download.api:app \
-    --workers 6 \
-    --threads 1 \
-    --worker-class uvicorn.workers.UvicornWorker \
-    --bind unix:/run/fairdata-download-v2/fairdata-download-v2.sock \
-    --access-logfile - \
-    --error-logfile - \
-    --timeout 300
+if [[ "$ENVIRONMENT" == "DEV" || "$ENVIRONMENT" == "TEST" || "$ENVIRONMENT" == "STAGING" ]]; then
 
+    export COVERAGE_PROCESS_START="${SERVICE_ROOT}/.coveragerc"
+    export COVERAGE_FILE="${SERVICE_ROOT}/.coverage/coverage"
+
+    mkdir -p "${SERVICE_ROOT}/.coverage"
+
+    exec python -m coverage run --rcfile="${SERVICE_ROOT}/.coveragerc" --parallel-mode $(which gunicorn) download.api:app \
+        --workers 6 \
+        --threads 1 \
+        --worker-class uvicorn.workers.UvicornWorker \
+        --bind unix:/run/fairdata-download-v2/fairdata-download-v2.sock \
+        --access-logfile - \
+        --error-logfile - \
+        --timeout 300
+
+else
+
+    exec gunicorn download.api:app \
+        --workers 6 \
+        --threads 1 \
+        --worker-class uvicorn.workers.UvicornWorker \
+        --bind unix:/run/fairdata-download-v2/fairdata-download-v2.sock \
+        --access-logfile - \
+        --error-logfile - \
+        --timeout 300
+
+fi

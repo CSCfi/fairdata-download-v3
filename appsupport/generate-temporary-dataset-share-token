@@ -57,5 +57,9 @@ export LIFESPAN
 
 cd "$ROOT"
 source "$DOWNLOAD_VENV/bin/activate"
-python -u "$ROOT/appsupport/lib/generate_temporary_dataset_share_token.py" 
 
+if [ "$ENVIRONMENT" != "PRODUCTION" ]; then
+    python -m coverage run --parallel-mode "$ROOT/appsupport/lib/generate_temporary_dataset_share_token.py" 
+else
+    python "$ROOT/appsupport/lib/generate_temporary_dataset_share_token.py" 
+fi

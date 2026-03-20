@@ -18,7 +18,7 @@ The steps detailed below are intended for manual configuration of the new downlo
 Add to `/etc/sudoers`:
 
     download ALL=(root) NOPASSWD: /bin/bindfs * /mnt/download-cache/dataset-shares/* /mnt/download-cache/temporary-shares/*
-    download ALL=(root) NOPASSWD: /usr/bin/umount /mnt/download-cache/temporary-shares/*
+    download ALL=(root) NOPASSWD: /usr/bin/umount * /mnt/download-cache/temporary-shares/*
 
 ### Apache MUST be configured such that MIME Magic is fully disabled
 

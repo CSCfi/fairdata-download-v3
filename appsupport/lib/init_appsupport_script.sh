@@ -96,7 +96,7 @@ verify_required_value "DOWNLOAD_HOST"
 verify_required_value "DOWNLOAD_SETTINGS"
 verify_required_value "DOWNLOAD_CACHE_DIR"
 verify_required_value "METAX_URL"
-verify_required_value "METAX_PASS"
+#verify_required_value "METAX_PASS"
 verify_required_value "IDA_DATA_ROOT"
 verify_required_value "IDA_URL"
 
@@ -111,7 +111,9 @@ CURL_PATCH="curl $CURL_OPS -X PATCH"
 
 FLASK_APP="download"
 METAX_URL=$(echo "$METAX_URL" | sed -e 's/\/$//')
-METAX_AUTH_HEADER="Authorization: Token ${METAX_PASS}"
+if [ "$METAX_PASS" ]; then
+    METAX_AUTH_HEADER="Authorization: Token ${METAX_PASS}"
+fi
 
 #--------------------------------------------------------------------------------
 

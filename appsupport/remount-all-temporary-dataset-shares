@@ -71,7 +71,7 @@ for SHARE_ID in $(ls 2>/dev/null); do
     fi
 
     echo "Mounting dataset share $DATASET_ID in temporary share $SHARE_ID"
-    sudo bindfs -o ro,force-user=download,force-group=apache \
+    sudo bindfs -o "ro,force-user=download,force-group=apache" \
         --perms=a-w \
         --resolve-symlinks \
         "${DATASET_SHARE_ROOT}" \

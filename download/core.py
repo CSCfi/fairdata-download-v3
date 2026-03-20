@@ -404,17 +404,21 @@ def generate_temporary_dataset_share_details(dataset_id: str, scope: str, share_
     )
     rclone_copy = (
         f"rclone copy ':webdav:{share_path}' './{target}' "
+        f"--header 'Accept-Encoding: identity' " # Fixes .Rdata size mismatch with 9.7 kernel FUSE updates
         f"--webdav-url 'https://{download_host}/webdav/{share_id}' "
         f"--webdav-user {share_id} --webdav-pass $(rclone obscure {share_token}) "
-        f"--config /dev/null --progress --no-traverse --log-level NOTICE"
+        f"--config /dev/null --progress --no-traverse --log-level NOTICE "
     )
     rclone_mount = (
-        f"mkdir ./{target}; rclone mount ':webdav:{share_path}' ./{target} "
+        f"mkdir ./{target}; "
+        f"rclone mount ':webdav:{share_path}' ./{target} "
+        f"--header 'Accept-Encoding: identity' " # Fixes .Rdata size mismatch with 9.7 kernel FUSE updates
         f"--webdav-url 'https://{download_host}/webdav/{share_id}' --webdav-user {share_id} "
         f"--webdav-pass $(rclone obscure {share_token}) --config /dev/null "
         f"--dir-cache-time 60s --vfs-cache-mode full --vfs-cache-max-age 1h "
         f"--vfs-cache-max-size 2G --poll-interval 0 --read-only "
-        f"--no-modtime --umask 022 --allow-other; umount ./{target}; rmdir ./{target}"
+        f"--no-modtime --umask 022 --allow-other; "
+        f"umount ./{target}; rmdir ./{target} "
     )
 
     # Mount instructions (specific to share)
@@ -703,7 +707,7 @@ def mirror_dataset_files(dataset_id, dataset_files, frozen_area_root, dataset_sh
     simulate_links = os.environ.get("SIMULATE_DATASET_SHARE_FILE_LINKS") == "true" and dataset_id != test_dataset_id
     if dataset_id == test_dataset_id:
         frozen_area_root = os.environ.get("TEST_DATASET_FROZEN_AREA_ROOT", "")
-    dataset_content_root = f"{dataset_share_root}/data"
+    dataset_content_root = f"{dataset_share_root}/content"
     os.makedirs(dataset_content_root, exist_ok=True)
     for dataset_file in dataset_files:
         relative_pathname = dataset_file.get("pathname").lstrip(os.sep)
@@ -779,6 +783,16 @@ def convert_metax_to_rocrate(dataset, dataset_files):
                 "@type": "CreativeWork",
                 "description": get_lang_string(license.get("description")),
                 "name": get_lang_string(license.get("pref_label"))
+            })
+    if len(licenses) == 0:
+        id = "http://uri.suomi.fi/codelist/fairdata/license/code/notspecified"
+        licenses.append({ "@id": id })
+        if not added_to_graph.get(id): 
+            ro_crate_graph.append({
+                "@id": id,
+                "@type": "CreativeWork",
+                "description": "No specific license has been associated with this dataset. By default, all rights are reserved by the copyright holder(s). Users should contact the creator or publisher to clarify usage rights before redistributing the data.",
+                "name": "License Not Specified"
             })
     ro_crate_dataset["license"] = licenses[0] if licenses and len(licenses) == 1 else (licenses or None)
     
@@ -887,14 +901,22 @@ def convert_metax_to_rocrate(dataset, dataset_files):
                "@type": "GeoShape",
                "wkt": wkt
            }
-        locations.append({ "@id": id })
-        ro_crate_graph.append({
+
+        # Build the Place object
+        place_entity = {
             "@id": id,
             "@type": "Place",
             "address": address,
-            "name": name,
-            "geo": { "@id": geoid }
-        })
+            "name": name
+        }
+
+        # Only add the geo reference if we actually have a geo entity
+        if geoid:
+            place_entity["geo"] = { "@id": geoid }
+
+        locations.append({ "@id": id })
+        ro_crate_graph.append(place_entity)
+
         if geo:
             ro_crate_graph.append(geo)
     ro_crate_dataset["contentLocation"] = locations[0] if locations and len(locations) == 1 else (locations or None)
@@ -920,7 +942,7 @@ def convert_metax_to_rocrate(dataset, dataset_files):
     # Add files in dataset_files to hasPart and graph
     for file in dataset_files:
         ro_file = {
-            "@id": f"data/{file["pathname"].lstrip("/")}",
+            "@id": f"content/{file["pathname"].lstrip("/")}",
             "@type": "File",
             "contentSize": file["size"],
             "sha256": file["checksum"].replace("sha256:", "")
