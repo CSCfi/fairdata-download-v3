@@ -1149,13 +1149,6 @@ def convert_metax_to_rocrate(dataset, dataset_files):
                     "description": get_lang_string(license.get("description")),
                     "name": get_lang_string(license.get("pref_label"))
                 }
-                spdx_url = SUOMI_FI_TO_SPDX.get(id)
-                see_also = SUOMI_FI_TO_CANONICAL.get(id)
-                if spdx_url:
-                    license_description["url"] = spdx_url
-                    license_description["seeAlso"] = see_also
-                elif see_also:
-                    license_description["seeAlso"] = see_also
             if license_description:
                 ro_crate_graph.append(license_description)
                 added_to_graph[id] = True
