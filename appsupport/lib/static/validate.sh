@@ -155,15 +155,17 @@ else
     manifest_files_string=""
 fi
 
-# We first canonicalize the ro-crate-metadata.json file into a single line with normalized
-# whitespace, and then force each object to begin on a new line. This will result in all
-# properties for each file object in the graph to be on the same line. We then select only
-# lines where the "@type" is defined as 'File' and then iterate over each line of file
-# properties, extracting the file pathname from the "@id" value, the size in bytes from the
-# "contentSize" value, and the checksum from the "sha256" value. For each file, we check that
-# the file exists and that it matches the extracted size and checksum values. 
+# We first prune the canonicalized ro-crate-metadata.json file by only selecting the needed
+# attribute lines corresponding to file descriptions, grouping them into individual lines
+# per file description, from which it is straightforward to extract the relevant attribute
+# values. It would of course be far cleaner to use jq or some other more specialized tool,
+# but we do not want to impose any requirements to install any non-native utilities, so we
+# achieve the needed end result using standard Posix commands.
 
-file_details=$(cat "$MANIFEST_FILE" | tr '\n\t' ' ' | tr -s ' ' | tr '{' '\n' | grep '"@type": "File"')
+file_details=$(grep -E '^ {12}"(@id|@type|contentSize|sha256)"' "$MANIFEST_FILE" | \
+               tr '\n' ' ' | \
+               sed 's/ "@id"/\n"@id"/g' | \
+               grep '"@type": "File"')
 
 while IFS=" " read -r line; do
 
