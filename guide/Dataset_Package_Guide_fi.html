@@ -36,9 +36,9 @@
                 <li><a href="#package">Aineistopaketin rakenne</a>
                     <ul style="list-style: none; padding-left: 1em; margin: 0;">
                         <li><a href="#resources">Dokumentaatio ja apuohjelmat</a></li>
-                        <li><a href="#rocrate">Research Object Crate</a></li>
+                        <li><a href="#ro-crate">Research Object Crate</a></li>
                         <li><a href="#metadata">Metatiedot</a></li>
-                        <li><a href="#content">Aineiston sisältö</a></li>
+                        <li><a href="#dataset">Aineiston sisältö</a></li>
                     </ul>
                 </li>
                 <li><a href="#validation">Aineistopaketin validointi</a></li>
@@ -47,8 +47,10 @@
 
         <h2>Aineistopaketin järjestely</h2>
         <p>
-            Fairdata-dataset-paketin sisältö on järjestetty <a href="#rocrate">Research Object Crate (RO-Crate)</a> -rakenteena,
-            joka kokoaa digitaaliset aineistot yhteen rikastetun metadatan ja olennaisen dokumentaation kanssa:
+            Fairdata-aineistopaketti on järjestetty <a href="#ro-crate">Research Object Crate (RO-Crate)</a> -muotoon.
+            Se paketoi aineiston sisällön yhteen kattavan metatiedon, keskeisen dokumentaation
+            sekä muiden aineistoon kuulumattomien resurssien kanssa, mikä helpottaa aineiston
+            jakelua ja hyödyntämistä:
         </p>
         <div class="package-diagram">
             <table>
@@ -83,13 +85,13 @@
                         <table>
                             <tr>
                                 <td style="width: 16em;" class="label" rowspan="3">Aineiston sisältö</td>
-                                <td>content/...</td>
+                                <td>dataset/...</td>
                             </tr>
                             <tr>
-                                <td>content/.../...</td>
+                                <td>dataset/.../...</td>
                             </tr>
                             <tr>
-                                <td>content/.../.../...</td>
+                                <td>dataset/.../.../...</td>
                             </tr>
                         </table>
                     </td>
@@ -124,7 +126,7 @@
             Kieli voidaan valita kunkin verkkosivun yläreunasta, jos selaimen oletusvalinta ei ole haluttu kieli.
         </p>
 
-        <h3 id="rocrate">Research Object Crate</h3>
+        <h3 id="ro-crate">Research Object Crate</h3>
         <p>
             Research Object Crate (RO-Crate) on standardoitu pakkausrakenne, joka kokoaa digitaalisen datan ja sen
             rikkaat metatiedot yhteen. Se varmistaa, että aineistot ovat siirrettäviä, yhteentoimivia ja täysin
@@ -156,11 +158,11 @@
             DOI:n alla.
         </p>
 
-        <h3 id="content">Aineiston sisältö</h3>
+        <h3 id="dataset">Aineiston sisältö</h3>
         <p>
             Julkaistuun tutkimusaineistoon kuuluvat varsinaiset tiedostot sijaitsevat Fairdata-aineistopaketin rakenteessa
-            alihakemistossa <tt>content/</tt>. Vain tassa alihakemistossa olevat tiedostot ovat osa julkaistua aineistoa.
-            Kaikki muu Fairdata-aineistopakettiin sisaltyva tieto ja tiedostot content-alihakemiston ulkopuolella
+            alihakemistossa <tt>dataset/</tt>. Vain tassa alihakemistossa olevat tiedostot ovat osa julkaistua aineistoa.
+            Kaikki muu Fairdata-aineistopakettiin sisaltyva tieto ja tiedostot dataset-alihakemiston ulkopuolella
             on tarjottu ainoastaan helpottamaan aineiston tehokasta jakelua ja hyodyntamista.
         </p>
 

@@ -259,20 +259,19 @@ rclone mount ':webdav:DATASET_ID' ./DATASET_ID \
         <pre class="literal-example">
 cd LOCAL_TARGET_DIRECTORY
 rclone copy ':webdav:DATASET_ID' ./DATASET_ID \
---webdav-url 'https://download.fairdata.fi/webdav/SHARE_ID' \
---webdav-user SHARE_ID --webdav-pass $(rclone obscure SHARE_TOKEN) \
---config /dev/null --progress --no-traverse
-</pre>
+    --header 'Accept-Encoding: identity' \
+    --webdav-url 'https://download.fairdata.fi/webdav/SHARE_ID' \
+    --webdav-user SHARE_ID --webdav-pass $(rclone obscure SHARE_TOKEN) \
+    --config /dev/null --progress --no-traverse --log-level NOTICE</pre>
         <p>
             En specifik datasetmapp kan laddas ner med Rclone via WebDAV enligt följande:
         </p>
         <pre class="literal-example">
 cd LOCAL_TARGET_DIRECTORY
 rclone copy ':webdav:DATASET_ID/content/RELATIVE_FOLDER_PATHNAME' ./FOLDER_NAME \
---webdav-url 'https://download.fairdata.fi/webdav/SHARE_ID' \
---webdav-user SHARE_ID --webdav-pass $(rclone obscure SHARE_TOKEN) \
---config /dev/null --progress --no-traverse
-</pre>
+    --webdav-url 'https://download.fairdata.fi/webdav/SHARE_ID' \
+    --webdav-user SHARE_ID --webdav-pass $(rclone obscure SHARE_TOKEN) \
+    --config /dev/null --progress --no-traverse --log-level NOTICE</pre>
         <p>
             där <tt>RELATIVE_FOLDER_PATHNAME</tt> motsvarar den kodade relativa sökvägen till mappen inom datasetet och
             <tt>FOLDER_NAME</tt> motsvarar mappens grundnamn.
@@ -283,10 +282,9 @@ rclone copy ':webdav:DATASET_ID/content/RELATIVE_FOLDER_PATHNAME' ./FOLDER_NAME 
         <pre class="literal-example">
 cd LOCAL_TARGET_DIRECTORY
 rclone copy ':webdav:DATASET_ID/content/RELATIVE_FILE_PATHNAME' ./FILENAME \
---webdav-url 'https://download.fairdata.fi/webdav/SHARE_ID' \
---webdav-user SHARE_ID --webdav-pass $(rclone obscure SHARE_TOKEN) \
---config /dev/null --progress --no-traverse
-</pre>
+    --webdav-url 'https://download.fairdata.fi/webdav/SHARE_ID' \
+    --webdav-user SHARE_ID --webdav-pass $(rclone obscure SHARE_TOKEN) \
+    --config /dev/null --progress --no-traverse --log-level NOTICE</pre>
         <p>
             där <tt>RELATIVE_FILE_PATHNAME</tt> motsvarar den kodade relativa sökvägen till filen inom datasetet och
             <tt>FILENAME</tt> motsvarar filens grundnamn.

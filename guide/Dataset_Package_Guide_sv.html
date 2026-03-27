@@ -36,9 +36,9 @@
                 <li><a href="#package">Datasettpaketets struktur</a>
                     <ul style="list-style: none; padding-left: 1em; margin: 0;">
                         <li><a href="#resources">Dokumentation och verktyg</a></li>
-                        <li><a href="#rocrate">Research Object Crate</a></li>
+                        <li><a href="#ro-crate">Research Object Crate</a></li>
                         <li><a href="#metadata">Metadata</a></li>
-                        <li><a href="#content">Datasetets innehåll</a></li>
+                        <li><a href="#dataset">Datasetets innehåll</a></li>
                     </ul>
                 </li>
                 <li><a href="#validation">Validering av datasettpaket</a></li>
@@ -47,8 +47,9 @@
 
         <h2>Organisation av datamängdspaket</h2>
         <p>
-            Fairdata-datasetpaket är organiserat som en <a href="#rocrate">Research Object Crate (RO-Crate)</a>,
-            vilket sammanfogar det digitala innehållet med rik metadata och nödvändig dokumentation:
+            Fairdata-datapaket är organiserat som en <a href="#ro-crate">Research Object Crate (RO-Crate)</a>, vilket sammanfogar
+            datasetets innehåll med rik metadata, nödvändig dokumentation och andra externa resurser som
+            underlättar distribution och användning av materialet:
         </p>
         <div class="package-diagram">
             <table>
@@ -83,13 +84,13 @@
                         <table>
                             <tr>
                                 <td style="width: 16em;" class="label" rowspan="3">Datasetets innehåll</td>
-                                <td>content/...</td>
+                                <td>dataset/...</td>
                             </tr>
                             <tr>
-                                <td>content/.../...</td>
+                                <td>dataset/.../...</td>
                             </tr>
                             <tr>
-                                <td>content/.../.../...</td>
+                                <td>dataset/.../.../...</td>
                             </tr>
                         </table>
                     </td>
@@ -122,7 +123,7 @@
             väljas högst upp på varje webbsida om webbläsarens standardspråk inte är det önskade språket.
         </p>
 
-        <h3 id="rocrate">Research Object Crate</h3>
+        <h3 id="ro-crate">Research Object Crate</h3>
         <p>
             En Research Object Crate (RO-Crate) är en standardiserad paketstruktur som buntar digital data tillsammans
             med rik metadata. Detta säkerställer att dataset är portabla, interoperabla och i full överensstämmelse med
@@ -151,11 +152,11 @@
             under den tillhörande datasetets DOI.
         </p>
 
-        <h3 id="content">Datasetets innehåll</h3>
+        <h3 id="dataset">Datasetets innehåll</h3>
         <p>
             De faktiska filerna som tillhor det publicerade datasetet finns i Fairdata-datasetpaketets struktur
-            i underkatalogen <tt>content/</tt>. Endast filer i denna underkatalog ar en del av det publicerade datasetet.
-            All annan information och alla andra filer som ingar i Fairdata-datasetpaketet utanfor content-underkatalogen
+            i underkatalogen <tt>dataset/</tt>. Endast filer i denna underkatalog ar en del av det publicerade datasetet.
+            All annan information och alla andra filer som ingar i Fairdata-datasetpaketet utanfor dataset-underkatalogen
             tillhandahalls enbart for att underlatta effektiv distribution och anvandning av datasetet.
         </p>
 

@@ -36,9 +36,9 @@
                 <li><a href="#package">Dataset Package Organization</a>
                     <ul style="list-style: none; padding-left: 1em; margin: 0;">
                         <li><a href="#resources">Documentation and Utilities</a></li>
-                        <li><a href="#rocrate">Research Object Crate</a></li>
+                        <li><a href="#ro-crate">Research Object Crate</a></li>
                         <li><a href="#metadata">Metadata</a></li>
-                        <li><a href="#content">Dataset Content</a></li>
+                        <li><a href="#dataset">Dataset Content</a></li>
                     </ul>
                 </li>
                 <li><a href="#validation">Dataset Package Validation</a></li>
@@ -47,8 +47,10 @@
 
         <h2 id="package">Dataset Package Organization</h2>
         <p>
-            A Fairdata dataset package is organized as a <a href="#rocrate">Research Object Crate (RO-Crate)</a>, 
-            which bundles the digital content together with rich metadata and essential documentation:
+            A Fairdata dataset package is organized as a <a href="#ro-crate">Research Object Crate (RO-Crate)</a>, 
+            which bundles the dataset content together with rich metadata, essential
+            documentation and other non-dataset resources facilitating distribution
+            and consumption of the dataset content:
         </p>
         <div class="package-diagram">
             <table>
@@ -83,13 +85,13 @@
                         <table>
                             <tr>
                                 <td style="width: 16em;" class="label" rowspan="3">Dataset Content</td>
-                                <td>content/...</td>
+                                <td>dataset/...</td>
                             </tr>
                             <tr>
-                                <td>content/.../...</td>
+                                <td>dataset/.../...</td>
                             </tr>
                             <tr>
-                                <td>content/.../.../...</td>
+                                <td>dataset/.../.../...</td>
                             </tr>
                         </table>
                     </td>
@@ -122,7 +124,7 @@
             is not the preferred language to use.
         </p>
 
-        <h3 id="rocrate">Research Object Crate</h3>
+        <h3 id="ro-crate">Research Object Crate</h3>
         <p>
             A Research Object Crate (RO-Crate) is a standardized package structure that bundles digital data together
             with rich metadata; ensuring that datasets are portable, interoperable, and fully aligned with the
@@ -151,11 +153,11 @@
             published under the associated dataset DOI.
         </p>
 
-        <h3 id="content">Dataset Content</h3>
+        <h3 id="dataset">Dataset Content</h3>
         <p>
             The actual files belonging to the published dataset content are contained within the Fairdata dataset package structure
-            in the <tt>content/</tt> subdirectory. Only files within that subdirectory are part of the published dataset.
-            All other information and files included within the Fairdata dataset package outside of the content subdirectory
+            in the <tt>dataset/</tt> subdirectory. Only files within that subdirectory are part of the published dataset.
+            All other information and files included within the Fairdata dataset package outside of the dataset subdirectory
             are provided solely to facilitate the effective distribution and utilization of the dataset content.
         </p>
 

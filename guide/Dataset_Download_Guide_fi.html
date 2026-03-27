@@ -257,18 +257,20 @@ rclone mount ':webdav:DATASET_ID' ./DATASET_ID \
         <pre class="literal-example">
 cd LOCAL_TARGET_DIRECTORY
 rclone copy ':webdav:DATASET_ID' ./DATASET_ID \
+    --header 'Accept-Encoding: identity' \
     --webdav-url 'https://download.fairdata.fi/webdav/SHARE_ID' \
     --webdav-user SHARE_ID --webdav-pass $(rclone obscure SHARE_TOKEN) \
-    --config /dev/null --progress --no-traverse</pre>
+    --config /dev/null --progress --no-traverse --log-level NOTICE</pre>
         <p>
             Tietty dataset-kansio voidaan ladata Rclone:lla WebDAV:n kautta seuraavasti:
         </p>
         <pre class="literal-example">
 cd LOCAL_TARGET_DIRECTORY
 rclone copy ':webdav:DATASET_ID/content/RELATIVE_FOLDER_PATHNAME' ./FOLDER_NAME \
+    --header 'Accept-Encoding: identity' \
     --webdav-url 'https://download.fairdata.fi/webdav/SHARE_ID' \
     --webdav-user SHARE_ID --webdav-pass $(rclone obscure SHARE_TOKEN) \
-    --config /dev/null --progress --no-traverse</pre>
+    --config /dev/null --progress --no-traverse --log-level NOTICE</pre>
         <p>
             jossa <tt>RELATIVE_FOLDER_PATHNAME</tt> vastaa kansion suhteellista polkua datasetin sisällä ja <tt>FOLDER_NAME</tt> on
             kansion alkuperäinen nimi.
@@ -279,9 +281,10 @@ rclone copy ':webdav:DATASET_ID/content/RELATIVE_FOLDER_PATHNAME' ./FOLDER_NAME 
         <pre class="literal-example">
 cd LOCAL_TARGET_DIRECTORY
 rclone copy ':webdav:DATASET_ID/content/RELATIVE_FILE_PATHNAME' ./FILENAME \
+    --header 'Accept-Encoding: identity' \
     --webdav-url 'https://download.fairdata.fi/webdav/SHARE_ID' \
     --webdav-user SHARE_ID --webdav-pass $(rclone obscure SHARE_TOKEN) \
-    --config /dev/null --progress --no-traverse</pre>
+    --config /dev/null --progress --no-traverse --log-level NOTICE</pre>
         <p>
             jossa <tt>RELATIVE_FILE_PATHNAME</tt> vastaa tiedoston suhteellista polkua datasetin sisällä ja <tt>FILENAME</tt> on tiedoston
             alkuperäinen nimi.

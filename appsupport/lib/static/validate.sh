@@ -1,5 +1,21 @@
 #!/usr/bin/env bash
 # ----------------------------------------------------------------------------------
+# Copyright (C) 2025 CSC - IT Center for Science Ltd.
+#
+# This program is free software: you can redistribute it and/or modify it under the
+# terms of the GNU Affero General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+# See https://www.gnu.org/licenses/agpl-3.0.html
+#
+# This program is distributed in the hope that it will be useful, but
+# WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+# or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero General Public
+# License for more details.
+#
+# @author CSC - IT Center for Science Ltd., Espoo Finland <servicedesk@csc.fi>
+# @license GNU Affero General Public License, version 3
+# @link https://www.csc.fi/
+# ----------------------------------------------------------------------------------
 # Validate the dataset package content using file manifest details contained in
 # the ro-crate-metadata.json and ro-crate-metadata.json.sha256 files.
 #
@@ -214,19 +230,24 @@ echo "Checking for files not listed in manifest ..."
 
 while IFS= read -r f; do
     rel=${f#./}
-    if [[ $rel == content/* ]]; then
-        if [ "$USE_ASSOC_ARRAYS" -eq 1 ]; then
-            if [ -z "${manifest_files[$rel]+found}" ]; then
-                echo
-                echo "UNEXPECTED: $rel"
-                ((UNEXPECTED++))
-            fi
-        else
-            if [[ "$manifest_files_string" != *"|$rel|"* ]]; then
-                echo
-                echo "UNEXPECTED: $rel"
-                ((UNEXPECTED++))
-            fi
+    
+    # Ignore the RO-Crate metadata and the validation script itself
+    if [[ "$rel" == "ro-crate-metadata.json" || \
+          "$rel" == "ro-crate-metadata.json.sha256" || \
+          "$rel" == "validate.sh" ]]; then
+        continue
+    fi
+
+    # Now check if this file is in the manifest
+    if [ "$USE_ASSOC_ARRAYS" -eq 1 ]; then
+        if [ -z "${manifest_files[$rel]+found}" ]; then
+            echo "UNEXPECTED: $rel"
+            ((UNEXPECTED++))
+        fi
+    else
+        if [[ "$manifest_files_string" != *"|$rel|"* ]]; then
+            echo "UNEXPECTED: $rel"
+            ((UNEXPECTED++))
         fi
     fi
 done < <(find . -type f | sort)

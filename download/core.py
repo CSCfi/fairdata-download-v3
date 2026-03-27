@@ -40,7 +40,7 @@ import pathlib
 import logging
 from typing import Any, Dict, List, Optional
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from json_canonical import canonicalize
 from rocrate_validator import services, models
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
@@ -57,6 +57,360 @@ PROJECT_USER_PREFIX = 'PSO_'
 STAGING_FOLDER_SUFFIX = '+'
 BASE62_ALPHABET = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
 SIGNATURE_LENGTH = 16
+
+LICENSE_DESCRIPTIONS = {
+    "http://uri.suomi.fi/codelist/fairdata/license/code/CC0-1.0": {
+        "@id": "http://uri.suomi.fi/codelist/fairdata/license/code/CC0-1.0",
+        "@type": "CreativeWork",
+        "name": "Creative Commons CC0 1.0 Universal (CC0 1.0) Public Domain Dedication",
+        "url": "https://spdx.org/licenses/CC0-1.0.jsonld",
+        "seeAlso": [
+            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/CC0-1.0",
+            "https://creativecommons.org/publicdomain/zero/1.0/"
+        ]
+    },
+    "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-4.0": {
+        "@id": "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-4.0",
+        "@type": "CreativeWork",
+        "name": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+        "url": "https://spdx.org/licenses/CC-BY-4.0.jsonld",
+        "seeAlso": [
+            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/CC-BY-4.0",
+            "https://creativecommons.org/licenses/by/4.0/"
+        ]
+    },
+    "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-SA-4.0": {
+        "@id": "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-SA-4.0",
+        "@type": "CreativeWork",
+        "name": "Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)",
+        "url": "https://spdx.org/licenses/CC-BY-SA-4.0.jsonld",
+        "seeAlso": [
+            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/CC-BY-SA-4.0",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+        ]
+    },
+    "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-NC-4.0": {
+        "@id": "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-NC-4.0",
+        "@type": "CreativeWork",
+        "name": "Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)",
+        "url": "https://spdx.org/licenses/CC-BY-NC-4.0.jsonld",
+        "seeAlso": [
+            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/CC-BY-NC-4.0",
+            "https://creativecommons.org/licenses/by-nc/4.0/"
+        ]
+    },
+    "http://uri.suomi.fi/codelist/fairdata/license/code/ODC-PDDL-1.0": {
+        "@id": "http://uri.suomi.fi/codelist/fairdata/license/code/ODC-PDDL-1.0",
+        "@type": "CreativeWork",
+        "name": "Open Data Commons Public Domain Dedication and License 1.0",
+        "url": "https://spdx.org/licenses/PDDL-1.0.jsonld",
+        "seeAlso": [
+            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/ODC-PDDL-1.0",
+            "https://opendatacommons.org/licenses/pddl/1-0/"
+        ]
+    },
+    "http://uri.suomi.fi/codelist/fairdata/license/code/ODbL-1.0": {
+        "@id": "http://uri.suomi.fi/codelist/fairdata/license/code/ODbL-1.0",
+        "@type": "CreativeWork",
+        "name": "Open Data Commons Open Database License 1.0",
+        "url": "https://spdx.org/licenses/ODbL-1.0.jsonld",
+        "seeAlso": [
+            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/ODbL-1.0",
+            "https://opendatacommons.org/licenses/odbl/1-0/"
+        ]
+    },
+    "http://uri.suomi.fi/codelist/fairdata/license/code/ODC-BY-1.0": {
+        "@id": "http://uri.suomi.fi/codelist/fairdata/license/code/ODC-BY-1.0",
+        "@type": "CreativeWork",
+        "name": "Open Data Commons Attribution License 1.0",
+        "url": "https://spdx.org/licenses/ODC-BY-1.0.jsonld",
+        "seeAlso": [
+            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/ODC-BY-1.0",
+            "https://opendatacommons.org/licenses/by/1-0/"
+        ]
+    },
+    "http://uri.suomi.fi/codelist/fairdata/license/code/GFDL-1.3-no-cover-texts-no-invariant-sections": {
+        "@id": "http://uri.suomi.fi/codelist/fairdata/license/code/GFDL-1.3-no-cover-texts-no-invariant-sections",
+        "@type": "CreativeWork",
+        "name": "GNU Free Documentation License 1.3 with no cover texts and no invariant sections",
+        "url": "https://spdx.org/licenses/GFDL-1.3-no-cover-texts-no-invariant-sections.jsonld",
+        "seeAlso": [
+            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/GFDL-1.3-no-cover-texts-no-invariant-sections",
+            "https://www.gnu.org/licenses/fdl-1.3.html"
+        ]
+    },
+    "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-3.0": {
+        "@id": "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-3.0",
+        "@type": "CreativeWork",
+        "name": "Creative Commons Attribution 3.0 Unported (CC BY 3.0)",
+        "url": "https://spdx.org/licenses/CC-BY-3.0.jsonld",
+        "seeAlso": [
+            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/CC-BY-3.0",
+            "https://creativecommons.org/licenses/by/3.0/"
+        ]
+    },
+    "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-SA-3.0": {
+        "@id": "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-SA-3.0",
+        "@type": "CreativeWork",
+        "name": "Creative Commons Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)",
+        "url": "https://spdx.org/licenses/CC-BY-SA-3.0.jsonld",
+        "seeAlso": [
+            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/CC-BY-SA-3.0",
+            "https://creativecommons.org/licenses/by-sa/3.0/"
+        ]
+    },
+    "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-NC-3.0": {
+        "@id": "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-NC-3.0",
+        "@type": "CreativeWork",
+        "name": "Creative Commons Attribution-NonCommercial 3.0 Unported (CC BY-NC 3.0)",
+        "url": "https://spdx.org/licenses/CC-BY-NC-3.0.jsonld",
+        "seeAlso": [
+            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/CC-BY-NC-3.0",
+            "https://creativecommons.org/licenses/by-nc/3.0/"
+        ]
+    },
+    "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-2.0": {
+        "@id": "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-2.0",
+        "@type": "CreativeWork",
+        "name": "Creative Commons Attribution 2.0 Generic (CC BY 2.0)",
+        "url": "https://spdx.org/licenses/CC-BY-2.0.jsonld",
+        "seeAlso": [
+            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/CC-BY-2.0",
+            "https://creativecommons.org/licenses/by/2.0/"
+        ]
+    },
+    "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-SA-2.0": {
+        "@id": "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-SA-2.0",
+        "@type": "CreativeWork",
+        "name": "Creative Commons Attribution-ShareAlike 2.0 Generic (CC BY-SA 2.0)",
+        "url": "https://spdx.org/licenses/CC-BY-SA-2.0.jsonld",
+        "seeAlso": [
+            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/CC-BY-SA-2.0",
+            "https://creativecommons.org/licenses/by-sa/2.0/"
+        ]
+    },
+    "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-NC-2.0": {
+        "@id": "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-NC-2.0",
+        "@type": "CreativeWork",
+        "name": "Creative Commons Attribution-NonCommercial 2.0 Generic (CC BY-NC 2.0",
+        "url": "https://spdx.org/licenses/CC-BY-NC-2.0.jsonld",
+        "seeAlso": [
+            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/CC-BY-NC-2.0",
+            "https://creativecommons.org/licenses/by-nc/2.0/"
+        ]
+    },
+    "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-1.0": {
+        "@id": "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-1.0",
+        "@type": "CreativeWork",
+        "name": "Creative Commons Attribution 1.0 Generic (CC BY 1.0)",
+        "url": "https://spdx.org/licenses/CC-BY-1.0.jsonld",
+        "seeAlso": [
+            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/CC-BY-1.0",
+            "https://creativecommons.org/licenses/by/1.0/"
+        ]
+    },
+    "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-SA-1.0": {
+        "@id": "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-SA-1.0",
+        "@type": "CreativeWork",
+        "name": "Creative Commons Attribution-ShareAlike 1.0 Generic (CC BY-SA 1.0)",
+        "url": "https://spdx.org/licenses/CC-BY-SA-1.0.jsonld",
+        "seeAlso": [
+            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/CC-BY-SA-1.0",
+            "https://creativecommons.org/licenses/by-sa/1.0/"
+        ]
+    },
+    "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-NC-1.0": {
+        "@id": "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-NC-1.0",
+        "@type": "CreativeWork",
+        "name": "Creative Commons Attribution-NonCommercial 1.0 Generic (CC BY-NC 1.0)",
+        "url": "https://spdx.org/licenses/CC-BY-NC-1.0.jsonld",
+        "seeAlso": [
+            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/CC-BY-NC-1.0",
+            "https://creativecommons.org/licenses/by-nc/1.0/"
+        ]
+    },
+    "http://uri.suomi.fi/codelist/fairdata/license/code/other": {
+        "@id": "http://uri.suomi.fi/codelist/fairdata/license/code/other",
+        "@type": "CreativeWork",
+        "name": "Other",
+        "seeAlso": "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/other"
+    },
+    "http://uri.suomi.fi/codelist/fairdata/license/code/other-open": {
+        "@id": "http://uri.suomi.fi/codelist/fairdata/license/code/other-open",
+        "@type": "CreativeWork",
+        "name": "Other (Open)",
+        "seeAlso": "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/other-open"
+    },
+    "http://uri.suomi.fi/codelist/fairdata/license/code/other-pd": {
+        "@id": "http://uri.suomi.fi/codelist/fairdata/license/code/other-pd",
+        "@type": "CreativeWork",
+        "name": "Other (Public Domain)",
+        "seeAlso": "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/other-pd"
+    },
+    "http://uri.suomi.fi/codelist/fairdata/license/code/other-at": {
+        "@id": "http://uri.suomi.fi/codelist/fairdata/license/code/other-at",
+        "@type": "CreativeWork",
+        "name": "Other (Attribution)",
+        "seeAlso": "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/other-at"
+    },
+    "http://uri.suomi.fi/codelist/fairdata/license/code/other-nc": {
+        "@id": "http://uri.suomi.fi/codelist/fairdata/license/code/other-nc",
+        "@type": "CreativeWork",
+        "name": "Other (Non-Commercial)",
+        "seeAlso": "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/other-nc"
+    },
+    "http://uri.suomi.fi/codelist/fairdata/license/code/other-closed": {
+        "@id": "http://uri.suomi.fi/codelist/fairdata/license/code/other-closed",
+        "@type": "CreativeWork",
+        "name": "Other (Not Open)",
+        "seeAlso": "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/other-closed"
+    },
+    "http://uri.suomi.fi/codelist/fairdata/license/code/notspecified": {
+        "@id": "http://uri.suomi.fi/codelist/fairdata/license/code/notspecified",
+        "@type": "CreativeWork",
+        "name": "License Not Specified",
+        "seeAlso": "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/notspecified"
+    },
+    "http://uri.suomi.fi/codelist/fairdata/license/code/Apache-2.0": {
+        "@id": "http://uri.suomi.fi/codelist/fairdata/license/code/Apache-2.0",
+        "@type": "CreativeWork",
+        "name": "Apache Software License 2.0",
+        "url": "https://spdx.org/licenses/Apache-2.0.jsonld",
+        "seeAlso": [
+            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/Apache-2.0",
+            "https://www.apache.org/licenses/LICENSE-2.0"
+        ]
+    },
+    "http://uri.suomi.fi/codelist/fairdata/license/code/ClarinPUB-1.0": {
+        "@id": "http://uri.suomi.fi/codelist/fairdata/license/code/ClarinPUB-1.0",
+        "@type": "CreativeWork",
+        "name": "CLARIN PUB (Public) End-User License 1.0",
+        "seeAlso": [
+            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/ClarinPUB-1.0",
+            "https://www.clarin.eu/content/clarin-pub-license-v10"
+        ]
+    },
+    "http://uri.suomi.fi/codelist/fairdata/license/code/ClarinACA-1.0": {
+        "@id": "http://uri.suomi.fi/codelist/fairdata/license/code/ClarinACA-1.0",
+        "@type": "CreativeWork",
+        "name": "CLARIN ACA (Academic) End-User License 1.0",
+        "seeAlso": [
+            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/ClarinACA-1.0",
+            "https://www.clarin.eu/content/clarin-aca-license-v10"
+        ]
+    },
+    "http://uri.suomi.fi/codelist/fairdata/license/code/ClarinACA%2BNC-1.0": {
+        "@id": "http://uri.suomi.fi/codelist/fairdata/license/code/ClarinACA%2BNC-1.0",
+        "@type": "CreativeWork",
+        "name": "CLARIN ACA+NC (Academic, Non-Commercial) End-User License 1.0",
+        "seeAlso": [
+            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/ClarinACA%2BNC-1.0",
+            "https://www.clarin.eu/content/clarin-aca-license-v10"
+        ]
+    },
+    "http://uri.suomi.fi/codelist/fairdata/license/code/ClarinRES-1.0": {
+        "@id": "http://uri.suomi.fi/codelist/fairdata/license/code/ClarinRES-1.0",
+        "@type": "CreativeWork",
+        "name": "CLARIN RES (Restricted) End-User License 1.0",
+        "seeAlso": [
+            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/ClarinRES-1.0",
+            "https://www.clarin.eu/content/clarin-res-license-v10"
+        ]
+    },
+    "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-ND-3.0": {
+        "@id": "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-ND-3.0",
+        "@type": "CreativeWork",
+        "name": "Creative Commons Attribution-NoDerivs 3.0 Unported (CC BY-ND 3.0)",
+        "url": "https://spdx.org/licenses/CC-BY-ND-3.0.jsonld",
+        "seeAlso": [
+            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/CC-BY-ND-3.0",
+            "https://creativecommons.org/licenses/by-nd/3.0/"
+        ]
+    },
+    "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-ND-4.0": {
+        "@id": "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-ND-4.0",
+        "@type": "CreativeWork",
+        "name": "Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0)",
+        "url": "https://spdx.org/licenses/CC-BY-ND-4.0.jsonld",
+        "seeAlso": [
+            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/CC-BY-ND-4.0",
+            "https://creativecommons.org/licenses/by-nd/4.0/"
+        ]
+    },
+    "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-NC-SA-3.0": {
+        "@id": "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-NC-SA-3.0",
+        "@type": "CreativeWork",
+        "name": "Creative Commons Attribution-NonCommercial-ShareAlike 3.0 Unported (CC BY-NC-SA 3.0)",
+        "url": "https://spdx.org/licenses/CC-BY-NC-SA-3.0.jsonld",
+        "seeAlso": [
+            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/CC-BY-NC-SA-3.0",
+            "https://creativecommons.org/licenses/by-nc-sa/3.0/"
+        ]
+    },
+    "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-NC-SA-4.0": {
+        "@id": "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-NC-SA-4.0",
+        "@type": "CreativeWork",
+        "name": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)",
+        "url": "https://spdx.org/licenses/CC-BY-NC-SA-4.0.jsonld",
+        "seeAlso": [
+            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/CC-BY-NC-SA-4.0",
+            "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+        ]
+    },
+    "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-NC-ND-3.0": {
+        "@id": "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-NC-ND-3.0",
+        "@type": "CreativeWork",
+        "name": "Creative Commons Attribution-NonCommercial-NoDerivs 3.0 Unported (CC BY-NC-ND 3.0)",
+        "url": "https://spdx.org/licenses/CC-BY-NC-ND-3.0.jsonld",
+        "seeAlso": [
+            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/CC-BY-NC-ND-3.0",
+            "https://creativecommons.org/licenses/by-nc-nd/3.0/"
+        ]
+    },
+    "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-NC-ND-4.0": {
+        "@id": "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-NC-ND-4.0",
+        "@type": "CreativeWork",
+        "name": "Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International (CC BY-NC-ND 4.0)",
+        "url": "https://spdx.org/licenses/CC-BY-NC-ND-4.0.jsonld",
+        "seeAlso": [
+            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/CC-BY-NC-ND-4.0",
+            "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+        ]
+    },
+    "http://uri.suomi.fi/codelist/fairdata/license/code/undernegotiation": {
+        "@id": "http://uri.suomi.fi/codelist/fairdata/license/code/undernegotiation",
+        "@type": "CreativeWork",
+        "name": "Under negotiation",
+        "seeAlso": "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/undernegotiation"
+    },
+    "http://uri.suomi.fi/codelist/fairdata/license/code/MIT": {
+        "@id": "http://uri.suomi.fi/codelist/fairdata/license/code/MIT",
+        "@type": "CreativeWork",
+        "name": "MIT License",
+        "url": "https://spdx.org/licenses/MIT.jsonld",
+        "seeAlso": [
+            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/MIT",
+            "https://opensource.org/license/mit/"
+        ]
+    },
+    "http://uri.suomi.fi/codelist/fairdata/license/code/MIT-0": {
+        "@id": "http://uri.suomi.fi/codelist/fairdata/license/code/MIT-0",
+        "@type": "CreativeWork",
+        "name": "MIT No Attribution License (MIT-0)",
+        "url": "https://spdx.org/licenses/MIT-0.jsonld",
+        "seeAlso": [
+            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/MIT-0",
+            "https://opensource.org/license/mit-0/"
+        ]
+    },
+    "https://www.gnu.org/licenses/agpl-3.0.html": {
+        "@id": "https://www.gnu.org/licenses/agpl-3.0.html",
+        "@type": "CreativeWork",
+        "name": "GNU Affero General Public License v3.0 (AGPL-3.0)",
+        "url": "https://spdx.org/licenses/AGPL-3.0-only.jsonld",
+        "seeAlso": "https://www.gnu.org/licenses/agpl-3.0.html"
+    }
+}
 
 
 def new_timestamp() -> str:
@@ -313,12 +667,12 @@ def generate_temporary_dataset_share(dataset_id: str, lifespan: int = None):
         raise Exception("Failed to extract expiration timestamp from new temporary dataset share token")
 
     dataset_share_dir = os.path.join(download_cache_root, "dataset-shares", dataset_id)
-    readme_path = os.path.join(dataset_share_dir, "README.html")
+    sentinel_file_path = os.path.join(dataset_share_dir, "ro-crate-metadata.json.sha256")
 
     if not os.path.isdir(dataset_share_dir):
         raise Exception(f"No dataset share exists for the specified dataset {dataset_id}")
 
-    if not os.path.isfile(readme_path):
+    if not os.path.isfile(sentinel_file_path):
         raise Exception(f"The dataset share for the specified dataset {dataset_id} is not ready for use")
 
     auth_dir = os.path.join(download_cache_root, "temporary-shares-auth")
@@ -707,7 +1061,7 @@ def mirror_dataset_files(dataset_id, dataset_files, frozen_area_root, dataset_sh
     simulate_links = os.environ.get("SIMULATE_DATASET_SHARE_FILE_LINKS") == "true" and dataset_id != test_dataset_id
     if dataset_id == test_dataset_id:
         frozen_area_root = os.environ.get("TEST_DATASET_FROZEN_AREA_ROOT", "")
-    dataset_content_root = f"{dataset_share_root}/content"
+    dataset_content_root = f"{dataset_share_root}/dataset"
     os.makedirs(dataset_content_root, exist_ok=True)
     for dataset_file in dataset_files:
         relative_pathname = dataset_file.get("pathname").lstrip(os.sep)
@@ -744,7 +1098,7 @@ def convert_metax_to_rocrate(dataset, dataset_files):
     ro_crate_dataset = {
         "@id": "./",
         "@type": "Dataset",
-        "hasPart": []
+        "hasPart": [{ "@id": "#dataset_package_resources" }]
     }
 
     ro_crate_graph = [
@@ -753,7 +1107,15 @@ def convert_metax_to_rocrate(dataset, dataset_files):
             "@type": "CreativeWork",
             "conformsTo": {"@id": "https://w3id.org/ro/crate/1.1"},
             "about": {"@id": "./"},
+            "license": { "@id": "http://uri.suomi.fi/codelist/fairdata/license/code/CC0-1.0" },
             "description": "RO-Crate Metadata File Descriptor (this file)"
+        },
+        {
+            "@id": "ro-crate-metadata.json.sha256",
+            "@type": "CreativeWork",
+            "name": "Checksum of ro-crate-metadata.json file",
+            "encodingFormat": "text/plain",
+            "description": "SHA256 checksum for verifying the integrity of the ro-crate-metadata.json file."
         },
         ro_crate_dataset
     ]
@@ -776,25 +1138,45 @@ def convert_metax_to_rocrate(dataset, dataset_files):
     added_to_graph = {}
     for license in dataset.get("access_rights", {}).get("license", []):
         id = get_first_key_value(license, [ "custom_url", "url", "id" ])
+        # License (mapped to SPDX URL where possible, else as defined in Metax metadata)
         licenses.append({ "@id": id })
         if not added_to_graph.get(id): 
-            ro_crate_graph.append({
-                "@id": id,
-                "@type": "CreativeWork",
-                "description": get_lang_string(license.get("description")),
-                "name": get_lang_string(license.get("pref_label"))
-            })
+            license_description = LICENSE_DESCRIPTIONS.get(id)
+            if not license_description:
+                license_description = {
+                    "@id": id,
+                    "@type": "CreativeWork",
+                    "description": get_lang_string(license.get("description")),
+                    "name": get_lang_string(license.get("pref_label"))
+                }
+                spdx_url = SUOMI_FI_TO_SPDX.get(id)
+                see_also = SUOMI_FI_TO_CANONICAL.get(id)
+                if spdx_url:
+                    license_description["url"] = spdx_url
+                    license_description["seeAlso"] = see_also
+                elif see_also:
+                    license_description["seeAlso"] = see_also
+            if license_description:
+                ro_crate_graph.append(license_description)
+                added_to_graph[id] = True
     if len(licenses) == 0:
         id = "http://uri.suomi.fi/codelist/fairdata/license/code/notspecified"
         licenses.append({ "@id": id })
         if not added_to_graph.get(id): 
-            ro_crate_graph.append({
-                "@id": id,
-                "@type": "CreativeWork",
-                "description": "No specific license has been associated with this dataset. By default, all rights are reserved by the copyright holder(s). Users should contact the creator or publisher to clarify usage rights before redistributing the data.",
-                "name": "License Not Specified"
-            })
+            license_description = LICENSE_DESCRIPTIONS.get(id)
+            if license_description:
+                ro_crate_graph.append(license_description)
     ro_crate_dataset["license"] = licenses[0] if licenses and len(licenses) == 1 else (licenses or None)
+
+    # Add license descriptions for licenses used for dataset package resources explicitly, separately from dataset content
+    for id in [ "http://uri.suomi.fi/codelist/fairdata/license/code/CC0-1.0",
+                "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-4.0",
+                "https://www.gnu.org/licenses/agpl-3.0.html" ]:
+        if not added_to_graph.get(id): 
+            license_description = LICENSE_DESCRIPTIONS.get(id)
+            if license_description:
+                ro_crate_graph.append(license_description)
+                added_to_graph[id] = True
     
     # Published
     ro_crate_dataset["datePublished"] = dataset.get("issued")
@@ -942,7 +1324,7 @@ def convert_metax_to_rocrate(dataset, dataset_files):
     # Add files in dataset_files to hasPart and graph
     for file in dataset_files:
         ro_file = {
-            "@id": f"content/{file["pathname"].lstrip("/")}",
+            "@id": f"dataset/{file["pathname"].lstrip("/")}",
             "@type": "File",
             "contentSize": file["size"],
             "sha256": file["checksum"].replace("sha256:", "")
@@ -963,7 +1345,9 @@ def convert_metax_to_rocrate(dataset, dataset_files):
                 # The "wkt" property for defining the content location GeoShape is not included
                 # in either the RO-Crate context nor Schema.org vocabulary, so we reference the
                 # property definition in the OpenGIS ontology (isn't JSON-LD nice).
-                "wkt": "http://www.opengis.net/ont/geosparql#asWKT"
+                "wkt": "http://www.opengis.net/ont/geosparql#asWKT",
+                # We use rdfs:seeAlso to relate suomi.fi URL denoted licenses to their canonical URls
+                "seeAlso": "http://www.w3.org/2000/01/rdf-schema#seeAlso"
             }
         ],
         "@graph": ro_crate_graph
@@ -977,7 +1361,7 @@ def convert_metax_to_rocrate(dataset, dataset_files):
 def add_missing_ro_crate_files(content_directory: str, ro_crate: dict, ro_crate_dataset: dict):
     """
     Crawls the files and folders in content_directory, ignoring the immediate
-    child directory 'data', and finds all files that should be registered
+    child directory 'dataset', and finds all files that should be registered
     as RO-Crate File entities (excluding data files) and ignoring any existing
     ro-crate-metadata.json file (though shouldn't exist yet).
     """
@@ -987,16 +1371,25 @@ def add_missing_ro_crate_files(content_directory: str, ro_crate: dict, ro_crate_
 
     content_directory = os.path.abspath(content_directory)
 
+    supporting_resources = {
+        "@id": "#dataset_package_resources",
+        "@type": "CreativeWork",
+        "name": "Dataset Package Resources",
+        "description": "Files which are part of the dataset package resources are not part of the core dataset produced by the attributed contributors, but are metadata, package documentation, validation utilities, and other supporting resources which facilitate the distribution and consumption of the dataset content.",
+        "license": { "@id": "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-4.0" },
+        "hasPart": []
+    }
+
     for root, dirs, files in os.walk(content_directory):
 
         relative_root = os.path.relpath(root, content_directory)
 
         # Check if we are at the top level (relative_root == '.') and
         # if 'data' is one of the directories to visit.
-        if relative_root == '.' and 'data' in dirs:
-            # os.walk modifies 'dirs' in place. Removing 'data' here prevents
-            # os.walk from descending into the 'data' directory tree.
-            dirs.remove('data')
+        if relative_root == '.' and 'dataset' in dirs:
+            # os.walk modifies 'dirs' in place. Removing 'dataset' here prevents
+            # os.walk from descending into the 'dataset' directory tree.
+            dirs.remove('dataset')
 
         for filename in files:
 
@@ -1034,8 +1427,11 @@ def add_missing_ro_crate_files(content_directory: str, ro_crate: dict, ro_crate_
                 "contentSize": size,
                 "sha256": checksum.replace("sha256:", "")
             }
+            if relative_pathname == "validate.sh":
+                ro_file["license"] = { "@id": "https://www.gnu.org/licenses/agpl-3.0.html" }
             ro_crate["@graph"].append(ro_file)
-            ro_crate_dataset["hasPart"].append({ "@id": ro_file["@id"] })
+            supporting_resources["hasPart"].append({ "@id": relative_pathname })
+    ro_crate["@graph"].append(supporting_resources)
 
 
 def get_pref_label(pref_label_obj: Dict[str, Any], lang: str) -> Optional[str]:
@@ -1718,6 +2114,7 @@ def generate_dataset_share(dataset_id: str, force: bool = False):
         link_shared_file(f"{dataset_share_root}/documentation/Dataset_Download_Guide_en.html", f"{root}/guide/Dataset_Download_Guide_en.html")
         link_shared_file(f"{dataset_share_root}/documentation/Dataset_Download_Guide_fi.html", f"{root}/guide/Dataset_Download_Guide_fi.html")
         link_shared_file(f"{dataset_share_root}/documentation/Dataset_Download_Guide_sv.html", f"{root}/guide/Dataset_Download_Guide_sv.html")
+        link_shared_file(f"{dataset_share_root}/README.html", f"{appsupport_root}/lib/static/README.html")
         link_shared_file(f"{dataset_share_root}/validate.sh", f"{appsupport_root}/lib/static/validate.sh")
         make_executable(f"{appsupport_root}/lib/static/validate.sh")
 
@@ -1733,7 +2130,7 @@ def generate_dataset_share(dataset_id: str, force: bool = False):
         add_missing_ro_crate_files(f"{dataset_share_root}", ro_crate, ro_crate_dataset)
         # Produce canonical alphanumeric ordering of hasPart and graph arrays, but keeping ro-crate-metadata.json
         # and the root Dataset objects at the start of the graph, to align better with common practice
-        priority_order = ["ro-crate-metadata.json", "./"]
+        priority_order = ["ro-crate-metadata.json", "./", "./dataset/"]
         def ro_crate_sort_key(obj):
             # Give priority: 0 for metadata, 1 for dataset root, 2+ for everything else
             if obj["@id"] in priority_order:
@@ -1744,17 +2141,6 @@ def generate_dataset_share(dataset_id: str, force: bool = False):
         ro_crate_dataset["hasPart"].sort(key=lambda x: x["@id"])
         ro_crate_serialization = serialize_json(ro_crate)
         create_output_file(f"{dataset_share_root}/ro-crate-metadata.json", ro_crate_serialization)
-        # Create ro-crate-metadata.json.sha256
-        csum_result = subprocess.run(
-            ["sha256sum", "ro-crate-metadata.json"],
-            cwd=dataset_share_root,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
-            text=True,
-            check=True,
-        )
-        checksum, _ = csum_result.stdout.strip().split(maxsplit=1)
-        create_output_file(f"{dataset_share_root}/ro-crate-metadata.json.sha256", checksum)
 
         sys.stdout.write(f"Fixing permissions ...\n")
         fix_permissions(dataset_share_root)
@@ -1773,11 +2159,20 @@ def generate_dataset_share(dataset_id: str, force: bool = False):
                 sys.stderr.write(f"Detected RO-Crate {issue.severity.name} issue with check \"{issue.check.identifier}\": {issue.message}\n")
             raise Exception("RO-Crate is invalid!")
 
-        sys.stdout.write(f"Generating root README.html ...\n")
-        # NOTE: the root level 'README.html' file is the very last file added to the dataset share and is used as a
-        # sentinel file, indicating that the dataset share generation is complete and ready for consumption by users.
-        link_shared_file(f"{dataset_share_root}/README.html", f"{appsupport_root}/lib/static/README.html")
-        fix_permissions(f"{dataset_share_root}/README.html")
+        # NOTE: the 'ro-crate-metadata.json.sha256' checksum file is the very last file added to the dataset share and is used
+        # as a sentinel file, indicating that the dataset share generation is complete and ready for consumption by users.
+        sys.stdout.write(f"Generating RO-Crate checksum...\n")
+
+        csum_result = subprocess.run(
+            ["sha256sum", "ro-crate-metadata.json"],
+            cwd=dataset_share_root,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+            check=True,
+        )
+        checksum, _ = csum_result.stdout.strip().split(maxsplit=1)
+        create_output_file(f"{dataset_share_root}/ro-crate-metadata.json.sha256", checksum)
 
         sys.stdout.write(f"Dataset share: {dataset_share_root}\n")
 
