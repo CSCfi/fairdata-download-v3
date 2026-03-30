@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fairdata Dataset Package Guide</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <main>
+
+        <h1 style="display: flex; align-items: center; gap: 10px;">
+            <a href="https://www.fairdata.fi/en" target="_blank">
+                <img src="img/fairdata-logo.svg" alt="Fairdata Logo" style="height: 50px;">
+            </a>
+            Fairdata Dataset as a Service — Concept Overview
+        </h1>
+
+        <h2 id="package">Dataset Package Organization</h2>
+        <p>
+            A Fairdata dataset package is organized as a Research Object Crate (RO-Crate), 
+            which bundles the dataset content together with rich metadata, essential
+            documentation and other non-dataset resources facilitating distribution
+            and consumption of the dataset content:
+        </p>
+        <div class="package-diagram">
+            <table>
+                <tr>
+                    <td class="label" colspan="2">Research Object Crate</td>
+                </tr>
+                <tr>
+                    <td colspan="2">
+                        <table>
+                            <tr>
+                                <td style="width: 16em;" class="label" rowspan="2">Documentation</td>
+                                <td>README.html</td>
+                            </tr>
+                            <tr>
+                                <td>documentation/...</td>
+                            </tr>
+                        <table>
+                            <tr>
+                                <td style="width: 16em;" class="label" rowspan="4">Metadata and Validation</td>
+                                <td>ro-crate-metadata.json</td>
+                            </tr>
+                            <tr>
+                                <td>ro-crate-metadata.json.sha256</td>
+                            </tr>
+                            <tr>
+                                <td>datacite.xml</td>
+                            </tr>
+                            <tr>
+                                <td>validate.sh</td>
+                            </tr>
+                        </table>
+                        <table>
+                            <tr>
+                                <td style="width: 16em;" class="label" rowspan="3">Dataset Content</td>
+                                <td>dataset/...</td>
+                            </tr>
+                            <tr>
+                                <td>dataset/.../...</td>
+                            </tr>
+                            <tr>
+                                <td>dataset/.../.../...</td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+        <p style="min-height: 150px"></p>
+
+        <h2 id="package">Dataset with Bundled API</h2>
+        <p>
+            A dataset can include a platform-portable pure Python API that does not require configuration
+            nor installation of any software — only that a sufficiently recent version of Python is installed.
+            The API can be executed in the local environment from either the downloaded dataset directory or
+            from a read-only mounted dataset share, by simply executing a provided 'start' script; providing
+            optimized access to and interaction with the data contained in the dataset:
+        </p>
+        <div class="package-diagram">
+            <table>
+                <tr>
+                    <td class="label" colspan="2">Research Object Crate</td>
+                </tr>
+                <tr>
+                    <td colspan="2">
+                        <table>
+                            <tr>
+                                <td style="width: 16em;" class="label" rowspan="2">Documentation</td>
+                                <td>README.html</td>
+                            </tr>
+                            <tr>
+                                <td>documentation/...</td>
+                            </tr>
+                        <table>
+                            <tr>
+                                <td style="width: 16em;" class="label" rowspan="4">Metadata and Validation</td>
+                                <td>ro-crate-metadata.json</td>
+                            </tr>
+                            <tr>
+                                <td>ro-crate-metadata.json.sha256</td>
+                            </tr>
+                            <tr>
+                                <td>datacite.xml</td>
+                            </tr>
+                            <tr>
+                                <td>validate.sh</td>
+                            </tr>
+                        </table>
+                        <table>
+                            <tr>
+                                <td style="width: 16em;" class="label" rowspan="99">Dataset Content</td>
+                                <td>dataset/README.html</tr>
+                            </tr>
+                            <tr>
+                                <td>dataset/data/...</tr>
+                            </tr>
+                            <tr>
+                                <td>dataset/api/start.sh</tr>
+                            </tr>
+                            <tr>
+                                <td>dataset/api/api.py</tr>
+                            </tr>
+                            <tr>
+                                <td>dataset/api/...</tr>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+
+        <p style="min-height: 150px"></p>
+
+        <h2 id="package">Dataset with Jupyter Notebook</h2>
+        <p>
+            A dataset can include one or more Jupyter notebooks which provide views of and direct interaction
+            with the data contained in the dataset.
+            The Jupyter environment can be easily configured in the local environment by executing a provided
+            'setup' script which copies the essential files from the dataset share to a local directory with
+            read-write privileges as required by Jupyter, and creates symbolic links from that local directory
+            to all dataset resources which can remain read-only:
+        </p>
+        <div class="package-diagram">
+            <table>
+                <tr>
+                    <td class="label" colspan="2">Research Object Crate</td>
+                </tr>
+                <tr>
+                    <td colspan="2">
+                        <table>
+                            <tr>
+                                <td style="width: 16em;" class="label" rowspan="2">Documentation</td>
+                                <td>README.html</td>
+                            </tr>
+                            <tr>
+                                <td>documentation/...</td>
+                            </tr>
+                        <table>
+                            <tr>
+                                <td style="width: 16em;" class="label" rowspan="4">Metadata and Validation</td>
+                                <td>ro-crate-metadata.json</td>
+                            </tr>
+                            <tr>
+                                <td>ro-crate-metadata.json.sha256</td>
+                            </tr>
+                            <tr>
+                                <td>datacite.xml</td>
+                            </tr>
+                            <tr>
+                                <td>validate.sh</td>
+                            </tr>
+                        </table>
+                        <table>
+                            <tr>
+                                <td style="width: 16em;" class="label" rowspan="99">Dataset Content</td>
+                                <td>dataset/README.html</tr>
+                            </tr>
+                            <tr>
+                                <td>dataset/data/...</tr>
+                            </tr>
+                            <tr>
+                                <td>dataset/jupyter/setup.sh</tr>
+                            </tr>
+                            <tr>
+                                <td>dataset/jupyter/analysis.ipynb</tr>
+                            </tr>
+                            <tr>
+                                <td>dataset/jupyter/...</tr>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+
+        <p style="min-height: 150px"></p>
+
+        <h2 id="package">Dataset with RStudio Project</h2>
+        <p>
+            A dataset can include an RStudio project which provides direct interaction
+            with the data contained in the dataset.
+            The RStudio environment can be easily configured in the local environment by executing a provided
+            'setup' script which copies the essential files from the dataset share to a local directory with
+            read-write privileges as required by RStudio, and creates symbolic links from that local directory
+            to all dataset resources which can remain read-only:
+        </p>
+        <div class="package-diagram">
+            <table>
+                <tr>
+                    <td class="label" colspan="2">Research Object Crate</td>
+                </tr>
+                <tr>
+                    <td colspan="2">
+                        <table>
+                            <tr>
+                                <td style="width: 16em;" class="label" rowspan="2">Documentation</td>
+                                <td>README.html</td>
+                            </tr>
+                            <tr>
+                                <td>documentation/...</td>
+                            </tr>
+                        <table>
+                            <tr>
+                                <td style="width: 16em;" class="label" rowspan="4">Metadata and Validation</td>
+                                <td>ro-crate-metadata.json</td>
+                            </tr>
+                            <tr>
+                                <td>ro-crate-metadata.json.sha256</td>
+                            </tr>
+                            <tr>
+                                <td>datacite.xml</td>
+                            </tr>
+                            <tr>
+                                <td>validate.sh</td>
+                            </tr>
+                        </table>
+                        <table>
+                            <tr>
+                                <td style="width: 16em;" class="label" rowspan="99">Dataset Content</td>
+                                <td>dataset/README.html</tr>
+                            </tr>
+                            <tr>
+                                <td>dataset/data/...</tr>
+                            </tr>
+                            <tr>
+                                <td>dataset/rstudio/setup.sh</tr>
+                            </tr>
+                            <tr>
+                                <td>dataset/rstudio/dataset.Rproj</tr>
+                            </tr>
+                            <tr>
+                                <td>dataset/rstudio/analysis.Rmd</tr>
+                            </tr>
+                            <tr>
+                                <td>dataset/rstudio/...</tr>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+
+        <p style="min-height: 150px"></p>
+
+        <h2 id="package">Dataset with API + Jupyter Notebook + RStudio Project</h2>
+        <p>
+            A dataset can include any combination of tools and resources which support optimal consumption of the
+            data, such as a bundled API which can be utilized directly and which also supports Jupyter notebooks
+            and RStudio projects as well:
+        </p>
+        <div class="package-diagram">
+            <table>
+                <tr>
+                    <td class="label" colspan="2">Research Object Crate</td>
+                </tr>
+                <tr>
+                    <td colspan="2">
+                        <table>
+                            <tr>
+                                <td style="width: 16em;" class="label" rowspan="2">Documentation</td>
+                                <td>README.html</td>
+                            </tr>
+                            <tr>
+                                <td>documentation/...</td>
+                            </tr>
+                        <table>
+                            <tr>
+                                <td style="width: 16em;" class="label" rowspan="4">Metadata and Validation</td>
+                                <td>ro-crate-metadata.json</td>
+                            </tr>
+                            <tr>
+                                <td>ro-crate-metadata.json.sha256</td>
+                            </tr>
+                            <tr>
+                                <td>datacite.xml</td>
+                            </tr>
+                            <tr>
+                                <td>validate.sh</td>
+                            </tr>
+                        </table>
+                        <table>
+                            <tr>
+                                <td style="width: 16em;" class="label" rowspan="99">Dataset Content</td>
+                                <td>dataset/README.html</tr>
+                            </tr>
+                            <tr>
+                                <td>dataset/data/...</tr>
+                            </tr>
+                            <tr>
+                                <td>dataset/api/start.sh</tr>
+                            </tr>
+                            <tr>
+                                <td>dataset/api/api.py</tr>
+                            </tr>
+                            <tr>
+                                <td>dataset/api/...</tr>
+                            </tr>
+                            <tr>
+                                <td>dataset/jupyter/setup.sh</tr>
+                            </tr>
+                            <tr>
+                                <td>dataset/jupyter/analysis.ipynb</tr>
+                            </tr>
+                            <tr>
+                                <td>dataset/jupyter/...</tr>
+                            </tr>
+                            <tr>
+                                <td>dataset/rstudio/setup.sh</tr>
+                            </tr>
+                            <tr>
+                                <td>dataset/rstudio/dataset.Rproj</tr>
+                            </tr>
+                            <tr>
+                                <td>dataset/rstudio/analysis.Rmd</tr>
+                            </tr>
+                            <tr>
+                                <td>dataset/rstudio/...</tr>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+        <p style="min-height: 150px"></p>
+
+        <h2 id="package">Essential Conventions</h2>
+        <p>
+            The essential conventions for creating such Datasets as a Service which can be easily integrated with
+            other services such as Noppe and the CSC HPC environments is a consistent top-level organization and
+            naming conventions, ideally based on templates with provided generic start and setup scripts which 
+            simplify the efforts required for researchers to produce and publish such dataset packages.
+        </p>
+        <div class="package-diagram">
+            <table>
+                <tr>
+                    <td class="label" colspan="2">Research Object Crate</td>
+                </tr>
+                <tr>
+                    <td colspan="2">
+                        <table>
+                            <tr>
+                                <td style="width: 16em;" class="label" rowspan="2">Documentation</td>
+                                <td>README.html</td>
+                            </tr>
+                            <tr>
+                                <td>documentation/...</td>
+                            </tr>
+                        <table>
+                            <tr>
+                                <td style="width: 16em;" class="label" rowspan="4">Metadata and Validation</td>
+                                <td>ro-crate-metadata.json</td>
+                            </tr>
+                            <tr>
+                                <td>ro-crate-metadata.json.sha256</td>
+                            </tr>
+                            <tr>
+                                <td>datacite.xml</td>
+                            </tr>
+                            <tr>
+                                <td>validate.sh</td>
+                            </tr>
+                        </table>
+                        <table>
+                            <tr>
+                                <td style="width: 16em;" class="label" rowspan="99">Dataset Content</td>
+                                <td>dataset/README.html</tr>
+                            </tr>
+                            <tr>
+                                <td>dataset/data/...</tr>
+                            </tr>
+                            <tr>
+                                <td>dataset/api/start.sh</tr>
+                            </tr>
+                            <tr>
+                                <td>dataset/api/...</tr>
+                            </tr>
+                            <tr>
+                                <td>dataset/jupyter/setup.sh</tr>
+                            </tr>
+                            <tr>
+                                <td>dataset/jupyter/...</tr>
+                            </tr>
+                            <tr>
+                                <td>dataset/rstudio/setup.sh</tr>
+                            </tr>
+                            <tr>
+                                <td>dataset/rstudio/...</tr>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+
+
+    </main>
+
+</body>
+
+</html>
+
+<!-- Copyright (C) 2026 Ministry of Education and Culture, Finland -->
