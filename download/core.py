@@ -29,6 +29,7 @@ import hmac
 import hashlib
 import time
 import urllib
+import urllib.parse
 import json
 import subprocess
 import pwd
@@ -1137,7 +1138,7 @@ def convert_metax_to_rocrate(dataset, dataset_files):
     licenses = []
     added_to_graph = {}
     for license in dataset.get("access_rights", {}).get("license", []):
-        id = get_first_key_value(license, [ "custom_url", "url", "id" ])
+        id = urllib.parse.quote(get_first_key_value(license, [ "custom_url", "url", "id" ]))
         # License (mapped to SPDX URL where possible, else as defined in Metax metadata)
         licenses.append({ "@id": id })
         if not added_to_graph.get(id): 
@@ -1188,9 +1189,9 @@ def convert_metax_to_rocrate(dataset, dataset_files):
         person = actor.get("person")
         org = actor.get("organization")
         if person:
-            id = get_first_key_value(person, [ "external_identifier", "id" ])
+            id = urllib.parse.quote(get_first_key_value(person, [ "external_identifier", "id" ]))
             if org:
-                orgid = get_first_key_value(org, [ "url", "id" ])
+                orgid = urllib.parse.quote(get_first_key_value(org, [ "url", "id" ]))
                 affiliation = { "@id": orgid }
             else:
                 affiliation = None
@@ -1233,7 +1234,7 @@ def convert_metax_to_rocrate(dataset, dataset_files):
     audiences = []
     added_to_graph = {}
     for field in dataset.get("field_of_science", []):
-        id = get_first_key_value(field, [ "url", "id" ])
+        id = urllib.parse.quote(get_first_key_value(field, [ "url", "id" ]))
         audiences.append({ "@id": id })
         if not added_to_graph.get(id): 
             ro_crate_graph.append({
@@ -1248,7 +1249,7 @@ def convert_metax_to_rocrate(dataset, dataset_files):
     themes = []
     added_to_graph = {}
     for theme in dataset.get("theme", []):
-        id = get_first_key_value(theme, [ "url", "id" ])
+        id = urllib.parse.quote(get_first_key_value(theme, [ "url", "id" ]))
         themes.append({ "@id": id })
         if not added_to_graph.get(id): 
             ro_crate_graph.append({
@@ -1263,7 +1264,7 @@ def convert_metax_to_rocrate(dataset, dataset_files):
     added_to_graph = {}
     for spatial in dataset.get("spatial", []):
         ref = spatial.get("reference", {})
-        id = ref.get("url") or generate_local_graph_id()
+        id = urllib.parse.quote(ref.get("url") or generate_local_graph_id())
         name = get_lang_string(ref.get("pref_label")) or spatial.get("geographic_name")
         address = spatial.get("full_address")
         geo = None
@@ -1316,13 +1317,14 @@ def convert_metax_to_rocrate(dataset, dataset_files):
 
     # Add files in dataset_files to hasPart and graph
     for file in dataset_files:
+        id = urllib.parse.quote(f"dataset/{file["pathname"].lstrip("/")}")
         ro_file = {
-            "@id": f"dataset/{file["pathname"].lstrip("/")}",
+            "@id": id,
             "@type": "File",
             "contentSize": file["size"],
             "sha256": file["checksum"].replace("sha256:", "")
         }
-        ro_crate_dataset["hasPart"].append({ "@id": ro_file["@id"] })
+        ro_crate_dataset["hasPart"].append({ "@id": id })
         ro_crate_graph.append(ro_file)
 
     # Construct RO-Crate object
@@ -1414,8 +1416,10 @@ def add_missing_ro_crate_files(content_directory: str, ro_crate: dict, ro_crate_
             checksum, _ = csum_result.stdout.strip().split(maxsplit=1)
             size = os.path.getsize(os.path.join(root, filename))
 
+            id = urllib.parse.quote(relative_pathname)
+
             ro_file = {
-                "@id": relative_pathname,
+                "@id": id,
                 "@type": "File",
                 "contentSize": size,
                 "sha256": checksum.replace("sha256:", "")
@@ -1423,7 +1427,7 @@ def add_missing_ro_crate_files(content_directory: str, ro_crate: dict, ro_crate_
             if relative_pathname == "validate.sh":
                 ro_file["license"] = { "@id": "https://www.gnu.org/licenses/agpl-3.0.html" }
             ro_crate["@graph"].append(ro_file)
-            supporting_resources["hasPart"].append({ "@id": relative_pathname })
+            supporting_resources["hasPart"].append({ "@id": id })
     ro_crate["@graph"].append(supporting_resources)
 
 

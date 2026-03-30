@@ -98,7 +98,12 @@ cd "$VALIDATION_DIR" || {
 
 # Utility function for mapping JSON "@id" value string to valid filesystem pathname string
 decode_ro_crate_file_id() {
-    echo "$1" | \
+    # URL escaped character Decoding (%25, %20, etc.)
+    local urldecoded
+    urldecoded=$(printf "%b" "$(echo "$1" | sed 's/%\([0-9A-Fa-f]\{2\}\)/\\x\1/g')")
+
+    # Cleanup any remaining JSON/System escapes
+    echo "$urldecoded" | \
         # Decode escaped double quote: replace \" with "
         sed 's/\\"/\"/g' | \
         # Decode escaped forward slash: replace \/ with /
