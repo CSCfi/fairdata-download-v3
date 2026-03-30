@@ -59,6 +59,11 @@ STAGING_FOLDER_SUFFIX = '+'
 BASE62_ALPHABET = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
 SIGNATURE_LENGTH = 16
 
+# This list of safe characters, for use by urlib.parse.quote() and related functions, permits structural URI characters
+# and common filesystem punctuation that do not require escaping for interpretation of JSON-LD "@id" values as URIs, while
+# forcing the encoding of spaces, double quotes, question marks, percent signs, etc. which must always be escaped:
+SAFE_RO_CRATE_ID_CHARS = "/:#[]@!$&'()*+,;="
+
 LICENSE_DESCRIPTIONS = {
     "http://uri.suomi.fi/codelist/fairdata/license/code/CC0-1.0": {
         "@id": "http://uri.suomi.fi/codelist/fairdata/license/code/CC0-1.0",
@@ -466,6 +471,10 @@ def generate_local_graph_id() -> str:
     chars = string.ascii_lowercase + string.digits
     token = ''.join(random.choices(chars, k=6))
     return f"#{token}"
+
+
+def generate_ro_crate_id(pathname):
+    return urllib.parse.quote(pathname, SAFE_RO_CRATE_ID_CHARS)
 
 
 def purge_none_values(obj):
@@ -1138,7 +1147,7 @@ def convert_metax_to_rocrate(dataset, dataset_files):
     licenses = []
     added_to_graph = {}
     for license in dataset.get("access_rights", {}).get("license", []):
-        id = urllib.parse.quote(get_first_key_value(license, [ "custom_url", "url", "id" ]))
+        id = generate_ro_crate_id(get_first_key_value(license, [ "custom_url", "url", "id" ]))
         # License (mapped to SPDX URL where possible, else as defined in Metax metadata)
         licenses.append({ "@id": id })
         if not added_to_graph.get(id): 
@@ -1189,9 +1198,9 @@ def convert_metax_to_rocrate(dataset, dataset_files):
         person = actor.get("person")
         org = actor.get("organization")
         if person:
-            id = urllib.parse.quote(get_first_key_value(person, [ "external_identifier", "id" ]))
+            id = generate_ro_crate_id(get_first_key_value(person, [ "external_identifier", "id" ]))
             if org:
-                orgid = urllib.parse.quote(get_first_key_value(org, [ "url", "id" ]))
+                orgid = generate_ro_crate_id(get_first_key_value(org, [ "url", "id" ]))
                 affiliation = { "@id": orgid }
             else:
                 affiliation = None
@@ -1234,7 +1243,7 @@ def convert_metax_to_rocrate(dataset, dataset_files):
     audiences = []
     added_to_graph = {}
     for field in dataset.get("field_of_science", []):
-        id = urllib.parse.quote(get_first_key_value(field, [ "url", "id" ]))
+        id = generate_ro_crate_id(get_first_key_value(field, [ "url", "id" ]))
         audiences.append({ "@id": id })
         if not added_to_graph.get(id): 
             ro_crate_graph.append({
@@ -1249,7 +1258,7 @@ def convert_metax_to_rocrate(dataset, dataset_files):
     themes = []
     added_to_graph = {}
     for theme in dataset.get("theme", []):
-        id = urllib.parse.quote(get_first_key_value(theme, [ "url", "id" ]))
+        id = generate_ro_crate_id(get_first_key_value(theme, [ "url", "id" ]))
         themes.append({ "@id": id })
         if not added_to_graph.get(id): 
             ro_crate_graph.append({
@@ -1264,7 +1273,7 @@ def convert_metax_to_rocrate(dataset, dataset_files):
     added_to_graph = {}
     for spatial in dataset.get("spatial", []):
         ref = spatial.get("reference", {})
-        id = urllib.parse.quote(ref.get("url") or generate_local_graph_id())
+        id = generate_ro_crate_id(ref.get("url") or generate_local_graph_id())
         name = get_lang_string(ref.get("pref_label")) or spatial.get("geographic_name")
         address = spatial.get("full_address")
         geo = None
@@ -1317,7 +1326,7 @@ def convert_metax_to_rocrate(dataset, dataset_files):
 
     # Add files in dataset_files to hasPart and graph
     for file in dataset_files:
-        id = urllib.parse.quote(f"dataset/{file["pathname"].lstrip("/")}")
+        id = generate_ro_crate_id(f"dataset/{file["pathname"].lstrip("/")}")
         ro_file = {
             "@id": id,
             "@type": "File",
@@ -1416,7 +1425,7 @@ def add_missing_ro_crate_files(content_directory: str, ro_crate: dict, ro_crate_
             checksum, _ = csum_result.stdout.strip().split(maxsplit=1)
             size = os.path.getsize(os.path.join(root, filename))
 
-            id = urllib.parse.quote(relative_pathname)
+            id = generate_ro_crate_id(relative_pathname)
 
             ro_file = {
                 "@id": id,
