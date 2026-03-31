@@ -799,8 +799,8 @@ def generate_temporary_dataset_share_details(dataset_id: str, scope: str, share_
     <p>
         <ol>
             <li>Open File Explorer</li>
-            <li>In the address bar, type <tt>\\\\{download_host}@SSL\\webdav\\{share_id}</tt> and press Enter<br>
-                (If this does not work, open the "Map Network Drive" dialog and use the same address there)</li>
+            <li>Right click on ”Network” in the left sidebar and select ”Map Network Drive”</li>
+            <li>In the ”Folder” field, enter <tt>\\\\{download_host}@SSL\\webdav\\{share_id}</tt>, select the option ”Connect using different credentials”, and click ”Finish”</li>
             <li>When prompted for credentials, enter the following:<br>
                 <b {label_bold}>Username:</b> <tt>{share_id}</tt><br>
                 <b {label_bold}>Password:</b> <tt>{share_token}</tt></li>
@@ -819,12 +819,12 @@ def generate_temporary_dataset_share_details(dataset_id: str, scope: str, share_
     </p>
     <p>
         <ol>
-            <li>Avaa File Explorer</li>
-            <li>Kirjoita osoiteriville <tt>\\\\{download_host}@SSL\\webdav\\{share_id}</tt> ja paina Enter<br>
-                (Jos tämä ei toimi, avaa "Map Network Drive" -valintaikkuna ja käytä samaa osoitetta siellä)</li>
-            <li>Kirjautumista pyydettäessä anna seuraavat tiedot:<br>
-                <b {label_bold_long}>Käyttäjätunnus:</b> <tt>{share_id}</tt><br>
-                <b {label_bold_long}>Salasana:</b> <tt>{share_token}</tt></li>
+            <li>Avaa Resurssienhallinta</li>
+            <li>Napsauta hiiren kakkospainikkeella vasemman sivupalkin kohtaa ”Verkko” ja valitse ”Yhdistä verkkolevyyn”</li>
+            <li>Kirjoita ”Kansio”-kenttään <tt>\\\\{download_host}@SSL\\webdav\\{share_id}</tt>, valitse vaihtoehto ”Muodosta yhteys eri tunnistetiedoilla” ja napsauta ”Valmis”</li>
+            <li>Kun järjestelmä kysyy tunnistetietoja, syötä seuraavat tiedot:<br>
+                <b {label_bold}>Käyttäjänimi:</b> <tt>{share_id}</tt><br>
+                <b {label_bold}>Salasana:</b> <tt>{share_token}</tt></li>
         </ol>
     </p>
     <p>
@@ -840,12 +840,12 @@ def generate_temporary_dataset_share_details(dataset_id: str, scope: str, share_
     </p>
     <p>
         <ol>
-            <li>Öppna Filutforskaren</li>
-            <li>I adressfältet, skriv <tt>\\\\{download_host}@SSL\\webdav\\{share_id}</tt> och tryck Enter<br>
-                (Om detta inte fungerar, öppna dialogrutan ”Map Network Drive” och använd samma adress där)</li>
-            <li>När du blir ombedd om inloggningsuppgifter, ange följande:<br>
-                <b {label_bold_long}>Användarnamn:</b> <tt>{share_id}</tt><br>
-                <b {label_bold_long}>Lösenord:</b> <tt>{share_token}</tt></li>
+            <li>Öppna Utforskaren</li>
+            <li>Högerklicka på ”Nätverk” i det vänstra sidofältet och välj ”Anslut nätverksenhet”</li>
+            <li>I fältet ”Mapp”, ange <tt>\\\\{download_host}@SSL\\webdav\\{share_id}</tt>, markera alternativet ”Anslut med andra autentiseringsuppgifter” och klicka på ”Slutför”</li>
+            <li>När du blir ombedd att ange autentiseringsuppgifter, fyll i följande:<br>
+                <b {label_bold}>Användarnamn:</b> <tt>{share_id}</tt><br>
+                <b {label_bold}>Lösenord:</b> <tt>{share_token}</tt></li>
         </ol>
     </p>
     <p>
