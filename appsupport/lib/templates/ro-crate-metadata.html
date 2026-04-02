@@ -8,9 +8,6 @@
     {% if description %}
     <meta name="description" content="{{ description }}">
     {% endif %}
-    <style>
-        {% include "style.css" %}
-    </style>
     <!-- FAIR Signposting relations, c.f. https://signposting.org/FAIR/ -->
     <link rel="type" href="https://w3id.org/ro/crate">
     <link rel="type" href="https://schema.org/Dataset">
@@ -26,6 +23,9 @@
     {% for url in license_urls %}
     <link rel="license" href="{{ url }}">
     {% endfor %}
+    <style>
+        {% include "style.css" %}
+    </style>
 </head>
 
 <body>
