@@ -1512,31 +1512,31 @@ def extract_template_values_from_dataset(dataset: Dict[str, Any]) -> Dict[str, A
     Return a dict of value strings to be injected into a template.
     """
     values = {
-        "label_details": "Dataset Details",
+        "label_details": "Dataset&nbsp;Details",
         "label_identifier": "Identifier",
-        "label_dataset_id": "Dataset Identifier",
+        "label_dataset_id": "Dataset&nbsp;Identifier",
         "label_description": "Description",
         "label_version": "Version",
         "label_published": "Published",
         "label_access": "Access",
         "label_license": "License",
         "label_keywords": "Keywords",
-        "label_fields": "Fields of Science",
-        "label_subject_headings": "Subject Headings",
-        "label_catalog_publisher": "Catalog Publisher",
+        "label_fields": "Fields&nbsp;of&nbsp;Science",
+        "label_subject_headings": "Subject&nbsp;Headings",
+        "label_catalog_publisher": "Catalog&nbsp;Publisher",
         "label_ministry_of_education": "Ministry of Education, Finland",
         "label_creators": "Creators",
         "label_contributors": "Contributors",
         "label_publisher": "Publisher",
         "label_curator": "Curator",
-        "label_rights_holder": "Rights Holder",
+        "label_rights_holder": "Rights&nbsp;Holder",
         "label_files": "Files",
         "label_files_none": "No file information available",
-        "label_metadata_owner": "Metadata Owner",
-        "label_total_files": "Total Files",
-        "label_total_size": "Total Size",
-        "label_temporal_coverage": "Temporal Coverage",
-        "label_spatial_coverage": "Spatial Coverage"
+        "label_metadata_owner": "Metadata&nbsp;Owner",
+        "label_total_files": "Total&nbsp;Files",
+        "label_total_size": "Total&nbsp;Size",
+        "label_temporal_coverage": "Temporal&nbsp;Coverage",
+        "label_spatial_coverage": "Spatial&nbsp;Coverage"
     }
 
     # Extract id, title, description, and publication details
