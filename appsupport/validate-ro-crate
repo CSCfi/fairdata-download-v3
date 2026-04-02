@@ -50,6 +50,9 @@ JSON=$(echo "$*" | grep -c -- '--json')
 
 #--------------------------------------------------------------------------------
 
+export GIT_DIR=/dev/null
+export GIT_WORK_TREE=/dev/null
+
 RO_CRATE="$DOWNLOAD_CACHE_DIR/dataset-shares/$DATASET_ID"
 
 if [ ! -d "$RO_CRATE" ]; then

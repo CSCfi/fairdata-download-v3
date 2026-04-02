@@ -58,6 +58,8 @@ if [ -d "$DOWNLOAD_CACHE_DIR/dataset-shares/$DATASET_ID" ]; then
     fi
 fi
 
+export GIT_DIR=/dev/null
+export GIT_WORK_TREE=/dev/null
 export DATASET_ID
 export FORCE
 
