@@ -26,9 +26,11 @@ import os
 import signal
 import re
 import json
+import base64
 import logging
 from typing import Optional, Any
-from fastapi import FastAPI, Request, HTTPException, status, Depends, Header, Path, Query
+from wsgiref.handlers import format_date_time
+from fastapi import FastAPI, Request, Response, HTTPException, status, Depends, Header, Path, Query
 from fastapi.responses import RedirectResponse, PlainTextResponse, JSONResponse, HTMLResponse, FileResponse, StreamingResponse
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from starlette.background import BackgroundTask
@@ -132,6 +134,15 @@ service_started = new_timestamp()
 logger.info("Download Service v2 API Started")
 
 
+# === Utilities ===
+
+
+def hex_to_base64_digest(hex_str: str) -> str:
+    # Convert hex string to bytes, then to base64 string
+    bytes_obj = bytes.fromhex(hex_str)
+    return base64.b64encode(bytes_obj).decode('utf-8')
+
+
 # === Public endpoints ===
 
 
@@ -142,14 +153,166 @@ logger.info("Download Service v2 API Started")
     responses={
         200: {"description": "OK"},
         500: {"description": "Server Error"},
-        503: {"description": "Service Unavailable"}
+        503: {"description": "Service Unavailable"} # Also if IDA is offline, since then files are not available
     },
-    summary="Reports the current status of the service; 503 implies IDA is offline"
+    summary="Reports the current status of the service" 
 )
 async def api_status() -> PrettyJSONResponse:
     if os.path.exists(f"{get_required_env_var('IDA_DATA_ROOT')}/control/OFFLINE"):
         raise HTTPException(status_code=503, detail="Service Unavailable")
     return PrettyJSONResponse({ "service_started": service_started })
+
+
+@app.get(
+    "/api/available/{dataset_id}",
+    tags=["Public"],
+    response_class=PlainTextResponse,
+    responses={
+        200: {"description": "OK"},
+        401: {"description": "Unauthorized"},
+        404: {"description": "Not Found"},
+        500: {"description": "Server Error"},
+        503: {"description": "Service Unavailable"}
+    },
+    summary="Check dataset availability",
+)
+async def api_available(dataset_id: DatasetId = Path(
+         ...,
+         description="Dataset id",
+         example=DATASET_ID_EXAMPLE
+     )):
+    checksum_pathname = f"{get_required_env_var('DOWNLOAD_CACHE_DIR')}/dataset-shares/{dataset_id}/ro-crate-metadata.json.sha256"
+    if not os.path.exists(checksum_pathname):
+        raise HTTPException(status_code=404, detail="Dataset share not found or not ready")
+    return PlainTextResponse("Dataset share exists and is available for access", status_code=200)
+
+
+@app.get(
+    "/api/preview/{dataset_id}",
+    tags=["Public"],
+    responses={
+        200: {"description": "OK"},
+        404: {"description": "Not Found"},
+        500: {"description": "Server Error"},
+        503: {"description": "Service Unavailable"}
+    },
+    summary="Retrieve the preview for a specific dataset",
+)
+async def api_get_preview(
+    request: Request,
+    dataset_id: DatasetId = Path(
+         ...,
+         description="Dataset id",
+         example=DATASET_ID_EXAMPLE
+     )
+):
+    metadata_basename = f"{get_required_env_var('DOWNLOAD_CACHE_DIR')}/dataset-shares/{dataset_id}/ro-crate-metadata"
+    checksum_pathname = f"{metadata_basename}.json.sha256"
+    preview_pathname = f"{metadata_basename}.html"
+
+    if not os.path.exists(checksum_pathname):
+        raise HTTPException(status_code=404, detail="Dataset share not found or not ready")
+
+    try:
+        return FileResponse(
+            path=preview_pathname,
+            media_type="text/html"
+        )
+    except Exception as e:
+        logger.error(f"Unexpected error serving preview for {dataset_id}: {e}")
+        raise HTTPException(status_code=500, detail="Internal server error")
+
+
+@app.get(
+    "/api/metadata/{dataset_id}",
+    tags=["Public"],
+    responses={
+        200: {"description": "OK"},
+        404: {"description": "Not Found"},
+        500: {"description": "Server Error"},
+        503: {"description": "Service Unavailable"}
+    },
+    summary="Retrieve the metadata for a specific dataset",
+)
+async def api_get_metadata(
+    request: Request,
+    dataset_id: DatasetId = Path(
+         ...,
+         description="Dataset id",
+         example=DATASET_ID_EXAMPLE
+     )
+):
+    metadata_pathname = f"{get_required_env_var('DOWNLOAD_CACHE_DIR')}/dataset-shares/{dataset_id}/ro-crate-metadata.json"
+    checksum_pathname = f"{metadata_pathname}.sha256"
+
+    if not os.path.exists(checksum_pathname):
+        raise HTTPException(status_code=404, detail="Dataset share not found or not ready")
+
+    try:
+        with open(checksum_pathname, "r", encoding="utf-8") as f:
+            checksum = f.read().strip()
+        etag = f'"{checksum}"'
+        if request.headers.get("if-none-match") == etag:
+            return Response(status_code=304)
+        # 1. Use content type application/json for maximum compatibility
+        # 2. Add a Link header to inform FDO agents it's JSON-LD
+        return FileResponse(
+            path=metadata_pathname,
+            media_type="application/json",
+            headers={
+                "Digest": f"sha-256={hex_to_base64_digest(checksum)}",
+                "ETag": etag,
+                "Link": '<http://www.w3.org/ns/json-ld#Context>; rel="http://www.w3.org/ns/json-ld#context"',
+            }
+        )
+    except json.JSONDecodeError:
+        logger.error(f"Corrupted metadata file for dataset {dataset_id}")
+        raise HTTPException(status_code=500, detail="Metadata file is not valid JSON")
+    except Exception as e:
+        logger.error(f"Unexpected error serving metadata for {dataset_id}: {e}")
+        raise HTTPException(status_code=500, detail="Internal server error")
+
+
+@app.head(
+    "/api/metadata/{dataset_id}",
+    tags=["Public"],
+    responses={
+        200: {"description": "OK"},
+        404: {"description": "Not Found"},
+        500: {"description": "Server Error"},
+        503: {"description": "Service Unavailable"}
+    },
+    summary="Retrieve info about the metadata for a specific dataset",
+)
+async def api_get_metadata_status(
+    dataset_id: DatasetId = Path(
+         ...,
+         description="Dataset id",
+         example=DATASET_ID_EXAMPLE
+     )
+):
+    metadata_pathname = f"{get_required_env_var('DOWNLOAD_CACHE_DIR')}/dataset-shares/{dataset_id}/ro-crate-metadata.json"
+    checksum_pathname = f"{metadata_pathname}.sha256"
+
+    if not os.path.exists(checksum_pathname):
+        raise HTTPException(status_code=404, detail="Dataset share not found or not ready")
+
+    try:
+        with open(checksum_pathname, "r", encoding="utf-8") as f:
+            checksum = f.read().strip()
+        file_stats = os.stat(metadata_pathname)
+        headers = {
+            "Content-Type": "application/json",
+            "Content-Length": str(file_stats.st_size),
+            "Last-Modified": format_date_time(file_stats.st_mtime),
+            "Digest": f"sha-256={hex_to_base64_digest(checksum)}",
+            "ETag": f'"{checksum}"',
+            "Link": '<http://www.w3.org/ns/json-ld#Context>; rel="http://www.w3.org/ns/json-ld#context"'
+        }
+        return Response(status_code=200, headers=headers)
+    except Exception as e:
+        logger.error(f"Unexpected error inspecting metadata for {dataset_id}: {e}")
+        raise HTTPException(status_code=500, detail="Internal server error")
 
 
 @app.get(
@@ -163,7 +326,7 @@ async def api_status() -> PrettyJSONResponse:
         500: {"description": "Server Error"},
         503: {"description": "Service Unavailable"},
     },
-    summary="Returns a zip file of a dataset share or dataset folder, or attachment with dataset file"
+    summary="Download a zip package file containing the entire dataset package, a folder subset of the dataset content, or an individual file from the dataset content"
 )
 async def api_download(
     share_id: SimpleToken = Query(
@@ -269,6 +432,9 @@ async def api_download(
             headers=headers,
             background=BackgroundTask(_close_all),
         )
+
+
+# === Internal endpoints ===
 
 
 @app.get(
@@ -712,26 +878,3 @@ async def api_authorize(payload: Authorize_POST):
     share_token = payload.share_token
     return PrettyJSONResponse(authorize_temporary_dataset_share(dataset_id, scope, share_id, share_token))
 
-
-@app.get(
-    "/api/available/{dataset_id}",
-    tags=["Restricted"],
-    response_class=PlainTextResponse,
-    responses={
-        200: {"description": "OK"},
-        401: {"description": "Unauthorized"},
-        404: {"description": "Not Found"},
-        500: {"description": "Server Error"},
-        503: {"description": "Service Unavailable"}
-    },
-    summary="Check dataset availability",
-    dependencies=[Depends(require_bearer_token)],
-)
-async def api_available(dataset_id: DatasetId = Path(
-         ...,
-         description="Dataset id",
-         example=DATASET_ID_EXAMPLE
-     )):
-    if not os.path.exists(f"{get_required_env_var('DOWNLOAD_CACHE_DIR')}/dataset-shares/{dataset_id}/README.html"):
-        raise HTTPException(status_code=404, detail="Dataset share not found or not ready")
-    return PlainTextResponse("Dataset share exists and is available for access", status_code=200)

@@ -2,41 +2,9 @@
 <html lang="en">
     <head>
         <meta charset="UTF-8">
-        <title>Language Selection</title>
-        <meta http-equiv="refresh" content="0; url=documentation/README_en.html">
+        <title>Easy Open Redirect</title>
+        <meta http-equiv="refresh" content="0; url=ro-crate-metadata.html">
     </head>
-    <body>
-        <script>
-            (function() {
-                const available = {
-                    "en": "documentation/README_en.html",
-                    "fi": "documentation/README_fi.html",
-                    "sv": "documentation/README_sv.html"
-                };
-                const langs = navigator.languages || [navigator.language || navigator.userLanguage];
-                let target = "documentation/README_en.html";
-                for (const l of langs) {
-                    const code = l.toLowerCase().split("-")[0];
-                    if (available[code]) {
-                        target = available[code];
-                        break;
-                    }
-                }
-                window.location.replace(target);
-            })();
-        </script>
-        <table style="width: 100%;">
-            <tr>
-                <td style="text-align: center;">
-                    <a href="documentation/README_en.html">English</a>
-                    &mdash;
-                    <a href="documentation/README_fi.html">Suomi</a>
-                    &mdash;
-                    <a href="documentation/README_sv.html">Svenska</a>
-                </td>
-            </tr>
-        </table>
-    </body>
 </html>
 
 <!-- Copyright (C) 2025 Ministry of Education and Culture, Finland -->

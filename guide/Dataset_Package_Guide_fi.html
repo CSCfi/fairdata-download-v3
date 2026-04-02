@@ -61,22 +61,17 @@
                     <td colspan="2">
                         <table>
                             <tr>
-                                <td style="width: 16em;" class="label" rowspan="2">Dokumentaatio</td>
+                                <td style="width: 26em;" class="label" rowspan="5">Dokumentaatio, metadata ja validointi</td>
                                 <td>README.html</td>
                             </tr>
                             <tr>
-                                <td>documentation/...</td>
+                                <td>ro-crate-metadata.html</td>
                             </tr>
-                        <table>
                             <tr>
-                                <td style="width: 16em;" class="label" rowspan="4">Metadata ja validointi</td>
                                 <td>ro-crate-metadata.json</td>
                             </tr>
                             <tr>
                                 <td>ro-crate-metadata.json.sha256</td>
-                            </tr>
-                            <tr>
-                                <td>datacite.xml</td>
                             </tr>
                             <tr>
                                 <td>validate.sh</td>
@@ -84,7 +79,7 @@
                         </table>
                         <table>
                             <tr>
-                                <td style="width: 16em;" class="label" rowspan="3">Aineiston sisältö</td>
+                                <td style="width: 26em;" class="label" rowspan="3">Aineiston sisältö</td>
                                 <td>dataset/...</td>
                             </tr>
                             <tr>
@@ -120,11 +115,6 @@
             eivät tietenkään toimi ilman yhteyttä), ja ne on suunniteltu mahdollisimman yhteensopiviksi erilaisten
             käyttöjärjestelmien ja selainten kanssa.
         </p>
-        <p>
-            Suurin osa aineistopaketin dokumentaatiosta on saatavilla kolmella kielellä – englanniksi, suomeksi ja
-            ruotsiksi.
-            Kieli voidaan valita kunkin verkkosivun yläreunasta, jos selaimen oletusvalinta ei ole haluttu kieli.
-        </p>
 
         <h3 id="ro-crate">Research Object Crate</h3>
         <p>
@@ -152,10 +142,11 @@
             tiedoston <tt>ro-crate-metadata.json</tt> SHA-256-tarkistussumman.
         </p>
         <p>
-            Jos aineistolle on annettu <a href="https://doi.org/" target="_blank">DOI</a>-tunniste, mukana on myös
-            virallinen Datacite-metatieto-XML-tiedosto <tt>datacite.xml</tt>, joka on julkaistu
-            aineiston
-            DOI:n alla.
+            Mukana on myös esikatselutiedosto <tt>ro-crate-preview.html</tt> (tämä tiedosto), joka tarjoaa ihmislukuisen
+            yhteenvedon tietoaineistosta sekä yleisiä ohjeita aineistopaketin rakenteesta ja siitä, miten aineistopaketin
+            sisältö voidaan vahvistaa. Tiedosto <tt>README.html</tt> uudelleenohjaa suoraan <tt>ro-crate-metadata.html</tt>
+            -tiedostoon tarjoten käyttäjäystävällisemmän ja intuitiivisemman aloituspisteen tietoaineiston metatiedoille
+            ja dokumentaatiolle.
         </p>
 
         <h3 id="dataset">Aineiston sisältö</h3>

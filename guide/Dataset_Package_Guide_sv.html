@@ -60,22 +60,17 @@
                     <td colspan="2">
                         <table>
                             <tr>
-                                <td style="width: 16em;" class="label" rowspan="2">Dokumentation</td>
+                                <td style="width: 26em;" class="label" rowspan="5">Dokumentation, Metadata och validering</td>
                                 <td>README.html</td>
                             </tr>
                             <tr>
-                                <td>documentation/...</td>
+                                <td>ro-crate-metadata.html</td>
                             </tr>
-                        <table>
                             <tr>
-                                <td style="width: 16em;" class="label" rowspan="4">Metadata och validering</td>
                                 <td>ro-crate-metadata.json</td>
                             </tr>
                             <tr>
                                 <td>ro-crate-metadata.json.sha256</td>
-                            </tr>
-                            <tr>
-                                <td>datacite.xml</td>
                             </tr>
                             <tr>
                                 <td>validate.sh</td>
@@ -83,7 +78,7 @@
                         </table>
                         <table>
                             <tr>
-                                <td style="width: 16em;" class="label" rowspan="3">Datasetets innehåll</td>
+                                <td style="width: 26em;" class="label" rowspan="3">Datasetets innehåll</td>
                                 <td>dataset/...</td>
                             </tr>
                             <tr>
@@ -118,10 +113,6 @@
             webbplatser används och inte fungerar offline), och har utformats för att vara så portabla som möjligt över
             ett brett spektrum av operativsystem och webbläsare.
         </p>
-        <p>
-            Det mesta av dokumentationen i datasetpaketet finns på tre språk: engelska, finska och svenska, som kan
-            väljas högst upp på varje webbsida om webbläsarens standardspråk inte är det önskade språket.
-        </p>
 
         <h3 id="ro-crate">Research Object Crate</h3>
         <p>
@@ -147,10 +138,12 @@
             SHA-256-kontrollsumman för filen <tt>ro-crate-metadata.json</tt>.
         </p>
         <p>
-            Om datasetet har en associerad <a href="https://doi.org/" target="_blank">DOI</a>-identifierare,
-            finns den officiella Datacite-metadatafilen <tt>datacite.xml</tt> som har publicerats
-            under den tillhörande datasetets DOI.
-        </p>
+            En förhandsgranskningsfil <tt>ro-crate-preview.html</tt> (denna fil) ingår också, vilken ger en läsbar
+            sammanfattning av datamängden, samt allmän vägledning om datamängdspaketets struktur och hur man validerar
+            innehållet i datamängdspaketet. Filen <tt>README.html</tt> omdirigerar helt enkelt till filen
+            <tt>ro-crate-metadata.html</tt>, vilket ger en mer användarvänlig och intuitiv ingångspunkt till datamängdens
+            metadata och dokumentation.
+       </p>
 
         <h3 id="dataset">Datasetets innehåll</h3>
         <p>

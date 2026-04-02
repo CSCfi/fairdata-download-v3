@@ -61,22 +61,17 @@
                     <td colspan="2">
                         <table>
                             <tr>
-                                <td style="width: 16em;" class="label" rowspan="2">Documentation</td>
+                                <td style="width: 26em;" class="label" rowspan="5">Documentation, Metadata, and Validation</td>
                                 <td>README.html</td>
                             </tr>
                             <tr>
-                                <td>documentation/...</td>
+                                <td>ro-crate-metadata.html</td>
                             </tr>
-                        <table>
                             <tr>
-                                <td style="width: 16em;" class="label" rowspan="4">Metadata and Validation</td>
                                 <td>ro-crate-metadata.json</td>
                             </tr>
                             <tr>
                                 <td>ro-crate-metadata.json.sha256</td>
-                            </tr>
-                            <tr>
-                                <td>datacite.xml</td>
                             </tr>
                             <tr>
                                 <td>validate.sh</td>
@@ -84,7 +79,7 @@
                         </table>
                         <table>
                             <tr>
-                                <td style="width: 16em;" class="label" rowspan="3">Dataset Content</td>
+                                <td style="width: 26em;" class="label" rowspan="3">Dataset Content</td>
                                 <td>dataset/...</td>
                             </tr>
                             <tr>
@@ -105,11 +100,6 @@
             package is organized and can be most effectively consumed.
         </p>
         <p>
-            Instructions are also provided for the various ways in which the dataset package can be accessed, either by
-            downloading the package fully or partially, or mounting the package remotely.
-            See the <a href="Dataset_Download_Guide_en.html" target="_blank">Dataset Download Guide</a> for more information.
-        </p>
-        <p>
             There are also platform portable utilities provided for validating a dataset
             package which has been downloaded to local storage.
         </p>
@@ -117,11 +107,6 @@
             All documentation and utilities are entirely independent of any network connection and are fully functional
             offline (though links to external sites are utilized and will not function without a network connection); and
             have been designed to be as portable as possible across the broadest range of operating systems and browsers.
-        </p>
-        <p>
-            Most documentation included in the dataset package is available in three languages, English, Finnish, and Swedish,
-            which can be selected at the top of each web page as desired, if the default selection made by the browser
-            is not the preferred language to use.
         </p>
 
         <h3 id="ro-crate">Research Object Crate</h3>
@@ -148,9 +133,10 @@
             checksum for the <tt>ro-crate-metadata.json</tt> file.
         </p>
         <p>
-            If the dataset has an associated <a href="https://doi.org/" target="_blank">DOI</a> identifier,
-            there will be the official Datacite metadata XML <tt>datacite.xml</tt> which has been
-            published under the associated dataset DOI.
+            A preview file <tt>ro-crate-preview.html</tt> (this file) is also included, which provides a human-readable
+            summary of the dataset and general guidance about the dataset package organization.
+            The file <tt>README.html</tt> simply redirects to the <tt>ro-crate-metadata.html</tt>
+            file, providing a more user-friendly and intuitive entry point to the dataset metadata and documentation.
         </p>
 
         <h3 id="dataset">Dataset Content</h3>

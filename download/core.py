@@ -1143,6 +1143,20 @@ def convert_metax_to_rocrate(dataset, dataset_files):
     # Description
     ro_crate_dataset["description"] = get_lang_string(dataset.get("description"))
 
+    # Access Rights
+    access_rights = dataset.get("access_rights", {})
+    access_type = access_rights.get("access_type", {})
+    access_rights_label = get_pref_label(access_type.get("pref_label"))
+    access_rights_url = access_type.get("url")
+    if access_rights_url:
+        ro_crate_dataset["conditionsOfAccess"] = { "@id": access_rights_url }
+        if access_rights_label:
+            ro_crate_graph.append({
+                "@id": access_rights_url,
+                "@type": "DefinedTerm",
+                "name": access_rights_label
+            })
+
     # Licenses
     licenses = []
     added_to_graph = {}
@@ -1379,7 +1393,7 @@ def add_missing_ro_crate_files(content_directory: str, ro_crate: dict, ro_crate_
         "@id": "#dataset_package_resources",
         "@type": "CreativeWork",
         "name": "Dataset Package Resources",
-        "description": "Files which are part of the dataset package resources are not part of the core dataset produced by the attributed contributors, but are metadata, package documentation, validation utilities, and other supporting resources which facilitate the distribution and consumption of the dataset content.",
+        "description": "Files which are part of the dataset package resources are not part of the published dataset content produced by the attributed creators and contributors, but are metadata, package documentation, validation utilities, and other supporting resources which facilitate the distribution and consumption of the dataset content.",
         "license": { "@id": "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-4.0" },
         "hasPart": []
     }
@@ -1407,8 +1421,8 @@ def add_missing_ro_crate_files(content_directory: str, ro_crate: dict, ro_crate_
             if relative_pathname.startswith('./'):
                 relative_pathname = relative_pathname[2:]
 
-            # Exclude the ro-crate-metadata.json file itself and empty strings
-            if not relative_pathname or relative_pathname == 'ro-crate-metadata.json':
+            # Exclude empty strings
+            if not relative_pathname:
                 continue
 
             print(f"Generating checksum for dataset share file {relative_pathname}")
@@ -1437,15 +1451,15 @@ def add_missing_ro_crate_files(content_directory: str, ro_crate: dict, ro_crate_
                 ro_file["license"] = { "@id": "https://www.gnu.org/licenses/agpl-3.0.html" }
             ro_crate["@graph"].append(ro_file)
             supporting_resources["hasPart"].append({ "@id": id })
+    supporting_resources["hasPart"].append({ "@id": "ro-crate-metadata.json" })
+    supporting_resources["hasPart"].append({ "@id": "ro-crate-metadata.json.sha256" })
     ro_crate["@graph"].append(supporting_resources)
 
 
-def get_pref_label(pref_label_obj: Dict[str, Any], lang: str) -> Optional[str]:
+def get_pref_label(pref_label_obj: Dict[str, Any]) -> Optional[str]:
     if not pref_label_obj:
         return None
     if isinstance(pref_label_obj, dict):
-        if lang in pref_label_obj:
-            return pref_label_obj[lang]
         if "en" in pref_label_obj:
             return pref_label_obj["en"]
         for v in pref_label_obj.values():
@@ -1493,111 +1507,47 @@ def convert_bytes_to_human_friendly_string(n_bytes: int) -> str:
     return f"{n_bytes}B"  # smaller than 1K
 
 
-def extract_template_values_from_dataset(dataset: Dict[str, Any], lang: str = "en") -> Dict[str, Any]:
+def extract_template_values_from_dataset(dataset: Dict[str, Any]) -> Dict[str, Any]:
     """
-    Return a dict of label and value strings to be injected into a template.
+    Return a dict of value strings to be injected into a template.
     """
-    values_by_lang = {
-        "en": {
-            "details": "Dataset Details",
-            "identifier": "Identifier",
-            "dataset_id": "Dataset Identifier",
-            "description": "Description",
-            "version": "Version",
-            "published": "Published",
-            "access": "Access",
-            "license": "License",
-            "keywords": "Keywords",
-            "fields": "Fields of Science",
-            "subject_headings": "Subject Headings",
-            "catalog_publisher": "Catalog Publisher",
-            "ministry_of_education": "Ministry of Education, Finland",
-            "creators": "Creators",
-            "contributors": "Contributors",
-            "publisher": "Publisher",
-            "curator": "Curator",
-            "rights_holder": "Rights Holder",
-            "files": "Files",
-            "files_none": "No file information available",
-            "metadata_owner": "Metadata Owner",
-            "total_files": "Total Files",
-            "total_size": "Total Size",
-            "temporal_coverage": "Temporal Coverage",
-            "spatial_coverage": "Spatial Coverage",
-        },
-        "fi": {
-            "details": "Aineiston tiedot",
-            "identifier": "Tunniste",
-            "dataset_id": "Aineiston tunniste",
-            "description": "Kuvaus",
-            "version": "Versio",
-            "published": "Julkaistu",
-            "modified": "Viimeksi muokattu",
-            "access": "Saatavuus",
-            "license": "Lisenssi",
-            "keywords": "Avainsanat",
-            "fields": "Tieteenalat",
-            "subject_headings": "Aiheasiasanat",
-            "catalog_publisher": "Katalogin julkaisija",
-            "ministry_of_education": "Opetus- ja Kulttuuriministeriö, Suomi",
-            "creators": "Tekijät",
-            "contributors": "Avustajat",
-            "publisher": "Julkaisija",
-            "curator": "Kuratoija",
-            "rights_holder": "Oikeudenhaltija",
-            "files": "Tiedostot",
-            "files_none": "Tiedostotietoja ei saatavilla",
-            "metadata_owner": "Metatietojen omistaja",
-            "total_files": "Kokonaistiedostot",
-            "total_size": "Kokonaiskoko",
-            "temporal_coverage": "Ajallinen kattavuus",
-            "spatial_coverage": "Alueellinen kattavuus",
-        },
-        "sv": {
-            "details": "Datasetsdetaljer",
-            "identifier": "Identifierare",
-            "dataset_id": "Dataset Identifierare",
-            "description": "Beskrivning",
-            "version": "Version",
-            "published": "Publicerad",
-            "modified": "Senast Ändrad",
-            "access": "Tillgänglighet",
-            "license": "Licens",
-            "keywords": "Nyckelord",
-            "fields": "Vetenskapsområden",
-            "subject_headings": "Ämnesrubriker",
-            "catalog_publisher": "Katalogutgivare",
-            "ministry_of_education": "Utbildnings- och Kulturministeriet, Finland",
-            "creators": "Upphovsmän",
-            "contributors": "Medverkande",
-            "publisher": "Utgivare",
-            "curator": "Kurator",
-            "rights_holder": "Rättighetsinnehavare",
-            "files": "Filer",
-            "files_none": "Ingen filinformation tillgänglig",
-            "metadata_owner": "Metadataägare",
-            "total_files": "Total Filer",
-            "total_size": "Total Storlek",
-            "temporal_coverage": "Tidsmässig Täckning",
-            "spatial_coverage": "Rumslig Täckning",
-        },
+    values = {
+        "label_details": "Dataset Details",
+        "label_identifier": "Identifier",
+        "label_dataset_id": "Dataset Identifier",
+        "label_description": "Description",
+        "label_version": "Version",
+        "label_published": "Published",
+        "label_access": "Access",
+        "label_license": "License",
+        "label_keywords": "Keywords",
+        "label_fields": "Fields of Science",
+        "label_subject_headings": "Subject Headings",
+        "label_catalog_publisher": "Catalog Publisher",
+        "label_ministry_of_education": "Ministry of Education, Finland",
+        "label_creators": "Creators",
+        "label_contributors": "Contributors",
+        "label_publisher": "Publisher",
+        "label_curator": "Curator",
+        "label_rights_holder": "Rights Holder",
+        "label_files": "Files",
+        "label_files_none": "No file information available",
+        "label_metadata_owner": "Metadata Owner",
+        "label_total_files": "Total Files",
+        "label_total_size": "Total Size",
+        "label_temporal_coverage": "Temporal Coverage",
+        "label_spatial_coverage": "Spatial Coverage"
     }
-
-    # Get specified language labels, defaulting to "en"
-    labels = values_by_lang.get(lang, values_by_lang["en"])
-
-    # Prefix all labels with 'label_' and use that as the initial returned dict
-    values: Dict[str, Any] = {f"lang_{k}": v for k, v in labels.items()}
 
     # Extract id, title, description, and publication details
     dataset_id = dataset.get("id", "")
     title_obj = dataset.get("title", {})
     if isinstance(title_obj, dict):
-        title = title_obj.get(lang) or title_obj.get("en") or next(iter(title_obj.values()), "Untitled dataset")
+        title = title_obj.get("en") or next(iter(title_obj.values()), "Untitled dataset")
     else:
         title = str(title_obj or "Untitled dataset")
     desc_obj = dataset.get("description") or {}
-    description = desc_obj.get(lang) or desc_obj.get("en") or ""
+    description = desc_obj.get("en") or ""
     pid = dataset.get("persistent_identifier", "") or dataset.get("id", "")
     version = dataset.get("version") or ""
     if not version and isinstance(dataset.get("dataset_versions"), list) and dataset["dataset_versions"]:
@@ -1607,8 +1557,8 @@ def extract_template_values_from_dataset(dataset: Dict[str, Any], lang: str = "e
     # Extract access rights
     access_rights = dataset.get("access_rights", {})
     access_type = access_rights.get("access_type", {})
-    access_rights_label = get_pref_label(access_type.get("pref_label"), lang) or access_type.get("url") or "Unknown"
     access_rights_url = access_type.get("url")
+    access_rights_label = get_pref_label(access_type.get("pref_label")) or access_rights_url or "Unknown"
     if access_rights_url:
         access_rights_snippet = f'<a href="{access_rights_url}" target="_blank">{access_rights_label}</a>'
     else:
@@ -1616,10 +1566,14 @@ def extract_template_values_from_dataset(dataset: Dict[str, Any], lang: str = "e
 
     # Extract license(s)
     licenses = []
+    license_urls = []
     for license in access_rights.get("license", []):
+        url = license.get("url")
+        if url:
+            license_urls.append(LICENSE_DESCRIPTIONS.get(url, {}).get("url", url))
         license_details = {
-            "name": get_pref_label(license.get("pref_label"), lang) or license.get("url") or None,
-            "url": license.get("url")
+            "name": get_pref_label(license.get("pref_label")) or license.get("url") or None,
+            "url": url
         }
         purge_none_values(license_details)
         if license_details:
@@ -1660,7 +1614,7 @@ def extract_template_values_from_dataset(dataset: Dict[str, Any], lang: str = "e
             }
             if org:
                 org_details = {
-                    "name": get_pref_label(org.get("pref_label"), lang) or org.get("url") or None,
+                    "name": get_pref_label(org.get("pref_label")) or org.get("url") or None,
                     "url": org.get("url")
                 }
                 purge_none_values(org_details)
@@ -1759,7 +1713,7 @@ def extract_template_values_from_dataset(dataset: Dict[str, Any], lang: str = "e
     fields = []
     for field in dataset.get("field_of_science", []):
         details = {
-            "name": get_pref_label(field.get("pref_label"), lang) or field.get("url") or None,
+            "name": get_pref_label(field.get("pref_label")) or field.get("url") or None,
             "url": field.get("url")
         }
         purge_none_values(details)
@@ -1784,7 +1738,7 @@ def extract_template_values_from_dataset(dataset: Dict[str, Any], lang: str = "e
     subjects = []
     for theme in dataset.get("theme", []):
         details = {
-            "name": get_pref_label(theme.get("pref_label"), lang) or theme.get("url") or None,
+            "name": get_pref_label(theme.get("pref_label")) or theme.get("url") or None,
             "url": theme.get("url")
         }
         purge_none_values(details)
@@ -1838,7 +1792,7 @@ def extract_template_values_from_dataset(dataset: Dict[str, Any], lang: str = "e
     for spatial in dataset.get("spatial", []):
         ref = spatial.get("reference", {})
         details = {
-            "name": get_pref_label(ref.get("pref_label"), lang) or spatial.get("geographic_name") or spatial.get("full_address") or None,
+            "name": get_pref_label(ref.get("pref_label")) or spatial.get("geographic_name") or spatial.get("full_address") or None,
             "url": ref.get("url"),
             "wkt": spatial.get("custom_wkt")
         }
@@ -1862,13 +1816,29 @@ def extract_template_values_from_dataset(dataset: Dict[str, Any], lang: str = "e
     if locations and spatial_coverage_snippet == "":
         spatial_coverage_snippet = "(see ro-crate-metadata.json)"
 
+    # Determine URLs to use for FDO record citations and redirections
+
+    download_host = get_required_env_var("DOWNLOAD_HOST")
+
+    metadata_url = f"https://{download_host}/api/metadata/{dataset_id}"
+
+    if pid.startswith("doi:"):
+        doi = pid[4:]
+        citation_url = f"https://doi.org/{doi}"
+    else:
+        fqdn_no_port = download_host.split(':', 1)[0]
+        parts = fqdn_no_port.split('.')
+        domain = '.'.join(parts[1:]) if parts and len(parts) > 1 else fqdn_no_port
+        citation_url = f"https://etsin.{domain}/dataset/{dataset_id}"
+
     # Extend the initial 'label_' values with dataset derived values
     values.update({
         "id": dataset_id,
-        "lang": lang,
+        "pid": pid,
+        "citation_url": citation_url,
+        "metadata_url": metadata_url,
         "title": title,
         "description": description,
-        "pid": pid,
         "version": version,
         "published": published,
         "access_rights": access_rights_snippet,
@@ -1876,6 +1846,7 @@ def extract_template_values_from_dataset(dataset: Dict[str, Any], lang: str = "e
         "total_files": total_files,
         "total_size": total_size,
         "licenses": license_snippet,
+        "license_urls": license_urls,
         "creators": creators_snippet,
         "publishers": publishers_snippet,
         "curators": curators_snippet,
@@ -2057,29 +2028,13 @@ def generate_dataset_share(dataset_id: str, force: bool = False):
         if not dataset:
             raise Exception("The specified dataset does not exist")
 
-        template_values_en = extract_template_values_from_dataset(dataset, 'en')
-        template_values_fi = extract_template_values_from_dataset(dataset, 'fi')
-        template_values_sv = extract_template_values_from_dataset(dataset, 'sv')
+        template_values = extract_template_values_from_dataset(dataset)
 
         download_host = get_required_env_var('DOWNLOAD_HOST')
-        template_values_en['download_host'] = download_host
-        template_values_fi['download_host'] = download_host
-        template_values_sv['download_host'] = download_host
+        template_values['download_host'] = download_host
 
         generated = new_timestamp()
-        template_values_en['generated'] = generated
-        template_values_fi['generated'] = generated
-        template_values_sv['generated'] = generated
-
-        try:
-            result = subprocess.run([f"{appsupport_root}/fetch-dataset", str(dataset_id), '--datacite'], check=True, capture_output=True, text=True)
-        except:
-            pass
-
-        if result and result.returncode == 0:
-            datacite = result.stdout
-        else:
-            datacite = None
+        template_values['generated'] = generated
 
         if dataset.get("state") != "published":
             raise Exception("The specified dataset is not published")
@@ -2107,31 +2062,16 @@ def generate_dataset_share(dataset_id: str, force: bool = False):
         sys.stdout.write(f"Dataset file count: {len(dataset_files)}\n")
         mirror_dataset_files(dataset_id, dataset_files, frozen_area_root, dataset_share_root)
 
-        if datacite:
-            sys.stdout.write(f"Adding datacite metadata file ...\n")
-            create_output_file(f"{dataset_share_root}/datacite.xml", datacite)
+        sys.stdout.write(f"Adding static resources ...\n")
+        shutil.copy(f"{appsupport_root}/lib/static/README.html", f"{dataset_share_root}/README.html")
+        shutil.copy(f"{appsupport_root}/lib/static/validate.sh", f"{dataset_share_root}/validate.sh")
+        make_executable(f"{dataset_share_root}/validate.sh")
 
-        sys.stdout.write(f"Adding shared resources ...\n")
-        link_shared_file(f"{dataset_share_root}/documentation/css/style.css", f"{root}/guide/css/style.css")
-        link_shared_file(f"{dataset_share_root}/documentation/img/fairdata-logo.svg", f"{root}/guide/img/fairdata-logo.svg")
-        link_shared_file(f"{dataset_share_root}/documentation/Dataset_Package_Guide_en.html", f"{root}/guide/Dataset_Package_Guide_en.html")
-        link_shared_file(f"{dataset_share_root}/documentation/Dataset_Package_Guide_fi.html", f"{root}/guide/Dataset_Package_Guide_fi.html")
-        link_shared_file(f"{dataset_share_root}/documentation/Dataset_Package_Guide_sv.html", f"{root}/guide/Dataset_Package_Guide_sv.html")
-        link_shared_file(f"{dataset_share_root}/documentation/Dataset_Download_Guide_en.html", f"{root}/guide/Dataset_Download_Guide_en.html")
-        link_shared_file(f"{dataset_share_root}/documentation/Dataset_Download_Guide_fi.html", f"{root}/guide/Dataset_Download_Guide_fi.html")
-        link_shared_file(f"{dataset_share_root}/documentation/Dataset_Download_Guide_sv.html", f"{root}/guide/Dataset_Download_Guide_sv.html")
-        link_shared_file(f"{dataset_share_root}/README.html", f"{appsupport_root}/lib/static/README.html")
-        link_shared_file(f"{dataset_share_root}/validate.sh", f"{appsupport_root}/lib/static/validate.sh")
-        make_executable(f"{appsupport_root}/lib/static/validate.sh")
-
-        sys.stdout.write(f"Generating documentation files ...\n")
-        create_file_from_template(template_values_en, f"{dataset_share_root}/documentation/README_en.html", f"{appsupport_root}/lib/templates/README_en.html")
-        create_file_from_template(template_values_fi, f"{dataset_share_root}/documentation/README_fi.html", f"{appsupport_root}/lib/templates/README_fi.html")
-        create_file_from_template(template_values_sv, f"{dataset_share_root}/documentation/README_sv.html", f"{appsupport_root}/lib/templates/README_sv.html")
-        create_file_from_template(template_values_en, f"{dataset_share_root}/documentation/Download_Service_API.html", f"{appsupport_root}/lib/templates/Download_Service_API.html")
+        sys.stdout.write(f"Generating preview ...\n")
+        create_file_from_template(template_values, f"{dataset_share_root}/ro-crate-metadata.html", f"{appsupport_root}/lib/templates/ro-crate-metadata.html")
 
         sys.stdout.write(f"Generating RO-Crate ...\n")
-        template_values_en = add_file_pathnames_to_template_values(template_values_en, dataset_files)
+        template_values = add_file_pathnames_to_template_values(template_values, dataset_files)
         ro_crate, ro_crate_dataset = convert_metax_to_rocrate(dataset, dataset_files)
         add_missing_ro_crate_files(f"{dataset_share_root}", ro_crate, ro_crate_dataset)
         # Produce canonical alphanumeric ordering of hasPart and graph arrays, but keeping ro-crate-metadata.json

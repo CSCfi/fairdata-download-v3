@@ -12,35 +12,35 @@
 
                         {% if creators %}
                         <tr>
-                            <th>{{ lang_creators }}</th>
+                            <th>{{ label_creators }}</th>
                             <td>{{ creators | safe }}</td>
                         </tr>
                         {% endif %}
 
                         {% if contributors %}
                         <tr>
-                            <th>{{ lang_contributors }}</th>
+                            <th>{{ label_contributors }}</th>
                             <td>{{ contributors | safe }}</td>
                         </tr>
                         {% endif %}
 
                         {% if published %}
                         <tr>
-                            <th>{{ lang_published }}</th>
+                            <th>{{ label_published }}</th>
                             <td>{{ published }}</td>
                         </tr>
                         {% endif %}
 
                         {% if total_files %}
                         <tr>
-                            <th>{{ lang_total_files }}</th>
+                            <th>{{ label_total_files }}</th>
                             <td>{{ total_files }}</td>
                         </tr>
                         {% endif %}
 
                         {% if total_size %}
                         <tr>
-                            <th>{{ lang_total_size }}</th>
+                            <th>{{ label_total_size }}</th>
                             <td>{{ total_size }}</td>
                         </tr>
                         {% endif %}
@@ -49,41 +49,41 @@
                 </div>
 
                 <div class="section">
-                    <h2>{{ lang_description }}</h2>
+                    <h2>{{ label_description }}</h2>
                     <p>{{ description | replace('\n', '<br>') | safe }}</p>
                 </div>
 
                 {% if temporal_coverage %}
                 <div class="section">
-                    <h3>{{ lang_temporal_coverage }}</h3>
+                    <h3>{{ label_temporal_coverage }}</h3>
                     <p>{{ temporal_coverage | safe }}</p>
                 </div>
                 {% endif %}
 
                 {% if spatial_coverage %}
                 <div class="section">
-                    <h3>{{ lang_spatial_coverage }}</h3>
+                    <h3>{{ label_spatial_coverage }}</h3>
                     <p>{{ spatial_coverage | safe }}</p>
                 </div>
                 {% endif %}
 
                 {% if fields %}
                 <div class="section">
-                    <h3>{{ lang_fields }}</h3>
+                    <h3>{{ label_fields }}</h3>
                     <p>{{ fields | safe }}</p>
                 </div>
                 {% endif %}
 
                 {% if subjects %}
                 <div class="section">
-                    <h3>{{ lang_subject_headings }}</h3>
+                    <h3>{{ label_subject_headings }}</h3>
                     <p>{{ subjects | safe }}</p>
                 </div>
                 {% endif %}
 
                 {% if keywords %}
                 <div class="section">
-                    <h3>{{ lang_keywords }}</h3>
+                    <h3>{{ label_keywords }}</h3>
                     <p>{{ keywords | safe }}</p>
                 </div>
                 {% endif %}
@@ -94,31 +94,29 @@
 
                 <div class="section">
                     <div style="text-align: center; padding-bottom: 5px;">
-                        {% if lang == 'fi' %}
-                        <a href="https://www.fairdata.fi" target="_blank"><img src="img/fairdata-logo.svg"></a>
-                        {% else %}
-                        <a href="https://www.fairdata.fi/en" target="_blank"><img src="img/fairdata-logo.svg"></a>
-                        {% endif %}
+                        <a href="https://www.fairdata.fi/en" target="_blank">
+                            {% include "fairdata-logo.svg" %}
+                        </a>
                     </div>
-                    <h2>{{ lang_catalog_publisher }}</h2>
-                    <p>{{ lang_ministry_of_education }}</p>
+                    <h2>{{ label_catalog_publisher }}</h2>
+                    <p>{{ label_ministry_of_education }}</p>
                 </div>
 
                 <div class="section">
-                    <h2>{{ lang_identifier }}</th>
-                        <p><a href="https://etsin.fairdata.fi/dataset/{{id}}" target="_blank">{{ pid }}</a></p>
+                    <h2>{{ label_identifier }}</th>
+                        <p><a href="{{ citation_url }}" target="_blank">{{ pid }}</a></p>
                 </div>
 
                 {% if licenses or access_rights %}
                 <div class="section">
 
                     {% if licenses %}
-                    <h2>{{ lang_license }}</h2>
+                    <h2>{{ label_license }}</h2>
                     <p>{{ licenses | safe }}</p>
                     {% endif %}
 
                     {% if access_rights %}
-                    <h2>{{ lang_access }}</h2>
+                    <h2>{{ label_access }}</h2>
                     <p>{{ access_rights | safe }}</p>
                     {% endif %}
 
@@ -129,17 +127,17 @@
                 <div class="section">
 
                     {% if publishers %}
-                    <h2>{{ lang_publisher }}</h2>
+                    <h2>{{ label_publisher }}</h2>
                     <p>{{ publishers | safe }}</p>
                     {% endif %}
 
                     {% if curators %}
-                    <h2>{{ lang_curator }}</h2>
+                    <h2>{{ label_curator }}</h2>
                     <p>{{ curators | safe }}</p>
                     {% endif %}
 
                     {% if holders %}
-                    <h2>{{ lang_rights_holder }}</h2>
+                    <h2>{{ label_rights_holder }}</h2>
                     <p>{{ holders | safe }}</p>
                     {% endif %}
 
