@@ -181,6 +181,11 @@ for MODULE in $MODULES; do
 done
 
 #--------------------------------------------------------------------------------
+# Regenerate ResourceSync files
+
+"$SERVICE_ROOT/appsupport/generate-resource-sync"
+
+#--------------------------------------------------------------------------------
 # Report results
 
 report_coverage

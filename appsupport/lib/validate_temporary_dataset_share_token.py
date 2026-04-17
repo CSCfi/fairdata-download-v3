@@ -22,7 +22,7 @@
 #--------------------------------------------------------------------------------
 
 import sys
-from core import get_required_env_var, validate_temporary_dataset_share_token
+from download.core import get_required_env_var, validate_temporary_dataset_share_token
 
 
 def main():

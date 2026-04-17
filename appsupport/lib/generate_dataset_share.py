@@ -23,7 +23,7 @@
 
 import os
 import sys
-from core import get_required_env_var, generate_dataset_share
+from download.core import get_required_env_var, generate_dataset_share
 
 
 def main():

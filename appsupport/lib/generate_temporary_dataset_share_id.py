@@ -21,7 +21,7 @@
 # @link https://www.csc.fi/
 #--------------------------------------------------------------------------------
 
-from core import generate_temporary_dataset_share_id
+from download.core import generate_temporary_dataset_share_id
 
 
 def main():

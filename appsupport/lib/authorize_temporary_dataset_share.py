@@ -24,7 +24,7 @@
 import os
 import sys
 import json
-from core import authorize_temporary_dataset_share
+from download.core import authorize_temporary_dataset_share
 
 
 def main():

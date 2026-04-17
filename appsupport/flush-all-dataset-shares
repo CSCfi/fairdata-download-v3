@@ -50,3 +50,5 @@ for DATASET_ID in $(cd $DOWNLOAD_CACHE_DIR/dataset-shares; ls); do
         echo "Failed to flush dataset share for $DATASET_ID: $MSG (skipping)" >&2
     fi
 done
+
+"$SCRIPT_DIR/generate-resource-sync"

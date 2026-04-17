@@ -24,7 +24,7 @@
 import os
 import sys
 import json
-from core import get_required_env_var, generate_temporary_dataset_share_details
+from download.core import get_required_env_var, generate_temporary_dataset_share_details
 
 
 def main():

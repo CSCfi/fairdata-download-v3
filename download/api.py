@@ -28,6 +28,7 @@ import re
 import json
 import base64
 import logging
+from datetime import datetime, timedelta, timezone
 from typing import Optional, Any
 from wsgiref.handlers import format_date_time
 from fastapi import FastAPI, Request, Response, HTTPException, status, Depends, Header, Path, Query
@@ -143,6 +144,85 @@ def hex_to_base64_digest(hex_str: str) -> str:
     return base64.b64encode(bytes_obj).decode('utf-8')
 
 
+def serve_static_xml_file(filename: str):
+    dataset_shares_root = f"{get_required_env_var('DOWNLOAD_CACHE_DIR')}/dataset-shares"
+    file_path = os.path.join(dataset_shares_root, filename)
+    if not os.path.exists(file_path):
+        raise HTTPException(status_code=404, detail=f"ResourceSync file {filename} not found")
+    return FileResponse(
+        path=file_path, 
+        media_type="application/xml",
+        content_disposition_type="inline" 
+    )
+
+
+def one_year_from_today():
+    future_date = datetime.now(timezone.utc) + timedelta(days=365)
+    return future_date.strftime('%Y-%m-%dT00:00:00Z')
+
+
+# === Robot and .well-known crawler endpoints ===
+
+
+@app.get("/robots.txt", include_in_schema=False)
+async def get_robots_txt():
+    download_host = get_required_env_var('DOWNLOAD_HOST')
+    content = f"""User-agent: *
+Allow: /guide
+Allow: /api/docs
+Allow: /api/preview/
+Allow: /api/metadata/
+Disallow: /webdav/
+
+Sitemap: https://{download_host}/sitemap.xml
+Sitemap: https://{download_host}/.well-known/resourcesync
+"""
+    return Response(content=content, media_type="text/plain")
+
+
+@app.get("/sitemap.xml", include_in_schema=False)
+async def get_sitemap_xml():
+    return serve_static_xml_file("sitemap.xml")
+
+
+@app.get("/.well-known/security.txt", include_in_schema=False)
+async def get_security():
+    content = f"""# Fairdata Download Service Security Policy
+Contact: mailto:security@csc.fi
+Expires: {one_year_from_today()}
+Policy: https://csc.fi/en/security-privacy-data-policy-and-open-source-policy/
+Preferred-Languages: en, fi, sv"""
+    return Response(content=content, media_type="text/plain")
+
+
+@app.get("/.well-known/resourcesync", include_in_schema=False)
+async def get_resourcesync_source_description():
+    download_host = get_required_env_var('DOWNLOAD_HOST')
+    content = f"""<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:rs="http://www.openarchives.org/rs/terms/">
+  <rs:md capability="description"/>
+  <url>
+    <loc>https://{download_host}/.well-known/resourcesync/resourcelist.xml</loc>
+    <rs:md capability="resourcelist"/>
+  </url>
+  <url>
+    <loc>https://{download_host}/.well-known/resourcesync/changelist.xml</loc>
+    <rs:md capability="changelist"/>
+  </url>
+</urlset>"""
+    return Response(content=content, media_type="application/xml")
+
+
+@app.get("/.well-known/resourcesync/resourcelist.xml", include_in_schema=False)
+async def get_resourcesync_resourcelist():
+    return serve_static_xml_file("resourcelist.xml")
+
+
+@app.get("/.well-known/resourcesync/changelist.xml", include_in_schema=False)
+async def get_resourcesync_changelist():
+    return serve_static_xml_file("changelist.xml")
+
+
 # === Public endpoints ===
 
 
@@ -240,12 +320,24 @@ async def api_get_metadata(
          ...,
          description="Dataset id",
          example=DATASET_ID_EXAMPLE
-     )
+    ),
+    package: Literal["true", "false"] = Query(
+        "false", 
+        description="Specify whether the RO-Crate metadata should describe the abstract detached dataset (default) or the package dataset"
+    )
 ):
-    metadata_pathname = f"{get_required_env_var('DOWNLOAD_CACHE_DIR')}/dataset-shares/{dataset_id}/ro-crate-metadata.json"
-    checksum_pathname = f"{metadata_pathname}.sha256"
+    dataset_share_root = f"{get_required_env_var('DOWNLOAD_CACHE_DIR')}/dataset-shares/{dataset_id}"
+    checksum_pathname = f"{dataset_share_root}/ro-crate-metadata.json.sha256"
 
     if not os.path.exists(checksum_pathname):
+        raise HTTPException(status_code=404, detail="Dataset share not found or not ready")
+
+    if package == "true":
+        metadata_pathname = f"{dataset_share_root}/ro-crate-metadata.json"
+    else:
+        metadata_pathname = f"{dataset_share_root}.json"
+
+    if not os.path.exists(metadata_pathname):
         raise HTTPException(status_code=404, detail="Dataset share not found or not ready")
 
     try:

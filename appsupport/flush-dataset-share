@@ -52,6 +52,12 @@ SHARE_ROOT="$DOWNLOAD_CACHE_DIR/dataset-shares/$DATASET_ID"
 
 if [ -d "$SHARE_ROOT" ]; then
     echo "Flushing dataset share $SHARE_ROOT"
+    rm -fr "$SHARE_ROOT.json" 2>$ERR
+    if [ -s $ERR ]; then
+        MSG=$(cat $ERR | tr '\n' ' ')
+        echo "Failed to flush dataset share metadata for $DATASET_ID: $MSG" >&2
+        exit 1
+    fi
     rm -fr "$SHARE_ROOT" 2>$ERR
     if [ -s $ERR ]; then
         MSG=$(cat $ERR | tr '\n' ' ')

@@ -55,3 +55,5 @@ for DATASET_ID in $($SCRIPT_DIR/list-published-datasets); do
         echo "Failed to generate dataset share for $DATASET_ID: $MSG (skipping)" >&2
     fi
 done
+
+"$SCRIPT_DIR/generate-resource-sync"

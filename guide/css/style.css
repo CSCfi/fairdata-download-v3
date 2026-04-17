@@ -114,7 +114,7 @@
     }
 
     table.meta-table th {
-        width: 28%;
+        width: 100px;
         color: #555;
         font-weight: bold;
     }

@@ -71,3 +71,4 @@ if [ "$ENVIRONMENT" != "PRODUCTION" ]; then
 else
     python "$SCRIPT_DIR/lib/generate_dataset_share.py"
 fi
+
