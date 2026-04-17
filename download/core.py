@@ -44,8 +44,9 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoes
 from datetime import datetime, timezone
 from json_canonical import canonicalize
 from rocrate_validator import services, models
-from download.metax2rocrate import convert_metax_to_rocrate, convert_package_rocrate_to_detached_rocrate, generate_rocrate_id
 from download.fairdata import FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS
+from download.metax2rocrate import convert_metax_to_rocrate, convert_package_rocrate_to_detached_rocrate, \
+                                   convert_bytes_to_human_friendly_string, generate_rocrate_id
 
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
@@ -722,31 +723,6 @@ def convert_iso_timestamp_to_date(s: Optional[str]) -> str:
         return dt.strftime("%Y-%m-%d")
     except Exception:
         return str(s)[:10]
-
-
-def convert_bytes_to_human_friendly_string(n_bytes: int) -> str:
-    """
-    Convert a number of bytes to a human-friendly string using binary prefixes
-    (P, T, G, M, K). Always show one decimal place if needed.
-    """
-    suffixes = [
-        (1024**5, 'P'),
-        (1024**4, 'T'),
-        (1024**3, 'G'),
-        (1024**2, 'M'),
-        (1024**1, 'K'),
-    ]
-
-    for factor, suffix in suffixes:
-        if n_bytes >= factor:
-            value = n_bytes / factor
-            # Show no decimals if integer, else one decimal
-            if value.is_integer():
-                return f"{int(value)}{suffix}"
-            else:
-                return f"{value:.1f}{suffix}"
-
-    return f"{n_bytes}B"  # smaller than 1K
 
 
 def make_executable(path):

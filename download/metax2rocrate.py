@@ -112,6 +112,31 @@ def get_iso_datetime(datetime_string: str) -> str:
     return dt.strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+def convert_bytes_to_human_friendly_string(n_bytes: int) -> str:
+    """
+    Convert a number of bytes to a human-friendly string using binary prefixes
+    (P, T, G, M, K). Always show one decimal place if needed.
+    """
+    suffixes = [
+        (1024**5, 'P'),
+        (1024**4, 'T'),
+        (1024**3, 'G'),
+        (1024**2, 'M'),
+        (1024**1, 'K'),
+    ]
+
+    for factor, suffix in suffixes:
+        if n_bytes >= factor:
+            value = n_bytes / factor
+            # Show no decimals if integer, else one decimal
+            if value.is_integer():
+                return f"{int(value)}{suffix}"
+            else:
+                return f"{value:.1f}{suffix}"
+
+    return f"{n_bytes}B"  # smaller than 1K
+
+
 def purge_none_values(obj):
     """Recursively remove (in place) all fields with value None, and all None values in lists"""
     if isinstance(obj, dict):
@@ -197,6 +222,11 @@ def convert_metax_to_rocrate(metax_dataset, metax_dataset_files) -> Tuple[Dict[s
 
     # Description
     rocrate_dataset["description"] = get_lang_string(metax_dataset.get("description"))
+
+    # Total size of dataset in human friendly representation
+    total_files_size = int(metax_dataset.get("fileset", {}).get("total_files_size", 0))
+    if total_files_size:
+        rocrate_dataset["size"] = convert_bytes_to_human_friendly_string(total_files_size)
 
     # Access Rights
     access_rights = metax_dataset.get("access_rights", {})
