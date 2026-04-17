@@ -32,148 +32,151 @@
     <main>
         {% include "dataset_details.html" %}
 
-        <h2 id="package">Dataset Package Organization</h2>
-        <p>
-            A Fairdata dataset package is organized as a <a href="#ro-crate">Research Object Crate (RO-Crate)</a>, 
-            which bundles the dataset content together with rich metadata, essential
-            documentation and other non-dataset resources facilitating distribution
-            and consumption of the dataset content:
-        </p>
-        <div class="package-diagram">
-            <table>
-                <tr>
-                    <td class="label" colspan="2">Research Object Crate</td>
-                </tr>
-                <tr>
-                    <td colspan="2">
-                        <table>
-                            <tr>
-                                <td style="width: 26em;" class="label" rowspan="3">Dataset Content</td>
-                                <td>dataset/...</td>
-                            </tr>
-                            <tr>
-                                <td>dataset/.../...</td>
-                            </tr>
-                            <tr>
-                                <td>dataset/.../.../...</td>
-                            </tr>
-                        </table>
-                        <table>
-                            <tr>
-                                <td style="width: 26em;" class="label" rowspan="5">Documentation, Metadata, and Validation</td>
-                                <td>README.html</td>
-                            </tr>
-                            <tr>
-                                <td>ro-crate-metadata.html</td>
-                            </tr>
-                            <tr>
-                                <td>ro-crate-metadata.json</td>
-                            </tr>
-                            <tr>
-                                <td>ro-crate-metadata.json.sha256</td>
-                            </tr>
-                            <tr>
-                                <td>validate.sh</td>
-                            </tr>
-                        </table>
-                    </td>
-                </tr>
-            </table>
+        <div id="dataset_package_documentation" data-nosnippet>
+
+            <h2 id="package">Dataset Package Organization</h2>
+            <p>
+                A Fairdata dataset package is organized as a <a href="#ro-crate">Research Object Crate (RO-Crate)</a>, 
+                which bundles the dataset content together with rich metadata, essential
+                documentation and other non-dataset resources facilitating distribution
+                and consumption of the dataset content:
+            </p>
+            <div class="package-diagram">
+                <table>
+                    <tr>
+                        <td class="label" colspan="2">Research Object Crate</td>
+                    </tr>
+                    <tr>
+                        <td colspan="2">
+                            <table>
+                                <tr>
+                                    <td style="width: 26em;" class="label" rowspan="3">Dataset Content</td>
+                                    <td>dataset/...</td>
+                                </tr>
+                                <tr>
+                                    <td>dataset/.../...</td>
+                                </tr>
+                                <tr>
+                                    <td>dataset/.../.../...</td>
+                                </tr>
+                            </table>
+                            <table>
+                                <tr>
+                                    <td style="width: 26em;" class="label" rowspan="5">Documentation, Metadata, and Validation</td>
+                                    <td>README.html</td>
+                                </tr>
+                                <tr>
+                                    <td>ro-crate-metadata.html</td>
+                                </tr>
+                                <tr>
+                                    <td>ro-crate-metadata.json</td>
+                                </tr>
+                                <tr>
+                                    <td>ro-crate-metadata.json.sha256</td>
+                                </tr>
+                                <tr>
+                                    <td>validate.sh</td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+
+            <h3 id="resources">Documentation and Utilities</h3>
+            <p>
+                Every Fairdata dataset package contains documentation describing the dataset itself, as well as how the dataset
+                package is organized and can be most effectively consumed.
+            </p>
+            <p>
+                There are also platform portable utilities provided for validating a dataset
+                package which has been downloaded to local storage.
+            </p>
+            <p>
+                All documentation and utilities are entirely independent of any network connection and are fully functional
+                offline (though links to external sites are utilized and will not function without a network connection); and
+                have been designed to be as portable as possible across the broadest range of operating systems and browsers.
+            </p>
+
+            <h3 id="ro-crate">Research Object Crate</h3>
+            <p>
+                A Research Object Crate (RO-Crate) is a standardized package structure that bundles digital data together
+                with rich metadata; ensuring that datasets are portable, interoperable, and fully aligned with the
+                <a href="https://www.fairdata.fi/en/about-fairdata/fair-principles/" target="_blank">FAIR</a>
+                principles. This structure makes research data easier to share, understand, and reuse across systems and
+                disciplines, and is used in compliance with the
+                <a href="https://fairdo.org/specifications/" target="_blank">FAIR Digital Objects (FDO)</a> standard.
+            </p>
+            <p>
+                See the <a href="https://www.researchobject.org/ro-crate/specification/1.1/index.html" target="_blank">Research
+                Object Crate specification</a> for more information.
+            </p>
+
+            <h3 id="metadata">Metadata</h3>
+            <p>
+                Several metadata files are included in every Fairdata dataset package. The primary metadata file is the
+                Research Object Create metadata file <tt>ro-crate-metadata.json</tt> which is a
+                <a href="https://www.w3.org/TR/json-ld/" target="_blank">JSON-LD</a> encoded description of both the
+                dataset and all files included in the dataset.
+                Additionally there will be the file <tt>ro-crate-metadata.json.sha256</tt> which contains the SHA-256
+                checksum for the <tt>ro-crate-metadata.json</tt> file.
+            </p>
+            <p>
+                A preview file <tt>ro-crate-preview.html</tt> (this file) is also included, which provides a human-readable
+                summary of the dataset, as well as general guidance about the dataset package organization and how to validate
+                the dataset package contents. The file <tt>README.html</tt> simply redirects to the <tt>ro-crate-metadata.html</tt>
+                file, providing a more user-friendly and intuitive entry point to the dataset metadata and documentation.
+            </p>
+
+            <h3 id="dataset">Dataset Content</h3>
+            <p>
+                The actual files belonging to the published dataset content are contained within the Fairdata dataset package structure
+                in the <tt>dataset/</tt> subdirectory. Only files within that subdirectory are part of the published dataset.
+                All other information and files included within the Fairdata dataset package outside of the dataset subdirectory
+                are provided solely to facilitate the effective distribution and utilization of the dataset content.
+            </p>
+
+            <h2 id="validation">Dataset Package Validation</h3>
+            <p>
+                A platform portable validation script is provided as part of every Fairdata dataset package, comprised
+                of a <a href="https://www.gnu.org/software/bash/" target="_blank">Bash</a> script, which can be executed
+                against the downloaded dataset package.
+            </p>
+            <p>
+                The script can only be executed against copies of dataset packages which have been downloaded to local
+                storage. It cannot be used to validate dataset packages which are mounted as a read-only share, nor is
+                validation necessary for mounted read-only shares as they cannot be modified by external clients and
+                their validity is ensured by the Fairdata Download Service.
+            </p>
+            <p>
+                To validate a locally stored Fairdata dataset package, simply execute the validation script using the following
+                command from the root of the dataset package:
+            </p>
+            <p>
+                <tt>bash validate.sh</tt>
+            </p>
+            <p>
+                The script will:
+            </p>
+            <ul>
+                <li>
+                    verify that all files listed in <tt>ro-crate-metadata.json</tt> are present within the local copy
+                    of the dataset package
+                </li>
+                <li>
+                    verify that each file within the local copy of the dataset package matches the size and checksum specified
+                    in <tt>ro-crate-metadata.json</tt>
+                </li>
+                <li>
+                    verify that there are no unexpected files present in the local dataset package space which are not
+                    included in <tt>ro-crate-metadata.json</tt>
+                </li>
+            </ul>
+            <p>
+                Any errors will be reported by the script accordingly, else the script will report that the
+                local copy of the dataset package is valid.
+            </p>
         </div>
-
-        <h3 id="resources">Documentation and Utilities</h3>
-        <p>
-            Every Fairdata dataset package contains documentation describing the dataset itself, as well as how the dataset
-            package is organized and can be most effectively consumed.
-        </p>
-        <p>
-            There are also platform portable utilities provided for validating a dataset
-            package which has been downloaded to local storage.
-        </p>
-        <p>
-            All documentation and utilities are entirely independent of any network connection and are fully functional
-            offline (though links to external sites are utilized and will not function without a network connection); and
-            have been designed to be as portable as possible across the broadest range of operating systems and browsers.
-        </p>
-
-        <h3 id="ro-crate">Research Object Crate</h3>
-        <p>
-            A Research Object Crate (RO-Crate) is a standardized package structure that bundles digital data together
-            with rich metadata; ensuring that datasets are portable, interoperable, and fully aligned with the
-            <a href="https://www.fairdata.fi/en/about-fairdata/fair-principles/" target="_blank">FAIR</a>
-            principles. This structure makes research data easier to share, understand, and reuse across systems and
-            disciplines, and is used in compliance with the
-            <a href="https://fairdo.org/specifications/" target="_blank">FAIR Digital Objects (FDO)</a> standard.
-        </p>
-        <p>
-            See the <a href="https://www.researchobject.org/ro-crate/specification/1.1/index.html" target="_blank">Research
-            Object Crate specification</a> for more information.
-        </p>
-
-        <h3 id="metadata">Metadata</h3>
-        <p>
-            Several metadata files are included in every Fairdata dataset package. The primary metadata file is the
-            Research Object Create metadata file <tt>ro-crate-metadata.json</tt> which is a
-            <a href="https://www.w3.org/TR/json-ld/" target="_blank">JSON-LD</a> encoded description of both the
-            dataset and all files included in the dataset.
-            Additionally there will be the file <tt>ro-crate-metadata.json.sha256</tt> which contains the SHA-256
-            checksum for the <tt>ro-crate-metadata.json</tt> file.
-        </p>
-        <p>
-            A preview file <tt>ro-crate-preview.html</tt> (this file) is also included, which provides a human-readable
-            summary of the dataset, as well as general guidance about the dataset package organization and how to validate
-            the dataset package contents. The file <tt>README.html</tt> simply redirects to the <tt>ro-crate-metadata.html</tt>
-            file, providing a more user-friendly and intuitive entry point to the dataset metadata and documentation.
-        </p>
-
-        <h3 id="dataset">Dataset Content</h3>
-        <p>
-            The actual files belonging to the published dataset content are contained within the Fairdata dataset package structure
-            in the <tt>dataset/</tt> subdirectory. Only files within that subdirectory are part of the published dataset.
-            All other information and files included within the Fairdata dataset package outside of the dataset subdirectory
-            are provided solely to facilitate the effective distribution and utilization of the dataset content.
-        </p>
-
-        <h2 id="validation">Dataset Package Validation</h3>
-        <p>
-            A platform portable validation script is provided as part of every Fairdata dataset package, comprised
-            of a <a href="https://www.gnu.org/software/bash/" target="_blank">Bash</a> script, which can be executed
-            against the downloaded dataset package.
-        </p>
-        <p>
-            The script can only be executed against copies of dataset packages which have been downloaded to local
-            storage. It cannot be used to validate dataset packages which are mounted as a read-only share, nor is
-            validation necessary for mounted read-only shares as they cannot be modified by external clients and
-            their validity is ensured by the Fairdata Download Service.
-        </p>
-        <p>
-            To validate a locally stored Fairdata dataset package, simply execute the validation script using the following
-            command from the root of the dataset package:
-        </p>
-        <p>
-            <tt>bash validate.sh</tt>
-        </p>
-        <p>
-            The script will:
-        </p>
-        <ul>
-            <li>
-                verify that all files listed in <tt>ro-crate-metadata.json</tt> are present within the local copy
-                of the dataset package
-            </li>
-            <li>
-                verify that each file within the local copy of the dataset package matches the size and checksum specified
-                in <tt>ro-crate-metadata.json</tt>
-            </li>
-            <li>
-                verify that there are no unexpected files present in the local dataset package space which are not
-                included in <tt>ro-crate-metadata.json</tt>
-            </li>
-        </ul>
-        <p>
-            Any errors will be reported by the script accordingly, else the script will report that the
-            local copy of the dataset package is valid.
-        </p>
 
     </main>
 
@@ -183,6 +186,19 @@
     </footer>
     {% endif %}
 </body>
+
+<script>
+    // Remove local dataset package documentation when dataset preview is served online
+    document.addEventListener("DOMContentLoaded", function() {
+        const target = document.getElementById('dataset_package_documentation');
+        if (!target) return;
+        if (window.location.protocol !== 'file:') {
+            target.remove();
+        } else {
+            console.log("Local file detected: Local package documentation remains visible.");
+        }
+    });
+</script>
 
 </html>
 
