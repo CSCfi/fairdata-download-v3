@@ -34,7 +34,10 @@ fi
 TEST_ROOT=$(dirname "$(realpath $0)")
 SERVICE_ROOT=$(dirname "$TEST_ROOT")
 
-rm -f $SERVICE_ROOT/.coverage 2>/dev/null
-rm -f $SERVICE_ROOT/log/*.log 2>/dev/null
+rm -f $SERVICE_ROOT/.coverage     2>/dev/null
+rm -f $SERVICE_ROOT/.coverage.*   2>/dev/null
+rm -f $SERVICE_ROOT/.coverage.xml 2>/dev/null
+rm -f $SERVICE_ROOT/log/*.log     2>/dev/null
 
 $SERVICE_ROOT/tests/run-tests $*
+
