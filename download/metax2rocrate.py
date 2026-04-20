@@ -34,6 +34,8 @@ import copy
 import urllib
 import urllib.parse
 import urllib3
+import uuid
+import rfc3986
 from typing import Dict, Tuple, Any, Optional
 from datetime import datetime, timezone
 from download.fairdata import FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS
@@ -50,18 +52,33 @@ if sys.version_info < (3, 9):
 SAFE_JSONLD_ID_CHARS = "/:#[]@!$&'()*+,;="
 
 
-def generate_rocrate_id(raw_id):
+def url_escape_rocrate_id(id):
     """JSON-LD "@id" values must be valid URIs, so we need to ensure that any special characters in the
     raw ID are properly escaped. However, we want to allow common URI and filesystem characters to remain
     unescaped for readability, so we use a custom safe character set when encoding."""
-    return urllib.parse.quote(raw_id, SAFE_JSONLD_ID_CHARS)
+    return urllib.parse.quote(id, SAFE_JSONLD_ID_CHARS)
+
+
+def is_absolute_uri(uri: str) -> bool:
+    try:
+        uri_ref = rfc3986.uri_reference(uri)
+        return bool(uri_ref.scheme)
+    except Exception:
+        return False
+
+
+def generate_rocrate_id(id):
+    """If the provided ID is not a URI, treat it as a local graph identifier."""
+    if not is_absolute_uri(id):
+        if not id.startswith('#'):
+            id = f"#{id}"
+    return url_escape_rocrate_id(id)
 
 
 def generate_local_graph_id() -> str:
     """Return a dynamically generated token for use as a local graph identifier"""
-    chars = string.ascii_lowercase + string.digits
-    token = ''.join(random.choices(chars, k=6))
-    return f"#{token}"
+    id = uuid.uuid4()
+    return f"#{id}"
 
 
 def get_pref_label(pref_label_obj: Dict[str, Any]) -> Optional[str]:
@@ -440,11 +457,11 @@ def convert_metax_to_rocrate(metax_dataset, metax_dataset_files) -> Tuple[Dict[s
     # Add files in metax_dataset_files to hasPart and graph
     for file in metax_dataset_files:
         pathname = file["pathname"].lstrip("/")
-        id = generate_rocrate_id(f"dataset/{pathname}")
+        id = url_escape_rocrate_id(f"dataset/{pathname}")
         ro_file = {
             "@id": id,
             "@type": "File",
-            "owl:sameAs": { "@id": generate_rocrate_id(f"{dataset_identifier}#{pathname}") },
+            "owl:sameAs": { "@id": url_escape_rocrate_id(f"{dataset_identifier}#{pathname}") },
             "contentSize": file["size"],
             "sha256": file["checksum"].replace("sha256:", "")
         }

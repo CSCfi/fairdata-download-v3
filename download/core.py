@@ -46,7 +46,7 @@ from json_canonical import canonicalize
 from rocrate_validator import services, models
 from download.fairdata import FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS
 from download.metax2rocrate import convert_metax_to_rocrate, convert_package_rocrate_to_detached_rocrate, \
-                                   convert_bytes_to_human_friendly_string, generate_rocrate_id
+                                   convert_bytes_to_human_friendly_string, url_escape_rocrate_id
 
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
@@ -106,13 +106,6 @@ def get_iso_datetime(datetime_string: str) -> str:
     dt = dt.astimezone(timezone.utc)
     # Output in strict ISO-8601 Zulu form
     return dt.strftime("%Y-%m-%dT%H:%M:%SZ")
-
-
-def generate_local_graph_id() -> str:
-    """Return a dynamically generated token for use as a local graph identifier"""
-    chars = string.ascii_lowercase + string.digits
-    token = ''.join(random.choices(chars, k=6))
-    return f"#{token}"
 
 
 def purge_none_values(obj):
@@ -820,7 +813,7 @@ def add_dataset_package_resources(content_directory: str, rocrate: dict, rocrate
             checksum, _ = csum_result.stdout.strip().split(maxsplit=1)
             size = os.path.getsize(os.path.join(root, filename))
 
-            id = generate_rocrate_id(relative_pathname)
+            id = url_escape_rocrate_id(relative_pathname)
 
             ro_file = {
                 "@id": id,

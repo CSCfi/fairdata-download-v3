@@ -22,9 +22,7 @@
 import os
 import sys
 import time
-import json
 import requests
-import subprocess
 
 
 DATASET_TEMPLATE_V3 = {
@@ -108,17 +106,11 @@ def flush_metax(self):
 
 
 def flush_download(self):
-    print("Flushing test shares from Download Service cache...")
-    for share_id in self.share_ids:
-        print(f"  Deleting temporary dataset share {share_id} from cache ...")
-        cmd = f"sudo -u download {os.environ['SERVICE_ROOT']}/appsupport/flush-temporary-dataset-share {share_id}"
-        result = os.system(cmd)
-        self.assertEqual(result, 0)
-    for dataset_id in self.dataset_ids:
-        print(f"  Deleting dataset share for dataset {dataset_id} from cache ...")
-        cmd = f"sudo -u download {os.environ['SERVICE_ROOT']}/appsupport/flush-dataset-share {dataset_id}"
-        result = os.system(cmd)
-        self.assertEqual(result, 0)
+    print("Flushing all shares from Download Service cache...")
+    cmd = f"sudo -u download {os.environ['SERVICE_ROOT']}/appsupport/flush-all-temporary-dataset-shares"
+    cmd = f"sudo -u download {os.environ['SERVICE_ROOT']}/appsupport/flush-all-dataset-shares"
+    result = os.system(cmd)
+    self.assertEqual(result, 0)
 
 
 def generate_dataset_share(self, dataset_id):

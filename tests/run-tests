@@ -65,6 +65,8 @@ export IDA_ADMIN_USER
 export IDA_ADMIN_PASS
 export METAX_URL
 export METAX_PASS
+export SIMULATE_PRODUCTION
+export NO_FLUSH_AFTER_TESTS
 
 #--------------------------------------------------------------------------------
 

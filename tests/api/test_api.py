@@ -23,9 +23,7 @@
 
 import unittest
 import sys
-import shutil
 import socket
-from pathlib import Path
 from common.utils import *
 
 

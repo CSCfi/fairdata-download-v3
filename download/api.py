@@ -36,6 +36,7 @@ from fastapi.responses import RedirectResponse, PlainTextResponse, JSONResponse,
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from starlette.background import BackgroundTask
 from zipstream import ZipStream
+from bs4 import BeautifulSoup
 from json_canonical import canonicalize
 from download.models import *
 from download.core import *
@@ -280,11 +281,12 @@ async def api_available(dataset_id: DatasetId = Path(
 )
 async def api_get_preview(
     request: Request,
+    
     dataset_id: DatasetId = Path(
-         ...,
-         description="Dataset id",
-         example=DATASET_ID_EXAMPLE
-     )
+        ...,
+        description="Dataset id",
+        example=DATASET_ID_EXAMPLE 
+    )
 ):
     metadata_basename = f"{get_required_env_var('DOWNLOAD_CACHE_DIR')}/dataset-shares/{dataset_id}/ro-crate-metadata"
     checksum_pathname = f"{metadata_basename}.json.sha256"
@@ -293,11 +295,38 @@ async def api_get_preview(
     if not os.path.exists(checksum_pathname):
         raise HTTPException(status_code=404, detail="Dataset share not found or not ready")
 
+    # Before serving the dataset preview, replace the content of the dataset package documentation section, which
+    # is only relevant for the locally accessed dataset package and not for previews viewed online, with a link to
+    # the dataset Data view in Etsin, providing a means to access the dataset content via Etsin.
+
     try:
-        return FileResponse(
-            path=preview_pathname,
+        with open(preview_pathname, "r", encoding="utf-8") as f:
+            html_content = f.read()
+        soup = BeautifulSoup(html_content, "html.parser")
+        target_div = soup.find("div", {"id": "dataset_package_documentation"})
+        if target_div:
+            target_div.clear()
+            simulate_production = os.environ.get('SIMULATE_PRODUCTION')
+            if simulate_production:
+                domain = "fairdata.fi"
+            else:
+                download_host = get_required_env_var('DOWNLOAD_HOST')
+                fqdn_no_port = download_host.split(':', 1)[0]
+                parts = fqdn_no_port.split('.')
+                domain = '.'.join(parts[1:]) if len(parts) > 1 else fqdn_no_port
+            dataset_url = f"https://etsin.{domain}/dataset/{dataset_id}/data"
+            new_p = soup.new_tag("p")
+            new_a = soup.new_tag("a", href=dataset_url, target="_blank")
+            new_a.string = "Fairdata Etsin service."
+            new_p.append("This Fairdata dataset is accessible via the ")
+            new_p.append(new_a)
+            target_div.append(new_p)
+        return Response(
+            content=str(soup),
             media_type="text/html"
         )
+    except FileNotFoundError:
+        raise HTTPException(status_code=404, detail="Preview HTML file not found")
     except Exception as e:
         logger.error(f"Unexpected error serving preview for {dataset_id}: {e}")
         raise HTTPException(status_code=500, detail="Internal server error")

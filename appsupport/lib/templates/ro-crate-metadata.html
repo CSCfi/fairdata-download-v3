@@ -30,7 +30,8 @@
 
 <body>
     <main>
-        {% include "dataset_details.html" %}
+
+{% include "dataset_details.html" %}
 
         <div id="dataset_package_documentation" data-nosnippet>
 
@@ -41,6 +42,7 @@
                 documentation and other non-dataset resources facilitating distribution
                 and consumption of the dataset content:
             </p>
+
             <div class="package-diagram">
                 <table>
                     <tr>
@@ -185,21 +187,8 @@
         Generated: {{ generated }}
     </footer>
     {% endif %}
+
 </body>
-
-<script>
-    // Remove local dataset package documentation when dataset preview is served online
-    document.addEventListener("DOMContentLoaded", function() {
-        const target = document.getElementById('dataset_package_documentation');
-        if (!target) return;
-        if (window.location.protocol !== 'file:') {
-            target.remove();
-        } else {
-            console.log("Local file detected: Local package documentation remains visible.");
-        }
-    });
-</script>
-
 </html>
 
 <!-- Copyright (C) 2025 Ministry of Education and Culture, Finland -->
