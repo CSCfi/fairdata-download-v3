@@ -1314,6 +1314,8 @@ def fix_permissions(pathname: str):
         # Fix file children
         for name in filenames:
             path = os.path.join(dirpath, name)
+            if os.path.islink(path):
+                continue
             try:
                 os.chown(path, uid, gid)
                 os.chmod(path, stat.S_IRUSR | stat.S_IWUSR | stat.S_IRGRP)

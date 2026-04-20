@@ -183,22 +183,20 @@ def convert_metax_to_rocrate(metax_dataset, metax_dataset_files) -> Tuple[Dict[s
         "@context": [
             "https://w3id.org/ro/crate/1.1/context",
             {
-                # RO-Crate File is an alias of Schema.org MediaObject and sha256 is a supported
-                # property of MediaObject, but roc-validator does not allow any properties which
-                # are not explicitly defined in the RO-Crate context, so we need to add the sha256
-                # property explicitly to the context here to keep the validator happy.
+                # These Schema.org properties are valid for use in the context of the resource types
+                # defined in the RO-Crate JSON-LD, but the roc-validator does not allow any properties
+                # which are not explicitly defined in the RO-Crate context, unless we add them explicitly
+                # to the context here to keep the validator happy.
+                "relatedLink": "https://schema.org/relatedLink",
+                "sameAs": "https://schema.org/sameAs",
                 "sha256": "https://schema.org/sha256",
+                # We use the IANA "describedby" relation (same as used in FAIR Signposting) to map from 
+                # the suomi.fi license URLs to their JSON-LD SPDX descriptions.
+                "describedby": "http://www.w3.org/7/01/iana-registry/describedby",
                 # The "wkt" property for defining the content location GeoShape is not included
                 # in either the RO-Crate context nor Schema.org vocabulary, so we reference the
-                # property definition in the OpenGIS ontology (isn't JSON-LD nice).
-                "wkt": "http://www.opengis.net/ont/geosparql#asWKT",
-                # We use owl:sameAs to relate relative package pathnames to detached RO-Crate file entities
-                "owl:sameAs": "http://www.w3.org/2002/07/owl#sameAs",
-                # We use rdfs:seeAlso to relate suomi.fi URL denoted licenses to their canonical URls
-                "rdfs:seeAlso": "http://www.w3.org/2000/01/rdf-schema#seeAlso",
-                # We use the IANA "describedby" relation (same as used in FAIR Signposting) to map from 
-                # the suomi.fi license URLs to their JSON-LD SPDX descriptions
-                "describedby": "http://www.w3.org/7/01/iana-registry/describedby"
+                # property definition in the OpenGIS ontology.
+                "wkt": "http://www.opengis.net/ont/geosparql#asWKT"
             }
         ]
     }
@@ -460,7 +458,7 @@ def convert_metax_to_rocrate(metax_dataset, metax_dataset_files) -> Tuple[Dict[s
         ro_file = {
             "@id": id,
             "@type": "File",
-            "owl:sameAs": { "@id": url_escape_rocrate_id(f"{dataset_identifier}#{pathname}") },
+            "sameAs": { "@id": url_escape_rocrate_id(f"{dataset_identifier}#{pathname}") },
             "contentSize": file["size"],
             "sha256": file["checksum"].replace("sha256:", "")
         }
@@ -491,10 +489,11 @@ def convert_package_rocrate_to_detached_rocrate(package_rocrate: dict) -> dict:
     detached_rocrate["@context"] = [
         "https://w3id.org/ro/crate/1.2/context",
         {
+            "relatedLink": "https://schema.org/relatedLink",
+            "sameAs": "https://schema.org/sameAs",
             "sha256": "https://schema.org/sha256",
-            "wkt": "http://www.opengis.net/ont/geosparql#asWKT",
-            "rdfs:seeAlso": "http://www.w3.org/2000/01/rdf-schema#seeAlso",
-            "describedby": "http://www.w3.org/7/01/iana-registry/describedby"
+            "describedby": "http://www.w3.org/7/01/iana-registry/describedby",
+            "wkt": "http://www.opengis.net/ont/geosparql#asWKT"
         }
     ]
 
@@ -513,11 +512,11 @@ def convert_package_rocrate_to_detached_rocrate(package_rocrate: dict) -> dict:
             object["@id"] = new_dataset_id
             object["mentions"] = { "@id": "ro-crate-metadata.json" }
         elif object["@type"] == "File":
-            same_as = object.get("owl:sameAs")
+            same_as = object.get("sameAs")
             if same_as:
                 new_id = same_as["@id"]
                 object["@id"] = new_id
-                object["owl:sameAs"] = None
+                object["sameAs"] = None
                 file_map[id] = new_id
 
     rocrate_metadata_object["about"]["@id"] = new_dataset_id

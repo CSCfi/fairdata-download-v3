@@ -41,14 +41,8 @@ source "$SCRIPT_DIR/lib/init_appsupport_script.sh"
 
 $SCRIPT_DIR/flush-all-temporary-dataset-shares
 
-for DATASET_ID in $(cd $DOWNLOAD_CACHE_DIR/dataset-shares; ls); do
-    SHARE_ROOT="$DOWNLOAD_CACHE_DIR/dataset-shares/$DATASET_ID"
-    echo "Flushing dataset share $SHARE_ROOT"
-    rm -fr "$SHARE_ROOT" 2>$ERR
-    if [ -s $ERR ]; then
-        MSG=$(cat $ERR | tr '\n' ' ')
-        echo "Failed to flush dataset share for $DATASET_ID: $MSG (skipping)" >&2
-    fi
+for DATASET_ID in $(cd "$DOWNLOAD_CACHE_DIR/dataset-shares" && ls -d */ 2>/dev/null | sed 's/\///'); do
+    "$SCRIPT_DIR/flush-dataset-share" "$DATASET_ID"
 done
 
 "$SCRIPT_DIR/generate-resource-sync"
