@@ -25,7 +25,6 @@ import os
 import sys
 import string
 import random
-import copy
 import hmac
 import hashlib
 import time
@@ -39,7 +38,7 @@ import shutil
 import urllib3
 import pathlib
 import logging
-from typing import Tuple, Any, Dict, Optional
+from typing import Any, Dict, Optional
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
 from datetime import datetime, timezone
 from json_canonical import canonicalize
@@ -904,7 +903,8 @@ def extract_template_values_from_metax_dataset(dataset: Dict[str, Any]) -> Dict[
     for license in access_rights.get("license", []):
         url = license.get("url")
         if url:
-            license_urls.append(FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS.get(url, {}).get("url", url))
+            url = FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS.get(url, {}).get("url", url)
+            license_urls.append(url)
         license_details = {
             "name": get_pref_label(license.get("pref_label")) or license.get("url") or None,
             "url": url

@@ -206,154 +206,154 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
         "@type": "CreativeWork",
         "name": "Creative Commons CC0 1.0 Universal (CC0 1.0) Public Domain Dedication",
         "rdfs:seeAlso": [
-            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/CC0-1.0",
-            "https://creativecommons.org/publicdomain/zero/1.0/"
+            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/CC0-1.0"
         ],
-        "url": "https://spdx.org/licenses/CC0-1.0.jsonld"
+        "describedby": "https://spdx.org/licenses/CC0-1.0.jsonld",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-4.0": {
         "@type": "CreativeWork",
         "name": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
         "rdfs:seeAlso": [
-            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/CC-BY-4.0",
-            "https://creativecommons.org/licenses/by/4.0/"
+            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/CC-BY-4.0"
         ],
-        "url": "https://spdx.org/licenses/CC-BY-4.0.jsonld"
+        "describedby": "https://spdx.org/licenses/CC-BY-4.0.jsonld",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-SA-4.0": {
         "@type": "CreativeWork",
         "name": "Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)",
         "rdfs:seeAlso": [
-            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/CC-BY-SA-4.0",
-            "https://creativecommons.org/licenses/by-sa/4.0/"
+            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/CC-BY-SA-4.0"
         ],
-        "url": "https://spdx.org/licenses/CC-BY-SA-4.0.jsonld"
+        "describedby": "https://spdx.org/licenses/CC-BY-SA-4.0.jsonld",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-NC-4.0": {
         "@type": "CreativeWork",
         "name": "Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)",
         "rdfs:seeAlso": [
-            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/CC-BY-NC-4.0",
-            "https://creativecommons.org/licenses/by-nc/4.0/"
+            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/CC-BY-NC-4.0"
         ],
-        "url": "https://spdx.org/licenses/CC-BY-NC-4.0.jsonld"
+        "describedby": "https://spdx.org/licenses/CC-BY-NC-4.0.jsonld",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/ODC-PDDL-1.0": {
         "@type": "CreativeWork",
         "name": "Open Data Commons Public Domain Dedication and License 1.0",
         "rdfs:seeAlso": [
-            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/ODC-PDDL-1.0",
-            "https://opendatacommons.org/licenses/pddl/1-0/"
+            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/ODC-PDDL-1.0"
         ],
-        "url": "https://spdx.org/licenses/PDDL-1.0.jsonld"
+        "describedby": "https://spdx.org/licenses/PDDL-1.0.jsonld",
+        "url": "https://opendatacommons.org/licenses/pddl/1-0/"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/ODbL-1.0": {
         "@type": "CreativeWork",
         "name": "Open Data Commons Open Database License 1.0",
         "rdfs:seeAlso": [
-            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/ODbL-1.0",
-            "https://opendatacommons.org/licenses/odbl/1-0/"
+            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/ODbL-1.0"
         ],
-        "url": "https://spdx.org/licenses/ODbL-1.0.jsonld"
+        "describedby": "https://spdx.org/licenses/ODbL-1.0.jsonld",
+        "url": "https://opendatacommons.org/licenses/odbl/1-0/"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/ODC-BY-1.0": {
         "@type": "CreativeWork",
         "name": "Open Data Commons Attribution License 1.0",
         "rdfs:seeAlso": [
-            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/ODC-BY-1.0",
-            "https://opendatacommons.org/licenses/by/1-0/"
+            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/ODC-BY-1.0"
         ],
-        "url": "https://spdx.org/licenses/ODC-BY-1.0.jsonld"
+        "describedby": "https://spdx.org/licenses/ODC-BY-1.0.jsonld",
+        "url": "https://opendatacommons.org/licenses/by/1-0/"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/GFDL-1.3-no-cover-texts-no-invariant-sections": {
         "@type": "CreativeWork",
         "name": "GNU Free Documentation License 1.3 with no cover texts and no invariant sections",
         "rdfs:seeAlso": [
-            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/GFDL-1.3-no-cover-texts-no-invariant-sections",
-            "https://www.gnu.org/licenses/fdl-1.3.html"
+            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/GFDL-1.3-no-cover-texts-no-invariant-sections"
         ],
-        "url": "https://spdx.org/licenses/GFDL-1.3-no-cover-texts-no-invariant-sections.jsonld"
+        "describedby": "https://spdx.org/licenses/GFDL-1.3-no-cover-texts-no-invariant-sections.jsonld",
+        "url": "https://www.gnu.org/licenses/fdl-1.3.html"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-3.0": {
         "@type": "CreativeWork",
         "name": "Creative Commons Attribution 3.0 Unported (CC BY 3.0)",
         "rdfs:seeAlso": [
-            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/CC-BY-3.0",
-            "https://creativecommons.org/licenses/by/3.0/"
+            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/CC-BY-3.0"
         ],
-        "url": "https://spdx.org/licenses/CC-BY-3.0.jsonld"
+        "describedby": "https://spdx.org/licenses/CC-BY-3.0.jsonld",
+        "url": "https://creativecommons.org/licenses/by/3.0/"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-SA-3.0": {
         "@type": "CreativeWork",
         "name": "Creative Commons Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)",
         "rdfs:seeAlso": [
-            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/CC-BY-SA-3.0",
-            "https://creativecommons.org/licenses/by-sa/3.0/"
+            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/CC-BY-SA-3.0"
         ],
-        "url": "https://spdx.org/licenses/CC-BY-SA-3.0.jsonld"
+        "describedby": "https://spdx.org/licenses/CC-BY-SA-3.0.jsonld",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-NC-3.0": {
         "@type": "CreativeWork",
         "name": "Creative Commons Attribution-NonCommercial 3.0 Unported (CC BY-NC 3.0)",
         "rdfs:seeAlso": [
-            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/CC-BY-NC-3.0",
-            "https://creativecommons.org/licenses/by-nc/3.0/"
+            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/CC-BY-NC-3.0"
         ],
-        "url": "https://spdx.org/licenses/CC-BY-NC-3.0.jsonld"
+        "describedby": "https://spdx.org/licenses/CC-BY-NC-3.0.jsonld",
+        "url": "https://creativecommons.org/licenses/by-nc/3.0/"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-2.0": {
         "@type": "CreativeWork",
         "name": "Creative Commons Attribution 2.0 Generic (CC BY 2.0)",
         "rdfs:seeAlso": [
-            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/CC-BY-2.0",
-            "https://creativecommons.org/licenses/by/2.0/"
+            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/CC-BY-2.0"
         ],
-        "url": "https://spdx.org/licenses/CC-BY-2.0.jsonld"
+        "describedby": "https://spdx.org/licenses/CC-BY-2.0.jsonld",
+        "url": "https://creativecommons.org/licenses/by/2.0/"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-SA-2.0": {
         "@type": "CreativeWork",
         "name": "Creative Commons Attribution-ShareAlike 2.0 Generic (CC BY-SA 2.0)",
         "rdfs:seeAlso": [
-            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/CC-BY-SA-2.0",
-            "https://creativecommons.org/licenses/by-sa/2.0/"
+            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/CC-BY-SA-2.0"
         ],
-        "url": "https://spdx.org/licenses/CC-BY-SA-2.0.jsonld"
+        "describedby": "https://spdx.org/licenses/CC-BY-SA-2.0.jsonld",
+        "url": "https://creativecommons.org/licenses/by-sa/2.0/"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-NC-2.0": {
         "@type": "CreativeWork",
         "name": "Creative Commons Attribution-NonCommercial 2.0 Generic (CC BY-NC 2.0",
         "rdfs:seeAlso": [
-            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/CC-BY-NC-2.0",
-            "https://creativecommons.org/licenses/by-nc/2.0/"
+            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/CC-BY-NC-2.0"
         ],
-        "url": "https://spdx.org/licenses/CC-BY-NC-2.0.jsonld"
+        "describedby": "https://spdx.org/licenses/CC-BY-NC-2.0.jsonld",
+        "url": "https://creativecommons.org/licenses/by-nc/2.0/"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-1.0": {
         "@type": "CreativeWork",
         "name": "Creative Commons Attribution 1.0 Generic (CC BY 1.0)",
         "rdfs:seeAlso": [
-            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/CC-BY-1.0",
-            "https://creativecommons.org/licenses/by/1.0/"
+            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/CC-BY-1.0"
         ],
-        "url": "https://spdx.org/licenses/CC-BY-1.0.jsonld"
+        "describedby": "https://spdx.org/licenses/CC-BY-1.0.jsonld",
+        "url": "https://creativecommons.org/licenses/by/1.0/"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-SA-1.0": {
         "@type": "CreativeWork",
         "name": "Creative Commons Attribution-ShareAlike 1.0 Generic (CC BY-SA 1.0)",
         "rdfs:seeAlso": [
-            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/CC-BY-SA-1.0",
-            "https://creativecommons.org/licenses/by-sa/1.0/"
+            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/CC-BY-SA-1.0"
         ],
-        "url": "https://spdx.org/licenses/CC-BY-SA-1.0.jsonld"
+        "describedby": "https://spdx.org/licenses/CC-BY-SA-1.0.jsonld",
+        "url": "https://creativecommons.org/licenses/by-sa/1.0/"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-NC-1.0": {
         "@type": "CreativeWork",
         "name": "Creative Commons Attribution-NonCommercial 1.0 Generic (CC BY-NC 1.0)",
         "rdfs:seeAlso": [
-            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/CC-BY-NC-1.0",
-            "https://creativecommons.org/licenses/by-nc/1.0/"
+            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/CC-BY-NC-1.0"
         ],
-        "url": "https://spdx.org/licenses/CC-BY-NC-1.0.jsonld"
+        "describedby": "https://spdx.org/licenses/CC-BY-NC-1.0.jsonld",
+        "url": "https://creativecommons.org/licenses/by-nc/1.0/"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/other": {
         "@type": "CreativeWork",
@@ -408,96 +408,96 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
         "@type": "CreativeWork",
         "name": "Apache Software License 2.0",
         "rdfs:seeAlso": [
-            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/Apache-2.0",
-            "https://www.apache.org/licenses/LICENSE-2.0"
+            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/Apache-2.0"
         ],
-        "url": "https://spdx.org/licenses/Apache-2.0.jsonld"
+        "describedby": "https://spdx.org/licenses/Apache-2.0.jsonld",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/ClarinPUB-1.0": {
         "@type": "CreativeWork",
         "name": "CLARIN PUB (Public) End-User License 1.0",
         "rdfs:seeAlso": [
-            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/ClarinPUB-1.0",
-            "https://www.clarin.eu/content/clarin-pub-license-v10"
-        ]
+            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/ClarinPUB-1.0"
+        ],
+        "url": "https://www.clarin.eu/content/clarin-pub-license-v10"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/ClarinACA-1.0": {
         "@type": "CreativeWork",
         "name": "CLARIN ACA (Academic) End-User License 1.0",
         "rdfs:seeAlso": [
-            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/ClarinACA-1.0",
-            "https://www.clarin.eu/content/clarin-aca-license-v10"
-        ]
+            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/ClarinACA-1.0"
+        ],
+        "url": "https://www.clarin.eu/content/clarin-aca-license-v10"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/ClarinACA%2BNC-1.0": {
         "@type": "CreativeWork",
         "name": "CLARIN ACA+NC (Academic, Non-Commercial) End-User License 1.0",
         "rdfs:seeAlso": [
-            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/ClarinACA%2BNC-1.0",
-            "https://www.clarin.eu/content/clarin-aca-license-v10"
-        ]
+            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/ClarinACA%2BNC-1.0"
+        ],
+        "url": "https://www.clarin.eu/content/clarin-aca-license-v10"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/ClarinRES-1.0": {
         "@type": "CreativeWork",
         "name": "CLARIN RES (Restricted) End-User License 1.0",
         "rdfs:seeAlso": [
-            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/ClarinRES-1.0",
-            "https://www.clarin.eu/content/clarin-res-license-v10"
-        ]
+            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/ClarinRES-1.0"
+        ],
+        "url": "https://www.clarin.eu/content/clarin-res-license-v10"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-ND-3.0": {
         "@type": "CreativeWork",
         "name": "Creative Commons Attribution-NoDerivs 3.0 Unported (CC BY-ND 3.0)",
         "rdfs:seeAlso": [
-            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/CC-BY-ND-3.0",
-            "https://creativecommons.org/licenses/by-nd/3.0/"
+            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/CC-BY-ND-3.0"
         ],
-        "url": "https://spdx.org/licenses/CC-BY-ND-3.0.jsonld"
+        "describedby": "https://spdx.org/licenses/CC-BY-ND-3.0.jsonld",
+        "url": "https://creativecommons.org/licenses/by-nd/3.0/"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-ND-4.0": {
         "@type": "CreativeWork",
         "name": "Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0)",
         "rdfs:seeAlso": [
-            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/CC-BY-ND-4.0",
-            "https://creativecommons.org/licenses/by-nd/4.0/"
+            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/CC-BY-ND-4.0"
         ],
-        "url": "https://spdx.org/licenses/CC-BY-ND-4.0.jsonld"
+        "describedby": "https://spdx.org/licenses/CC-BY-ND-4.0.jsonld",
+        "url": "https://creativecommons.org/licenses/by-nd/4.0/"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-NC-SA-3.0": {
         "@type": "CreativeWork",
         "name": "Creative Commons Attribution-NonCommercial-ShareAlike 3.0 Unported (CC BY-NC-SA 3.0)",
         "rdfs:seeAlso": [
-            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/CC-BY-NC-SA-3.0",
-            "https://creativecommons.org/licenses/by-nc-sa/3.0/"
+            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/CC-BY-NC-SA-3.0"
         ],
-        "url": "https://spdx.org/licenses/CC-BY-NC-SA-3.0.jsonld"
+        "describedby": "https://spdx.org/licenses/CC-BY-NC-SA-3.0.jsonld",
+        "url": "https://creativecommons.org/licenses/by-nc-sa/3.0/"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-NC-SA-4.0": {
         "@type": "CreativeWork",
         "name": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)",
         "rdfs:seeAlso": [
-            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/CC-BY-NC-SA-4.0",
-            "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/CC-BY-NC-SA-4.0"
         ],
-        "url": "https://spdx.org/licenses/CC-BY-NC-SA-4.0.jsonld"
+        "describedby": "https://spdx.org/licenses/CC-BY-NC-SA-4.0.jsonld",
+        "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-NC-ND-3.0": {
         "@type": "CreativeWork",
         "name": "Creative Commons Attribution-NonCommercial-NoDerivs 3.0 Unported (CC BY-NC-ND 3.0)",
         "rdfs:seeAlso": [
-            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/CC-BY-NC-ND-3.0",
-            "https://creativecommons.org/licenses/by-nc-nd/3.0/"
+            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/CC-BY-NC-ND-3.0"
         ],
-        "url": "https://spdx.org/licenses/CC-BY-NC-ND-3.0.jsonld"
+        "describedby": "https://spdx.org/licenses/CC-BY-NC-ND-3.0.jsonld",
+        "url": "https://creativecommons.org/licenses/by-nc-nd/3.0/"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-NC-ND-4.0": {
         "@type": "CreativeWork",
         "name": "Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International (CC BY-NC-ND 4.0)",
         "rdfs:seeAlso": [
-            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/CC-BY-NC-ND-4.0",
-            "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/CC-BY-NC-ND-4.0"
         ],
-        "url": "https://spdx.org/licenses/CC-BY-NC-ND-4.0.jsonld"
+        "describedby": "https://spdx.org/licenses/CC-BY-NC-ND-4.0.jsonld",
+        "url": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/undernegotiation": {
         "@type": "CreativeWork",
@@ -510,19 +510,19 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
         "@type": "CreativeWork",
         "name": "MIT License",
         "rdfs:seeAlso": [
-            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/MIT",
-            "https://opensource.org/license/mit/"
+            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/MIT"
         ],
-        "url": "https://spdx.org/licenses/MIT.jsonld"
+        "describedby": "https://spdx.org/licenses/MIT.jsonld",
+        "url": "https://opensource.org/license/mit/"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/MIT-0": {
         "@type": "CreativeWork",
         "name": "MIT No Attribution License (MIT-0)",
         "rdfs:seeAlso": [
-            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/MIT-0",
-            "https://opensource.org/license/mit-0/"
+            "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/MIT-0"
         ],
-        "url": "https://spdx.org/licenses/MIT-0.jsonld"
+        "describedby": "https://spdx.org/licenses/MIT-0.jsonld",
+        "url": "https://opensource.org/license/mit-0/"
     },
     "http://uri.suomi.fi/codelist/fairdata/preservation_event/code/com": {
         "@type": "Event",

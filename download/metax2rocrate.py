@@ -28,8 +28,6 @@
 
 import sys
 import socket
-import string
-import random
 import copy
 import urllib
 import urllib.parse
@@ -197,7 +195,10 @@ def convert_metax_to_rocrate(metax_dataset, metax_dataset_files) -> Tuple[Dict[s
                 # We use owl:sameAs to relate relative package pathnames to detached RO-Crate file entities
                 "owl:sameAs": "http://www.w3.org/2002/07/owl#sameAs",
                 # We use rdfs:seeAlso to relate suomi.fi URL denoted licenses to their canonical URls
-                "rdfs:seeAlso": "http://www.w3.org/2000/01/rdf-schema#seeAlso"
+                "rdfs:seeAlso": "http://www.w3.org/2000/01/rdf-schema#seeAlso",
+                # We use the IANA "describedby" relation (same as used in FAIR Signposting) to map from 
+                # the suomi.fi license URLs to their JSON-LD SPDX descriptions
+                "describedby": "http://www.w3.org/7/01/iana-registry/describedby"
             }
         ]
     }
@@ -301,10 +302,8 @@ def convert_metax_to_rocrate(metax_dataset, metax_dataset_files) -> Tuple[Dict[s
             rocrate_graph.append({
                 "@id": "https://www.gnu.org/licenses/agpl-3.0.html",
                 "@type": "CreativeWork",
-                "url": "https://spdx.org/licenses/AGPL-3.0-only.jsonld",
-                "rdfs:seeAlso": [
-                    "https://www.gnu.org/licenses/agpl-3.0.html"
-                ]
+                "describedby": "https://spdx.org/licenses/AGPL-3.0-only.jsonld",
+                "url": "https://www.gnu.org/licenses/agpl-3.0.html"
             })
             added_to_graph["https://www.gnu.org/licenses/agpl-3.0.html"] = True
     
@@ -494,7 +493,8 @@ def convert_package_rocrate_to_detached_rocrate(package_rocrate: dict) -> dict:
         {
             "sha256": "https://schema.org/sha256",
             "wkt": "http://www.opengis.net/ont/geosparql#asWKT",
-            "rdfs:seeAlso": "http://www.w3.org/2000/01/rdf-schema#seeAlso"
+            "rdfs:seeAlso": "http://www.w3.org/2000/01/rdf-schema#seeAlso",
+            "describedby": "http://www.w3.org/7/01/iana-registry/describedby"
         }
     ]
 

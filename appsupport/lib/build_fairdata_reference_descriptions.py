@@ -36,180 +36,120 @@ SCHEME_TYPES = {
 
 ADDITIONAL_DETAILS = {
     "http://uri.suomi.fi/codelist/fairdata/license/code/CC0-1.0": {
-        "url": "https://spdx.org/licenses/CC0-1.0.jsonld",
-        "rdfs:seeAlso": [
-            "https://creativecommons.org/publicdomain/zero/1.0/"
-        ]
+        "describedby": "https://spdx.org/licenses/CC0-1.0.jsonld",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-4.0": {
-        "url": "https://spdx.org/licenses/CC-BY-4.0.jsonld",
-        "rdfs:seeAlso": [
-            "https://creativecommons.org/licenses/by/4.0/"
-        ]
+        "describedby": "https://spdx.org/licenses/CC-BY-4.0.jsonld",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-SA-4.0": {
-        "url": "https://spdx.org/licenses/CC-BY-SA-4.0.jsonld",
-        "rdfs:seeAlso": [
-            "https://creativecommons.org/licenses/by-sa/4.0/"
-        ]
+        "describedby": "https://spdx.org/licenses/CC-BY-SA-4.0.jsonld",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-NC-4.0": {
-        "url": "https://spdx.org/licenses/CC-BY-NC-4.0.jsonld",
-        "rdfs:seeAlso": [
-            "https://creativecommons.org/licenses/by-nc/4.0/"
-        ]
+        "describedby": "https://spdx.org/licenses/CC-BY-NC-4.0.jsonld",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/ODC-PDDL-1.0": {
-        "url": "https://spdx.org/licenses/PDDL-1.0.jsonld",
-        "rdfs:seeAlso": [
-            "https://opendatacommons.org/licenses/pddl/1-0/"
-        ]
+        "describedby": "https://spdx.org/licenses/PDDL-1.0.jsonld",
+        "url": "https://opendatacommons.org/licenses/pddl/1-0/"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/ODbL-1.0": {
-        "url": "https://spdx.org/licenses/ODbL-1.0.jsonld",
-        "rdfs:seeAlso": [
-            "https://opendatacommons.org/licenses/odbl/1-0/"
-        ]
+        "describedby": "https://spdx.org/licenses/ODbL-1.0.jsonld",
+        "url": "https://opendatacommons.org/licenses/odbl/1-0/"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/ODC-BY-1.0": {
-        "url": "https://spdx.org/licenses/ODC-BY-1.0.jsonld",
-        "rdfs:seeAlso": [
-            "https://opendatacommons.org/licenses/by/1-0/"
-        ]
+        "describedby": "https://spdx.org/licenses/ODC-BY-1.0.jsonld",
+        "url": "https://opendatacommons.org/licenses/by/1-0/"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/GFDL-1.3-no-cover-texts-no-invariant-sections": {
-        "url": "https://spdx.org/licenses/GFDL-1.3-no-cover-texts-no-invariant-sections.jsonld",
-        "rdfs:seeAlso": [
-            "https://www.gnu.org/licenses/fdl-1.3.html"
-        ]
+        "describedby": "https://spdx.org/licenses/GFDL-1.3-no-cover-texts-no-invariant-sections.jsonld",
+        "url": "https://www.gnu.org/licenses/fdl-1.3.html"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-3.0": {
-        "url": "https://spdx.org/licenses/CC-BY-3.0.jsonld",
-        "rdfs:seeAlso": [
-            "https://creativecommons.org/licenses/by/3.0/"
-        ]
+        "describedby": "https://spdx.org/licenses/CC-BY-3.0.jsonld",
+        "url": "https://creativecommons.org/licenses/by/3.0/"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-SA-3.0": {
-        "url": "https://spdx.org/licenses/CC-BY-SA-3.0.jsonld",
-        "rdfs:seeAlso": [
-            "https://creativecommons.org/licenses/by-sa/3.0/"
-        ]
+        "describedby": "https://spdx.org/licenses/CC-BY-SA-3.0.jsonld",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-NC-3.0": {
-        "url": "https://spdx.org/licenses/CC-BY-NC-3.0.jsonld",
-        "rdfs:seeAlso": [
-            "https://creativecommons.org/licenses/by-nc/3.0/"
-        ]
+        "describedby": "https://spdx.org/licenses/CC-BY-NC-3.0.jsonld",
+        "url": "https://creativecommons.org/licenses/by-nc/3.0/"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-2.0": {
-        "url": "https://spdx.org/licenses/CC-BY-2.0.jsonld",
-        "rdfs:seeAlso": [
-            "https://creativecommons.org/licenses/by/2.0/"
-        ]
+        "describedby": "https://spdx.org/licenses/CC-BY-2.0.jsonld",
+        "url": "https://creativecommons.org/licenses/by/2.0/"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-SA-2.0": {
-        "url": "https://spdx.org/licenses/CC-BY-SA-2.0.jsonld",
-        "rdfs:seeAlso": [
-            "https://creativecommons.org/licenses/by-sa/2.0/"
-        ]
+        "describedby": "https://spdx.org/licenses/CC-BY-SA-2.0.jsonld",
+        "url": "https://creativecommons.org/licenses/by-sa/2.0/"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-NC-2.0": {
-        "url": "https://spdx.org/licenses/CC-BY-NC-2.0.jsonld",
-        "rdfs:seeAlso": [
-            "https://creativecommons.org/licenses/by-nc/2.0/"
-        ]
+        "describedby": "https://spdx.org/licenses/CC-BY-NC-2.0.jsonld",
+        "url": "https://creativecommons.org/licenses/by-nc/2.0/"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-1.0": {
-        "url": "https://spdx.org/licenses/CC-BY-1.0.jsonld",
-        "rdfs:seeAlso": [
-            "https://creativecommons.org/licenses/by/1.0/"
-        ]
+        "describedby": "https://spdx.org/licenses/CC-BY-1.0.jsonld",
+        "url": "https://creativecommons.org/licenses/by/1.0/"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-SA-1.0": {
-        "url": "https://spdx.org/licenses/CC-BY-SA-1.0.jsonld",
-        "rdfs:seeAlso": [
-            "https://creativecommons.org/licenses/by-sa/1.0/"
-        ]
+        "describedby": "https://spdx.org/licenses/CC-BY-SA-1.0.jsonld",
+        "url": "https://creativecommons.org/licenses/by-sa/1.0/"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-NC-1.0": {
-        "url": "https://spdx.org/licenses/CC-BY-NC-1.0.jsonld",
-        "rdfs:seeAlso": [
-            "https://creativecommons.org/licenses/by-nc/1.0/"
-        ]
+        "describedby": "https://spdx.org/licenses/CC-BY-NC-1.0.jsonld",
+        "url": "https://creativecommons.org/licenses/by-nc/1.0/"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/Apache-2.0": {
-        "url": "https://spdx.org/licenses/Apache-2.0.jsonld",
-        "rdfs:seeAlso": [
-            "https://www.apache.org/licenses/LICENSE-2.0"
-        ]
+        "describedby": "https://spdx.org/licenses/Apache-2.0.jsonld",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/ClarinPUB-1.0": {
-        "rdfs:seeAlso": [
-            "https://www.clarin.eu/content/clarin-pub-license-v10"
-        ]
+        "url": "https://www.clarin.eu/content/clarin-pub-license-v10"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/ClarinACA-1.0": {
-        "rdfs:seeAlso": [
-            "https://www.clarin.eu/content/clarin-aca-license-v10"
-        ]
+        "url": "https://www.clarin.eu/content/clarin-aca-license-v10"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/ClarinACA%2BNC-1.0": {
-        "rdfs:seeAlso": [
-            "https://www.clarin.eu/content/clarin-aca-license-v10"
-        ]
+        "url": "https://www.clarin.eu/content/clarin-aca-license-v10"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/ClarinRES-1.0": {
-        "rdfs:seeAlso": [
-            "https://www.clarin.eu/content/clarin-res-license-v10"
-        ]
+        "url": "https://www.clarin.eu/content/clarin-res-license-v10"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-ND-3.0": {
-        "url": "https://spdx.org/licenses/CC-BY-ND-3.0.jsonld",
-        "rdfs:seeAlso": [
-            "https://creativecommons.org/licenses/by-nd/3.0/"
-        ]
+        "describedby": "https://spdx.org/licenses/CC-BY-ND-3.0.jsonld",
+        "url": "https://creativecommons.org/licenses/by-nd/3.0/"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-ND-4.0": {
-        "url": "https://spdx.org/licenses/CC-BY-ND-4.0.jsonld",
-        "rdfs:seeAlso": [
-            "https://creativecommons.org/licenses/by-nd/4.0/"
-        ]
+        "describedby": "https://spdx.org/licenses/CC-BY-ND-4.0.jsonld",
+        "url": "https://creativecommons.org/licenses/by-nd/4.0/"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-NC-SA-3.0": {
-        "url": "https://spdx.org/licenses/CC-BY-NC-SA-3.0.jsonld",
-        "rdfs:seeAlso": [
-            "https://creativecommons.org/licenses/by-nc-sa/3.0/"
-        ]
+        "describedby": "https://spdx.org/licenses/CC-BY-NC-SA-3.0.jsonld",
+        "url": "https://creativecommons.org/licenses/by-nc-sa/3.0/"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-NC-SA-4.0": {
-        "url": "https://spdx.org/licenses/CC-BY-NC-SA-4.0.jsonld",
-        "rdfs:seeAlso": [
-            "https://creativecommons.org/licenses/by-nc-sa/4.0/"
-        ]
+        "describedby": "https://spdx.org/licenses/CC-BY-NC-SA-4.0.jsonld",
+        "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-NC-ND-3.0": {
-        "url": "https://spdx.org/licenses/CC-BY-NC-ND-3.0.jsonld",
-        "rdfs:seeAlso": [
-            "https://creativecommons.org/licenses/by-nc-nd/3.0/"
-        ]
+        "describedby": "https://spdx.org/licenses/CC-BY-NC-ND-3.0.jsonld",
+        "url": "https://creativecommons.org/licenses/by-nc-nd/3.0/"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-NC-ND-4.0": {
-        "url": "https://spdx.org/licenses/CC-BY-NC-ND-4.0.jsonld",
-        "rdfs:seeAlso": [
-            "https://creativecommons.org/licenses/by-nc-nd/4.0/"
-        ]
+        "describedby": "https://spdx.org/licenses/CC-BY-NC-ND-4.0.jsonld",
+        "url": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/MIT": {
-        "url": "https://spdx.org/licenses/MIT.jsonld",
-        "rdfs:seeAlso": [
-            "https://opensource.org/license/mit/"
-        ]
+        "describedby": "https://spdx.org/licenses/MIT.jsonld",
+        "url": "https://opensource.org/license/mit/"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/MIT-0": {
-        "url": "https://spdx.org/licenses/MIT-0.jsonld",
-        "rdfs:seeAlso": [
-            "https://opensource.org/license/mit-0/"
-        ]
+        "describedby": "https://spdx.org/licenses/MIT-0.jsonld",
+        "url": "https://opensource.org/license/mit-0/"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01901": {
         "url": "https://www.helsinki.fi/en",
