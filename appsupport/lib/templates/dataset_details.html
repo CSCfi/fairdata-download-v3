@@ -31,17 +31,17 @@
                                 </tr>
                                 {% endif %}
         
-                                {% if total_files %}
-                                <tr>
-                                    <th>{{ label_total_files | safe }}</th>
-                                    <td>{{ total_files }}</td>
-                                </tr>
-                                {% endif %}
-        
                                 {% if total_size %}
                                 <tr>
                                     <th>{{ label_total_size | safe }}</th>
                                     <td>{{ total_size }}</td>
+                                </tr>
+                                {% endif %}
+        
+                                {% if total_files %}
+                                <tr>
+                                    <th>{{ label_total_files | safe }}</th>
+                                    <td>{{ total_files }}</td>
                                 </tr>
                                 {% endif %}
         

@@ -167,6 +167,47 @@ def purge_none_values(obj):
             purge_none_values(value)
 
 
+def purge_empty_values(obj, exempt_fields=[]):
+    """
+    Recursively removes None values, empty lists, and empty dictionaries.
+
+    Args:
+        obj: The object to purge (dict or list).
+        exempt_fields: Optional list of keys to keep even if they are None/empty.
+    """
+
+    if isinstance(obj, dict):
+
+        for key in list(obj.keys()):
+
+            # Skip if the key is in the exempt list
+            if key in exempt_fields:
+                continue
+
+            value = obj[key]
+
+            # First clean children (tail recursive)
+            purge_empty_values(value, exempt_fields)
+
+            # Check if item should be deleted after cleaning children
+            if value is None or value == [] or value == {}:
+                del obj[key]
+
+    elif isinstance(obj, list):
+
+        # Iterate backwards to safely remove items without messing up the index
+        for i in range(len(obj) - 1, -1, -1):
+
+            value = obj[i]
+
+            purge_empty_values(value, exempt_fields)
+
+            if value is None or value == [] or value == {}:
+                obj.pop(i)
+
+    return obj
+
+
 def convert_metax_to_rocrate(metax_dataset, metax_dataset_files) -> Tuple[Dict[str, Any], Dict[str, Any]]:
     """
     Create an RO-Crate metadata description from the provided Metax dataset and file metadata.
@@ -304,7 +345,7 @@ def convert_metax_to_rocrate(metax_dataset, metax_dataset_files) -> Tuple[Dict[s
                 "url": "https://www.gnu.org/licenses/agpl-3.0.html"
             })
             added_to_graph["https://www.gnu.org/licenses/agpl-3.0.html"] = True
-    
+
     # Published
     rocrate_dataset["datePublished"] = metax_dataset.get("issued")
 
@@ -468,7 +509,7 @@ def convert_metax_to_rocrate(metax_dataset, metax_dataset_files) -> Tuple[Dict[s
     # Attach graph to RO-Crate object
     rocrate["@graph"] = rocrate_graph
 
-    purge_none_values(rocrate)
+    purge_empty_values(rocrate)
 
     return rocrate, rocrate_dataset
 
@@ -528,6 +569,6 @@ def convert_package_rocrate_to_detached_rocrate(package_rocrate: dict) -> dict:
         if new_file_id:
              part["@id"] = new_file_id
 
-    purge_none_values(detached_rocrate)
+    purge_empty_values(detached_rocrate)
 
     return detached_rocrate
