@@ -1,0 +1,6 @@
+
+This directory contains an RStudio project which utilizes the data located in the
+sibling ../data/ subdirectory.
+
+To run, double click on the appropriate *.RProj file located in this directory.
+

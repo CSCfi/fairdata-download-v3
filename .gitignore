@@ -5,6 +5,7 @@
 .vscode
 .gitignore
 .psql_history
+.ipynb_checkpoints/
 .coverage/
 .coverage.*
 coverage.xml
@@ -23,8 +24,9 @@ project.sublime-project
 /data
 /cache
 /log
-/tmp/
+tmp/
 /venv/
 /venv
 __pycache__/
 !/.gitignore
+.Rproj.user

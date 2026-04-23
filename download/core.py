@@ -379,6 +379,11 @@ def generate_temporary_dataset_share_details(dataset_id: str, scope: str, share_
     # Construct URLs and commands
 
     download_host = get_required_env_var("DOWNLOAD_HOST")
+    sitemap_url = f"https://{download_host}/sitemap.xml"
+    resourcelist_url = f"https://{download_host}/.well-known/resourcesync/resourcelist.xml"
+    changelist_url = f"https://{download_host}/.well-known/resourcesync/changelist.xml"
+    preview_url = f"https://{download_host}/api/preview/{dataset_id}"
+    metadata_url = f"https://{download_host}/api/metadata/{dataset_id}"
     download_url = f"https://{download_host}/api/download?share_id={share_id}&share_token={share_token}"
 
     if scope:
@@ -633,6 +638,11 @@ def generate_temporary_dataset_share_details(dataset_id: str, scope: str, share_
         "share_id": share_id,
         "share_token": share_token,
         "expires": expires_iso,
+        "sitemap_url": sitemap_url,
+        "resourcelist_url": resourcelist_url,
+        "changelist_url": changelist_url,
+        "preview_url": preview_url,
+        "metadata_url": metadata_url,
         "download_url": download_url,
         "curl": curl_cmd,
         "wget": wget_cmd,

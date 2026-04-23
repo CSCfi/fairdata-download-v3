@@ -1,0 +1,6 @@
+
+This directory contains one or more Jupyter notebooks which utilize the data located in the
+sibling ../data/ subdirectory.
+
+To run, cd to this directory and execute the command "jupyter notebook".
+

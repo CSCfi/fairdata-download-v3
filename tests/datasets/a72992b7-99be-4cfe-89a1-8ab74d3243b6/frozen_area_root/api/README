@@ -1,0 +1,15 @@
+
+This directory contains a platform-portable locally-executable Python3 API which provides efficient
+access to the data located in the sibling ../data/ subdirectory.
+
+To run the API locally, cd to this directory and execute the command "bash start.sh". The API will
+be initialized and will automatically select the next available port in the range 8000-8999 and will
+inform the local URL via which the API can be accessed and the pathname to the log file for
+reference as needed.
+
+Note that each executed instance of the API is user-specific, and each system user can run their own
+personal instance of the API.
+
+To stop the API, cd to this directory and execute the command "bash stop.sh". The user-specific
+instance of the API, if any, will be terminated and the log file purged.
+

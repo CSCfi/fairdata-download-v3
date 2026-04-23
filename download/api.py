@@ -914,7 +914,12 @@ async def api_guidance(
         <tr><th>scope</td><td><tt>{details.get('scope')}</tt></td></tr>
         <tr><th>share_id</th><td><tt>{details.get('share_id')}</tt></td></tr>
         <tr><th>share_token</th><td><tt>{details.get('share_token')}</tt></td></tr>
-        <tr><th>expires</th><td><tt>{details.get('expires')}</tt></td></tr>"""
+        <tr><th>expires</th><td><tt>{details.get('expires')}</tt></td></tr>
+        <tr><th>sitemap.xml</th><td><tt><a href="{details.get('sitemap_url')}" target="_blank">{details.get('sitemap_url')}</a></tt></td></tr>
+        <tr><th>resourcelist.xml</th><td><tt><a href="{details.get('resourcelist_url')}" target="_blank">{details.get('resourcelist_url')}</a></tt></td></tr>
+        <tr><th>changelist.xml</th><td><tt><a href="{details.get('changelist_url')}" target="_blank">{details.get('changelist_url')}</a></tt></td></tr>
+        <tr><th>preview_url</th><td><tt><a href="{details.get('preview_url')}" target="_blank">{details.get('preview_url')}</a></tt></td></tr>
+        <tr><th>metadata_url</th><td><tt><a href="{details.get('metadata_url')}" target="_blank">{details.get('metadata_url')}</a></tt></td></tr>"""
 
     html_content = f"""{html_content}
         <tr><th>download_url</th><td><tt><a href="{details.get('download_url')}">{details.get('download_url')}</a></tt></td></tr>
