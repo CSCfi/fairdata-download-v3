@@ -1337,7 +1337,6 @@ def generate_dataset_share(dataset_id: str, force: bool = False):
 
     try:
 
-        root = get_required_env_var("ROOT")
         appsupport_root = get_required_env_var("APPSUPPORT_ROOT")
         download_cache_root = get_required_env_var("DOWNLOAD_CACHE_DIR")
         dataset_shares_root = os.path.join(download_cache_root, "dataset-shares")
@@ -1405,7 +1404,10 @@ def generate_dataset_share(dataset_id: str, force: bool = False):
         sys.stdout.write("Mirroring dataset files ...\n")
         result = subprocess.run([f"{appsupport_root}/fetch-dataset-files", str(dataset_id)], check=True, capture_output=True, text=True)
         dataset_files = json.loads(result.stdout)
-        sys.stdout.write(f"Dataset file count: {len(dataset_files)}\n")
+        filecount = len(dataset_files)
+        if filecount == 0:
+            raise Exception("The specified dataset does not have any files")
+        sys.stdout.write(f"Dataset file count: {filecount}\n")
         mirror_dataset_files(dataset_id, dataset_files, frozen_area_root, dataset_share_root)
 
         sys.stdout.write(f"Adding static resources ...\n")
