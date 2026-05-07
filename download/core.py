@@ -1335,143 +1335,137 @@ def fix_permissions(pathname: str):
 
 def generate_dataset_share(dataset_id: str, force: bool = False):
 
+    appsupport_root = get_required_env_var("APPSUPPORT_ROOT")
+    download_cache_root = get_required_env_var("DOWNLOAD_CACHE_DIR")
+    dataset_shares_root = os.path.join(download_cache_root, "dataset-shares")
+    ida_data_root = get_required_env_var("IDA_DATA_ROOT")
+    dataset_id = get_required_env_var("DATASET_ID")
+
+    if not os.path.exists(download_cache_root):
+        raise Exception(f"Download cache root directory {download_cache_root} does not exist")
+
+    if not os.path.exists(ida_data_root):
+        raise Exception(f"IDA data root directory {ida_data_root} does not exist")
+
+    if not os.path.exists(dataset_shares_root):
+        os.makedirs(dataset_shares_root, exist_ok=True)
+        fix_permissions(dataset_shares_root)
+
+    dataset_share_root = f"{download_cache_root}/dataset-shares/{dataset_id}"
+
+    if os.path.exists(dataset_share_root):
+        if not force:
+            raise Exception(f"Dataset share for dataset {dataset_id} already exists and generation not forced")
+        shutil.rmtree(dataset_share_root)
+
+    sys.stdout.write("Verifying dataset exists, is not deprecated, and has files in IDA ...\n")
+
+    dataset = None
+
     try:
+        result = subprocess.run([f"{appsupport_root}/fetch-dataset", str(dataset_id)], check=True, capture_output=True, text=True)
+        dataset = json.loads(result.stdout)
+    except:
+        pass
 
-        appsupport_root = get_required_env_var("APPSUPPORT_ROOT")
-        download_cache_root = get_required_env_var("DOWNLOAD_CACHE_DIR")
-        dataset_shares_root = os.path.join(download_cache_root, "dataset-shares")
-        ida_data_root = get_required_env_var("IDA_DATA_ROOT")
-        dataset_id = get_required_env_var("DATASET_ID")
+    if not dataset:
+        raise Exception("The specified dataset does not exist")
 
-        if not os.path.exists(download_cache_root):
-            raise Exception(f"Download cache root directory {download_cache_root} does not exist")
+    template_values = extract_template_values_from_metax_dataset(dataset)
 
-        if not os.path.exists(ida_data_root):
-            raise Exception(f"IDA data root directory {ida_data_root} does not exist")
+    download_host = get_required_env_var('DOWNLOAD_HOST')
+    template_values['download_host'] = download_host
 
-        if not os.path.exists(dataset_shares_root):
-            os.makedirs(dataset_shares_root, exist_ok=True)
-            fix_permissions(dataset_shares_root)
+    generated = new_timestamp()
+    template_values['generated'] = generated
 
-        dataset_share_root = f"{download_cache_root}/dataset-shares/{dataset_id}"
+    if dataset.get("state") != "published":
+        raise Exception("The specified dataset is not published")
 
-        if os.path.exists(dataset_share_root):
-            if os.environ.get("FORCE", 0) == 0:
-                raise Exception(f"Dataset share directory {dataset_share_root} already exists and generation not forced")
-            shutil.rmtree(dataset_share_root)
+    fileset = dataset.get("fileset")
 
-        sys.stdout.write("Verifying dataset exists, is not deprecated, and has files in IDA ...\n")
+    if not fileset:
+        raise Exception("The specified dataset does not have any files")
 
-        dataset = None
+    if fileset.get("storage_service") != "ida":
+        raise Exception("The specified dataset does not have its files stored in IDA")
 
-        try:
-            result = subprocess.run([f"{appsupport_root}/fetch-dataset", str(dataset_id)], check=True, capture_output=True, text=True)
-            dataset = json.loads(result.stdout)
-        except:
-            pass
+    project = fileset.get("csc_project")
 
-        if not dataset:
-            raise Exception("The specified dataset does not exist")
+    if not project:
+        raise Exception("The specified dataset does not have a CSC project associated with it")
 
-        template_values = extract_template_values_from_metax_dataset(dataset)
+    sys.stdout.write("Verifying project exists ...\n")
 
-        download_host = get_required_env_var('DOWNLOAD_HOST')
-        template_values['download_host'] = download_host
+    frozen_area_root = f"{ida_data_root}/{PROJECT_USER_PREFIX}{project}/files/{project}"
 
-        generated = new_timestamp()
-        template_values['generated'] = generated
+    sys.stdout.write("Mirroring dataset files ...\n")
+    result = subprocess.run([f"{appsupport_root}/fetch-dataset-files", str(dataset_id)], check=True, capture_output=True, text=True)
+    dataset_files = json.loads(result.stdout)
+    filecount = len(dataset_files)
+    if filecount == 0:
+        raise Exception("The specified dataset does not have any files available for download")
+    sys.stdout.write(f"Dataset file count: {filecount}\n")
+    mirror_dataset_files(dataset_id, dataset_files, frozen_area_root, dataset_share_root)
 
-        if dataset.get("state") != "published":
-            raise Exception("The specified dataset is not published")
+    sys.stdout.write(f"Adding static resources ...\n")
+    shutil.copy(f"{appsupport_root}/lib/static/README.html", f"{dataset_share_root}/README.html")
+    shutil.copy(f"{appsupport_root}/lib/static/validate.sh", f"{dataset_share_root}/validate.sh")
+    make_executable(f"{dataset_share_root}/validate.sh")
 
-        fileset = dataset.get("fileset")
+    sys.stdout.write(f"Generating preview ...\n")
+    create_file_from_template(template_values, f"{dataset_share_root}/ro-crate-metadata.html", f"{appsupport_root}/lib/templates/ro-crate-metadata.html")
 
-        if not fileset:
-            raise Exception("The specified dataset does not have any files")
+    sys.stdout.write(f"Generating RO-Crate ...\n")
+    template_values = add_file_pathnames_to_template_values(template_values, dataset_files)
+    package_rocrate, package_dataset = convert_metax_to_rocrate(dataset, dataset_files)
+    detached_rocrate = convert_package_rocrate_to_detached_rocrate(package_rocrate)
+    add_dataset_package_resources(f"{dataset_share_root}", package_rocrate, package_dataset)
 
-        if fileset.get("storage_service") != "ida":
-            raise Exception("The specified dataset does not have its files stored in IDA")
+    # Produce canonical alphanumeric ordering of hasPart and graph arrays, but keeping ro-crate-metadata.json
+    # and the root Dataset objects at the start of the graph, to align better with common practice
+    priority_order = ["ro-crate-metadata.json", "./", "./dataset/"]
+    def rocrate_sort_key(obj):
+        # Give priority: 0 for metadata, 1 for dataset root, 2+ for everything else
+        if obj["@id"] in priority_order:
+            return (priority_order.index(obj["@id"]), "")
+        else:
+            return (2, obj["@id"])
+    package_rocrate["@graph"].sort(key=rocrate_sort_key)
+    package_dataset["hasPart"].sort(key=lambda x: x["@id"])
+    create_output_file(f"{dataset_share_root}.json", serialize_json(detached_rocrate))
+    create_output_file(f"{dataset_share_root}/ro-crate-metadata.json", serialize_json(package_rocrate))
 
-        project = fileset.get("csc_project")
+    sys.stdout.write(f"Fixing permissions ...\n")
+    fix_permissions(dataset_share_root)
 
-        if not project:
-            raise Exception("The specified dataset does not have a CSC project associated with it")
+    sys.stdout.write(f"Validating RO-Crate...\n")
+    # Validate ro-crate per https://rocrate-validator.readthedocs.io/en/latest/3_usage_api/
+    # If validation fails, the dataset share won't be available for use, as no README.html file will be created.
+    settings = services.ValidationSettings(
+        rocrate_uri=dataset_share_root,
+        profile_identifier='ro-crate-1.1',
+        requirement_severity=models.Severity.REQUIRED,
+    )
+    result = services.validate(settings)
+    if result.has_issues():
+        for issue in result.get_issues():
+            sys.stderr.write(f"Detected RO-Crate {issue.severity.name} issue with check \"{issue.check.identifier}\": {issue.message}\n")
+        raise Exception("RO-Crate is invalid!")
 
-        sys.stdout.write("Verifying project exists ...\n")
+    # NOTE: the 'ro-crate-metadata.json.sha256' checksum file is the very last file added to the dataset share and is used
+    # as a sentinel file, indicating that the dataset share generation is complete and ready for consumption by users.
+    sys.stdout.write(f"Generating RO-Crate checksum...\n")
 
-        frozen_area_root = f"{ida_data_root}/{PROJECT_USER_PREFIX}{project}/files/{project}"
+    csum_result = subprocess.run(
+        ["sha256sum", "ro-crate-metadata.json"],
+        cwd=dataset_share_root,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
+        check=True,
+    )
+    checksum, _ = csum_result.stdout.strip().split(maxsplit=1)
+    create_output_file(f"{dataset_share_root}/ro-crate-metadata.json.sha256", checksum)
 
-        sys.stdout.write("Mirroring dataset files ...\n")
-        result = subprocess.run([f"{appsupport_root}/fetch-dataset-files", str(dataset_id)], check=True, capture_output=True, text=True)
-        dataset_files = json.loads(result.stdout)
-        filecount = len(dataset_files)
-        if filecount == 0:
-            raise Exception("The specified dataset does not have any files")
-        sys.stdout.write(f"Dataset file count: {filecount}\n")
-        mirror_dataset_files(dataset_id, dataset_files, frozen_area_root, dataset_share_root)
-
-        sys.stdout.write(f"Adding static resources ...\n")
-        shutil.copy(f"{appsupport_root}/lib/static/README.html", f"{dataset_share_root}/README.html")
-        shutil.copy(f"{appsupport_root}/lib/static/validate.sh", f"{dataset_share_root}/validate.sh")
-        make_executable(f"{dataset_share_root}/validate.sh")
-
-        sys.stdout.write(f"Generating preview ...\n")
-        create_file_from_template(template_values, f"{dataset_share_root}/ro-crate-metadata.html", f"{appsupport_root}/lib/templates/ro-crate-metadata.html")
-
-        sys.stdout.write(f"Generating RO-Crate ...\n")
-        template_values = add_file_pathnames_to_template_values(template_values, dataset_files)
-        package_rocrate, package_dataset = convert_metax_to_rocrate(dataset, dataset_files)
-        detached_rocrate = convert_package_rocrate_to_detached_rocrate(package_rocrate)
-        add_dataset_package_resources(f"{dataset_share_root}", package_rocrate, package_dataset)
-
-        # Produce canonical alphanumeric ordering of hasPart and graph arrays, but keeping ro-crate-metadata.json
-        # and the root Dataset objects at the start of the graph, to align better with common practice
-        priority_order = ["ro-crate-metadata.json", "./", "./dataset/"]
-        def rocrate_sort_key(obj):
-            # Give priority: 0 for metadata, 1 for dataset root, 2+ for everything else
-            if obj["@id"] in priority_order:
-                return (priority_order.index(obj["@id"]), "")
-            else:
-                return (2, obj["@id"])
-        package_rocrate["@graph"].sort(key=rocrate_sort_key)
-        package_dataset["hasPart"].sort(key=lambda x: x["@id"])
-        create_output_file(f"{dataset_share_root}.json", serialize_json(detached_rocrate))
-        create_output_file(f"{dataset_share_root}/ro-crate-metadata.json", serialize_json(package_rocrate))
-
-        sys.stdout.write(f"Fixing permissions ...\n")
-        fix_permissions(dataset_share_root)
-
-        sys.stdout.write(f"Validating RO-Crate...\n")
-        # Validate ro-crate per https://rocrate-validator.readthedocs.io/en/latest/3_usage_api/
-        # If validation fails, the dataset share won't be available for use, as no README.html file will be created.
-        settings = services.ValidationSettings(
-            rocrate_uri=dataset_share_root,
-            profile_identifier='ro-crate-1.1',
-            requirement_severity=models.Severity.REQUIRED,
-        )
-        result = services.validate(settings)
-        if result.has_issues():
-            for issue in result.get_issues():
-                sys.stderr.write(f"Detected RO-Crate {issue.severity.name} issue with check \"{issue.check.identifier}\": {issue.message}\n")
-            raise Exception("RO-Crate is invalid!")
-
-        # NOTE: the 'ro-crate-metadata.json.sha256' checksum file is the very last file added to the dataset share and is used
-        # as a sentinel file, indicating that the dataset share generation is complete and ready for consumption by users.
-        sys.stdout.write(f"Generating RO-Crate checksum...\n")
-
-        csum_result = subprocess.run(
-            ["sha256sum", "ro-crate-metadata.json"],
-            cwd=dataset_share_root,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
-            text=True,
-            check=True,
-        )
-        checksum, _ = csum_result.stdout.strip().split(maxsplit=1)
-        create_output_file(f"{dataset_share_root}/ro-crate-metadata.json.sha256", checksum)
-
-        sys.stdout.write(f"Dataset share: {dataset_share_root}\n")
-
-    except BaseException as e:
-        sys.stderr.write("Error: %s\n" % e)
-        exit(1)
+    sys.stdout.write(f"Dataset share: {dataset_share_root}\n")

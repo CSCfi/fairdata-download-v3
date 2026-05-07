@@ -6,7 +6,9 @@ source =
 data_file = .coverage/coverage
 branch = True
 parallel = True
-concurrency = multiprocessing
+concurrency = 
+    multiprocessing
+    thread
 disable_warnings = module-not-imported
 
 [paths]

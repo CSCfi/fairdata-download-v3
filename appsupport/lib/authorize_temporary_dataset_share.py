@@ -44,7 +44,10 @@ def main():
 
         authorization = authorize_temporary_dataset_share(dataset_id, scope, share_id, share_token, lifespan)
 
-        print(json.dumps(authorization, indent=4))
+        if os.environ.get("JSON_OUTPUT", "false").lower() == "true":
+            print(json.dumps(authorization, indent=4))
+        else:
+            print(f"{dataset_id} {authorization.get('share_id')} {authorization.get('share_token')} {authorization.get('expires')}")
 
     except Exception as e:
         print(f"Error: Failed to authorize temporary dataset share: {e}", file=sys.stderr)

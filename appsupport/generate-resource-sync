@@ -46,9 +46,5 @@ export DOWNLOAD_CACHE_DIR
 cd $ROOT
 source $DOWNLOAD_VENV/bin/activate
 
-if [ "$ENVIRONMENT" != "PRODUCTION" ]; then
-    python -m coverage run --parallel-mode "$SCRIPT_DIR/lib/generate_resource_sync.py"
-else
-    python "$SCRIPT_DIR/lib/generate_resource_sync.py"
-fi
+run_python "$SCRIPT_DIR/lib/generate_resource_sync.py"
 

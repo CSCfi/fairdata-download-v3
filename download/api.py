@@ -28,12 +28,14 @@ import re
 import json
 import base64
 import logging
+import pathlib
 from datetime import datetime, timedelta, timezone
 from typing import Optional, Any
 from wsgiref.handlers import format_date_time
 from fastapi import FastAPI, Request, Response, HTTPException, status, Depends, Header, Path, Query
 from fastapi.responses import RedirectResponse, PlainTextResponse, JSONResponse, HTMLResponse, FileResponse, StreamingResponse
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
+from fastapi.staticfiles import StaticFiles
 from starlette.background import BackgroundTask
 from zipstream import ZipStream
 from bs4 import BeautifulSoup
@@ -162,7 +164,7 @@ def one_year_from_today():
     return future_date.strftime('%Y-%m-%dT00:00:00Z')
 
 
-# === Robot and .well-known crawler endpoints ===
+# === Robot / .well-known / ResourceSync endpoints ===
 
 
 @app.get("/robots.txt", include_in_schema=False)

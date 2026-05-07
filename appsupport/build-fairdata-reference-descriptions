@@ -43,5 +43,5 @@ source "$SCRIPT_DIR/lib/init_appsupport_script.sh"
 cd $ROOT
 source $DOWNLOAD_VENV/bin/activate
 
-python "$SCRIPT_DIR/lib/build_fairdata_reference_descriptions.py"
+run_python "$SCRIPT_DIR/lib/build_fairdata_reference_descriptions.py"
 

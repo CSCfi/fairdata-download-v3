@@ -36,7 +36,7 @@ def main():
 
         force_env = os.environ.get("FORCE")
 
-        if force_env:
+        if force_env and force_env.lower() in ["1", "true", "yes"]:
             force = True
 
         generate_dataset_share(dataset_id, force)

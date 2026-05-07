@@ -70,7 +70,26 @@ export NO_FLUSH_AFTER_TESTS
 
 #--------------------------------------------------------------------------------
 
-function report_success {
+function report_coverage() {
+    systemctl stop fairdata-download-v2
+    sleep 3
+    cd $SERVICE_ROOT
+    find "$SERVICE_ROOT" -maxdepth 1 -name ".coverage.*" -exec mv {} "$SERVICE_ROOT/.coverage/" \; 2>/dev/null
+    python -m coverage combine -q --rcfile="$SERVICE_ROOT/.coveragerc" "$SERVICE_ROOT/.coverage/"
+    echo ""
+    echo "---"
+    echo ""
+    echo "Test Coverage:"
+    echo ""
+    python -m coverage report
+    echo ""
+    python -m coverage xml -o "$SERVICE_ROOT/.coverage/coverage.xml"
+    python -m coverage html --directory "$SERVICE_ROOT/.coverage/htmlcov"
+    systemctl start fairdata-download-v2
+    sleep 3
+}
+
+function report_success() {
     echo ""
     echo "======================================"
     echo "=== ALL EXECUTED TESTS SUCCESSFUL  ==="
@@ -93,21 +112,6 @@ function report_success {
         fi
     fi
     echo ""
-}
-
-function report_coverage {
-    systemctl stop fairdata-download-v2
-    sleep 3
-    cd $SERVICE_ROOT
-    find "$TEST_ROOT" -name ".coverage.*" -exec mv {} "$SERVICE_ROOT/.coverage/" \; 2>/dev/null
-    python -m coverage combine -q
-    python -m coverage report
-    python -m coverage xml -o "$SERVICE_ROOT/.coverage/coverage.xml"
-    echo ""
-    python -m coverage report --format=text | grep -E "TOTAL|Name"
-    echo ""
-    systemctl start fairdata-download-v2
-    sleep 3
 }
 
 #--------------------------------------------------------------------------------
@@ -158,34 +162,29 @@ sleep 2 # Extra buffer for workers to hook into coverage
 # Clean up any existing coverage data from previous test runs
 
 cd $SERVICE_ROOT
+
 python -m coverage erase
 
 #--------------------------------------------------------------------------------
 # Execute tests per the provided command line arguments
 
+export PYTHONWARNINGS="ignore"
+
 cd $TEST_ROOT
 
-MODULES="api"
-export PYTHONWARNINGS="ignore"
+MODULES="api appsupport"
 
 if [ $# -ge 1 ]; then
     MODULES="$*"
 fi
 
 for MODULE in $MODULES; do
-
+    echo ""
     python -m coverage run --rcfile="${SERVICE_ROOT}/.coveragerc" --parallel-mode -m unittest discover -f -q $MODULE
-
     if [ $? -ne 0 ]; then
         exit 1
     fi
-
 done
-
-#--------------------------------------------------------------------------------
-# Regenerate ResourceSync files
-
-"$SERVICE_ROOT/appsupport/generate-resource-sync"
 
 #--------------------------------------------------------------------------------
 # Report results

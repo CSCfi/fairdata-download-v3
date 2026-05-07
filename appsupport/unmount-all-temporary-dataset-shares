@@ -41,8 +41,11 @@ source "$SCRIPT_DIR/lib/init_appsupport_script.sh"
 
 sudo mount | awk '{print $3}' | grep "^${DOWNLOAD_CACHE_DIR}/temporary-shares/" | while read -r mp; do
     echo "Unmounting $mp ..."
-    if ! sudo umount "$mp" || echo "Failed to unmount $mp" >&2; then
+    if sudo umount "$mp"; then
+        echo "Successfully unmounted $mp"
+        true
+    else
+        echo "Failed to unmount $mp" >&2
         echo "Failed to unmount dataset share $mp (skipping)" >&2
     fi
 done
-

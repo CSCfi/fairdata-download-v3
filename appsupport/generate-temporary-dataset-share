@@ -77,8 +77,5 @@ export LIFESPAN
 cd "$ROOT"
 source "$DOWNLOAD_VENV/bin/activate"
 
-if [ "$ENVIRONMENT" != "PRODUCTION" ]; then
-    python -m coverage run --parallel-mode "$ROOT/appsupport/lib/generate_temporary_dataset_share.py" | jq --indent 4 
-else
-    exec python -u "$ROOT/appsupport/lib/generate_temporary_dataset_share.py" | jq --indent 4 
-fi
+run_python "$ROOT/appsupport/lib/generate_temporary_dataset_share.py"
+

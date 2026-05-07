@@ -51,13 +51,6 @@ FORCE=$(echo "$*" | grep -c -- '--force')
 
 #--------------------------------------------------------------------------------
 
-if [ -d "$DOWNLOAD_CACHE_DIR/dataset-shares/$DATASET_ID" ]; then
-    if [ "$FORCE" = 0 ]; then
-        echo "Dataset share for $DATASET_ID already exists (use --force to regenerate)"
-        exit
-    fi
-fi
-
 export GIT_DIR=/dev/null
 export GIT_WORK_TREE=/dev/null
 export DATASET_ID
@@ -66,9 +59,5 @@ export FORCE
 cd $ROOT
 source $DOWNLOAD_VENV/bin/activate
 
-if [ "$ENVIRONMENT" != "PRODUCTION" ]; then
-    python -m coverage run --parallel-mode "$SCRIPT_DIR/lib/generate_dataset_share.py"
-else
-    python "$SCRIPT_DIR/lib/generate_dataset_share.py"
-fi
+run_python "$SCRIPT_DIR/lib/generate_dataset_share.py"
 

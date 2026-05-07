@@ -62,11 +62,16 @@ if [ ! -f "$DOWNLOAD_SETTINGS" ]; then
 fi
 
 ENV_DEBUG="$DEBUG"
+ENV_TEST_DATASET_ID="$TEST_DATASET_ID"
 
 source "$DOWNLOAD_SETTINGS"
 
 if [ "$ENV_DEBUG" ]; then
     DEBUG="$ENV_DEBUG"
+fi
+
+if [ "$ENV_TEST_DATASET_ID" ]; then
+    TEST_DATASET_ID="$ENV_TEST_DATASET_ID"
 fi
 
 #--------------------------------------------------------------------------------
@@ -88,6 +93,16 @@ verify_required_value() {
     fi
 }
 
+run_python() {
+    if [[ "$ENVIRONMENT" == "DEV" || "$ENVIRONMENT" == "TEST" || "$ENVIRONMENT" == "STAGING" ]]; then
+        # In DEV/TEST/STAGING, we run coverage and we DON'T use exec so the rest of the script can finish
+        python -m coverage run --rcfile="$ROOT/.coveragerc" --parallel-mode "$@"
+    else
+        # In all other environments, use exec and unbuffered output to optimize signal handling and process management
+        exec python -u "$@"
+    fi
+}
+
 #--------------------------------------------------------------------------------
 
 verify_required_value "ENVIRONMENT"
@@ -96,7 +111,6 @@ verify_required_value "DOWNLOAD_HOST"
 verify_required_value "DOWNLOAD_SETTINGS"
 verify_required_value "DOWNLOAD_CACHE_DIR"
 verify_required_value "METAX_URL"
-#verify_required_value "METAX_PASS"
 verify_required_value "IDA_DATA_ROOT"
 verify_required_value "IDA_URL"
 
@@ -207,3 +221,4 @@ export TEST_DATASET_JSON
 export TEST_DATASET_FILES_JSON
 export TEST_DATASET_DATACITE
 export TEST_DATASET_FROZEN_AREA_ROOT
+export PYTHON

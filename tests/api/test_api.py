@@ -133,7 +133,6 @@ class TestApi(unittest.TestCase):
         dataset = response.json()
         dataset_id_1 = dataset.get('id')
         self.assertIsNotNone(dataset_id_1)
-        generate_dataset_share(self, dataset_id_1)
         self.dataset_ids.append(dataset_id_1)
 
         print("Creating dataset containing all files in scope of frozen baseline/ subfolder")
@@ -155,14 +154,114 @@ class TestApi(unittest.TestCase):
         dataset = response.json()
         dataset_id_2 = dataset.get('id')
         self.assertIsNotNone(dataset_id_2)
-        generate_dataset_share(self, dataset_id_2)
         self.dataset_ids.append(dataset_id_2)
 
         # --------------------------------------------------------------------------------
 
-        print("Verify that status reports that IDA is online and that downloads are supported")
+        cmd_base = f"sudo -u download {os.environ['SERVICE_ROOT']}/appsupport"
+
+        print(f"Generating dataset share for test dataset {dataset_id_1} ...")
+        cmd = f"{cmd_base}/generate-dataset-share {dataset_id_1}"
+        result = os.system(cmd)
+        self.assertEqual(result, 0)
+
+        print(f"Generating dataset share for test dataset {dataset_id_2} ...")
+        cmd = f"{cmd_base}/generate-dataset-share {dataset_id_2}"
+        result = os.system(cmd)
+        self.assertEqual(result, 0)
+
+        print(f"Generating Resource Sync manifests for all dataset shares ...")
+        cmd = f"{cmd_base}/generate-resource-sync"
+        result = os.system(cmd)
+        self.assertEqual(result, 0)
+
+        # --------------------------------------------------------------------------------
+
+        print("Retrieve /robots.txt")
+        response = requests.get(f"https://{self.host}/robots.txt", headers=self.headers)
+        self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
+        # TODO: spot check particular content is contained in response
+
+        print("Retrieve /sitemap.xml")
+        response = requests.get(f"https://{self.host}/sitemap.xml", headers=self.headers)
+        self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
+        # TODO: spot check particular content is contained in response
+
+        print("Retrieve /.well-known/security.txt")
+        response = requests.get(f"https://{self.host}/.well-known/security.txt", headers=self.headers)
+        self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
+        # TODO: spot check particular content is contained in response
+
+        print("Retrieve /.well-known/resourcesync")
+        response = requests.get(f"https://{self.host}/.well-known/resourcesync", headers=self.headers)
+        self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
+        # TODO: spot check particular content is contained in response
+
+        print("Retrieve /.well-known/resourcesync/resourcelist.xml")
+        response = requests.get(f"https://{self.host}/.well-known/resourcesync/resourcelist.xml", headers=self.headers)
+        self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
+        # TODO: spot check particular content is contained in response
+
+        print("Retrieve /.well-known/resourcesync/changelist.xml")
+        response = requests.get(f"https://{self.host}/.well-known/resourcesync/changelist.xml", headers=self.headers)
+        self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
+        # TODO: spot check particular content is contained in response
+
+        print("Retrieve and verify service status")
         response = requests.get(f"https://{self.host}/api/status")
         self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
+        details = response.json()
+        # TODO: verify details of status response, including that IDA is online and that downloads are supported
+
+        print("Check availability of a dataset that does not exist")
+        response = requests.get(f"https://{self.host}/api/available/no-such-dataset", headers=self.headers)
+        self.assertEqual(response.status_code, 404, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
+
+        print(f"Check availability of test dataset {dataset_id_1}")
+        response = requests.get(f"https://{self.host}/api/available/{dataset_id_1}", headers=self.headers)
+        self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
+
+        print(f"Check availability of test dataset {dataset_id_2}")
+        response = requests.get(f"https://{self.host}/api/available/{dataset_id_2}", headers=self.headers)
+        self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
+
+        print(f"Retrieve and check dataset RO-Crate preview for test dataset {dataset_id_1}")
+        response = requests.get(f"https://{self.host}/api/preview/{dataset_id_1}", headers=self.headers)
+        self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
+        # TODO: spot check particular content is contained in response
+
+        print(f"Retrieve and check dataset RO-Crate preview for test dataset {dataset_id_2}")
+        response = requests.get(f"https://{self.host}/api/preview/{dataset_id_2}", headers=self.headers)
+        self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
+        # TODO: spot check particular content is contained in response
+
+        print(f"Retrieve and check the status of the dataset RO-Crate metadata for test dataset {dataset_id_1}")
+        response = requests.head(f"https://{self.host}/api/metadata/{dataset_id_1}", headers=self.headers)
+        self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
+        # TODO: spot check particular content is contained in response
+
+        print(f"Retrieve and check the status of the dataset RO-Crate metadata for test dataset {dataset_id_2}")
+        response = requests.head(f"https://{self.host}/api/metadata/{dataset_id_2}", headers=self.headers)
+        self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
+        # TODO: spot check particular content is contained in response
+
+        print(f"Retrieve and check dataset RO-Crate metadata for test dataset {dataset_id_2}")
+        response = requests.get(f"https://{self.host}/api/metadata/{dataset_id_2}", headers=self.headers)
+        self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
+        details = response.json()
+        # TODO: verify RO-Crate metadata
+
+        print(f"Retrieve and check dataset RO-Crate metadata for test dataset {dataset_id_1}")
+        response = requests.get(f"https://{self.host}/api/metadata/{dataset_id_1}", headers=self.headers)
+        self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
+        details = response.json()
+        # TODO: verify RO-Crate metadata
+
+        print(f"Retrieve and check dataset RO-Crate metadata for test dataset {dataset_id_2}")
+        response = requests.get(f"https://{self.host}/api/metadata/{dataset_id_2}", headers=self.headers)
+        self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
+        details = response.json()
+        # TODO: verify RO-Crate metadata
 
         print("Authorize download of the complete dataset, triggering generation of a new temporary dataset share")
         data = { "dataset_id": dataset_id_1 }
@@ -205,7 +304,7 @@ class TestApi(unittest.TestCase):
 
         print("Authorize download of a dataset file using the existing temporary dataset share")
         scope = "content/testdata/License.txt"
-        data = { "dataset_id": dataset_id_1, "scope": scope, "share_id": share_id, "share_token": share_token, "testing": True }
+        data = { "dataset_id": dataset_id_1, "scope": scope, "share_id": share_id, "share_token": share_token}
         response = requests.post(f"https://{self.host}/api/authorize", json=data, headers=self.headers)
         self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
         details = response.json()
@@ -223,7 +322,7 @@ class TestApi(unittest.TestCase):
 
         print("Authorize download of a dataset folder using the existing temporary dataset share")
         scope = "content/testdata/2017-08/baseline"
-        data = { "dataset_id": dataset_id_1, "scope": scope, "share_id": share_id, "share_token": share_token, "testing": True }
+        data = { "dataset_id": dataset_id_1, "scope": scope, "share_id": share_id, "share_token": share_token}
         response = requests.post(f"https://{self.host}/api/authorize", json=data, headers=self.headers)
         self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
         details = response.json()
@@ -239,17 +338,31 @@ class TestApi(unittest.TestCase):
         # name = dataset_id_1 + ".zip"
         # size = ???
 
+        # TODO: Authorize with invalid share token, resulting in new temporary dataset share being generated self.share_ids.append(share_id)
 
-        # TODO:
+        # --------------------------------------------------------------------------------
 
-        # Check operation of /available endpoint, both with existing and non-existing dataset shares
+        print("Retrieve and verify the test form page")
+        response = requests.get(f"https://{self.host}/api/test")
+        self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
+        # TODO: spot check particular content is contained in response
 
-        # Authorize with invalid share token, resulting in new temporary dataset share being generated
-        # self.share_ids.append(share_id)
+        print("Retrieve and verify the test form page")
+        guidance_url = "".join([
+            f"/api/guidance?dataset_id={dataset_id_1}",
+            f"&scope={scope}",
+            f"&share_id={share_id}",
+            f"&share_token={share_token}",
+            f"&show_all=true",
+            f"&language=en",
+            f"&platform=windows"
+        ])
+        response = requests.get(f"https://{self.host}{guidance_url}")
+        self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
+        # TODO: spot check particular content is contained in response
 
-        # Check basic operation of /test and /guidance endpoints
-
-        # Check operation of /status when IDA is offline
+        # TODO Test all permutations of POST /api/test requests and verify correct response
+        # TODO Retrieve and check content of /api/guidance page
 
         # --------------------------------------------------------------------------------
         # If all tests passed, record success, in which case tearDown will be done

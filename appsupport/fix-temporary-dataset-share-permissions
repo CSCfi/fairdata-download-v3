@@ -44,18 +44,16 @@ source "$SCRIPT_DIR/lib/init_appsupport_script.sh"
 
 #--------------------------------------------------------------------------------
 
-chmod -R ug+wX,o-rwx "$DOWNLOAD_CACHE_DIR/temporary-shares"
+chmod ug+rwX,o-rwx "$DOWNLOAD_CACHE_DIR/temporary-shares"
 
 echo "Fixing group ownership and permissions for temporary dataset shares..."
-find "$DOWNLOAD_CACHE_DIR/temporary-shares" -type f -name ".htaccess" -exec chgrp apache {} +
-find "$DOWNLOAD_CACHE_DIR/temporary-shares" -type d -exec chgrp apache {} +
-
-find "$DOWNLOAD_CACHE_DIR/temporary-shares" -type f -name ".htaccess" -exec chmod 640 {} +
-find "$DOWNLOAD_CACHE_DIR/temporary-shares" -mindepth 1 -maxdepth 1 -type d -exec chmod 650 {} +
-find "$DOWNLOAD_CACHE_DIR/temporary-shares" -mindepth 2 -type d -exec chmod 650 {} +
+find "$DOWNLOAD_CACHE_DIR/temporary-shares" -mindepth 1 -maxdepth 1 -type d -exec chown download:apache {} +
+find "$DOWNLOAD_CACHE_DIR/temporary-shares" -mindepth 1 -maxdepth 1 -type d -exec chmod 750 {} +
+find "$DOWNLOAD_CACHE_DIR/temporary-shares" -mindepth 2 -maxdepth 2 -type f -name ".htaccess" -exec chown download:apache {} +
+find "$DOWNLOAD_CACHE_DIR/temporary-shares" -mindepth 2 -maxdepth 2 -type f -name ".htaccess" -exec chmod 640 {} +
 
 echo "Fixing permissions for temporary share auth files..."
-find "$DOWNLOAD_CACHE_DIR/temporary-shares-auth" -type f -exec chgrp apache {} +
+find "$DOWNLOAD_CACHE_DIR/temporary-shares-auth" -type f -exec chown download:apache {} +
 find "$DOWNLOAD_CACHE_DIR/temporary-shares-auth" -type f -exec chmod 640 {} +
 
 echo "Done."
