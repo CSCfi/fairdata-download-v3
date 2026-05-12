@@ -1,5 +1,5 @@
 
-Dataset download metrics reporting will be simplified in the v2 of the service.
+Dataset download metrics reporting will be simplified in v2 of the service.
 
 ### New temporary dataset share generation events:
 
@@ -10,13 +10,28 @@ temporary dataset share token expires.
 
     {ENVIRONMENT} / DOWNLOAD / {DATASET_ID} / SHARE / {SHARE_ID}
 
+### New authorization events
+
+Each time an authorize request is submitted, whether for a new share or existing share, an event will
+be reported, including any specified scope.
+
+    {ENVIRONMENT} / DOWNLOAD / {DATASET_ID} / AUTHORIZE / {SHARE_ID}
+    {ENVIRONMENT} / DOWNLOAD / {DATASET_ID} / AUTHORIZE / {SHARE_ID} / {SCOPE}
+
 ### Explicit download events:
 
-Explicit download events will be reported by the /download endpoint as per v1:
+Explicit download events will be reported by the /download endpoint similarly to v1 except that we
+will only track download requests, not whether they succeeded or failed, as we have no control over
+what happens on the client side or why a download failed -- any service errors causing download
+failure will be logged separately. What we primarily care about now is the distribution of downloads
+to WebDAV mounts, indicating how users are preferring to obtain dataset content:
 
-    {ENVIRONMENT} / DOWNLOAD / {DATASET_ID} / COMPLETE / (SUCCESS | FAILURE)
-    {ENVIRONMENT} / DOWNLOAD / {DATASET_ID} / PARTIAL / {SCOPE} / (SUCCESS | FAILURE)
-    {ENVIRONMENT} / DOWNLOAD / {DATASET_ID} / PARTIAL / {SCOPE} / (SUCCESS | FAILURE)
+    {ENVIRONMENT} / DOWNLOAD / {DATASET_ID} / COMPLETE
+    {ENVIRONMENT} / DOWNLOAD / {DATASET_ID} / PARTIAL / {SCOPE}
+    {ENVIRONMENT} / DOWNLOAD / {DATASET_ID} / FILE / {SCOPE}
+
+Note: public reports will no longer include such events, but they will be recorded for internal use, to
+track the frequency of zip downloads and the ratio of complete, partial, and file downloads
 
 ### WebDAV access events:
 
@@ -24,6 +39,10 @@ WebDAV access will be reported for the total number of unique webdav shares per 
 
 A custom apache log will be generated (rotated daily) collecting the details for all
 WebDAV PROPFIND requests:
+
+    {YYYY-MM-DDThh:mm:ssZ} "PROPFIND /webdav/SHARE_ID/... Depth: ..." 207
+
+E.g.
 
     2025-10-16T07:53:40Z "PROPFIND /webdav/j8d851/ Depth: 1" 207
     2025-10-16T07:54:12Z "PROPFIND /webdav/a116b9/baseline/ Depth: 1" 207
@@ -39,35 +58,30 @@ temporary dataset share event per day:
 Note: distillation of WebDAV requests to metrics events should be done before the scheduled
 generation of each previous day's daily report, so that those events are included.
 
+Note: public reports will not include such events, but they will be recorded for internal use, to track
+the frequency of WebDAV access
+
+### Interpretaton and Mapping of Legacy Metrics:
+
+Legacy v1 download events will be analyzed, and SHARE creation events per v2 will be created, though
+the correlation will be imperfect.
+
+All legacy DOWNLOAD events for a given user on a given date will be counted as a single SHARE event
+for that user, with a dynamically generated simulated share id starting with 'xxx' generated and the
+datetime for the event normalized to noon on that date
+
 ### Reporting changes:
 
-Reporting for the last month during which metrics exist from both v1 and v2 will be as for v1,
-where v2 daily WEBDAV access events will be counted the same as COMPLETE / SUCCESS events (assuming
-the user successfully downloaded the entire dataset via WebDAV, as they would be able to).
+Reporting will be based exclusively on SHARE creation events which will be added as a new initial column to
+the existing views table, which will be renamed accordingly:
 
-Reporting for all months following the first full month when only v2 has been in use will only
-report per day (and totaled per month, year to date, and total to date) the total number of
-temporary dataset shares created for each dataset, the total number of successful download requests
-for any share for the complete dataset, folder, or file, and the number of distinct shares accessed
-by webdav:
+Dataset | Access Granted | Total Views | Details Views | Data Views | Events Views | Maps Views
+
+For dataset publishers, the total occurrences of access granted will be the only truly meaningful metric
+regarding consumption, indicating how many unique users (technically browsers) requested and were granted
+access to the dataset.
+
+The other metrics will be primarily for our use, to track zip download vs WebDAV access of shares. An internal
+report may later be generated which details the following:
 
     Dataset | New Shares | Complete Downloads |  Folder Downloads | File Downloads | WebDAV Access
-
-For dataset publishers, the total new shares will be the only truly meaningful metric, indicating
-how many unique users (technically browsers) requested and were granted access to the dataset. The
-other metrics will be primarily for our use, to track zip download vs WebDAV access of shares. We
-may even want to generate two distinct reports, an external report that only includes the new share
-counts, and an internal report that also includes the zip vs webdav metrics, for internal use.
-
-Year to date and total to date reporting following the first full month when only v2 has been
-in use will only report total temporary dataset shares per dataset, and will equate v1 reported
-total successful downloads as the same as v2 total shares, even though not a perfect equivalence
-and with values higher than would have been if shares were being used.
-
-A persistent YYYY-MM for the first full month of v2 metrics reporting will be hard-coded
-so that if/when reports are regenerated, reports for months before that recorded milestone will
-use the old format, and those after will use the new format. 
-
-After only reporting total temporary dataset shares, the other metrics for explicit download and
-WebDAV access will continue to be aggregated, for internal use, but not included in any publically
-accessible reports.

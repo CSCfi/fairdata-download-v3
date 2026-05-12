@@ -24,6 +24,7 @@
 import os
 import sys
 import string
+import re
 import random
 import hmac
 import hashlib
@@ -37,6 +38,7 @@ import stat
 import shutil
 import urllib3
 import pathlib
+import requests
 import logging
 from typing import Any, Dict, Optional
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
@@ -61,7 +63,7 @@ SIGNATURE_LENGTH = 16
 
 
 def new_timestamp() -> str:
-    return datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ")
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def get_required_env_var(var_name: str):
@@ -356,6 +358,8 @@ def generate_temporary_dataset_share(dataset_id: str, lifespan: int = None):
         mount_target
     ], check=True)
 
+    publish_metrics_event(f"{dataset_id} / SHARE / {share_id}")
+
     return {
         "dataset_id": dataset_id,
         "share_id": share_id,
@@ -367,7 +371,7 @@ def generate_temporary_dataset_share(dataset_id: str, lifespan: int = None):
 
 def generate_temporary_dataset_share_details(dataset_id: str, scope: str, share_id: str, share_token: str):
 
-    if scope:
+    if scope and scope.startswith('/'):
         scope = scope.lstrip('/')
 
     logger.debug(f"GENERATE DETAILS PARAMETERS dataset_id={dataset_id}, scope={scope}, share_id={share_id}, share_token={share_token}")
@@ -389,8 +393,8 @@ def generate_temporary_dataset_share_details(dataset_id: str, scope: str, share_
     if scope:
         encoded_scope = urllib.parse.quote(scope, safe="")
         download_url += f"&scope={encoded_scope}"
-        share_path = f"{dataset_id}/{scope}"
-        target = scope.split("/")[-1]
+        share_path = f"{dataset_id}/dataset/{scope}"
+        target = scope.split("/")[-2]
     else:
         share_path = dataset_id
         target = dataset_id
@@ -669,7 +673,7 @@ def authorize_temporary_dataset_share(
         lifespan: int = None
     ):
 
-    if scope:
+    if scope and scope.startswith('/'):
         scope = scope.lstrip('/')
 
     logger.debug(f"AUTHORIZE PARAMETERS dataset_id={dataset_id}, scope={scope}, share_id={share_id}, share_token={share_token}, lifespan={lifespan}")
@@ -698,7 +702,14 @@ def authorize_temporary_dataset_share(
     if not (share_id and share_token and expiration):
         raise Exception (f"Failed to create new temporary dataset share for dataset {dataset_id}")
 
-    return (generate_temporary_dataset_share_details(dataset_id, scope, share_id, share_token))
+    details = generate_temporary_dataset_share_details(dataset_id, scope, share_id, share_token)
+
+    if scope:
+        publish_metrics_event(f"{dataset_id} / AUTHORIZE / {share_id} / {normalize_metrics_event_pathname(scope)}")
+    else:
+        publish_metrics_event(f"{dataset_id} / AUTHORIZE / {share_id}")
+
+    return (details)
 
 
 def get_pref_label(pref_label_obj: Dict[str, Any]) -> Optional[str]:
@@ -748,10 +759,10 @@ def mirror_dataset_files(dataset_id, dataset_files, frozen_area_root, dataset_sh
         if simulate_links or os.path.exists(source_pathname):
             os.makedirs(os.path.dirname(target_pathname), exist_ok=True)
             if simulate_links:
-                sys.stdout.write(f"Simulating mirrored file: /{relative_pathname}\n")
+                sys.stdout.write(f"Simulating mirrored file: {relative_pathname}\n")
                 pathlib.Path(target_pathname).touch()
             else:
-                sys.stdout.write(f"Mirroring file: /{relative_pathname}\n")
+                sys.stdout.write(f"Mirroring file: {relative_pathname}\n")
                 if os.path.lexists(target_pathname):
                     os.remove(target_pathname)
                 os.symlink(source_pathname, target_pathname)
@@ -1469,3 +1480,61 @@ def generate_dataset_share(dataset_id: str, force: bool = False):
     create_output_file(f"{dataset_share_root}/ro-crate-metadata.json.sha256", checksum)
 
     sys.stdout.write(f"Dataset share: {dataset_share_root}\n")
+
+
+def normalize_metrics_event_pathname(pathname):
+    """
+    Takes a file system pathname and normalizes it into a single token acceptable as part of an event title
+    """
+
+    if not pathname or pathname == "":
+        return "__"
+
+    # remove initial/final whitespace
+    token = pathname.strip()
+
+    # remove initial/final forward slashes
+    token = re.sub(r"^\/+", "", token)
+    token = re.sub(r"\/+$", "", token)
+
+    # map one or more characters other than word characters, digits, full stops, or forward slashes to single underscores
+    token = re.sub(r"[^\w\d\.\/]+", "_", token)
+
+    # merge multiple adjacent underscores to single underscores
+    token = re.sub(r"_+", "_", token)
+
+    # remove underscores adjacent to forward slashes
+    token = re.sub(r"_*\/_*", "/", token)
+
+    # map one or more adjacent forward slashes to double underscores
+    token = re.sub(r"\/+", "__", token)
+
+    # remove initial/final underscores
+    token = re.sub(r"^_+", "", token)
+    token = re.sub(r"_+$", "", token)
+
+    # ensure non-null token
+    if token == "":
+        token = "__"
+
+    return token
+
+
+def publish_metrics_event(title):
+    """
+    Publish the specified event title to metrics.fairdata.fi
+    """
+    timestamp = new_timestamp()
+    logger.info(f"Publishing metrics event: {timestamp} {title}")
+    try:
+        api = get_required_env_var("FDWE_API")
+        token = get_required_env_var("FDWE_TOKEN")
+        environment = os.getenv("ENVIRONMENT", "DEV")
+        scope = urllib.parse.quote(title)
+        timestamp = urllib.parse.quote(timestamp)
+        url = f"{api}/report?token={token}&environment={environment}&service=DOWNLOAD&scope={scope}&timestamp={timestamp}"
+        response = requests.post(url, verify=False)
+        if response.status_code != 200:
+            raise Exception(response.text)
+    except BaseException as error:
+        logger.error(f"Failed to publish metrics event: {str(error)}")

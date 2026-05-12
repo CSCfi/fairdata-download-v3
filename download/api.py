@@ -469,6 +469,8 @@ async def api_download(
     )
 ):
 
+    logger.debug(f"DOWNLOAD PARAMETERS share_id={share_id}, share_token={share_token}, scope={scope}")
+
     try:
         expiration = validate_temporary_dataset_share_token(share_id, share_token)
     except:
@@ -496,8 +498,13 @@ async def api_download(
 
     share_package_root = f"{get_required_env_var('DOWNLOAD_CACHE_DIR')}/temporary-shares/{share_id}/{dataset_id}"
 
+    if scope and scope.startswith('/'):
+        scope = scope.lstrip('/')
+
+    logger.debug(f"DOWNLOAD PARAMETERS 2 share_id={share_id}, share_token={share_token}, scope={scope}")
+
     if scope:
-        target = os.path.join(share_package_root, scope.lstrip('/'))
+        target = os.path.join(share_package_root, 'dataset', scope)
     else:
         target = share_package_root
 
@@ -507,7 +514,11 @@ async def api_download(
         raise HTTPException(status_code=404, detail=f"Download target not found: {target}")
 
     if os.path.isfile(target):
+
         filename = os.path.basename(target)
+
+        publish_metrics_event(f"{dataset_id} / FILE / {normalize_metrics_event_pathname(scope)}")
+
         return FileResponse(
             path=target,
             filename=filename,
@@ -515,6 +526,7 @@ async def api_download(
         )
 
     if os.path.isdir(target):
+
         zs = ZipStream()
         open_files = []
 
@@ -522,7 +534,10 @@ async def api_download(
         # in geneated zip file; otherwise, use target basename as top-level folder name; and add contents
         # of target folder recursively to zip
 
+        complete_download = False
+
         if target == share_package_root:
+            complete_download = True
             zip_root = target
             topname = dataset_id
         else:
@@ -548,6 +563,11 @@ async def api_download(
                     fh.close()
                 except Exception:
                     pass
+
+        if complete_download:
+            publish_metrics_event(f"{dataset_id} / COMPLETE")
+        else:
+            publish_metrics_event(f"{dataset_id} / PARTIAL / {normalize_metrics_event_pathname(scope)}")
 
         return StreamingResponse(
             iter(zs),
@@ -771,7 +791,6 @@ async def api_test(request: Request) -> RedirectResponse:
     response = RedirectResponse(url=guidance_url, status_code=303)
     response.set_cookie(key=share_id_cookie_name, value=share_id, path="/", httponly=True, max_age=lifespan)
     response.set_cookie(key=share_token_cookie_name, value=share_token, path="/", httponly=True, max_age=lifespan)
-
     return response
 
 
@@ -1004,5 +1023,6 @@ async def api_authorize(payload: Authorize_POST):
     scope = payload.scope
     share_id = payload.share_id
     share_token = payload.share_token
-    return PrettyJSONResponse(authorize_temporary_dataset_share(dataset_id, scope, share_id, share_token))
+    authorization = authorize_temporary_dataset_share(dataset_id, scope, share_id, share_token)
+    return PrettyJSONResponse(authorization)
 

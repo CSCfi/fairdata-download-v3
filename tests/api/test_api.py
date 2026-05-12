@@ -293,7 +293,7 @@ class TestApi(unittest.TestCase):
         self.assertIsNotNone(details.get('linux_mount_sv'))
         self.share_ids.append(share_id)
         print(f"Share Id: {share_id} Token: {share_token}")
-        print(f"Downoad URL: {download_url}")
+        print(f"Download URL: {download_url}")
 
         print("Download the complete dataset using the download URL")
         response = requests.get(download_url)
@@ -303,7 +303,7 @@ class TestApi(unittest.TestCase):
         # size = ???
 
         print("Authorize download of a dataset file using the existing temporary dataset share")
-        scope = "content/testdata/License.txt"
+        scope = "testdata/test01.dat"
         data = { "dataset_id": dataset_id_1, "scope": scope, "share_id": share_id, "share_token": share_token}
         response = requests.post(f"https://{self.host}/api/authorize", json=data, headers=self.headers)
         self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
@@ -312,16 +312,18 @@ class TestApi(unittest.TestCase):
         self.assertEqual(details.get('scope'), scope)
         self.assertEqual(details.get('share_id'), share_id)
         self.assertEqual(details.get('share_token'), share_token)
+        download_url = details.get('download_url')
+        print(f"Download URL: {download_url}")
 
         print("Download the dataset file using the download URL")
         response = requests.get(download_url)
         self.assertEqual(response.status_code, 200)
         # TODO: verify name and size of downloaded file
-        # name = License.txt
+        # name = test01.dat
         # size = ???
 
         print("Authorize download of a dataset folder using the existing temporary dataset share")
-        scope = "content/testdata/2017-08/baseline"
+        scope = "testdata/baseline"
         data = { "dataset_id": dataset_id_1, "scope": scope, "share_id": share_id, "share_token": share_token}
         response = requests.post(f"https://{self.host}/api/authorize", json=data, headers=self.headers)
         self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
@@ -330,6 +332,8 @@ class TestApi(unittest.TestCase):
         self.assertEqual(details.get('scope'), scope)
         self.assertEqual(details.get('share_id'), share_id)
         self.assertEqual(details.get('share_token'), share_token)
+        download_url = details.get('download_url')
+        print(f"Download URL: {download_url}")
 
         print("Download the folder using the download URL")
         response = requests.get(download_url)
@@ -347,7 +351,7 @@ class TestApi(unittest.TestCase):
         self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
         # TODO: spot check particular content is contained in response
 
-        print("Retrieve and verify the test form page")
+        print("Retrieve and verify the guidance page")
         guidance_url = "".join([
             f"/api/guidance?dataset_id={dataset_id_1}",
             f"&scope={scope}",

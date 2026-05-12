@@ -240,7 +240,7 @@ class TestAppsupport(unittest.TestCase):
         #print(f"Downoad URL: {download_url}")
 
         print("Authorize download of a complete dataset, with explicit lifespan")
-        scope = "content/testdata/License.txt"
+        scope = "testdata/test01.dat"
         cmd = f"{cmd_base}/{script} {dataset_id_1} 999 --json"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
         self.assertEqual(result.returncode, 0)
@@ -254,13 +254,13 @@ class TestAppsupport(unittest.TestCase):
         #print(f"Share Id: {share_id} Token: {share_token} Expires: {expires}")
 
         print("Attempt to authorize download of a dataset file using the existing temporary dataset share without token")
-        scope = "content/testdata/License.txt"
+        scope = "testdata/test01.dat"
         cmd = f"{cmd_base}/{script} {dataset_id_1} \"/{scope}\" {share_id}"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
         self.assertTrue("Error: SHARE_ID requires SHARE_TOKEN" in result.stderr, result.stderr)
 
         print("Authorize download of a dataset file using the existing temporary dataset share")
-        scope = "content/testdata/License.txt"
+        scope = "testdata/test01.dat"
         cmd = f"{cmd_base}/{script} {dataset_id_1} \"/{scope}\" {share_id} {share_token} --json"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
         self.assertEqual(result.returncode, 0)
@@ -272,7 +272,7 @@ class TestAppsupport(unittest.TestCase):
         #print(f"Share Id: {share_id} Token: {share_token} Expires: {expires}")
 
         print("Authorize download of a dataset folder using the existing temporary dataset share")
-        scope = "content/testdata/2017-08/baseline"
+        scope = "testdata/baseline"
         cmd = f"{cmd_base}/{script} {dataset_id_1} \"/{scope}\" {share_id} {share_token} --json"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
         self.assertEqual(result.returncode, 0)
@@ -284,7 +284,7 @@ class TestAppsupport(unittest.TestCase):
         #print(f"Share Id: {share_id} Token: {share_token} Expires: {expires}")
 
         print("Authorize download of a dataset file using the existing temporary dataset share with explicit lifespan")
-        scope = "content/testdata/License.txt"
+        scope = "testdata/test01.dat"
         cmd = f"{cmd_base}/{script} {dataset_id_1} \"/{scope}\" {share_id} {share_token} 999 --json"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
         self.assertEqual(result.returncode, 0)
