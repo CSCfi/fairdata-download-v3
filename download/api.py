@@ -28,6 +28,7 @@ import re
 import json
 import base64
 import logging
+import anyio
 import pathlib
 from datetime import datetime, timedelta, timezone
 from typing import Optional, Any
@@ -516,13 +517,26 @@ async def api_download(
     if os.path.isfile(target):
 
         filename = os.path.basename(target)
+        filesize = os.path.getsize(target)
+        event_base = f"{dataset_id} / FILE / {normalize_metrics_event_pathname(scope)}"
 
-        publish_metrics_event(f"{dataset_id} / FILE / {normalize_metrics_event_pathname(scope)}")
-
-        return FileResponse(
-            path=target,
-            filename=filename,
+        async def _file_sender():
+            try:
+                async with await anyio.open_file(target, mode="rb") as f:
+                    async for chunk in f:
+                        yield chunk
+                publish_metrics_event(f"{event_base} / SUCCESS")
+            except Exception:
+                publish_metrics_event(f"{event_base} / FAILURE")
+                raise
+    
+        return StreamingResponse(
+            _file_sender(),
             media_type="application/octet-stream",
+            headers={
+                "Content-Disposition": f'attachment; filename="{filename}"',
+                "Content-Length": str(filesize)
+            }
         )
 
     if os.path.isdir(target):
@@ -530,9 +544,9 @@ async def api_download(
         zs = ZipStream()
         open_files = []
 
-        # If target is share_package_root, use dataset_id as top-level folder name
-        # in geneated zip file; otherwise, use target basename as top-level folder name; and add contents
-        # of target folder recursively to zip
+        # If target is share_package_root, use dataset_id as top-level folder name in
+        # generated zip file; otherwise, use target basename as top-level folder name,
+        # and add contents of target folder recursively to zip
 
         complete_download = False
 
@@ -555,7 +569,10 @@ async def api_download(
 
         filename = f"{topname}.zip"
 
-        headers = {"Content-Disposition": f'attachment; filename="{filename}"'}
+        if complete_download:
+            event_base = f"{dataset_id} / COMPLETE"
+        else:
+            event_base = f"{dataset_id} / PARTIAL / {normalize_metrics_event_pathname(scope)}"
 
         def _close_all():
             for fh in open_files:
@@ -564,16 +581,21 @@ async def api_download(
                 except Exception:
                     pass
 
-        if complete_download:
-            publish_metrics_event(f"{dataset_id} / COMPLETE")
-        else:
-            publish_metrics_event(f"{dataset_id} / PARTIAL / {normalize_metrics_event_pathname(scope)}")
+        async def _zip_sender():
+            try:
+                for chunk in zs:
+                    yield chunk
+                publish_metrics_event(f"{event_base} / SUCCESS")
+            except Exception:
+                publish_metrics_event(f"{event_base} / FAILURE")
+                raise
+            finally:
+                _close_all()
 
         return StreamingResponse(
-            iter(zs),
+            _zip_sender(),
             media_type="application/zip",
-            headers=headers,
-            background=BackgroundTask(_close_all),
+            headers={"Content-Disposition": f'attachment; filename="{filename}"'}
         )
 
 

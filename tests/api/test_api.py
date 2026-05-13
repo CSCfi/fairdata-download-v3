@@ -24,6 +24,8 @@
 import unittest
 import sys
 import socket
+import subprocess
+import uuid
 from common.utils import *
 
 
@@ -269,9 +271,11 @@ class TestApi(unittest.TestCase):
         self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
         details = response.json()
         download_url = details.get('download_url')
+        rclone_copy = details.get('rclone_copy')
         share_id = details.get('share_id')
         share_token = details.get('share_token')
         self.assertIsNotNone(download_url)
+        self.assertIsNotNone(rclone_copy)
         self.assertIsNotNone(share_id)
         self.assertIsNotNone(share_token)
         self.assertEqual(details.get('dataset_id'), dataset_id_1)
@@ -280,7 +284,6 @@ class TestApi(unittest.TestCase):
         self.assertIsNotNone(details.get('curl'))
         self.assertIsNotNone(details.get('wget'))
         self.assertIsNotNone(details.get('rclone_ls'))
-        self.assertIsNotNone(details.get('rclone_copy'))
         self.assertIsNotNone(details.get('rclone_mount'))
         self.assertIsNotNone(details.get('windows_mount_en'))
         self.assertIsNotNone(details.get('windows_mount_fi'))
@@ -293,14 +296,29 @@ class TestApi(unittest.TestCase):
         self.assertIsNotNone(details.get('linux_mount_sv'))
         self.share_ids.append(share_id)
         print(f"Share Id: {share_id} Token: {share_token}")
-        print(f"Download URL: {download_url}")
 
         print("Download the complete dataset using the download URL")
+        print(f"Download URL: {download_url}")
         response = requests.get(download_url)
         self.assertEqual(response.status_code, 200)
         # TODO: verify name and size of downloaded zip file
         # name = dataset_id_1 + ".zip"
         # size = ???
+
+        print("Download the complete dataset using rclone copy command")
+        print(f"Rclone copy command: {rclone_copy}")
+        unique_id = uuid.uuid4().hex[:8]
+        temp_dir = f"/tmp/rclone_copy_{unique_id}"
+        cmd = f"mkdir -p {temp_dir} && cd {temp_dir} && {rclone_copy}"
+        try:
+            result = subprocess.run(cmd, shell=True, capture_output=True, text=True, check=True)
+            # TODO: verify downloaded dataset content in /tmp
+        except subprocess.CalledProcessError as e:
+            print(f"Rclone copy ommand failed: {e.stderr}")
+            raise
+        finally:
+            if os.path.exists(temp_dir):
+                subprocess.run(f"rm -rf {temp_dir}", shell=True)
 
         print("Authorize download of a dataset file using the existing temporary dataset share")
         scope = "testdata/test01.dat"
