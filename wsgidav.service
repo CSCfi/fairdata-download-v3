@@ -8,11 +8,12 @@ Group=apache
 WorkingDirectory=/usr/local/fd/fairdata-download-v2
 EnvironmentFile=/usr/local/fd/fairdata-download-v2/settings.cfg
 ExecStart=/usr/local/fd/fairdata-download-v2/venv/bin/gunicorn \
-    --workers 4 \
+    --workers 8 \
+    --threads 12 \
     --bind 127.0.0.1:8080 \
-    --timeout 120 \
+    --timeout 30 \
+    --keep-alive 2 \
     wsgidav_runner:app
 
 [Install]
 WantedBy=multi-user.target
-
