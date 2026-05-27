@@ -1,0 +1,18 @@
+[Unit]
+Description=Fairdata Download Service - WsgiDAV Backend Engine
+After=network.target
+
+[Service]
+User=download
+Group=apache
+WorkingDirectory=/usr/local/fd/fairdata-download-v2
+EnvironmentFile=/usr/local/fd/fairdata-download-v2/settings.cfg
+ExecStart=/usr/local/fd/fairdata-download-v2/venv/bin/gunicorn \
+    --workers 4 \
+    --bind 127.0.0.1:8080 \
+    --timeout 120 \
+    wsgidav_runner:app
+
+[Install]
+WantedBy=multi-user.target
+

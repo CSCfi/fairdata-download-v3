@@ -24,20 +24,16 @@
 import sys
 import os
 import signal
-import re
 import json
 import base64
 import logging
 import anyio
-import pathlib
 from datetime import datetime, timedelta, timezone
 from typing import Optional, Any
 from wsgiref.handlers import format_date_time
-from fastapi import FastAPI, Request, Response, HTTPException, status, Depends, Header, Path, Query
+from fastapi import FastAPI, Request, Response, HTTPException, status, Depends, Path, Query
 from fastapi.responses import RedirectResponse, PlainTextResponse, JSONResponse, HTMLResponse, FileResponse, StreamingResponse
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
-from fastapi.staticfiles import StaticFiles
-from starlette.background import BackgroundTask
 from zipstream import ZipStream
 from bs4 import BeautifulSoup
 from json_canonical import canonicalize
@@ -480,22 +476,18 @@ async def api_download(
     if not expiration:
         raise HTTPException(status_code=401, detail="Unauthorized")
 
-    htaccess = f"{get_required_env_var('DOWNLOAD_CACHE_DIR')}/temporary-shares/{share_id}/.htaccess"
+    auth_dataset_file = f"{get_required_env_var('DOWNLOAD_CACHE_DIR')}/temporary-shares-auth/{share_id}.dataset"
     dataset_id = None
     try:
-        with open(htaccess, "r", encoding="utf-8") as fh:
-            for line in fh:
-                m = re.match(r'\s*AuthName\s+"([^"]+)"', line)
-                if m:
-                    dataset_id = m.group(1)
-                    break
+        with open(auth_dataset_file, "r", encoding="utf-8") as fh:
+            dataset_id = fh.read().strip()
     except FileNotFoundError:
-        raise HTTPException(status_code=500, detail=f".htaccess not found: {htaccess}")
+        raise HTTPException(status_code=500, detail=f"Dataset id file not found: {auth_dataset_file}")
     except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Failed to read .htaccess: {e}")
+        raise HTTPException(status_code=500, detail=f"Failed to read dataset id file {auth_dataset_file}: {e}")
 
     if not dataset_id:
-        raise HTTPException(status_code=500, detail="Dataset id not found in .htaccess AuthName")
+        raise HTTPException(status_code=500, detail="Dataset id not found in dataset id file {auth_dataset_file}")
 
     share_package_root = f"{get_required_env_var('DOWNLOAD_CACHE_DIR')}/temporary-shares/{share_id}/{dataset_id}"
 

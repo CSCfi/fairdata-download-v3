@@ -45,7 +45,7 @@ NOW=$(date +%s)
 
 for SHARE_ID in $(ls 2>/dev/null); do
     echo "Checking if temporary share $SHARE_ID is expired"
-    EXPIRATION=$(cat "$DOWNLOAD_CACHE_DIR/temporary-shares-auth/$SHARE_ID.htexp" 2>/dev/null)
+    EXPIRATION=$(cat "$DOWNLOAD_CACHE_DIR/temporary-shares-auth/$SHARE_ID.expiration" 2>/dev/null)
     if [ -z "$EXPIRATION" ]; then
         echo "Failed to get expiration datetime for temporary share $SHARE_ID (skipping)" >&2
         continue

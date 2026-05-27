@@ -60,9 +60,8 @@ fi
 SUCCESS="true"
 
 chmod +w "${DOWNLOAD_CACHE_DIR}/temporary-shares/${SHARE_ID}"               2>/dev/null
-chmod +w "${DOWNLOAD_CACHE_DIR}/temporary-shares/${SHARE_ID}/.htaccess"     2>/dev/null
-chmod +w "${DOWNLOAD_CACHE_DIR}/temporary-shares-auth/${SHARE_ID}.htpasswd" 2>/dev/null
-chmod +w "${DOWNLOAD_CACHE_DIR}/temporary-shares-auth/${SHARE_ID}.htexp"    2>/dev/null
+chmod +w "${DOWNLOAD_CACHE_DIR}/temporary-shares-auth/${SHARE_ID}.dataset"    2>/dev/null
+chmod +w "${DOWNLOAD_CACHE_DIR}/temporary-shares-auth/${SHARE_ID}.expiration"    2>/dev/null
 
 echo "Removing share folder and authentication files for temporary dataset share $SHARE_ID ..."
 rm -fr "${DOWNLOAD_CACHE_DIR}/temporary-shares/${SHARE_ID}"
@@ -74,7 +73,7 @@ if [ $? -ne 0 ]; then
     fi
 fi
 
-FILE="${DOWNLOAD_CACHE_DIR}/temporary-shares-auth/${SHARE_ID}.htpasswd"
+FILE="${DOWNLOAD_CACHE_DIR}/temporary-shares-auth/${SHARE_ID}.dataset"
 rm -f "$FILE"
 if [ $? -ne 0 ]; then
     SUCCESS="false"
@@ -84,7 +83,7 @@ if [ $? -ne 0 ]; then
     fi
 fi
 
-FILE="${DOWNLOAD_CACHE_DIR}/temporary-shares-auth/${SHARE_ID}.htexp"
+FILE="${DOWNLOAD_CACHE_DIR}/temporary-shares-auth/${SHARE_ID}.expiration"
 rm -f "$FILE"
 if [ $? -ne 0 ]; then
     SUCCESS="false"

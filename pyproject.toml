@@ -78,6 +78,7 @@ toml = "^0.10.2"
 typos = "^1.44.0"
 url-normalize = "^2.2.1"
 wcwidth = "^0.6.0"
+wsgidav = "^4.3.4"
 defusedxml = "^0.7.1"
 
 [build-system]

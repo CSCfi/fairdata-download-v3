@@ -374,10 +374,7 @@ def generate_temporary_dataset_share(dataset_id: str, lifespan: int = None):
         os.makedirs(temporary_shares_auth_root, exist_ok=True)
         fix_permissions(temporary_shares_auth_root)
 
-    try:
-        share_id = generate_temporary_dataset_share_id()
-    except:
-        pass
+    share_id = generate_temporary_dataset_share_id()
 
     if not share_id:
         raise Exception("Failed to generate new temporary dataset share id")
@@ -386,10 +383,7 @@ def generate_temporary_dataset_share(dataset_id: str, lifespan: int = None):
         lifespan_env = get_required_env_var("DATASET_SHARE_TOKEN_LIFESPAN")
         lifespan = int(lifespan_env)
 
-    try:
-        share_token = generate_temporary_dataset_share_token(share_id, lifespan)
-    except:
-        pass
+    share_token = generate_temporary_dataset_share_token(share_id, lifespan)
 
     if not share_token:
         raise Exception("Failed to generate new temporary dataset share token")
@@ -408,44 +402,33 @@ def generate_temporary_dataset_share(dataset_id: str, lifespan: int = None):
     if not os.path.isfile(sentinel_file_path):
         raise Exception(f"The dataset share for the specified dataset {dataset_id} is not ready for use")
 
-    auth_dir = os.path.join(download_cache_root, "temporary-shares-auth")
     share_root_dir = os.path.join(download_cache_root, "temporary-shares", share_id)
-    os.makedirs(auth_dir, exist_ok=True)
     os.makedirs(share_root_dir, exist_ok=True)
     
-    htpasswd_path = os.path.join(auth_dir, f"{share_id}.htpasswd")
-    subprocess.run(
-        ["htpasswd", "-b", "-c", htpasswd_path, share_id, share_token],
-        check=True,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE
-    )
-    fix_permissions(htpasswd_path)
-
-    htaccess_path = os.path.join(share_root_dir, ".htaccess")
-    with open(htaccess_path, "w") as f:
-        f.write(
-            f'AuthType Basic\n'
-            f'AuthName "{dataset_id}"\n'
-            f'AuthUserFile {htpasswd_path}\n'
-            f'Require valid-user\n'
-        )
-    fix_permissions(htaccess_path)
-
-    htexp_path = os.path.join(auth_dir, f"{share_id}.htexp")
-    with open(htexp_path, "w") as f:
-        f.write(str(expiration))
-    fix_permissions(htexp_path)
+    link_path = os.path.join(share_root_dir, dataset_id)
+    
+    try:
+        os.symlink(dataset_share_dir, link_path)
+    except FileExistsError:
+        os.remove(link_path)
+        os.symlink(dataset_share_dir, link_path)
 
     fix_permissions(share_root_dir)
 
-    symlink_target = os.path.join(share_root_dir, dataset_id)
-    try:
-        os.symlink(dataset_share_dir, symlink_target)
-    except FileExistsError:
-        # Just in case an orphaned file/symlink exists from a previous bad run
-        os.remove(symlink_target)
-        os.symlink(dataset_share_dir, symlink_target)
+    # Add or update the share credentials inside the master htpassword file
+
+    auth_dir = os.path.join(download_cache_root, "temporary-shares-auth")
+    os.makedirs(auth_dir, exist_ok=True)
+
+    auth_dataset_file = os.path.join(auth_dir, f"{share_id}.dataset")
+    with open(auth_dataset_file, "w") as f:
+        f.write(dataset_id)
+    fix_permissions(auth_dataset_file)
+
+    auth_expiration_file = os.path.join(auth_dir, f"{share_id}.expiration")
+    with open(auth_expiration_file, "w") as f:
+        f.write(str(expiration))
+    fix_permissions(auth_expiration_file)
 
     publish_metrics_event(f"{dataset_id} / SHARE / {share_id}")
 

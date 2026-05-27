@@ -18,13 +18,16 @@ ROOT=$(dirname "$SCRIPT_DIR")
 
 $ROOT/utils/fix-permissions
 
-systemctl daemon-reload
+systemctl stop wsgidav
 systemctl stop fairdata-download-v2
 systemctl stop httpd
+systemctl daemon-reload
+systemctl start wsgidav
 systemctl start fairdata-download-v2
 systemctl start httpd
-systemctl status --no-pager --plain --no-legend fairdata-download-v2
 systemctl status --no-pager --plain --no-legend httpd
+systemctl status --no-pager --plain --no-legend wsgidav
+systemctl status --no-pager --plain --no-legend fairdata-download-v2
 
 echo ""
 

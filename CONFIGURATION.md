@@ -29,6 +29,16 @@ The `mime_magic_module` must be removed from `/etc/httpd/conf-modules.d/00-base.
 
     sudo ln -s /usr/local/fd/fairdata-download-v2/fairdata-download-v2.service /etc/systemd/system/fairdata-download-v2.service
 
+### Create a link for the WsgiDAV service definition
+
+    sudo ln -s /usr/local/fd/fairdata-download-v2/wsgidav.service /etc/systemd/system/wsgidav.service
+
+### Setup WsgiDAV logs
+
+    sudo touch /var/log/httpd/wsgidav-access.log /var/log/httpd/wsgidav-error.log
+    sudo chown download:apache /var/log/httpd/wsgidav-*.log
+    sudo chmod 640 /var/log/httpd/wsgidav-*.log
+
 ### Create settings.cfg
 
 Create the file `/usr/local/fd/fairdata-download-v2/settings.cfg` based on the template `/usr/local/fd/fairdata-download-v2/templates/settings.cfg` with the appropriate values defined for the environment.
@@ -93,6 +103,7 @@ Note: Any playbooks for the current download service which affect the group sett
 ### Generate the Python3 environment
 
     /usr/local/fd/fairdata-download-v2/utils/initialize-venv
+
 
 ### Start the service and run the automated tests to ensure all is well
 
