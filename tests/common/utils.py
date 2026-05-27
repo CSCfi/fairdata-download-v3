@@ -21,6 +21,7 @@
 
 import os
 import sys
+import stat
 import time
 import requests
 
@@ -239,3 +240,126 @@ def make_ida_online(self):
             return True
     return False
 
+
+def verify_read_only(directory: str) -> bool:
+    """
+    Recursively verifies that all files and folders in the given directory tree are
+    read-only (no write permissions for user, group, or others), ignoring symbolic links.
+    
+    Returns:
+        True if the entire tree is strictly read-only (or skipped if root is a symlink).
+        False if any file or folder has write permissions enabled or is unreadable.
+    """
+    if not os.path.exists(directory):
+        raise FileNotFoundError(f"Target directory '{directory}' does not exist.")
+        
+    if os.path.islink(directory):
+        print(f"Skipping verification: Root path '{directory}' is a symlink.")
+        return True
+
+    any_write_mask = stat.S_IWUSR | stat.S_IWGRP | stat.S_IWOTH
+
+    # Shared error state to catch unreadable directories from inside os.walk's callback
+    walk_error_encountered = False
+
+    def on_walk_error(os_error: OSError):
+        nonlocal walk_error_encountered
+        sys.stderr.write(f"Warning: os.walk could not access directory: {os_error.filename} ({os_error.strerror})\n")
+        walk_error_encountered = True
+
+    # Traverse the subtree (followlinks=False prevents traversing into symlinked dirs)
+    for root, dirs, files in os.walk(directory, followlinks=False, onerror=on_walk_error):
+        
+        # If the walk handler caught a permission/OS issue accessing this directory level, abort early
+        if walk_error_encountered:
+            return False
+
+        # 1. Verify the current directory node permissions
+        try:
+            root_mode = os.stat(root).st_mode
+            if (root_mode & any_write_mask) != 0:
+                sys.stderr.write(f"Security Alert: Directory is writable! -> {root}\n")
+                return False
+        except OSError as e:
+            sys.stderr.write(f"Warning: Could not read permissions for directory {root}: {e}\n")
+            return False
+            
+        # 2. Verify all files within this directory layer
+        for file in files:
+            file_path = os.path.join(root, file)
+            if os.path.islink(file_path):
+                continue  # Ignore symbolic link files
+                
+            try:
+                file_mode = os.stat(file_path).st_mode
+                if (file_mode & any_write_mask) != 0:
+                    sys.stderr.write(f"Security Alert: File is writable! -> {file_path}\n")
+                    return False
+            except OSError as e:
+                sys.stderr.write(f"Warning: Could not read permissions for file {file_path}: {e}\n")
+                return False
+
+    return True
+
+
+def verify_read_onlyX(directory: str) -> bool:
+    """
+    Recursively verifies that all files and folders in the given directory tree are
+    read-only (no write permissions for user, group, or others), ignoring symbolic links
+    
+    Returns:
+        True if the entire tree is strictly read-only.
+        False if any file or folder has write permissions enabled.
+    """
+    if not os.path.exists(directory):
+        raise FileNotFoundError(f"Target directory '{directory}' does not exist.")
+        
+    if os.path.islink(directory):
+        print(f"Skipping verification: Root path '{directory}' is a symlink.")
+        return True
+
+    # Bitmask combining User Write (w), Group Write (w), and Others Write (w)
+    any_write_mask = stat.S_IWUSR | stat.S_IWGRP | stat.S_IWOTH
+
+    # Check the root directory itself first
+    try:
+        root_mode = os.stat(directory).st_mode
+        if (root_mode & any_write_mask) != 0:
+            sys.stderr.write(f"Security Alert: Root directory is writable! -> {directory}\n")
+            return False
+    except OSError as e:
+        sys.stderr.write(f"Error checking root directory permissions: {e}\n")
+        return False
+
+    # Traverse the subtree (followlinks=False prevents traversing into symlinked dirs)
+    for root, dirs, files in os.walk(directory, followlinks=False):
+        
+        # Verify files, skipping symlinks
+        for file in files:
+            file_path = os.path.join(root, file)
+            if os.path.islink(file_path):
+                continue
+            try:
+                file_mode = os.stat(file_path).st_mode
+                if (file_mode & any_write_mask) != 0:
+                    sys.stderr.write(f"Security Alert: File is writable! -> {file_path}\n")
+                    return False
+            except OSError as e:
+                sys.stderr.write(f"Warning: Could not read permissions for file {file_path}: {e}\n")
+                return False
+
+        # Verify subdirectories, skipping symlinks
+        for d in dirs:
+            dir_path = os.path.join(root, d)
+            if os.path.islink(dir_path):
+                continue
+            try:
+                dir_mode = os.stat(dir_path).st_mode
+                if (dir_mode & any_write_mask) != 0:
+                    sys.stderr.write(f"Security Alert: Subdirectory is writable! -> {dir_path}\n")
+                    return False
+            except OSError as e:
+                sys.stderr.write(f"Warning: Could not read permissions for directory {dir_path}: {e}\n")
+                return False
+
+    return True

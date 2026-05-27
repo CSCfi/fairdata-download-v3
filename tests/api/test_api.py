@@ -167,10 +167,16 @@ class TestApi(unittest.TestCase):
         result = os.system(cmd)
         self.assertEqual(result, 0)
 
+        print(f"Verifying dataset share for test dataset {dataset_id_1} is read-only ...")
+        self.assertTrue(verify_read_only(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_1}"))
+
         print(f"Generating dataset share for test dataset {dataset_id_2} ...")
         cmd = f"{cmd_base}/generate-dataset-share {dataset_id_2}"
         result = os.system(cmd)
         self.assertEqual(result, 0)
+
+        print(f"Verifying dataset share for test dataset {dataset_id_2} is read-only ...")
+        self.assertTrue(verify_read_only(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_2}"))
 
         print(f"Generating Resource Sync manifests for all dataset shares ...")
         cmd = f"{cmd_base}/generate-resource-sync"

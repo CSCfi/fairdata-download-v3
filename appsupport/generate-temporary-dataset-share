@@ -21,18 +21,6 @@
 # @license GNU Affero General Public License, version 3
 # @link https://www.csc.fi/
 #--------------------------------------------------------------------------------
-#
-# Install fuse3 and bindfs:
-#
-# sudo dnf install fuse3 fuse3-libs
-# sudo dnf install epel-release
-# sudo dnf install bindfs
-#
-# Add to /etc/sudoers:
-# download ALL=(root) NOPASSWD: /bin/bindfs * /mnt/download-cache/dataset-shares/* /mnt/download-cache/temporary-shares/*
-# download ALL=(root) NOPASSWD: /usr/bin/umount * /mnt/download-cache/temporary-shares/*
-#
-#--------------------------------------------------------------------------------
 
 SCRIPT_PATHNAME=$(realpath "$0")
 SCRIPT_DIR=$(dirname "$SCRIPT_PATHNAME")

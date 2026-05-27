@@ -7,19 +7,6 @@ The existing `download` user and group will be used, the same as for the current
 
 The steps detailed below are intended for manual configuration of the new download service. Automated configuration using ansible will need to achieve the same end results, even if orchestrated differently.
 
-### Install fuse3 and bindfs:
-
-    sudo dnf install fuse3 fuse3-libs
-    sudo dnf install epel-release
-    sudo dnf install bindfs
-
-### Grant permissions to download user to manage bindfs mounts
-
-Add to `/etc/sudoers`:
-
-    download ALL=(root) NOPASSWD: /bin/bindfs * /mnt/download-cache/dataset-shares/* /mnt/download-cache/temporary-shares/*
-    download ALL=(root) NOPASSWD: /usr/bin/umount * /mnt/download-cache/temporary-shares/*
-
 ### Apache MUST be configured such that MIME Magic is fully disabled
 
 The new version of the download service will run behind apache, which will provide webdav access to dataset shares.
@@ -48,7 +35,7 @@ Create the file `/usr/local/fd/fairdata-download-v2/settings.cfg` based on the t
 
 ### Create read only mount to IDA storage root
 
-The IDA data storage root must be made accessible to the download service via a read-only mount that utilizes bindfs + fuse with symlink resolution, to hide all glusterfs/symlink aspects. The bindfs mount should be created on one of the IDA front end servers and shared to the download service over NFS.
+The IDA data storage root must be made accessible to the download service via a read-only mount that utilizes bindfs + fuse on the IDA service side with symlink resolution, to hide all glusterfs/symlink aspects. The bindfs mount should be created on one of the IDA front end servers and shared to the download service over NFS.
 
 It is expected that the read-only mount for the download service will be hosted on ida243.
 
@@ -127,18 +114,6 @@ Note: Any playbooks for the current download service which affect the group sett
     # Flush temporary dataset shares that have expired or where dataset share no longer exists
     # Run every night at 02:00
     0 2 * * * * /usr/local/fd/fairdata-download-v2/appsupport/flush-expired-temporary-dataset-shares
-
-### The following script MUST be run after every reboot!
-
-The following script must be run every time the download service instance is rebooted, after the download service is restarted and fully operational.
-
-The script re-mounts all of the dynamically managed read-only bindfs mounts corresponding to the per-user temporary dataset shares which enable dataset access via webdav as well as download via the API:
-
-    /usr/local/fd/fairdata-download-v2/appsupport/remount-all-temporary-dataset-shares
-
-Note that the temporary dataset shares are dynamically managed by v2 of the download service, so we do not define any of them in the system configuration to be remounted automatically after boot.
-
-The remount utility script can be safely run at any time if any users experience problems accessing a particular temporary share, but the script always must be run after a system reboot.
 
 ### Configuring git to ignore files in tests/datasets
 

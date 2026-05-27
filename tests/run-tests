@@ -57,6 +57,7 @@ METAX_URL=$(echo "$METAX_URL" | sed -e 's/\/$//')
 
 export TRUSTED_SERVICE_TOKEN
 export DOWNLOAD_HOST
+export DOWNLOAD_CACHE_DIR
 export IDA_URL
 export IDA_TEST_PROJECT
 export IDA_TEST_USER

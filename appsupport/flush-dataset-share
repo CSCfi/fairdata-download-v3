@@ -60,6 +60,12 @@ if [ -f "$SHARE_ROOT.json" ]; then
     fi
 fi
 if [ -d "$SHARE_ROOT" ]; then
+    chmod -Rf u+w "$SHARE_ROOT" 2>$ERR
+    if [ -s $ERR ]; then
+        MSG=$(cat $ERR | tr '\n' ' ')
+        echo "Failed to make dataset share writable for $DATASET_ID: $MSG" >&2
+        exit 1
+    fi
     rm -fr "$SHARE_ROOT" 2>$ERR
     if [ -s $ERR ]; then
         MSG=$(cat $ERR | tr '\n' ' ')

@@ -109,6 +109,97 @@ def get_iso_datetime(datetime_string: str) -> str:
     return dt.strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+def make_read_only(directory: str):
+    """
+    Recursively removes write permissions for everyone (owner, group, others) from the specified directory tree
+    """
+    if not os.path.exists(directory):
+        raise FileNotFoundError(f"Target path '{directory}' does not exist.")
+
+    if os.path.islink(directory):
+            sys.stdout.write(f"Skipping root path '{directory}' because it is a symlink.\n")
+            return
+
+    # Mask to unset user, group, and other write bits
+    write_mask = ~(stat.S_IWUSR | stat.S_IWGRP | stat.S_IWOTH)
+
+    for root, dirs, files in os.walk(directory):
+        # Remove write permissions from files
+        for file in files:
+            file_path = os.path.join(root, file)
+            if os.path.islink(file_path):
+                continue
+            try:
+                current_mode = os.stat(file_path).st_mode
+                os.chmod(file_path, current_mode & write_mask)
+            except OSError as e:
+                sys.stderr.write(f"Warning: Failed to make file read-only: {file_path}. Error: {e}\n")
+
+        # Remove write permissions from subdirectories
+        for d in dirs:
+            dir_path = os.path.join(root, d)
+            if os.path.islink(dir_path):
+                continue
+            try:
+                current_mode = os.stat(dir_path).st_mode
+                os.chmod(dir_path, current_mode & write_mask)
+            except OSError as e:
+                sys.stderr.write(f"Warning: Failed to make directory read-only: {dir_path}. Error: {e}\n")
+
+    # Remove write permissions from the root directory itself
+    try:
+        root_mode = os.stat(directory).st_mode
+        os.chmod(directory, root_mode & write_mask)
+    except OSError as e:
+        sys.stderr.write(f"Warning: Failed to lock root directory: {directory}. Error: {e}\n")
+
+
+def make_read_write(directory: str):
+    """
+    Recursively restores read-write permissions ONLY for the owner to the specified directory tree
+    """
+    if not os.path.exists(directory):
+        raise FileNotFoundError(f"Target path '{directory}' does not exist.")
+
+    if os.path.islink(directory):
+            sys.stdout.write(f"Skipping root path '{directory}' because it is a symlink.\n")
+            return
+
+    # Bitwise OR mask to explicitly add Owner Write, and strip group/other write
+    owner_write_bit = stat.S_IWUSR
+    strip_others_mask = ~(stat.S_IWGRP | stat.S_IWOTH)
+
+    # 1. Elevate the root directory first so we can access its contents
+    try:
+        root_mode = os.stat(directory).st_mode
+        os.chmod(directory, (root_mode | owner_write_bit) & strip_others_mask)
+    except OSError as e:
+        sys.stderr.write(f"Warning: Failed to unlock root directory: {directory}. Error: {e}\n")
+
+    for root, dirs, files in os.walk(directory):
+        # 2. Elevate subdirectories immediately as we encounter them
+        for d in dirs:
+            dir_path = os.path.join(root, d)
+            if os.path.islink(dir_path):
+                continue
+            try:
+                current_mode = os.stat(dir_path).st_mode
+                os.chmod(dir_path, (current_mode | owner_write_bit) & strip_others_mask)
+            except OSError as e:
+                sys.stderr.write(f"Warning: Failed to restore directory permissions: {dir_path}. Error: {e}\n")
+
+        # 3. Restore write permissions to files
+        for file in files:
+            file_path = os.path.join(root, file)
+            if os.path.islink(file_path):
+                continue
+            try:
+                current_mode = os.stat(file_path).st_mode
+                os.chmod(file_path, (current_mode | owner_write_bit) & strip_others_mask)
+            except OSError as e:
+                sys.stderr.write(f"Warning: Failed to restore file permissions: {file_path}. Error: {e}\n")
+
+
 def purge_none_values(obj):
     """Recursively remove (in place) all fields with value None, and all None values in lists"""
     if isinstance(obj, dict):
@@ -320,8 +411,8 @@ def generate_temporary_dataset_share(dataset_id: str, lifespan: int = None):
     auth_dir = os.path.join(download_cache_root, "temporary-shares-auth")
     share_root_dir = os.path.join(download_cache_root, "temporary-shares", share_id)
     os.makedirs(auth_dir, exist_ok=True)
-    os.makedirs(os.path.join(share_root_dir, dataset_id), exist_ok=True)
-
+    os.makedirs(share_root_dir, exist_ok=True)
+    
     htpasswd_path = os.path.join(auth_dir, f"{share_id}.htpasswd")
     subprocess.run(
         ["htpasswd", "-b", "-c", htpasswd_path, share_id, share_token],
@@ -348,15 +439,13 @@ def generate_temporary_dataset_share(dataset_id: str, lifespan: int = None):
 
     fix_permissions(share_root_dir)
 
-    mount_target = os.path.join(share_root_dir, dataset_id)
-    subprocess.run([
-        "sudo", "bindfs",
-        "-o", "ro,force-user=download,force-group=apache",
-        "--perms=u=rX,g=rX,o=",
-        "--resolve-symlinks",
-        dataset_share_dir,
-        mount_target
-    ], check=True)
+    symlink_target = os.path.join(share_root_dir, dataset_id)
+    try:
+        os.symlink(dataset_share_dir, symlink_target)
+    except FileExistsError:
+        # Just in case an orphaned file/symlink exists from a previous bad run
+        os.remove(symlink_target)
+        os.symlink(dataset_share_dir, symlink_target)
 
     publish_metrics_event(f"{dataset_id} / SHARE / {share_id}")
 
@@ -1350,7 +1439,6 @@ def generate_dataset_share(dataset_id: str, force: bool = False):
     download_cache_root = get_required_env_var("DOWNLOAD_CACHE_DIR")
     dataset_shares_root = os.path.join(download_cache_root, "dataset-shares")
     ida_data_root = get_required_env_var("IDA_DATA_ROOT")
-    dataset_id = get_required_env_var("DATASET_ID")
 
     if not os.path.exists(download_cache_root):
         raise Exception(f"Download cache root directory {download_cache_root} does not exist")
@@ -1367,6 +1455,7 @@ def generate_dataset_share(dataset_id: str, force: bool = False):
     if os.path.exists(dataset_share_root):
         if not force:
             raise Exception(f"Dataset share for dataset {dataset_id} already exists and generation not forced")
+        make_read_write(dataset_share_root)
         shutil.rmtree(dataset_share_root)
 
     sys.stdout.write("Verifying dataset exists, is not deprecated, and has files in IDA ...\n")
@@ -1478,6 +1567,9 @@ def generate_dataset_share(dataset_id: str, force: bool = False):
     )
     checksum, _ = csum_result.stdout.strip().split(maxsplit=1)
     create_output_file(f"{dataset_share_root}/ro-crate-metadata.json.sha256", checksum)
+
+    fix_permissions(dataset_share_root)
+    make_read_only(dataset_share_root)
 
     sys.stdout.write(f"Dataset share: {dataset_share_root}\n")
 

@@ -642,41 +642,6 @@ class TestAppsupport(unittest.TestCase):
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
         self.assertEqual(result.returncode, 0)
 
-        # remount-all-temporary-dataset-shares
-
-        script = "remount-all-temporary-dataset-shares"
-
-        print(f"Verify usage guidance for script {script}")
-        cmd = f"{cmd_base}/{script} -h"
-        result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
-        self.assertEqual(result.returncode, 0)
-        self.assertTrue(f"Usage: {script}" in result.stdout, result.stdout)
-
-        print("Remount all temporary dataset shares")
-        cmd = f"{cmd_base}/{script}"
-        result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
-        self.assertEqual(result.returncode, 0)
-
-        # unmount-all-temporary-dataset-shares
-
-        script = "unmount-all-temporary-dataset-shares"
-
-        print(f"Verify usage guidance for script {script}")
-        cmd = f"{cmd_base}/{script} -h"
-        result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
-        self.assertEqual(result.returncode, 0)
-        self.assertTrue(f"Usage: {script}" in result.stdout, result.stdout)
-
-        print("Unmount all temporary dataset shares")
-        cmd = f"{cmd_base}/{script}"
-        result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
-        self.assertEqual(result.returncode, 0)
-
-        print("Remount all temporary dataset shares")
-        cmd = f"{cmd_base}/{script}"
-        result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
-        self.assertEqual(result.returncode, 0)
-
         # flush-temporary-dataset-share
 
         script = "flush-temporary-dataset-share"
