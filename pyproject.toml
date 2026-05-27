@@ -49,7 +49,7 @@ starlette = "^0.50.0"
 typing-extensions = "^4.15.0"
 typing-inspection = "^0.4.2"
 urllib3 = "^2.5.0"
-uvicorn = {extras = ["standard"], version = "^0.44.0"}
+uvicorn = {extras = ["standard"], version = "^0.48.0"}
 uvloop = "^0.22.1"
 watchfiles = "^1.1.1"
 websockets = "^15.0.1"
@@ -80,6 +80,7 @@ url-normalize = "^2.2.1"
 wcwidth = "^0.6.0"
 wsgidav = "^4.3.4"
 defusedxml = "^0.7.1"
+soupsieve = "^2.8.4"
 
 [build-system]
 requires = ["poetry-core"]
