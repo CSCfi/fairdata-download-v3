@@ -45,3 +45,10 @@ for SHARE_ID in $(ls 2>/dev/null); do
     echo "Flushing temporary dataset share $SHARE_ID"
     DEBUG=false $SCRIPT_DIR/flush-temporary-dataset-share "$SHARE_ID" --force >/dev/null
 done
+
+cd "$DOWNLOAD_CACHE_DIR/temporary-shares-auth"
+
+rm -f *.token      2>/dev/null
+rm -f *.expiration 2>/dev/null
+rm -f *.dataset    2>/dev/null
+

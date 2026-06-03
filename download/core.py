@@ -356,12 +356,36 @@ def validate_temporary_dataset_share_token(share_id: str, share_token: str):
     if payload.get("id") != share_id:
         raise Exception("Invalid share id")
 
+    # Validate recorded share token
+    download_cache_root = get_required_env_var("DOWNLOAD_CACHE_DIR")
+    temporary_shares_auth_root = os.path.join(download_cache_root, "temporary-shares-auth")
+    auth_token_file = os.path.join(temporary_shares_auth_root, f"{share_id}.token")
+
+    if not os.path.exists(auth_token_file):
+        raise Exception("Non-existent share")
+
+    with open(auth_token_file, "r", encoding="utf-8") as f:
+        auth_token = f.read().strip()
+
+    if auth_token != share_token:
+        raise Exception("Invalid share token")
+
+    # Token is valid, return expiration timestamp
     return payload["exp"]
 
 
 def generate_temporary_dataset_share(dataset_id: str, lifespan: int = None):
 
     download_cache_root = get_required_env_var("DOWNLOAD_CACHE_DIR")
+
+    dataset_share_dir = os.path.join(download_cache_root, "dataset-shares", dataset_id)
+    sentinel_file_path = os.path.join(dataset_share_dir, "ro-crate-metadata.json.sha256")
+
+    if not os.path.isdir(dataset_share_dir):
+        raise Exception(f"No dataset share exists for the specified dataset {dataset_id}")
+
+    if not os.path.isfile(sentinel_file_path):
+        raise Exception(f"The dataset share for the specified dataset {dataset_id} is not ready for use")
 
     temporary_shares_root = os.path.join(download_cache_root, "temporary-shares")
     temporary_shares_auth_root = os.path.join(download_cache_root, "temporary-shares-auth")
@@ -388,19 +412,25 @@ def generate_temporary_dataset_share(dataset_id: str, lifespan: int = None):
     if not share_token:
         raise Exception("Failed to generate new temporary dataset share token")
 
+    auth_token_file = os.path.join(temporary_shares_auth_root, f"{share_id}.token")
+    with open(auth_token_file, "w") as f:
+        f.write(share_token)
+    os.chmod(auth_token_file, 0o400)
+
+    auth_dataset_file = os.path.join(temporary_shares_auth_root, f"{share_id}.dataset")
+    with open(auth_dataset_file, "w") as f:
+        f.write(dataset_id)
+    os.chmod(auth_dataset_file, 0o400)
+
     try:
         expiration = validate_temporary_dataset_share_token(share_id, share_token)
     except Exception:
         raise Exception("Failed to extract expiration timestamp from new temporary dataset share token")
 
-    dataset_share_dir = os.path.join(download_cache_root, "dataset-shares", dataset_id)
-    sentinel_file_path = os.path.join(dataset_share_dir, "ro-crate-metadata.json.sha256")
-
-    if not os.path.isdir(dataset_share_dir):
-        raise Exception(f"No dataset share exists for the specified dataset {dataset_id}")
-
-    if not os.path.isfile(sentinel_file_path):
-        raise Exception(f"The dataset share for the specified dataset {dataset_id} is not ready for use")
+    auth_expiration_file = os.path.join(temporary_shares_auth_root, f"{share_id}.expiration")
+    with open(auth_expiration_file, "w") as f:
+        f.write(str(expiration))
+    os.chmod(auth_expiration_file, 0o400)
 
     share_root_dir = os.path.join(download_cache_root, "temporary-shares", share_id)
     os.makedirs(share_root_dir, exist_ok=True)
@@ -414,21 +444,6 @@ def generate_temporary_dataset_share(dataset_id: str, lifespan: int = None):
         os.symlink(dataset_share_dir, link_path)
 
     fix_permissions(share_root_dir)
-
-    # Add or update the share credentials inside the master htpassword file
-
-    auth_dir = os.path.join(download_cache_root, "temporary-shares-auth")
-    os.makedirs(auth_dir, exist_ok=True)
-
-    auth_dataset_file = os.path.join(auth_dir, f"{share_id}.dataset")
-    with open(auth_dataset_file, "w") as f:
-        f.write(dataset_id)
-    fix_permissions(auth_dataset_file)
-
-    auth_expiration_file = os.path.join(auth_dir, f"{share_id}.expiration")
-    with open(auth_expiration_file, "w") as f:
-        f.write(str(expiration))
-    fix_permissions(auth_expiration_file)
 
     publish_metrics_event(f"{dataset_id} / SHARE / {share_id}")
 

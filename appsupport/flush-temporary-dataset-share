@@ -59,9 +59,10 @@ fi
 
 SUCCESS="true"
 
-chmod +w "${DOWNLOAD_CACHE_DIR}/temporary-shares/${SHARE_ID}"               2>/dev/null
-chmod +w "${DOWNLOAD_CACHE_DIR}/temporary-shares-auth/${SHARE_ID}.dataset"    2>/dev/null
-chmod +w "${DOWNLOAD_CACHE_DIR}/temporary-shares-auth/${SHARE_ID}.expiration"    2>/dev/null
+chmod +w "${DOWNLOAD_CACHE_DIR}/temporary-shares/${SHARE_ID}"                  2>/dev/null
+chmod +w "${DOWNLOAD_CACHE_DIR}/temporary-shares-auth/${SHARE_ID}.token"       2>/dev/null
+chmod +w "${DOWNLOAD_CACHE_DIR}/temporary-shares-auth/${SHARE_ID}.dataset"     2>/dev/null
+chmod +w "${DOWNLOAD_CACHE_DIR}/temporary-shares-auth/${SHARE_ID}.expiration"  2>/dev/null
 
 echo "Removing share folder and authentication files for temporary dataset share $SHARE_ID ..."
 rm -fr "${DOWNLOAD_CACHE_DIR}/temporary-shares/${SHARE_ID}"
@@ -73,25 +74,17 @@ if [ $? -ne 0 ]; then
     fi
 fi
 
-FILE="${DOWNLOAD_CACHE_DIR}/temporary-shares-auth/${SHARE_ID}.dataset"
-rm -f "$FILE"
-if [ $? -ne 0 ]; then
-    SUCCESS="false"
-    echo "Failed to remove authentication file ${FILE}" >&2
-    if [ "$FORCE" = 0 ]; then
-        exit 1
+for SUFFIX in "token" "dataset" "expiration"; do
+    FILE="${DOWNLOAD_CACHE_DIR}/temporary-shares-auth/${SHARE_ID}.${SUFFIX}"
+    rm -f "$FILE"
+    if [ $? -ne 0 ]; then
+        SUCCESS="false"
+        echo "Failed to remove temporary share authentication file ${FILE}" >&2
+        if [ "$FORCE" = 0 ]; then
+            exit 1
+        fi
     fi
-fi
-
-FILE="${DOWNLOAD_CACHE_DIR}/temporary-shares-auth/${SHARE_ID}.expiration"
-rm -f "$FILE"
-if [ $? -ne 0 ]; then
-    SUCCESS="false"
-    echo "Failed to remove authentication file ${FILE}" >&2
-    if [ "$FORCE" = 0 ]; then
-        exit 1
-    fi
-fi
+done
 
 if [ "$SUCCESS" != "true" ]; then
     echo "Failed to completely remove temporary dataset share $SHARE_ID" >&2
