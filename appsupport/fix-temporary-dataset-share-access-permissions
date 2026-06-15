@@ -21,6 +21,11 @@
 # @license GNU Affero General Public License, version 3
 # @link https://www.csc.fi/
 #--------------------------------------------------------------------------------
+# Fix the ownership and permissions of all temporary dataset share access
+# Must be run as root
+#--------------------------------------------------------------------------------
+
+RUN_AS_ROOT="true"
 
 SCRIPT_PATHNAME=$(realpath "$0")
 SCRIPT_DIR=$(dirname "$SCRIPT_PATHNAME")
@@ -28,37 +33,25 @@ SCRIPT=$(basename "$SCRIPT_PATHNAME")
 ROOT=$(dirname "$SCRIPT_DIR")
 
 USAGE="
-Validate the specified temporary share token, reporting whether it is valid.
-Returns share token expiration date as epoch seconds with exit code 0 if
-token is valid for the share, else returns exit code 1
+Fix the ownership and permissions of all temporary dataset share access
 
-Usage: $SCRIPT SHARE_ID SHARE_TOKEN
-       $SCRIPT -h
+Usage: $SCRIPT [-h]
 
-SHARE_ID     identifier of an existing temporary dataset share
-SHARE_TOKEN  authentication token for the temporary dataset share
--h           display this message
+-h  display this message
 "
 
 source "$SCRIPT_DIR/lib/init_appsupport_script.sh"
 
-SHARE_ID="$1"
-SHARE_TOKEN="$2"
-verify_required_value "SHARE_ID"
-verify_required_value "SHARE_TOKEN"
-
-if [ "$DEBUG" = "true" ]; then
-    echo "SHARE_ID:              $SHARE_ID" >&2
-    echo "SHARE_TOKEN:           $SHARE_TOKEN" >&2
-fi
-
 #--------------------------------------------------------------------------------
 
-export SHARE_ID
-export SHARE_TOKEN
+echo "Fixing group ownership and permissions for temporary dataset share access..."
+chmod ug+rwX,o-rwx "$DOWNLOAD_CACHE_DIR/temporary-share-access-webdav"
+find "$DOWNLOAD_CACHE_DIR/temporary-share-access-webdav" -mindepth 1 -maxdepth 1 -type d -exec chown download:apache {} +
+find "$DOWNLOAD_CACHE_DIR/temporary-share-access-webdav" -mindepth 1 -maxdepth 1 -type d -exec chmod 750 {} +
 
-cd "$ROOT"
-source "$DOWNLOAD_VENV/bin/activate"
+echo "Fixing permissions for temporary dataset share access auth files..."
+find "$DOWNLOAD_CACHE_DIR/temporary-share-access-auth" -type f -exec chown download:apache {} +
+find "$DOWNLOAD_CACHE_DIR/temporary-share-access-auth" -type f -exec chmod 640 {} +
 
-run_python "$ROOT/appsupport/lib/validate_temporary_dataset_share_token.py" 
+echo "Done."
 

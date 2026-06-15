@@ -24,7 +24,7 @@
 import os
 import sys
 import json
-from download.core import get_required_env_var, generate_temporary_dataset_share_details
+from download.core import get_required_env_var, generate_temporary_dataset_share_access_details
 
 
 def main():
@@ -32,11 +32,11 @@ def main():
     try:
 
         dataset_id = get_required_env_var("DATASET_ID")
-        share_id = get_required_env_var("SHARE_ID")
-        share_token = get_required_env_var("SHARE_TOKEN")
+        access_id = get_required_env_var("ACCESS_ID")
+        access_token = get_required_env_var("ACCESS_TOKEN")
         scope = os.environ.get("SCOPE")
 
-        details = generate_temporary_dataset_share_details(dataset_id, scope, share_id, share_token)
+        details = generate_temporary_dataset_share_access_details(dataset_id, scope, access_id, access_token)
 
         print(json.dumps(details, indent=4))
 

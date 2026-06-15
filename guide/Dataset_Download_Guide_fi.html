@@ -72,14 +72,14 @@
                 href="https://etsin.fairdata.fi" target="_blank">Etsinissä</a> ja napsauta "Lataa"-painiketta.
         </p>
         <p>
-            Jokaisella dataset-paketin jaolla on yksilöllinen jaon tunnus (share ID) ja autentikointitunnus (token), ja
+            Jokaisella dataset-paketin jaolla on yksilöllinen jaon tunnus ACCESS_ID ja autentikointitunnus ACCESS_TOKEN, ja
             siihen pääsee käsiksi sekä lataus-URL:n kautta että WebDAV:in kautta käyttämällä monia tuettuja menetelmiä,
             kuten alla on kuvattu.
         </p>
         <p>
             Dataset-paketin jaot ovat ajallisesti rajoitettuja ja ne vanhenevat ennalta asetetun ajan jälkeen. Jos jako
-            vanhenee, on pyydettävä uudelleen pääsy dataset-pakettiin, jolloin luodaan uusi jako uudella share ID:llä ja
-            tokenilla.
+            vanhenee, on pyydettävä uudelleen pääsy dataset-pakettiin, jolloin luodaan uusi jako uudella ACCESS_ID:llä ja
+            ACCESS_TOKEN:lla.
         </p>
 
         <h3 id="mounting_share">Dataset-paketin jaon liittäminen</h3>
@@ -99,10 +99,10 @@
             <ol>
                 <li>Avaa Resurssienhallinta</li>
                 <li>Napsauta hiiren kakkospainikkeella vasemman sivupalkin kohtaa "Verkko" ja valitse "Yhdistä verkkolevyyn"</li>
-                <li>Kirjoita "Kansio"-kenttään <tt>\\download.fairdata.fi@SSL\webdav\SHARE_ID</tt>, valitse vaihtoehto "Muodosta yhteys eri tunnistetiedoilla" ja napsauta "Valmis"</li>
+                <li>Kirjoita "Kansio"-kenttään <tt>\\download.fairdata.fi@SSL\webdav\ACCESS_ID</tt>, valitse vaihtoehto "Muodosta yhteys eri tunnistetiedoilla" ja napsauta "Valmis"</li>
                 <li>Kun järjestelmä kysyy tunnistetietoja, syötä seuraavat tiedot:<br>
-                    <b class="prompt">Käyttäjänimi:</b> <tt>SHARE_ID</tt><br>
-                    <b class="prompt">Salasana:</b> <tt>SHARE_TOKEN</tt></li>
+                    <b class="prompt">Käyttäjänimi:</b> <tt>ACCESS_ID</tt><br>
+                    <b class="prompt">Salasana:</b> <tt>ACCESS_TOKEN</tt></li>
             </ol>
         </p>
         <p>
@@ -117,16 +117,16 @@
         <p>
             <ol>
                 <li>Avaa Finder ja paina Command-K tai valitse "Go" → "Connect to Server"</li>
-                <li>Kirjoita palvelimen URL-kenttään <tt>https://download.fairdata.fi/webdav/SHARE_ID</tt> ja napsauta
+                <li>Kirjoita palvelimen URL-kenttään <tt>https://download.fairdata.fi/webdav/ACCESS_ID</tt> ja napsauta
                     "Connect"</li>
                 <li>Kirjautumista pyydettäessä anna seuraavat tiedot:<br>
-                    <b class="prompt">Nimi:</b> <tt>SHARE_ID</tt><br>
-                    <b class="prompt">Salasana:</b> <tt>SHARE_TOKEN</tt>
+                    <b class="prompt">Nimi:</b> <tt>ACCESS_ID</tt><br>
+                    <b class="prompt">Salasana:</b> <tt>ACCESS_TOKEN</tt>
                 </li>
             </ol>
         </p>
         <p>
-            Liitetty dataset-paketti on käytettävissä polussa <tt>/Volumes/SHARE_ID/DATASET_ID</tt>
+            Liitetty dataset-paketti on käytettävissä polussa <tt>/Volumes/ACCESS_ID/DATASET_ID</tt>
         </p>
 
         <h4 id="mounting_share_linux">Linux (Ubuntu GNOME/Nautilus)</h4>
@@ -138,19 +138,19 @@
                 <li>Avaa <b>Files</b>-sovellus (Nautilus)</li>
                 <li>Vasemman sivupalkin kautta valitse <b>Other Locations</b></li>
                 <li>Alareunassa "Connect to Server" -kenttään kirjoita
-                    <tt>davs://download.fairdata.fi/webdav/SHARE_ID</tt>
+                    <tt>davs://download.fairdata.fi/webdav/ACCESS_ID</tt>
                     ja napsauta <b>Connect</b>
                 </li>
                 <li>Kirjautumista pyydettäessä valitse <b>Registered User</b> ja anna:<br>
-                    <b class="prompt-long">Käyttäjätunnus:</b> <tt>SHARE_ID</tt><br>
-                    <b class="prompt-long">Salasana:</b> <tt>SHARE_TOKEN</tt>
+                    <b class="prompt-long">Käyttäjätunnus:</b> <tt>ACCESS_ID</tt><br>
+                    <b class="prompt-long">Salasana:</b> <tt>ACCESS_TOKEN</tt>
                 </li>
             </ol>
         </p>
         <p>
-            Liitetty dataset-paketti näkyy vasemmassa sivupalkissa "Other Locations" -kohdassa nimellä <tt>SHARE_ID</tt>
+            Liitetty dataset-paketti näkyy vasemmassa sivupalkissa "Other Locations" -kohdassa nimellä <tt>ACCESS_ID</tt>
             ja siihen pääsee käsiksi polusta
-            <tt>/run/user/&lt;uid&gt;/gvfs/dav:host=download.fairdata.fi,ssl=true,prefix=%2Fwebdav/SHARE_ID/DATASET_ID</tt>.
+            <tt>/run/user/&lt;uid&gt;/gvfs/dav:host=download.fairdata.fi,ssl=true,prefix=%2Fwebdav/ACCESS_ID/DATASET_ID</tt>.
         </p>
         <p>
             Muiden Linux-jakeluiden tulisi toimia samankaltaisesti. Katso käyttöohjeet omalle Linux-variantillesi tai
@@ -165,8 +165,8 @@
 cd LOCAL_TARGET_DIRECTORY
 mkdir ./DATASET_ID
 rclone mount ':webdav:DATASET_ID' ./DATASET_ID \
-    --webdav-url 'https://download.fairdata.fi/webdav/SHARE_ID' 
-    --webdav-user SHARE_ID --webdav-pass $(rclone obscure SHARE_TOKEN) \
+    --webdav-url 'https://download.fairdata.fi/webdav/ACCESS_ID' 
+    --webdav-user ACCESS_ID --webdav-pass $(rclone obscure ACCESS_TOKEN) \
     --config /dev/null --dir-cache-time 60s --vfs-cache-mode full --vfs-cache-max-age 1h --vfs-cache-max-size 2G \
     --poll-interval 0 --read-only --no-modtime --umask 022 --allow-other</pre>
         <p>
@@ -204,13 +204,13 @@ rclone mount ':webdav:DATASET_ID' ./DATASET_ID \
             Koko dataset-paketti voidaan ladata Zip-pakettina latauspalvelun kautta seuraavalla URL:llä:
         </p>
         <p class="literal-example">
-            <tt>https://download.fairdata.fi/download?share_id=SHARE_ID?share_token=SHARE_TOKEN</tt>
+            <tt>https://download.fairdata.fi/download?access_id=ACCESS_ID?access_token=ACCESS_TOKEN</tt>
         </p>
         <p>
             Tietty dataset-kansio voidaan ladata Zip-pakettina latauspalvelun kautta seuraavalla URL:llä:
         </p>
         <p class="literal-example">
-            <tt>https://download.fairdata.fi/download?share_id=SHARE_ID?share_token=SHARE_TOKEN?scope=RELATIVE_FOLDER_PATHNAME</tt>
+            <tt>https://download.fairdata.fi/download?access_id=ACCESS_ID?access_token=ACCESS_TOKEN?scope=RELATIVE_FOLDER_PATHNAME</tt>
         </p>
         <p>
             jossa <tt>RELATIVE_FOLDER_PATHNAME</tt> vastaa kansion suhteellista polkua datasetin sisällä.
@@ -227,7 +227,7 @@ rclone mount ':webdav:DATASET_ID' ./DATASET_ID \
             Tietty dataset-tiedosto voidaan ladata latauspalvelun kautta seuraavalla URL:llä:
         </p>
         <p class="literal-example">
-            <tt>https://download.fairdata.fi/download?share_id=SHARE_ID?share_token=SHARE_TOKEN?scope=RELATIVE_FILE_PATHNAME</tt>
+            <tt>https://download.fairdata.fi/download?access_id=ACCESS_ID?access_token=ACCESS_TOKEN?scope=RELATIVE_FILE_PATHNAME</tt>
         </p>
         <p>
             jossa <tt>RELATIVE_FILE_PATHNAME</tt> vastaa tiedoston suhteellista polkua datasetin sisällä.
@@ -257,8 +257,8 @@ rclone mount ':webdav:DATASET_ID' ./DATASET_ID \
 cd LOCAL_TARGET_DIRECTORY
 rclone copy ':webdav:DATASET_ID' ./DATASET_ID \
     --header 'Accept-Encoding: identity' \
-    --webdav-url 'https://download.fairdata.fi/webdav/SHARE_ID' \
-    --webdav-user SHARE_ID --webdav-pass $(rclone obscure SHARE_TOKEN) \
+    --webdav-url 'https://download.fairdata.fi/webdav/ACCESS_ID' \
+    --webdav-user ACCESS_ID --webdav-pass $(rclone obscure ACCESS_TOKEN) \
     --config /dev/null --progress --no-traverse --log-level NOTICE</pre>
         <p>
             Tietty dataset-kansio voidaan ladata Rclone:lla WebDAV:n kautta seuraavasti:
@@ -267,8 +267,8 @@ rclone copy ':webdav:DATASET_ID' ./DATASET_ID \
 cd LOCAL_TARGET_DIRECTORY
 rclone copy ':webdav:DATASET_ID/content/RELATIVE_FOLDER_PATHNAME' ./FOLDER_NAME \
     --header 'Accept-Encoding: identity' \
-    --webdav-url 'https://download.fairdata.fi/webdav/SHARE_ID' \
-    --webdav-user SHARE_ID --webdav-pass $(rclone obscure SHARE_TOKEN) \
+    --webdav-url 'https://download.fairdata.fi/webdav/ACCESS_ID' \
+    --webdav-user ACCESS_ID --webdav-pass $(rclone obscure ACCESS_TOKEN) \
     --config /dev/null --progress --no-traverse --log-level NOTICE</pre>
         <p>
             jossa <tt>RELATIVE_FOLDER_PATHNAME</tt> vastaa kansion suhteellista polkua datasetin sisällä ja <tt>FOLDER_NAME</tt> on
@@ -281,8 +281,8 @@ rclone copy ':webdav:DATASET_ID/content/RELATIVE_FOLDER_PATHNAME' ./FOLDER_NAME 
 cd LOCAL_TARGET_DIRECTORY
 rclone copy ':webdav:DATASET_ID/content/RELATIVE_FILE_PATHNAME' ./FILENAME \
     --header 'Accept-Encoding: identity' \
-    --webdav-url 'https://download.fairdata.fi/webdav/SHARE_ID' \
-    --webdav-user SHARE_ID --webdav-pass $(rclone obscure SHARE_TOKEN) \
+    --webdav-url 'https://download.fairdata.fi/webdav/ACCESS_ID' \
+    --webdav-user ACCESS_ID --webdav-pass $(rclone obscure ACCESS_TOKEN) \
     --config /dev/null --progress --no-traverse --log-level NOTICE</pre>
         <p>
             jossa <tt>RELATIVE_FILE_PATHNAME</tt> vastaa tiedoston suhteellista polkua datasetin sisällä ja <tt>FILENAME</tt> on tiedoston

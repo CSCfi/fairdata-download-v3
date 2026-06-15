@@ -1,0 +1,108 @@
+#!/usr/bin/env bash
+#--------------------------------------------------------------------------------
+# This file is part of the Fairdata Download Service - Version 2
+#
+# Copyright (C) 2026 CSC - IT Center for Science Ltd.
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU Affero General Public License as published
+# by the Free Software Foundation, either version 3 of the License,
+# or (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful, but
+# WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+# or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero General Public
+# License for more details.
+#
+# You should have received a copy of the GNU Affero General Public License
+# along with this program. If not, see <http://www.gnu.org/licenses/>.
+#
+# @author CSC - IT Center for Science Ltd., Espoo Finland <servicedesk@csc.fi>
+# @license GNU Affero General Public License, version 3
+# @link https://www.csc.fi/
+#--------------------------------------------------------------------------------
+
+SCRIPT_PATHNAME=$(realpath "$0")
+SCRIPT_DIR=$(dirname "$SCRIPT_PATHNAME")
+SCRIPT=$(basename "$SCRIPT_PATHNAME")
+ROOT=$(dirname "$SCRIPT_DIR")
+
+USAGE="
+Update (force generate) dataset shares for all published datasets which have changed since the share was last generated
+
+Usage: $SCRIPT
+       $SCRIPT -h
+
+-h  display this message
+"
+
+source "$SCRIPT_DIR/lib/init_appsupport_script.sh"
+
+#--------------------------------------------------------------------------------
+
+DATASET_IDS="$($SCRIPT_DIR/list-published-datasets)"
+
+if [ -z "$DATASET_IDS" ]; then
+    echo "No published datasets found, exiting"
+    exit 0
+fi
+
+for DATASET_ID in $DATASET_IDS; do
+
+    echo "$DATASET_ID"
+
+    if [ ! -d "$DOWNLOAD_CACHE_DIR/dataset-shares/$DATASET_ID" ]; then
+        echo "Ignoring dataset $DATASET_ID (no existing share)"
+        continue
+    fi
+
+    CHANGED=0
+
+    # Get modified timestamp of the dataset share root directory
+
+    SHARE_MODIFIED=$(stat -c %Y "$DOWNLOAD_CACHE_DIR/dataset-shares/$DATASET_ID")
+
+    # Get modified timestamp of the dataset from Metax
+
+    URL="$METAX_URL/datasets/${DATASET_ID}?fields=record_modified,modified"
+
+    $CURL_GET -f -H "$METAX_AUTH_HEADER" "$URL" 2>"$ERR" >"$OUT"
+
+    if [ $? -ne 0 ] || [ -s "$ERR" ]; then
+        MSG=$(cat "$ERR" | tr '\n' ' ')
+        echo "Failed to fetch modified timestamp for dataset $DATASET_ID: $MSG (skipping)" >&2
+        continue
+    fi
+
+    DATASET_RECORD_MODIFIED=$(jq -r '.record_modified // empty' "$OUT" | xargs -I {} date -d {} +%s 2>/dev/null)
+
+    if [ -z "$DATASET_RECORD_MODIFIED" ]; then
+        DATASET_RECORD_MODIFIED=$(jq -r '.modified // empty' "$OUT" | xargs -I {} date -d {} +%s 2>/dev/null)
+    fi
+
+    if [ -z "$DATASET_RECORD_MODIFIED" ]; then
+        echo "Failed to parse modified timestamp for dataset $DATASET_ID: $(cat "$OUT") (skipping)" >&2
+        continue
+    fi
+
+    # Compare with the modified timestamp of the dataset share
+
+    if [ "$DATASET_RECORD_MODIFIED" -gt "$SHARE_MODIFIED" ]; then
+        CHANGED=1
+    fi
+
+    if [ $CHANGED -eq 0 ]; then
+        echo "Skipping dataset $DATASET_ID (no change)"
+        continue
+    fi
+
+    echo "Dataset $DATASET_ID has changed, forcing regeneration ..."
+
+    if ! $SCRIPT_DIR/generate-dataset-share "$DATASET_ID" "--force" 2>"$ERR" >/dev/null || [ -s "$ERR" ]; then
+        MSG=$(cat "$ERR" | tr '\n' ' ')
+        echo "Failed to regenerate dataset share for $DATASET_ID: $MSG (skipping)" >&2
+    fi
+
+done
+
+"$SCRIPT_DIR/generate-resourcesync"

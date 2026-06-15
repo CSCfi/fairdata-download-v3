@@ -1,3 +1,4 @@
+#!/usr/bin/env bash
 #--------------------------------------------------------------------------------
 # This file is part of the Fairdata Download Service - Version 2
 #
@@ -21,29 +22,29 @@
 # @link https://www.csc.fi/
 #--------------------------------------------------------------------------------
 
-import sys
-import json
-from download.core import get_required_env_var, generate_temporary_dataset_share
+SCRIPT_PATHNAME=$(realpath "$0")
+SCRIPT_DIR=$(dirname "$SCRIPT_PATHNAME")
+SCRIPT=$(basename "$SCRIPT_PATHNAME")
+ROOT=$(dirname "$SCRIPT_DIR")
 
+USAGE="
+Revoke all temporary dataset share access
 
-def main():
+Usage: $SCRIPT
+       $SCRIPT -h
 
-    try:
+-h  display this message
+"
 
-        dataset_id = get_required_env_var("DATASET_ID")
-        lifespan_env = get_required_env_var("LIFESPAN")
+source "$SCRIPT_DIR/lib/init_appsupport_script.sh"
 
-        lifespan = int(lifespan_env)
+#--------------------------------------------------------------------------------
 
-        share_details = generate_temporary_dataset_share(dataset_id, lifespan)
+export DOWNLOAD_HOST
+export DOWNLOAD_CACHE_DIR
 
-        print(json.dumps(share_details, indent=4))
+cd $ROOT
+source $DOWNLOAD_VENV/bin/activate
 
-    except Exception as e:
-        print(f"Error: Failed to generate temporary dataset share: {e}", file=sys.stderr)
-        sys.exit(1)
-
-
-if __name__ == "__main__":
-    main()
+run_python "$SCRIPT_DIR/lib/revoke_all_temporary_dataset_share_access.py"
 

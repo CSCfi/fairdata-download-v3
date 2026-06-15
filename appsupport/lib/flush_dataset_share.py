@@ -1,7 +1,7 @@
 #--------------------------------------------------------------------------------
 # This file is part of the Fairdata Download Service - Version 2
 #
-# Copyright (C) 2025 CSC - IT Center for Science Ltd.
+# Copyright (C) 2026 CSC - IT Center for Science Ltd.
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU Affero General Public License as published
@@ -21,16 +21,9 @@
 # @link https://www.csc.fi/
 #--------------------------------------------------------------------------------
 
-from download.core import generate_temporary_dataset_share_id
-
-
-def main():
-
-    share_id = generate_temporary_dataset_share_id()
-
-    print(share_id)
+from download.core import get_required_env_var, flush_dataset_share
 
 
 if __name__ == "__main__":
-    main()
+    flush_dataset_share(get_required_env_var("DATASET_ID"))
 

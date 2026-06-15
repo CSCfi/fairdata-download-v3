@@ -21,11 +21,6 @@
 # @license GNU Affero General Public License, version 3
 # @link https://www.csc.fi/
 #--------------------------------------------------------------------------------
-# Fix the ownership and permissions of all temporary dataset shares
-# Must be run as root
-#--------------------------------------------------------------------------------
-
-RUN_AS_ROOT="true"
 
 SCRIPT_PATHNAME=$(realpath "$0")
 SCRIPT_DIR=$(dirname "$SCRIPT_PATHNAME")
@@ -33,26 +28,42 @@ SCRIPT=$(basename "$SCRIPT_PATHNAME")
 ROOT=$(dirname "$SCRIPT_DIR")
 
 USAGE="
-Fix the ownership and permissions of all temporary dataset shares
+Generate a new temporary dataset share for the specified dataset, with optional lifespan
+in days, returning the new temporary dataset share details as JSON.
 
-Usage: $SCRIPT [-h]
+Usage: $SCRIPT DATASET_ID [LIFESPAN]
+       $SCRIPT -h
 
--h  display this message
+DATASET_ID  the ID of the dataset
+LIFESPAN    optional lifespan of the new share, in days (default lifespan used if undefined)
+-h          display this message
 "
 
 source "$SCRIPT_DIR/lib/init_appsupport_script.sh"
 
+DATASET_ID="$1"
+LIFESPAN="$2"
+
+verify_required_value "DATASET_ID"
+
+LIFESPAN=$(echo "$LIFESPAN" | tr -dc '0-9' | sed -e 's/^0*//')
+
+if [ -z "$LIFESPAN" ]; then
+    LIFESPAN="$DATASET_SHARE_ACCESS_TOKEN_LIFESPAN"    
+fi
+
+if [ "$DEBUG" = "true" ]; then
+    echo "DATASET_ID:            $DATASET_ID" >&2
+    echo "LIFESPAN:              $LIFESPAN" >&2
+fi
+
 #--------------------------------------------------------------------------------
 
-chmod ug+rwX,o-rwx "$DOWNLOAD_CACHE_DIR/temporary-shares"
+export DATASET_ID
+export LIFESPAN
 
-echo "Fixing group ownership and permissions for temporary dataset shares..."
-find "$DOWNLOAD_CACHE_DIR/temporary-shares" -mindepth 1 -maxdepth 1 -type d -exec chown download:apache {} +
-find "$DOWNLOAD_CACHE_DIR/temporary-shares" -mindepth 1 -maxdepth 1 -type d -exec chmod 750 {} +
+cd "$ROOT"
+source "$DOWNLOAD_VENV/bin/activate"
 
-echo "Fixing permissions for temporary share auth files..."
-find "$DOWNLOAD_CACHE_DIR/temporary-shares-auth" -type f -exec chown download:apache {} +
-find "$DOWNLOAD_CACHE_DIR/temporary-shares-auth" -type f -exec chmod 640 {} +
-
-echo "Done."
+run_python "$ROOT/appsupport/lib/generate_temporary_dataset_share_access.py"
 

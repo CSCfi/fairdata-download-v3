@@ -92,8 +92,8 @@ Note: The above configuration does not include the use of TLS for the read-only 
 The new version of the download service uses the existing NFS mounted volume `/mnt/download-cache` but has entirely separate subdirectories from the current download service; however, the group for the `/mnt/download-cache` directory tree will be changed to `apache` (which will not affect the current download service but is necessary for the webdav functionality of v2).
 
     sudo mkdir /mnt/download-cache/dataset-shares
-    sudo mkdir /mnt/download-cache/temporary-shares
-    sudo mkdir /mnt/download-cache/temporary-shares-auth
+    sudo mkdir /mnt/download-cache/temporary-share-access
+    sudo mkdir /mnt/download-cache/temporary-share-auth
 
     sudo chown -R download:apache /mnt/download-cache
     sudo chmod -R ug+rwx,o-rwx /mnt/download-cache
@@ -116,15 +116,19 @@ Note: Any playbooks for the current download service which affect the group sett
 
     # Add dataset shares for newly published datasets
     # Run every 5 minutes
-    */5 * * * * /usr/local/fd/fairdata-download-v2/appsupport/generate-dataset-shares
+    */5 * * * * /usr/local/fd/fairdata-download-v2/appsupport/generate-new-dataset-shares
 
     # Flush shares for datasets that are no longer published
     # Run every night at 01:00
     0 1 * * * * /usr/local/fd/fairdata-download-v2/appsupport/flush-deprecated-dataset-shares
 
-    # Flush temporary dataset shares that have expired or where dataset share no longer exists
+    # Revoke temporary dataset share access where tokens have expired or where the dataset share no longer exists
     # Run every night at 02:00
-    0 2 * * * * /usr/local/fd/fairdata-download-v2/appsupport/flush-expired-temporary-dataset-shares
+    0 2 * * * * /usr/local/fd/fairdata-download-v2/appsupport/revoke-expired-temporary-dataset-share-access
+
+    # Update dataset shares for datasets that have changed
+    # Run every night at 03:00
+    0 2 * * * * /usr/local/fd/fairdata-download-v2/appsupport/update-dataset-shares
 
 ### Configuring git to ignore files in tests/datasets
 

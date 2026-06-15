@@ -449,14 +449,14 @@ async def api_get_metadata_status(
     summary="Download a zip package file containing the entire dataset package, a folder subset of the dataset content, or an individual file from the dataset content"
 )
 async def api_download(
-    share_id: SimpleToken = Query(
+    access_id: SimpleToken = Query(
          ...,
-         description="Temporary dataset share id",
+         description="Temporary dataset share access id",
          example=SIMPLE_TOKEN_EXAMPLE
     ),
-    share_token: Base62Token = Query(
+    access_token: Base62Token = Query(
          ...,
-         description="Temporary dataset share token",
+         description="Temporary dataset share access token",
          example=BASE62_TOKEN_EXAMPLE
     ),
     scope: Optional[RelativePathname] = Query(
@@ -466,17 +466,17 @@ async def api_download(
     )
 ):
 
-    logger.debug(f"DOWNLOAD PARAMETERS share_id={share_id}, share_token={share_token}, scope={scope}")
+    logger.debug(f"DOWNLOAD PARAMETERS access_id={access_id}, access_token={access_token}, scope={scope}")
 
     try:
-        expiration = validate_temporary_dataset_share_token(share_id, share_token)
+        expiration = validate_temporary_dataset_share_access_token(access_id, access_token)
     except:
         expiration = None
 
     if not expiration:
         raise HTTPException(status_code=401, detail="Unauthorized")
 
-    auth_dataset_file = f"{get_required_env_var('DOWNLOAD_CACHE_DIR')}/temporary-shares-auth/{share_id}.dataset"
+    auth_dataset_file = f"{get_required_env_var('DOWNLOAD_CACHE_DIR')}/temporary-share-access-auth/{access_id}.dataset"
     dataset_id = None
     try:
         with open(auth_dataset_file, "r", encoding="utf-8") as fh:
@@ -489,12 +489,12 @@ async def api_download(
     if not dataset_id:
         raise HTTPException(status_code=500, detail="Dataset id not found in dataset id file {auth_dataset_file}")
 
-    share_package_root = f"{get_required_env_var('DOWNLOAD_CACHE_DIR')}/temporary-shares/{share_id}/{dataset_id}"
+    share_package_root = f"{get_required_env_var('DOWNLOAD_CACHE_DIR')}/temporary-share-access-webdav/{access_id}/{dataset_id}"
 
     if scope and scope.startswith('/'):
         scope = scope.lstrip('/')
 
-    logger.debug(f"DOWNLOAD PARAMETERS 2 share_id={share_id}, share_token={share_token}, scope={scope}")
+    logger.debug(f"DOWNLOAD PARAMETERS 2 access_id={access_id}, access_token={access_token}, scope={scope}")
 
     if scope:
         target = os.path.join(share_package_root, 'dataset', scope)
@@ -612,19 +612,19 @@ async def api_test_form(request: Request) -> HTMLResponse:
 
     dataset_id = os.environ.get('TEST_DATASET_ID', '')
     scope = ""
-    share_id = ""
-    share_token = ""
+    access_id = ""
+    access_token = ""
     lifespan = ""
 
-    share_id_cookie_name = f"{dataset_id}_share_id"
-    share_token_cookie_name = f"{dataset_id}_share_token"
+    access_id_cookie_name = f"{dataset_id}_access_id"
+    access_token_cookie_name = f"{dataset_id}_access_token"
 
-    share_id = request.cookies.get(share_id_cookie_name)
-    share_token = request.cookies.get(share_token_cookie_name)
+    access_id = request.cookies.get(access_id_cookie_name)
+    access_token = request.cookies.get(access_token_cookie_name)
 
-    if not (share_id and share_token):
-        share_id = ""
-        share_token = ""
+    if not (access_id and access_token):
+        access_id = ""
+        access_token = ""
 
     html_content = f"""
 <!doctype html>
@@ -671,12 +671,12 @@ async def api_test_form(request: Request) -> HTMLResponse:
                 <td><tt><input type="text" id="scope" name="scope" value="{scope}"/></tt></td>
             </tr>
             <tr>
-                <td><label for="share_id">share_id</label></td>
-                <td><tt><input type="text" id="share_id" name="share_id" value="{share_id}"/></tt></td>
+                <td><label for="access_id">access_id</label></td>
+                <td><tt><input type="text" id="access_id" name="access_id" value="{access_id}"/></tt></td>
             </tr>
             <tr>
-                <td><label for="share_token">share_token</label></td>
-                <td><tt><input type="text" id="share_token" name="share_token" value="{share_token}"/></tt></td>
+                <td><label for="access_token">access_token</label></td>
+                <td><tt><input type="text" id="access_token" name="access_token" value="{access_token}"/></tt></td>
             </tr>
             <tr>
                 <td><label for="lifespan">lifespan</label></td>
@@ -715,8 +715,8 @@ async def api_test_form(request: Request) -> HTMLResponse:
             <button type="button" onclick="
                 document.getElementById('dataset_id').value='';
                 document.getElementById('scope').value='';
-                document.getElementById('share_id').value='';
-                document.getElementById('share_token').value='';
+                document.getElementById('access_id').value='';
+                document.getElementById('access_token').value='';
                 document.getElementById('lifespan').value='';
                 document.getElementById('new_share').checked=false;
                 document.getElementById('show_all').checked=false;
@@ -754,57 +754,57 @@ async def api_test(request: Request) -> RedirectResponse:
 
     dataset_id = form_data.get("dataset_id", '')
     scope = form_data.get("scope", '')
-    share_id = form_data.get("share_id", '')
-    share_token = form_data.get("share_token", '')
+    access_id = form_data.get("access_id", '')
+    access_token = form_data.get("access_token", '')
     lifespan = form_data.get("lifespan", '')
     new_share = form_data.get("new_share", '')
     show_all = form_data.get("show_all", '')
     language = form_data.get("language", '')
     platform = form_data.get("platform", '')
 
-    logger.debug(f"TEST FORM DATA: dataset_id={dataset_id}, scope={scope}, share_id={share_id}, share_token={share_token}, lifespan={lifespan}, new_share={new_share}, show_all={show_all}, language={language}, platform={platform}")
+    logger.debug(f"TEST FORM DATA: dataset_id={dataset_id}, scope={scope}, access_id={access_id}, access_token={access_token}, lifespan={lifespan}, new_share={new_share}, show_all={show_all}, language={language}, platform={platform}")
 
     if lifespan:
         lifespan = int(lifespan)
 
-    share_id_cookie_name = f"{dataset_id}_share_id"
-    share_token_cookie_name = f"{dataset_id}_share_token"
+    access_id_cookie_name = f"{dataset_id}_access_id"
+    access_token_cookie_name = f"{dataset_id}_access_token"
 
-    if not (share_id and share_token):
-        share_id_cookie_value = request.cookies.get(share_id_cookie_name)
-        share_token_cookie_value = request.cookies.get(share_token_cookie_name)
-        if share_id_cookie_value and share_token_cookie_value:
-            share_id = share_id_cookie_value
-            share_token = share_token_cookie_value
+    if not (access_id and access_token):
+        access_id_cookie_value = request.cookies.get(access_id_cookie_name)
+        access_token_cookie_value = request.cookies.get(access_token_cookie_name)
+        if access_id_cookie_value and access_token_cookie_value:
+            access_id = access_id_cookie_value
+            access_token = access_token_cookie_value
 
     if new_share:
-        share_id = None
-        share_token = None
+        access_id = None
+        access_token = None
 
     try:
-        authorization = authorize_temporary_dataset_share(dataset_id, scope, share_id, share_token, lifespan)
+        authorization = authorize_temporary_dataset_share_access(dataset_id, scope, access_id, access_token, lifespan)
     except Exception as e:
         raise HTTPException(status_code=404)
 
     dataset_id = authorization.get("dataset_id")
     scope = authorization.get("scope")
-    share_id = authorization.get("share_id")
-    share_token = authorization.get("share_token")
+    access_id = authorization.get("access_id")
+    access_token = authorization.get("access_token")
     url_encoded_scope = urllib.parse.quote(scope, safe="")
 
     guidance_url = "".join([
         f"/api/guidance?dataset_id={dataset_id}",
         f"&scope={url_encoded_scope}",
-        f"&share_id={share_id}",
-        f"&share_token={share_token}",
+        f"&access_id={access_id}",
+        f"&access_token={access_token}",
         f"&show_all={show_all}",
         f"&language={language}",
         f"&platform={platform}"
     ])
 
     response = RedirectResponse(url=guidance_url, status_code=303)
-    response.set_cookie(key=share_id_cookie_name, value=share_id, path="/", httponly=True, max_age=lifespan)
-    response.set_cookie(key=share_token_cookie_name, value=share_token, path="/", httponly=True, max_age=lifespan)
+    response.set_cookie(key=access_id_cookie_name, value=access_id, path="/", httponly=True, max_age=lifespan)
+    response.set_cookie(key=access_token_cookie_name, value=access_token, path="/", httponly=True, max_age=lifespan)
     return response
 
 
@@ -832,14 +832,14 @@ async def api_guidance(
          description="Scope corresponding to a relative pathname of a folder or file",
          example=PATHNAME_EXAMPLE
     ),
-    share_id: SimpleToken = Query(
+    access_id: SimpleToken = Query(
          ...,
-         description="Temporary dataset share id",
+         description="Temporary dataset share access id",
          example=SIMPLE_TOKEN_EXAMPLE
     ),
-    share_token: Base62Token = Query(
+    access_token: Base62Token = Query(
          ...,
-         description="Temporary dataset share token",
+         description="Temporary dataset share access token",
          example=BASE62_TOKEN_EXAMPLE
     ),
     show_all: Optional[BooleanString] = Query(
@@ -862,7 +862,7 @@ async def api_guidance(
     if os.environ.get("ENVIRONMENT") == "PRODUCTION":
         raise HTTPException(status_code=403, detail="Forbidden")
 
-    details = generate_temporary_dataset_share_details(dataset_id, scope, share_id, share_token)
+    details = generate_temporary_dataset_share_access_details(dataset_id, scope, access_id, access_token)
 
     if not language:
         accept_language = request.headers.get("accept-language")
@@ -947,8 +947,8 @@ async def api_guidance(
         html_content = f"""{html_content}
         <tr><th>dataset_id</th><td><tt>{details.get('dataset_id')}</tt></td></tr>
         <tr><th>scope</td><td><tt>{details.get('scope')}</tt></td></tr>
-        <tr><th>share_id</th><td><tt>{details.get('share_id')}</tt></td></tr>
-        <tr><th>share_token</th><td><tt>{details.get('share_token')}</tt></td></tr>
+        <tr><th>access_id</th><td><tt>{details.get('access_id')}</tt></td></tr>
+        <tr><th>access_token</th><td><tt>{details.get('access_token')}</tt></td></tr>
         <tr><th>expires</th><td><tt>{details.get('expires')}</tt></td></tr>
         <tr><th>sitemap.xml</th><td><tt><a href="{details.get('sitemap_url')}" target="_blank">{details.get('sitemap_url')}</a></tt></td></tr>
         <tr><th>resourcelist.xml</th><td><tt><a href="{details.get('resourcelist_url')}" target="_blank">{details.get('resourcelist_url')}</a></tt></td></tr>
@@ -1022,6 +1022,7 @@ async def api_guidance(
         200: {"description": "OK"},
         400: {"description": "Bad Request"},
         401: {"description": "Unauthorized"},
+        404: {"description": "Not Found"},
         422: {"description": "Unprocessable Entity"},
         500: {"description": "Server Error"},
         503: {"description": "Service Unavailable"}
@@ -1033,10 +1034,124 @@ async def api_authorize(payload: Authorize_POST):
     """
     Authorizes access to a dataset share and returns authorization details
     """
+
     dataset_id = payload.dataset_id
+    metadata_pathname = f"{get_required_env_var('DOWNLOAD_CACHE_DIR')}/dataset-shares/{dataset_id}/ro-crate-metadata.json"
+    checksum_pathname = f"{metadata_pathname}.sha256"
+
+    if not os.path.exists(checksum_pathname):
+        raise HTTPException(status_code=404, detail="Dataset share not found or not ready")
+
     scope = payload.scope
-    share_id = payload.share_id
-    share_token = payload.share_token
-    authorization = authorize_temporary_dataset_share(dataset_id, scope, share_id, share_token)
+    access_id = payload.access_id
+    access_token = payload.access_token
+
+    authorization = authorize_temporary_dataset_share_access(dataset_id, scope, access_id, access_token)
+
     return PrettyJSONResponse(authorization)
+
+
+@app.post(
+    "/api/flush/{dataset_id}",
+    tags=["Restricted"],
+    responses={
+        200: {"description": "OK"},
+        400: {"description": "Bad Request"},
+        401: {"description": "Unauthorized"},
+        404: {"description": "Not Found"},
+        422: {"description": "Unprocessable Entity"},
+        500: {"description": "Server Error"},
+        503: {"description": "Service Unavailable"}
+    },
+    summary="flush an existing dataset share, revoking any existing temporary share access",
+    dependencies=[Depends(require_bearer_token)],
+)
+async def api_flush_dataset_share(
+    dataset_id: DatasetId = Path(
+         ...,
+         description="Dataset id",
+         example=DATASET_ID_EXAMPLE
+     )
+):
+    """
+    Flushes an existing dataset share, revoking any existing temporary share access
+    """
+
+    metadata_pathname = f"{get_required_env_var('DOWNLOAD_CACHE_DIR')}/dataset-shares/{dataset_id}/ro-crate-metadata.json"
+    checksum_pathname = f"{metadata_pathname}.sha256"
+
+    if not os.path.exists(checksum_pathname):
+        raise HTTPException(status_code=404, detail="Dataset share not found or not ready")
+
+    flush_dataset_share(dataset_id)
+
+    return Response(status_code=200)
+
+
+@app.post(
+    "/api/update/{dataset_id}",
+    tags=["Restricted"],
+    responses={
+        200: {"description": "OK"},
+        400: {"description": "Bad Request"},
+        401: {"description": "Unauthorized"},
+        404: {"description": "Not Found"},
+        422: {"description": "Unprocessable Entity"},
+        500: {"description": "Server Error"},
+        503: {"description": "Service Unavailable"}
+    },
+    summary="Update an existing dataset share, flushing any existing temporary shares and regenerating the dataset share",
+    dependencies=[Depends(require_bearer_token)],
+)
+async def api_update_dataset_share(
+    dataset_id: DatasetId = Path(
+         ...,
+         description="Dataset id",
+         example=DATASET_ID_EXAMPLE
+     )
+):
+    """
+    Updates an existing dataset share, flushing any existing temporary shares and regenerating the dataset share
+    """
+
+    metadata_pathname = f"{get_required_env_var('DOWNLOAD_CACHE_DIR')}/dataset-shares/{dataset_id}/ro-crate-metadata.json"
+    checksum_pathname = f"{metadata_pathname}.sha256"
+
+    if not os.path.exists(checksum_pathname):
+        raise HTTPException(status_code=404, detail="Dataset share not found or not ready")
+
+    generate_dataset_share(dataset_id, force=True)
+
+    return Response(status_code=200)
+
+
+@app.post(
+    "/api/revoke/{access_id}",
+    tags=["Restricted"],
+    responses={
+        200: {"description": "OK"},
+        400: {"description": "Bad Request"},
+        401: {"description": "Unauthorized"},
+        404: {"description": "Not Found"},
+        422: {"description": "Unprocessable Entity"},
+        500: {"description": "Server Error"},
+        503: {"description": "Service Unavailable"}
+    },
+    summary="Revoke a specific temporary dataset share access, making it immediately inaccessible",
+    dependencies=[Depends(require_bearer_token)],
+)
+async def api_revoke_temporary_dataset_share(
+    access_id: SimpleToken = Path(
+         ...,
+         description="Temporary dataset share access id",
+         example=SIMPLE_TOKEN_EXAMPLE
+     )
+):
+    """
+    Revokes a specific temporary dataset share access
+    """
+
+    revoke_temporary_dataset_share_access(access_id)
+
+    return Response(status_code=200)
 

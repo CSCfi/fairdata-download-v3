@@ -9,7 +9,7 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 if BASE_DIR not in sys.path:
     sys.path.insert(0, BASE_DIR)
 
-from download.core import validate_temporary_dataset_share_token, get_required_env_var
+from download.core import validate_temporary_dataset_share_access_token, get_required_env_var
 
 class FairdataTokenDomainController(BaseDomainController):
     """
@@ -36,14 +36,14 @@ class FairdataTokenDomainController(BaseDomainController):
 
         try:
             # 1. Core token verification
-            validate_temporary_dataset_share_token(user_name, password)
+            validate_temporary_dataset_share_access_token(user_name, password)
             
             # 2. PATH SANDBOXING
             path_info = environ.get("PATH_INFO", "").strip("/")
-            requested_share_id = path_info.split("/")[0] if path_info else ""
+            requested_access_id = path_info.split("/")[0] if path_info else ""
             
-            if requested_share_id and user_name != requested_share_id:
-                print(f"SECURITY ALERT: User '{user_name}' blocked from path '{requested_share_id}'")
+            if requested_access_id and user_name != requested_access_id:
+                print(f"SECURITY ALERT: User '{user_name}' blocked from path '{requested_access_id}'")
                 return False 
                 
             return True
@@ -64,14 +64,14 @@ class FairdataTokenDomainController(BaseDomainController):
 
 # Pull environment paths safely
 download_cache_root = os.environ.get("DOWNLOAD_CACHE_DIR", "/mnt/download-cache")
-temporary_shares_path = os.path.join(download_cache_root, "temporary-shares")
+temporary_share_access_webdav_root = os.path.join(download_cache_root, "temporary-share-access-webdav")
 
 config = {
     "host": "127.0.0.1",
     "port": 8080,
     "provider_mapping": {
         "/webdav": {
-            "root": temporary_shares_path,
+            "root": temporary_share_access_webdav_root,
             "readonly": True
         }
     },

@@ -28,22 +28,22 @@ SCRIPT=$(basename "$SCRIPT_PATHNAME")
 ROOT=$(dirname "$SCRIPT_DIR")
 
 USAGE="
-Authorize a temporary dataset share. If SHARE_ID and SHARE_TOKEN are provided, verify that
+Authorize a temporary dataset share. If ACCESS_ID and ACCESS_TOKEN are provided, verify that
 the share exists and the token is not expired; else, generate new temporary dataset share
-and token. Output the currently valid or new SHARE_ID and SHARE_TOKEN values. Output is a
-whitespace separated list of values 'DATASET_ID SHARE_ID SHARE_TOKEN EXPIRATION' unless
+and token. Output the currently valid or new ACCESS_ID and ACCESS_TOKEN values. Output is a
+whitespace separated list of values 'DATASET_ID ACCESS_ID ACCESS_TOKEN EXPIRATION' unless
 --json is specified, in which case the full share details are output.
 
-Usage: $SCRIPT DATASET_ID [SCOPE] [SHARE_ID SHARE_TOKEN] [LIFESPAN] [--json]
+Usage: $SCRIPT DATASET_ID [SCOPE] [ACCESS_ID ACCESS_TOKEN] [LIFESPAN] [--json]
        $SCRIPT -h
 
-DATASET_ID   the ID of the dataset
-SCOPE        optional relative scope pathname beginning with '/'
-SHARE_ID     optional identifier of an existing temporary dataset share
-SHARE_TOKEN  optional authentication token for the temporary dataset share
-LIFESPAN     optional lifespan of the new share, in days (default lifespan used if undefined)
---json       output in JSON format
--h           display this message
+DATASET_ID    the ID of the dataset
+SCOPE         optional relative scope pathname beginning with '/'
+ACCESS_ID     optional identifier of an existing temporary dataset share
+ACCESS_TOKEN  optional authentication token for the temporary dataset share
+LIFESPAN      optional lifespan of the new share, in days (default lifespan used if undefined)
+--json        output in JSON format
+-h            display this message
 "
 
 source "$SCRIPT_DIR/lib/init_appsupport_script.sh"
@@ -71,13 +71,13 @@ while [[ $# -gt 0 ]]; do
             shift
             ;;
         ''|*[!0-9]*)
-            # Not a pure integer → SHARE_ID
+            # Not a pure integer → ACCESS_ID
             if [[ $# -ge 2 && "$2" != "--json" ]]; then
-                SHARE_ID="$1"
-                SHARE_TOKEN="$2"
+                ACCESS_ID="$1"
+                ACCESS_TOKEN="$2"
                 shift 2
             else
-                echo "Error: SHARE_ID requires SHARE_TOKEN" >&2
+                echo "Error: ACCESS_ID requires ACCESS_TOKEN" >&2
                 exit 1
             fi
             ;;
@@ -93,16 +93,16 @@ while [[ $# -gt 0 ]]; do
     esac
 done
 
-if { [[ -n "$SHARE_ID" && -z "$SHARE_TOKEN" ]] || [[ -z "$SHARE_ID" && -n "$SHARE_TOKEN" ]]; }; then
-    echo "Error: SHARE_ID and SHARE_TOKEN must be specified together" >&2
+if { [[ -n "$ACCESS_ID" && -z "$ACCESS_TOKEN" ]] || [[ -z "$ACCESS_ID" && -n "$ACCESS_TOKEN" ]]; }; then
+    echo "Error: ACCESS_ID and ACCESS_TOKEN must be specified together" >&2
     exit 1
 fi
 
 if [ "$DEBUG" = "true" ]; then
     echo "DATASET_ID:            $DATASET_ID" >&2
     echo "SCOPE:                 $SCOPE" >&2
-    echo "SHARE_ID:              $SHARE_ID" >&2
-    echo "SHARE_TOKEN:           $SHARE_TOKEN" >&2
+    echo "ACCESS_ID:             $ACCESS_ID" >&2
+    echo "ACCESS_TOKEN:          $ACCESS_TOKEN" >&2
     echo "LIFESPAN:              $LIFESPAN" >&2
     echo "JSON_OUTPUT:           $JSON_OUTPUT" >&2
 fi
@@ -111,13 +111,13 @@ fi
 
 export DATASET_ID
 export SCOPE
-export SHARE_ID
-export SHARE_TOKEN
+export ACCESS_ID
+export ACCESS_TOKEN
 export LIFESPAN
 export JSON_OUTPUT
 
 cd "$ROOT"
 source "$DOWNLOAD_VENV/bin/activate"
 
-run_python "$ROOT/appsupport/lib/authorize_temporary_dataset_share.py"
+run_python "$ROOT/appsupport/lib/authorize_temporary_dataset_share_access.py"
 

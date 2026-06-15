@@ -1,4 +1,3 @@
-#!/usr/bin/env bash
 #--------------------------------------------------------------------------------
 # This file is part of the Fairdata Download Service - Version 2
 #
@@ -22,41 +21,16 @@
 # @link https://www.csc.fi/
 #--------------------------------------------------------------------------------
 
-SCRIPT_PATHNAME=$(realpath "$0")
-SCRIPT_DIR=$(dirname "$SCRIPT_PATHNAME")
-SCRIPT=$(basename "$SCRIPT_PATHNAME")
-ROOT=$(dirname "$SCRIPT_DIR")
+from download.core import generate_temporary_dataset_share_access_id
 
-USAGE="
-Generate a new temporary dataset share token.
 
-Usage: $SCRIPT SHARE_ID [LIFESPAN]
-       $SCRIPT -h
+def main():
 
-SHARE_ID  identifier of an existing temporary dataset share
-LIFESPAN  optional lifespan of the new share, in days (default lifespan used if undefined)
--h        display this message
-"
+    access_id = generate_temporary_dataset_share_access_id()
 
-source "$SCRIPT_DIR/lib/init_appsupport_script.sh"
+    print(access_id)
 
-SHARE_ID="$1"
-LIFESPAN="$2"
 
-verify_required_value "SHARE_ID"
-
-LIFESPAN=$(echo "$LIFESPAN" | tr -dc '0-9' | sed -e 's/^0*//')
-
-if [ "$DEBUG" = "true" ]; then
-    echo "SHARE_ID:              $SHARE_ID" >&2
-    echo "LIFESPAN:              $LIFESPAN" >&2
-fi
-
-export SHARE_ID
-export LIFESPAN
-
-cd "$ROOT"
-source "$DOWNLOAD_VENV/bin/activate"
-
-run_python "$ROOT/appsupport/lib/generate_temporary_dataset_share_token.py" 
+if __name__ == "__main__":
+    main()
 

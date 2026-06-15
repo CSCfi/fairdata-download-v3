@@ -26,7 +26,7 @@
 #--------------------------------------------------------------------------------
 
 SERVICE_ROOT=$(dirname "$(realpath "$0")")
-
+APPSUPPORT_ROOT="${SERVICE_ROOT}/appsupport"
 SETTINGS_FILE="${SERVICE_ROOT}/settings.cfg"
 
 if [[ -f "$SETTINGS_FILE" ]]; then
@@ -38,6 +38,8 @@ else
     echo "Error: Missing settings file: $SETTINGS_FILE" >&2
     exit 1
 fi
+
+export APPSUPPORT_ROOT
 
 source "${SERVICE_ROOT}/venv/bin/activate"
 trap "deactivate" EXIT

@@ -26,7 +26,7 @@ import sys
 from download.core import get_required_env_var, generate_dataset_share
 
 
-def main():
+if __name__ == "__main__":
 
     try:
 
@@ -44,7 +44,3 @@ def main():
     except Exception as e:
         print(f"Error: Failed to generate dataset share: {e}", file=sys.stderr)
         sys.exit(1)
-
-
-if __name__ == "__main__":
-    main()

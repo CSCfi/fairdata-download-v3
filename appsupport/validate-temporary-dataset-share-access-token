@@ -28,42 +28,37 @@ SCRIPT=$(basename "$SCRIPT_PATHNAME")
 ROOT=$(dirname "$SCRIPT_DIR")
 
 USAGE="
-Generate a new temporary dataset share for the specified dataset, with optional lifespan
-in days, returning the new temporary dataset share details as JSON.
+Validate the specified temporary share token, reporting whether it is valid.
+Returns share token expiration date as epoch seconds with exit code 0 if
+token is valid for the share, else returns exit code 1
 
-Usage: $SCRIPT DATASET_ID [LIFESPAN]
+Usage: $SCRIPT ACCESS_ID ACCESS_TOKEN
        $SCRIPT -h
 
-DATASET_ID  the ID of the dataset
-LIFESPAN    optional lifespan of the new share, in days (default lifespan used if undefined)
--h          display this message
+ACCESS_ID     identifier of an existing temporary dataset share
+ACCESS_TOKEN  authentication token for the temporary dataset share
+-h            display this message
 "
 
 source "$SCRIPT_DIR/lib/init_appsupport_script.sh"
 
-DATASET_ID="$1"
-LIFESPAN="$2"
-
-verify_required_value "DATASET_ID"
-
-LIFESPAN=$(echo "$LIFESPAN" | tr -dc '0-9' | sed -e 's/^0*//')
-
-if [ -z "$LIFESPAN" ]; then
-    LIFESPAN="$DATASET_SHARE_TOKEN_LIFESPAN"    
-fi
+ACCESS_ID="$1"
+ACCESS_TOKEN="$2"
+verify_required_value "ACCESS_ID"
+verify_required_value "ACCESS_TOKEN"
 
 if [ "$DEBUG" = "true" ]; then
-    echo "DATASET_ID:            $DATASET_ID" >&2
-    echo "LIFESPAN:              $LIFESPAN" >&2
+    echo "ACCESS_ID:              $ACCESS_ID" >&2
+    echo "ACCESS_TOKEN:           $ACCESS_TOKEN" >&2
 fi
 
 #--------------------------------------------------------------------------------
 
-export DATASET_ID
-export LIFESPAN
+export ACCESS_ID
+export ACCESS_TOKEN
 
 cd "$ROOT"
 source "$DOWNLOAD_VENV/bin/activate"
 
-run_python "$ROOT/appsupport/lib/generate_temporary_dataset_share.py"
+run_python "$ROOT/appsupport/lib/validate_temporary_dataset_share_access_token.py" 
 

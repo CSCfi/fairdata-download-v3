@@ -70,14 +70,14 @@ Language = Literal["en", "fi", "sv", ""]
 class Authorize_POST(BaseModel):
     dataset_id: DatasetId
     scope: Optional[RelativePathname] = None
-    share_id: Optional[SimpleToken] = None
-    share_token: Optional[Base62Token] = None
+    access_id: Optional[SimpleToken] = None
+    access_token: Optional[Base62Token] = None
 
 class Authorization(BaseModel):
     dataset_id: DatasetId
     scope: Optional[RelativePathname] = None
-    share_id: SimpleToken
-    share_token: Base62Token
+    access_id: SimpleToken
+    access_token: Base62Token
     lifespan: int
     expires: Timestamp
     download_url: HttpUrl

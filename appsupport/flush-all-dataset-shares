@@ -28,9 +28,10 @@ SCRIPT=$(basename "$SCRIPT_PATHNAME")
 ROOT=$(dirname "$SCRIPT_DIR")
 
 USAGE="
-Flush all dataset shares from the cache.
+Flush all dataset shares
 
-Usage: $SCRIPT [-h]
+Usage: $SCRIPT
+       $SCRIPT -h
 
 -h  display this message
 "
@@ -39,10 +40,11 @@ source "$SCRIPT_DIR/lib/init_appsupport_script.sh"
 
 #--------------------------------------------------------------------------------
 
-$SCRIPT_DIR/flush-all-temporary-dataset-shares
+export DOWNLOAD_HOST
+export DOWNLOAD_CACHE_DIR
 
-for DATASET_ID in $(cd "$DOWNLOAD_CACHE_DIR/dataset-shares" && ls -d */ 2>/dev/null | sed 's/\///'); do
-    "$SCRIPT_DIR/flush-dataset-share" "$DATASET_ID"
-done
+cd $ROOT
+source $DOWNLOAD_VENV/bin/activate
 
-"$SCRIPT_DIR/generate-resource-sync"
+run_python "$SCRIPT_DIR/lib/flush_all_dataset_shares.py"
+

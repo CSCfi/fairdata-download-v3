@@ -28,23 +28,30 @@ SCRIPT=$(basename "$SCRIPT_PATHNAME")
 ROOT=$(dirname "$SCRIPT_DIR")
 
 USAGE="
-Generate ResourceSync files
+Flush all temporary dataset shares from the cache.
 
-Usage: $SCRIPT
-       $SCRIPT -h
+Usage: $SCRIPT [-h]
 
--h          display this message
+-h  display this message
 "
 
 source "$SCRIPT_DIR/lib/init_appsupport_script.sh"
 
 #--------------------------------------------------------------------------------
 
-export DOWNLOAD_HOST
-export DOWNLOAD_CACHE_DIR
+cd "$DOWNLOAD_CACHE_DIR/temporary-share-access-webdav"
 
-cd $ROOT
-source $DOWNLOAD_VENV/bin/activate
+NOW=$(date +%s)
 
-run_python "$SCRIPT_DIR/lib/generate_resource_sync.py"
-
+for ACCESS_ID in $(ls 2>/dev/null); do
+    echo "Checking if temporary share access $ACCESS_ID is expired"
+    EXPIRATION=$(cat "$DOWNLOAD_CACHE_DIR/temporary-share-access-auth/$ACCESS_ID.expiration" 2>/dev/null)
+    if [ -z "$EXPIRATION" ]; then
+        echo "Failed to get expiration datetime for temporary share access $ACCESS_ID (skipping)" >&2
+        continue
+    fi
+    if [ "$EXPIRATION" -lt "$NOW" ]; then
+        echo "Flushing expired temporary dataset share access $ACCESS_ID"
+        DEBUG=false $SCRIPT_DIR/revoke-temporary-dataset-share0-access "$ACCESS_ID" --force >/dev/null
+    fi
+done

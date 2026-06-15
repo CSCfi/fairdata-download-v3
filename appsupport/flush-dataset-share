@@ -46,30 +46,16 @@ if [ -z "$DATASET_ID" ]; then
     exit 1
 fi
 
+source "$SCRIPT_DIR/lib/init_appsupport_script.sh"
+
 #--------------------------------------------------------------------------------
 
-SHARE_ROOT="$DOWNLOAD_CACHE_DIR/dataset-shares/$DATASET_ID"
+export DOWNLOAD_HOST
+export DOWNLOAD_CACHE_DIR
+export DATASET_ID
 
-echo "Flushing dataset share $SHARE_ROOT"
-if [ -f "$SHARE_ROOT.json" ]; then
-    rm -fr "$SHARE_ROOT.json" 2>$ERR
-    if [ -s $ERR ]; then
-        MSG=$(cat $ERR | tr '\n' ' ')
-        echo "Failed to flush dataset share metadata for $DATASET_ID: $MSG" >&2
-        exit 1
-    fi
-fi
-if [ -d "$SHARE_ROOT" ]; then
-    chmod -Rf u+w "$SHARE_ROOT" 2>$ERR
-    if [ -s $ERR ]; then
-        MSG=$(cat $ERR | tr '\n' ' ')
-        echo "Failed to make dataset share writable for $DATASET_ID: $MSG" >&2
-        exit 1
-    fi
-    rm -fr "$SHARE_ROOT" 2>$ERR
-    if [ -s $ERR ]; then
-        MSG=$(cat $ERR | tr '\n' ' ')
-        echo "Failed to flush dataset share for $DATASET_ID: $MSG" >&2
-        exit 1
-    fi
-fi
+cd $ROOT
+source $DOWNLOAD_VENV/bin/activate
+
+run_python "$SCRIPT_DIR/lib/flush_dataset_share.py"
+

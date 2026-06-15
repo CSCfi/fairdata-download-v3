@@ -1,4 +1,3 @@
-#!/usr/bin/env bash
 #--------------------------------------------------------------------------------
 # This file is part of the Fairdata Download Service - Version 2
 #
@@ -22,36 +21,31 @@
 # @link https://www.csc.fi/
 #--------------------------------------------------------------------------------
 
-SCRIPT_PATHNAME=$(realpath "$0")
-SCRIPT_DIR=$(dirname "$SCRIPT_PATHNAME")
-SCRIPT=$(basename "$SCRIPT_PATHNAME")
-ROOT=$(dirname "$SCRIPT_DIR")
+import os
+import sys
+from download.core import get_required_env_var, generate_temporary_dataset_share_access_token
 
-USAGE="
-Flush all temporary dataset shares from the cache.
 
-Usage: $SCRIPT [-h]
+def main():
 
--h  display this message
-"
+    try:
 
-source "$SCRIPT_DIR/lib/init_appsupport_script.sh"
+        access_id = get_required_env_var("ACCESS_ID")
+        lifespan_env = os.environ.get("LIFESPAN")
+        if lifespan_env:
+            lifespan = int(lifespan_env)
+        else:
+            lifespan = None
 
-#--------------------------------------------------------------------------------
+        access_token = generate_temporary_dataset_share_access_token(access_id, lifespan)
 
-cd "$DOWNLOAD_CACHE_DIR/temporary-shares"
+        print(access_token)
 
-NOW=$(date +%s)
+    except Exception as e:
+        print(f"Error: Failed to generate temporary dataset share access token: {e}", file=sys.stderr)
+        sys.exit(1)
 
-for SHARE_ID in $(ls 2>/dev/null); do
-    echo "Checking if temporary share $SHARE_ID is expired"
-    EXPIRATION=$(cat "$DOWNLOAD_CACHE_DIR/temporary-shares-auth/$SHARE_ID.expiration" 2>/dev/null)
-    if [ -z "$EXPIRATION" ]; then
-        echo "Failed to get expiration datetime for temporary share $SHARE_ID (skipping)" >&2
-        continue
-    fi
-    if [ "$EXPIRATION" -lt "$NOW" ]; then
-        echo "Flushing expired temporary dataset share $SHARE_ID"
-        DEBUG=false $SCRIPT_DIR/flush-temporary-dataset-share "$SHARE_ID" --force >/dev/null
-    fi
-done
+
+if __name__ == "__main__":
+    main()
+

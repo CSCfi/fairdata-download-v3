@@ -28,39 +28,35 @@ SCRIPT=$(basename "$SCRIPT_PATHNAME")
 ROOT=$(dirname "$SCRIPT_DIR")
 
 USAGE="
-Generate dataset shares for all published datasets, if they do not already exist.
+Generate a new temporary dataset share access token.
 
-Usage: $SCRIPT [--force]
+Usage: $SCRIPT ACCESS_ID [LIFESPAN]
        $SCRIPT -h
 
---force      flush any existing dataset share before generating the new share
--h           display this message
+ACCESS_ID  identifier of an existing temporary dataset share
+LIFESPAN   optional lifespan of the new share, in days (default lifespan used if undefined)
+-h         display this message
 "
 
 source "$SCRIPT_DIR/lib/init_appsupport_script.sh"
 
-FORCE=$(echo "$*" | grep -c -- '--force')
+ACCESS_ID="$1"
+LIFESPAN="$2"
 
-#--------------------------------------------------------------------------------
+verify_required_value "ACCESS_ID"
 
-DATASET_IDS="$(echo "$*" | sed -e 's/--force//')"
+LIFESPAN=$(echo "$LIFESPAN" | tr -dc '0-9' | sed -e 's/^0*//')
 
-# Use dataset IDs from command line, if any, else generate dataset shares for all published datasets
-if [ -z "$DATASET_IDS" ]; then
-    DATASET_IDS="$($SCRIPT_DIR/list-published-datasets)"
+if [ "$DEBUG" = "true" ]; then
+    echo "ACCESS_ID:             $ACCESS_ID" >&2
+    echo "LIFESPAN:              $LIFESPAN" >&2
 fi
 
-for DATASET_ID in $DATASET_IDS; do
-    echo "$DATASET_ID"
-    if [ -d "$DOWNLOAD_CACHE_DIR/dataset-shares/$DATASET_ID" ] && [ "$FORCE" = 0 ]; then
-        echo "Dataset share for $DATASET_ID already exists (use --force to regenerate)"
-        continue
-    fi
-    $SCRIPT_DIR/generate-dataset-share "$DATASET_ID" "$*" 2>$ERR >$OUT
-    if [ -s $ERR ]; then
-        MSG=$(cat $ERR | tr '\n' ' ')
-        echo "Failed to generate dataset share for $DATASET_ID: $MSG (skipping)" >&2
-    fi
-done
+export ACCESS_ID
+export LIFESPAN
 
-"$SCRIPT_DIR/generate-resource-sync"
+cd "$ROOT"
+source "$DOWNLOAD_VENV/bin/activate"
+
+run_python "$ROOT/appsupport/lib/generate_temporary_dataset_share_access_token.py" 
+

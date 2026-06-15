@@ -107,10 +107,11 @@ def flush_metax(self):
 
 
 def flush_download(self):
-    print("Flushing all shares from Download Service cache...")
-    cmd = f"sudo -u download {os.environ['SERVICE_ROOT']}/appsupport/flush-all-temporary-dataset-shares"
+    print("Revoking all temporary dataset share access from Download Service cache...")
+    cmd = f"sudo -u download {os.environ['SERVICE_ROOT']}/appsupport/revoke-all-temporary-dataset-share-access"
     result = os.system(cmd)
     self.assertEqual(result, 0)
+    print("Flushing all dataset shares from Download Service cache...")
     cmd = f"sudo -u download {os.environ['SERVICE_ROOT']}/appsupport/flush-all-dataset-shares"
     result = os.system(cmd)
     self.assertEqual(result, 0)

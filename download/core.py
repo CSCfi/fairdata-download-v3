@@ -43,6 +43,7 @@ import logging
 from typing import Any, Dict, Optional
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
 from datetime import datetime, timezone
+from xml.etree import ElementTree as ET
 from json_canonical import canonicalize
 from rocrate_validator import services, models
 from download.fairdata import FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS
@@ -69,7 +70,7 @@ def new_timestamp() -> str:
 def get_required_env_var(var_name: str):
     value = os.environ.get(var_name)
     if not value:
-        raise Exception(f"Error: {var_name} is undefined")
+        raise ValueError(f"Error: {var_name} is undefined")
     return value
 
 
@@ -133,7 +134,10 @@ def make_read_only(directory: str):
                 current_mode = os.stat(file_path).st_mode
                 os.chmod(file_path, current_mode & write_mask)
             except OSError as e:
-                sys.stderr.write(f"Warning: Failed to make file read-only: {file_path}. Error: {e}\n")
+                msg = f"Error: Failed to make file read-only: {file_path}: {e}"
+                sys.stderr.write(f"{msg}\n")
+                logger.error(msg)
+                raise Exception(msg)
 
         # Remove write permissions from subdirectories
         for d in dirs:
@@ -144,14 +148,20 @@ def make_read_only(directory: str):
                 current_mode = os.stat(dir_path).st_mode
                 os.chmod(dir_path, current_mode & write_mask)
             except OSError as e:
-                sys.stderr.write(f"Warning: Failed to make directory read-only: {dir_path}. Error: {e}\n")
+                msg = f"Error: Failed to make directory read-only: {dir_path}: {e}"
+                sys.stderr.write(f"{msg}\n")
+                logger.error(msg)
+                raise Exception(msg)
 
     # Remove write permissions from the root directory itself
     try:
         root_mode = os.stat(directory).st_mode
         os.chmod(directory, root_mode & write_mask)
     except OSError as e:
-        sys.stderr.write(f"Warning: Failed to lock root directory: {directory}. Error: {e}\n")
+        msg = f"Error: Failed to lock root directory: {directory}: {e}"
+        sys.stderr.write(f"{msg}\n")
+        logger.error(msg)
+        raise Exception(msg)
 
 
 def make_read_write(directory: str):
@@ -174,7 +184,10 @@ def make_read_write(directory: str):
         root_mode = os.stat(directory).st_mode
         os.chmod(directory, (root_mode | owner_write_bit) & strip_others_mask)
     except OSError as e:
-        sys.stderr.write(f"Warning: Failed to unlock root directory: {directory}. Error: {e}\n")
+        msg = f"Error: Failed to unlock root directory: {directory}: {e}"
+        sys.stderr.write(f"{msg}\n")
+        logger.error(msg)
+        raise Exception(msg)
 
     for root, dirs, files in os.walk(directory):
         # 2. Elevate subdirectories immediately as we encounter them
@@ -186,7 +199,10 @@ def make_read_write(directory: str):
                 current_mode = os.stat(dir_path).st_mode
                 os.chmod(dir_path, (current_mode | owner_write_bit) & strip_others_mask)
             except OSError as e:
-                sys.stderr.write(f"Warning: Failed to restore directory permissions: {dir_path}. Error: {e}\n")
+                msg = f"Error: Failed to restore directory permissions: {dir_path}: {e}"
+                sys.stderr.write(f"{msg}\n")
+                logger.error(msg)
+                raise Exception(msg)
 
         # 3. Restore write permissions to files
         for file in files:
@@ -197,7 +213,10 @@ def make_read_write(directory: str):
                 current_mode = os.stat(file_path).st_mode
                 os.chmod(file_path, (current_mode | owner_write_bit) & strip_others_mask)
             except OSError as e:
-                sys.stderr.write(f"Warning: Failed to restore file permissions: {file_path}. Error: {e}\n")
+                msg = f"Error: Failed to restore file permissions: {file_path}: {e}"
+                sys.stderr.write(f"{msg}\n")
+                logger.error(msg)
+                raise Exception(msg)
 
 
 def purge_none_values(obj):
@@ -287,14 +306,14 @@ def decode_signed_token(token_secret: str, token: str) -> dict:
     try:
         payload = json.loads(payload_bytes.decode())
     except Exception as e:
-        raise Exception("Invalid payload format") from e
+        raise ValueError("Invalid payload format") from e
 
     return payload
 
 
-def generate_temporary_dataset_share_id() -> str:
+def generate_temporary_dataset_share_access_id() -> str:
     """
-    Generate a new temporary dataset share id which is not in use for any other share.
+    Generate a new temporary dataset share access id which is not in use for any other share.
     """
 
     download_cache_root = get_required_env_var("DOWNLOAD_CACHE_DIR")
@@ -302,79 +321,79 @@ def generate_temporary_dataset_share_id() -> str:
     if not download_cache_root:
         raise Exception("DOWNLOAD_CACHE_DIR is not defined in the configuration")
 
-    temporary_shares_root = os.path.join(download_cache_root, "temporary-shares")
+    access_webdav_root = os.path.join(download_cache_root, "temporary-share-access-webdav")
 
     chars = string.ascii_lowercase + string.digits
 
     while True:
-        share_id = ''.join(random.choices(chars, k=6))
-        share_path = os.path.join(temporary_shares_root, share_id)
+        access_id = ''.join(random.choices(chars, k=6))
+        share_path = os.path.join(access_webdav_root, access_id)
         if not os.path.isdir(share_path):
-            return share_id
+            return access_id
 
 
-def generate_temporary_dataset_share_token(share_id: str, lifespan: int = None) -> str:
+def generate_temporary_dataset_share_access_token(access_id: str, lifespan: int = None) -> str:
     """
-    Generate a compact alphanumeric token containing temporary dataset share_id and expiration.
+    Generate a compact alphanumeric token containing temporary dataset share access_id and expiration.
     """
 
     if lifespan:
-        max_lifespan = int(get_required_env_var("DATASET_SHARE_TOKEN_MAX_LIFESPAN"))
+        max_lifespan = int(get_required_env_var("DATASET_SHARE_ACCESS_TOKEN_MAX_LIFESPAN"))
         if lifespan > max_lifespan:
             lifespan = max_lifespan
     else:
-        lifespan = int(get_required_env_var("DATASET_SHARE_TOKEN_LIFESPAN"))
+        lifespan = int(get_required_env_var("DATASET_SHARE_ACCESS_TOKEN_LIFESPAN"))
 
     expiration = int(time.time()) + lifespan * 24 * 3600
-    payload = {"id": share_id, "exp": expiration}
-    secret = get_required_env_var("DATASET_SHARE_TOKEN_SECRET")
+    payload = {"id": access_id, "exp": expiration}
+    secret = get_required_env_var("DATASET_SHARE_ACCESS_TOKEN_SECRET")
 
     return encode_signed_token(secret, payload)
 
 
-def validate_temporary_dataset_share_token(share_id: str, share_token: str):
+def validate_temporary_dataset_share_access_token(access_id: str, access_token: str):
     """
-    Validate the temporary dataset share token and return token expiration if valid.
+    Validate the temporary dataset access token and return token expiration if valid.
     Throws exception if invalid or expired.
     """
 
-    if not share_id:
-        raise Exception("Invalid share_id")
+    if not access_id:
+        raise ValueError("Invalid access_id")
 
-    if not share_token:
-        raise Exception("Invalid share_token")
+    if not access_token:
+        raise ValueError("Invalid access_token")
 
-    token_secret = get_required_env_var("DATASET_SHARE_TOKEN_SECRET")
+    token_secret = get_required_env_var("DATASET_SHARE_ACCESS_TOKEN_SECRET")
 
-    payload = decode_signed_token(token_secret, share_token)
+    payload = decode_signed_token(token_secret, access_token)
 
     # Validate expiration
     if payload.get("exp") is None or payload["exp"] < time.time():
-        raise Exception("Expired token")
+        raise ValueError("Expired token")
 
-    # Validate share ID
-    if payload.get("id") != share_id:
-        raise Exception("Invalid share id")
+    # Validate access ID
+    if payload.get("id") != access_id:
+        raise ValueError("Invalid access id")
 
-    # Validate recorded share token
+    # Validate recorded access token
     download_cache_root = get_required_env_var("DOWNLOAD_CACHE_DIR")
-    temporary_shares_auth_root = os.path.join(download_cache_root, "temporary-shares-auth")
-    auth_token_file = os.path.join(temporary_shares_auth_root, f"{share_id}.token")
+    temporary_share_access_auth_root = os.path.join(download_cache_root, "temporary-share-access-auth")
+    auth_token_file = os.path.join(temporary_share_access_auth_root, f"{access_id}.token")
 
     if not os.path.exists(auth_token_file):
-        raise Exception("Non-existent share")
+        raise ValueError("Non-existent share access token file")
 
     with open(auth_token_file, "r", encoding="utf-8") as f:
         auth_token = f.read().strip()
 
-    if auth_token != share_token:
-        raise Exception("Invalid share token")
+    if auth_token != access_token:
+        raise Exception("Invalid access token")
 
     # Token is valid, return expiration timestamp
     return payload["exp"]
 
 
-def generate_temporary_dataset_share(dataset_id: str, lifespan: int = None):
+def generate_temporary_dataset_share_access(dataset_id: str, lifespan: int = None):
 
     download_cache_root = get_required_env_var("DOWNLOAD_CACHE_DIR")
 
@@ -387,55 +406,55 @@ def generate_temporary_dataset_share(dataset_id: str, lifespan: int = None):
     if not os.path.isfile(sentinel_file_path):
         raise Exception(f"The dataset share for the specified dataset {dataset_id} is not ready for use")
 
-    temporary_shares_root = os.path.join(download_cache_root, "temporary-shares")
-    temporary_shares_auth_root = os.path.join(download_cache_root, "temporary-shares-auth")
+    access_webdav_root = os.path.join(download_cache_root, "temporary-share-access-webdav")
+    temporary_share_access_auth_root = os.path.join(download_cache_root, "temporary-share-access-auth")
 
-    if not os.path.exists(temporary_shares_root):
-        os.makedirs(temporary_shares_root, exist_ok=True)
-        fix_permissions(temporary_shares_root)
+    if not os.path.exists(access_webdav_root):
+        os.makedirs(access_webdav_root, exist_ok=True)
+        fix_permissions(access_webdav_root)
 
-    if not os.path.exists(temporary_shares_auth_root):
-        os.makedirs(temporary_shares_auth_root, exist_ok=True)
-        fix_permissions(temporary_shares_auth_root)
+    if not os.path.exists(temporary_share_access_auth_root):
+        os.makedirs(temporary_share_access_auth_root, exist_ok=True)
+        fix_permissions(temporary_share_access_auth_root)
 
-    share_id = generate_temporary_dataset_share_id()
+    access_id = generate_temporary_dataset_share_access_id()
 
-    if not share_id:
-        raise Exception("Failed to generate new temporary dataset share id")
+    if not access_id:
+        raise Exception("Failed to generate new temporary dataset share access id")
 
     if not lifespan:
-        lifespan_env = get_required_env_var("DATASET_SHARE_TOKEN_LIFESPAN")
+        lifespan_env = get_required_env_var("DATASET_SHARE_ACCESS_TOKEN_LIFESPAN")
         lifespan = int(lifespan_env)
 
-    share_token = generate_temporary_dataset_share_token(share_id, lifespan)
+    access_token = generate_temporary_dataset_share_access_token(access_id, lifespan)
 
-    if not share_token:
-        raise Exception("Failed to generate new temporary dataset share token")
+    if not access_token:
+        raise Exception("Failed to generate new temporary dataset share access token")
 
-    auth_token_file = os.path.join(temporary_shares_auth_root, f"{share_id}.token")
+    auth_token_file = os.path.join(temporary_share_access_auth_root, f"{access_id}.token")
     with open(auth_token_file, "w") as f:
-        f.write(share_token)
+        f.write(access_token)
     os.chmod(auth_token_file, 0o400)
 
-    auth_dataset_file = os.path.join(temporary_shares_auth_root, f"{share_id}.dataset")
+    auth_dataset_file = os.path.join(temporary_share_access_auth_root, f"{access_id}.dataset")
     with open(auth_dataset_file, "w") as f:
         f.write(dataset_id)
     os.chmod(auth_dataset_file, 0o400)
 
     try:
-        expiration = validate_temporary_dataset_share_token(share_id, share_token)
+        expiration = validate_temporary_dataset_share_access_token(access_id, access_token)
     except Exception:
-        raise Exception("Failed to extract expiration timestamp from new temporary dataset share token")
+        raise Exception("Failed to extract expiration timestamp from new temporary dataset access token")
 
-    auth_expiration_file = os.path.join(temporary_shares_auth_root, f"{share_id}.expiration")
+    auth_expiration_file = os.path.join(temporary_share_access_auth_root, f"{access_id}.expiration")
     with open(auth_expiration_file, "w") as f:
         f.write(str(expiration))
     os.chmod(auth_expiration_file, 0o400)
 
-    share_root_dir = os.path.join(download_cache_root, "temporary-shares", share_id)
-    os.makedirs(share_root_dir, exist_ok=True)
+    access_webdav_root = os.path.join(download_cache_root, "temporary-share-access-webdav", access_id)
+    os.makedirs(access_webdav_root, exist_ok=True)
     
-    link_path = os.path.join(share_root_dir, dataset_id)
+    link_path = os.path.join(access_webdav_root, dataset_id)
     
     try:
         os.symlink(dataset_share_dir, link_path)
@@ -443,27 +462,27 @@ def generate_temporary_dataset_share(dataset_id: str, lifespan: int = None):
         os.remove(link_path)
         os.symlink(dataset_share_dir, link_path)
 
-    fix_permissions(share_root_dir)
+    fix_permissions(access_webdav_root)
 
-    publish_metrics_event(f"{dataset_id} / SHARE / {share_id}")
+    publish_metrics_event(f"{dataset_id} / ACCESS / {access_id}")
 
     return {
         "dataset_id": dataset_id,
-        "share_id": share_id,
-        "share_token": share_token,
+        "access_id": access_id,
+        "access_token": access_token,
         "expiration": expiration,
-        "temporary_share_root": share_root_dir
+        "access_webdav_root": access_webdav_root
     }
 
 
-def generate_temporary_dataset_share_details(dataset_id: str, scope: str, share_id: str, share_token: str):
+def generate_temporary_dataset_share_access_details(dataset_id: str, scope: str, access_id: str, access_token: str):
 
-    if scope and scope.startswith('/'):
-        scope = scope.lstrip('/')
+    if scope:
+        scope = scope.strip('/')
 
-    logger.debug(f"GENERATE DETAILS PARAMETERS dataset_id={dataset_id}, scope={scope}, share_id={share_id}, share_token={share_token}")
+    logger.debug(f"GENERATE DETAILS PARAMETERS dataset_id={dataset_id}, scope={scope}, access_id={access_id}, access_token={access_token}")
 
-    expiration = validate_temporary_dataset_share_token(share_id, share_token)
+    expiration = validate_temporary_dataset_share_access_token(access_id, access_token)
     expires_utc = datetime.fromtimestamp(expiration, timezone.utc)
     expires_iso = expires_utc.strftime("%Y-%m-%dT%H:%M:%SZ")
 
@@ -475,13 +494,13 @@ def generate_temporary_dataset_share_details(dataset_id: str, scope: str, share_
     changelist_url = f"https://{download_host}/.well-known/resourcesync/changelist.xml"
     preview_url = f"https://{download_host}/api/preview/{dataset_id}"
     metadata_url = f"https://{download_host}/api/metadata/{dataset_id}"
-    download_url = f"https://{download_host}/api/download?share_id={share_id}&share_token={share_token}"
+    download_url = f"https://{download_host}/api/download?access_id={access_id}&access_token={access_token}"
 
     if scope:
         encoded_scope = urllib.parse.quote(scope, safe="")
         download_url += f"&scope={encoded_scope}"
         share_path = f"{dataset_id}/dataset/{scope}"
-        target = scope.split("/")[-2]
+        target = scope.split("/")[-1]
     else:
         share_path = dataset_id
         target = dataset_id
@@ -489,22 +508,22 @@ def generate_temporary_dataset_share_details(dataset_id: str, scope: str, share_
     curl_cmd = f"curl -f -O -J --progress-bar '{download_url}'"
     wget_cmd = f"wget --content-disposition --show-progress '{download_url}'"
     rclone_ls = (
-        f"rclone ls ':webdav:{share_path}' --webdav-url 'https://{download_host}/webdav/{share_id}' "
-        f"--webdav-user {share_id} --webdav-pass $(rclone obscure {share_token}) --config /dev/null"
+        f"rclone ls ':webdav:{share_path}' --webdav-url 'https://{download_host}/webdav/{access_id}' "
+        f"--webdav-user {access_id} --webdav-pass $(rclone obscure {access_token}) --config /dev/null"
     )
     rclone_copy = (
         f"rclone copy ':webdav:{share_path}' './{target}' "
         f"--header 'Accept-Encoding: identity' " # Fixes .Rdata size mismatch with 9.7 kernel FUSE updates
-        f"--webdav-url 'https://{download_host}/webdav/{share_id}' "
-        f"--webdav-user {share_id} --webdav-pass $(rclone obscure {share_token}) "
+        f"--webdav-url 'https://{download_host}/webdav/{access_id}' "
+        f"--webdav-user {access_id} --webdav-pass $(rclone obscure {access_token}) "
         f"--config /dev/null --progress --no-traverse --log-level NOTICE "
     )
     rclone_mount = (
         f"mkdir ./{target}; "
         f"rclone mount ':webdav:{share_path}' ./{target} "
         f"--header 'Accept-Encoding: identity' " # Fixes .Rdata size mismatch with 9.7 kernel FUSE updates
-        f"--webdav-url 'https://{download_host}/webdav/{share_id}' --webdav-user {share_id} "
-        f"--webdav-pass $(rclone obscure {share_token}) --config /dev/null "
+        f"--webdav-url 'https://{download_host}/webdav/{access_id}' --webdav-user {access_id} "
+        f"--webdav-pass $(rclone obscure {access_token}) --config /dev/null "
         f"--dir-cache-time 60s --vfs-cache-mode full --vfs-cache-max-age 1h "
         f"--vfs-cache-max-size 2G --poll-interval 0 --read-only "
         f"--no-modtime --umask 022 --allow-other; "
@@ -526,10 +545,10 @@ def generate_temporary_dataset_share_details(dataset_id: str, scope: str, share_
         <ol>
             <li>Open File Explorer</li>
             <li>Right click on ”Network” in the left sidebar and select ”Map Network Drive”</li>
-            <li>In the ”Folder” field, enter <tt>\\\\{download_host}@SSL\\webdav\\{share_id}</tt>, select the option ”Connect using different credentials”, and click ”Finish”</li>
+            <li>In the ”Folder” field, enter <tt>\\\\{download_host}@SSL\\webdav\\{access_id}</tt>, select the option ”Connect using different credentials”, and click ”Finish”</li>
             <li>When prompted for credentials, enter the following:<br>
-                <b {label_bold}>Username:</b> <tt>{share_id}</tt><br>
-                <b {label_bold}>Password:</b> <tt>{share_token}</tt></li>
+                <b {label_bold}>Username:</b> <tt>{access_id}</tt><br>
+                <b {label_bold}>Password:</b> <tt>{access_token}</tt></li>
         </ol>
     </p>
     <p>
@@ -547,10 +566,10 @@ def generate_temporary_dataset_share_details(dataset_id: str, scope: str, share_
         <ol>
             <li>Avaa Resurssienhallinta</li>
             <li>Napsauta hiiren kakkospainikkeella vasemman sivupalkin kohtaa ”Verkko” ja valitse ”Yhdistä verkkolevyyn”</li>
-            <li>Kirjoita ”Kansio”-kenttään <tt>\\\\{download_host}@SSL\\webdav\\{share_id}</tt>, valitse vaihtoehto ”Muodosta yhteys eri tunnistetiedoilla” ja napsauta ”Valmis”</li>
+            <li>Kirjoita ”Kansio”-kenttään <tt>\\\\{download_host}@SSL\\webdav\\{access_id}</tt>, valitse vaihtoehto ”Muodosta yhteys eri tunnistetiedoilla” ja napsauta ”Valmis”</li>
             <li>Kun järjestelmä kysyy tunnistetietoja, syötä seuraavat tiedot:<br>
-                <b {label_bold}>Käyttäjänimi:</b> <tt>{share_id}</tt><br>
-                <b {label_bold}>Salasana:</b> <tt>{share_token}</tt></li>
+                <b {label_bold}>Käyttäjänimi:</b> <tt>{access_id}</tt><br>
+                <b {label_bold}>Salasana:</b> <tt>{access_token}</tt></li>
         </ol>
     </p>
     <p>
@@ -568,10 +587,10 @@ def generate_temporary_dataset_share_details(dataset_id: str, scope: str, share_
         <ol>
             <li>Öppna Utforskaren</li>
             <li>Högerklicka på ”Nätverk” i det vänstra sidofältet och välj ”Anslut nätverksenhet”</li>
-            <li>I fältet ”Mapp”, ange <tt>\\\\{download_host}@SSL\\webdav\\{share_id}</tt>, markera alternativet ”Anslut med andra autentiseringsuppgifter” och klicka på ”Slutför”</li>
+            <li>I fältet ”Mapp”, ange <tt>\\\\{download_host}@SSL\\webdav\\{access_id}</tt>, markera alternativet ”Anslut med andra autentiseringsuppgifter” och klicka på ”Slutför”</li>
             <li>När du blir ombedd att ange autentiseringsuppgifter, fyll i följande:<br>
-                <b {label_bold}>Användarnamn:</b> <tt>{share_id}</tt><br>
-                <b {label_bold}>Lösenord:</b> <tt>{share_token}</tt></li>
+                <b {label_bold}>Användarnamn:</b> <tt>{access_id}</tt><br>
+                <b {label_bold}>Lösenord:</b> <tt>{access_token}</tt></li>
         </ol>
     </p>
     <p>
@@ -589,14 +608,14 @@ def generate_temporary_dataset_share_details(dataset_id: str, scope: str, share_
     <p>
         <ol>
             <li>Open the Finder and type Command-K or from the "Go" menu select "Connect to Server"</li>
-            <li>In the server URL input field, enter <tt>https://{download_host}/webdav/{share_id}</tt> and click "Connect"</li>
+            <li>In the server URL input field, enter <tt>https://{download_host}/webdav/{access_id}</tt> and click "Connect"</li>
             <li>When prompted for credentials, enter the following:<br>
-                <b {label_bold}>Name:</b> <tt>{share_id}</tt><br>
-                <b {label_bold}>Password:</b> <tt>{share_token}</tt></li>
+                <b {label_bold}>Name:</b> <tt>{access_id}</tt><br>
+                <b {label_bold}>Password:</b> <tt>{access_token}</tt></li>
         </ol>
     </p>
     <p>
-        The successfully mounted dataset package will be accessible as <tt>/Volumes/{share_id}/{dataset_id}</tt>
+        The successfully mounted dataset package will be accessible as <tt>/Volumes/{access_id}/{dataset_id}</tt>
     </p>
 </div>
 """
@@ -608,14 +627,14 @@ def generate_temporary_dataset_share_details(dataset_id: str, scope: str, share_
     <p>
         <ol>
             <li>Avaa Finder ja paina Command-K tai valitse "Go" → "Connect to Server"</li>
-            <li>Kirjoita palvelimen URL-kenttään <tt>https://{download_host}/webdav/{share_id}</tt> ja napsauta "Connect"</li>
+            <li>Kirjoita palvelimen URL-kenttään <tt>https://{download_host}/webdav/{access_id}</tt> ja napsauta "Connect"</li>
             <li>Kirjautumista pyydettäessä anna seuraavat tiedot:<br>
-                <b {label_bold}>Nimi:</b> <tt>{share_id}</tt><br>
-                <b {label_bold}>Salasana:</b> <tt>{share_token}</tt></li>
+                <b {label_bold}>Nimi:</b> <tt>{access_id}</tt><br>
+                <b {label_bold}>Salasana:</b> <tt>{access_token}</tt></li>
         </ol>
     </p>
     <p>
-        Liitetty dataset-paketti on käytettävissä polussa <tt>/Volumes/{share_id}/{dataset_id}</tt>
+        Liitetty dataset-paketti on käytettävissä polussa <tt>/Volumes/{access_id}/{dataset_id}</tt>
     </p>
 </div>
 """
@@ -627,14 +646,14 @@ def generate_temporary_dataset_share_details(dataset_id: str, scope: str, share_
     <p>
         <ol>
             <li>Öppna Finder och tryck Kommando-K eller välj ”Anslut till server” från menyn ”Gå”</li>
-            <li>I fältet för server-URL, ange <tt>https://{download_host}/webdav/{share_id}</tt> och klicka på ”Anslut”</li>
+            <li>I fältet för server-URL, ange <tt>https://{download_host}/webdav/{access_id}</tt> och klicka på ”Anslut”</li>
             <li>När du blir ombedd om inloggningsuppgifter, ange följande:<br>
-                <b {label_bold}>Namn:</b> <tt>{share_id}</tt><br>
-                <b {label_bold}>Lösenord:</b> <tt>{share_token}</tt></li>
+                <b {label_bold}>Namn:</b> <tt>{access_id}</tt><br>
+                <b {label_bold}>Lösenord:</b> <tt>{access_token}</tt></li>
         </ol>
     </p>
     <p>
-        Det monterade datasetpaketet kommer att vara tillgängligt som <tt>/Volumes/{share_id}/{dataset_id}</tt>
+        Det monterade datasetpaketet kommer att vara tillgängligt som <tt>/Volumes/{access_id}/{dataset_id}</tt>
     </p>
 </div>
 """
@@ -649,16 +668,16 @@ def generate_temporary_dataset_share_details(dataset_id: str, scope: str, share_
             <li>Open the <b>Files</b> application (Nautilus)</li>
             <li>From the left sidebar, click <b>Other Locations</b></li>
             <li>At the bottom, in the "Connect to Server" field, enter
-            <tt>davs://{download_host}/webdav/{share_id}</tt>
+            <tt>davs://{download_host}/webdav/{access_id}</tt>
             and click <b>Connect</b></li>
             <li>When prompted, choose <b>Registered User</b> and enter:<br>
-                <b {label_bold}>Username:</b> <tt>{share_id}</tt><br>
-                <b {label_bold}>Password:</b> <tt>{share_token}</tt></li>
+                <b {label_bold}>Username:</b> <tt>{access_id}</tt><br>
+                <b {label_bold}>Password:</b> <tt>{access_token}</tt></li>
         </ol>
     </p>
     <p>
-        The mounted dataset package will appear in the left sidebar under "Other Locations" as <tt>{share_id}</tt> and can be
-        accessed under <tt>/run/user/&lt;uid&gt;/gvfs/dav:host={download_host},ssl=true,prefix=%2Fwebdav/{share_id}/{dataset_id}</tt>.
+        The mounted dataset package will appear in the left sidebar under "Other Locations" as <tt>{access_id}</tt> and can be
+        accessed under <tt>/run/user/&lt;uid&gt;/gvfs/dav:host={download_host},ssl=true,prefix=%2Fwebdav/{access_id}/{dataset_id}</tt>.
     </p>
     <p>
         Other variants of Linux should work similarly. Consult the user documentation for your specific variant of
@@ -676,17 +695,17 @@ def generate_temporary_dataset_share_details(dataset_id: str, scope: str, share_
             <li>Avaa <b>Files</b>-sovellus (Nautilus)</li>
             <li>Vasemman sivupalkin kautta valitse <b>Other Locations</b></li>
             <li>Alareunassa "Connect to Server" -kenttään kirjoita
-                <tt>davs://{download_host}/webdav/{share_id}</tt>
+                <tt>davs://{download_host}/webdav/{access_id}</tt>
                 ja napsauta <b>Connect</b></li>
             <li>Kirjautumista pyydettäessä valitse <b>Registered User</b> ja anna:<br>
-                <b {label_bold_long}>Käyttäjätunnus:</b> <tt>{share_id}</tt><br>
-                <b {label_bold_long}>Salasana:</b> <tt>{share_token}</tt></li>
+                <b {label_bold_long}>Käyttäjätunnus:</b> <tt>{access_id}</tt><br>
+                <b {label_bold_long}>Salasana:</b> <tt>{access_token}</tt></li>
         </ol>
     </p>
     <p>
-        Liitetty dataset-paketti näkyy vasemmassa sivupalkissa "Other Locations" -kohdassa nimellä <tt>{share_id}</tt>
+        Liitetty dataset-paketti näkyy vasemmassa sivupalkissa "Other Locations" -kohdassa nimellä <tt>{access_id}</tt>
         ja siihen pääsee käsiksi polusta
-        <tt>/run/user/&lt;uid&gt;/gvfs/dav:host={download_host},ssl=true,prefix=%2Fwebdav/{share_id}/{dataset_id}</tt>.
+        <tt>/run/user/&lt;uid&gt;/gvfs/dav:host={download_host},ssl=true,prefix=%2Fwebdav/{access_id}/{dataset_id}</tt>.
     </p>
     <p>
         Muiden Linux-jakeluiden tulisi toimia samankaltaisesti. Katso käyttöohjeet omalle Linux-variantillesi tai
@@ -704,17 +723,17 @@ def generate_temporary_dataset_share_details(dataset_id: str, scope: str, share_
             <li>Öppna programmet <b>Filer</b> (Nautilus)</li>
             <li>Klicka på <b>Andra platser</b> i sidofältet till vänster</li>
             <li>Längst ned, i fältet ”Anslut till server”, ange
-                <tt>davs://{download_host}/webdav/{share_id}</tt>
+                <tt>davs://{download_host}/webdav/{access_id}</tt>
                 och klicka på <b>Anslut</b></li>
             <li>När du blir ombedd, välj <b>Registrerad användare</b> och ange:<br>
-                <b {label_bold_long}>Användarnamn:</b> <tt>{share_id}</tt><br>
-                <b {label_bold_long}>Lösenord:</b> <tt>{share_token}</tt></li>
+                <b {label_bold_long}>Användarnamn:</b> <tt>{access_id}</tt><br>
+                <b {label_bold_long}>Lösenord:</b> <tt>{access_token}</tt></li>
         </ol>
     </p>
     <p>
-        Det monterade datasetpaketet visas i sidofältet under ”Andra platser” som <tt>{share_id}</tt> och kan nås
+        Det monterade datasetpaketet visas i sidofältet under ”Andra platser” som <tt>{access_id}</tt> och kan nås
         under
-        <tt>/run/user/&lt;uid&gt;/gvfs/dav:host={download_host},ssl=true,prefix=%2Fwebdav/{share_id}/{dataset_id}</tt>.
+        <tt>/run/user/&lt;uid&gt;/gvfs/dav:host={download_host},ssl=true,prefix=%2Fwebdav/{access_id}/{dataset_id}</tt>.
     </p>
     <p>
         Andra Linux-varianter bör fungera på liknande sätt. Se användardokumentationen för din specifika
@@ -726,8 +745,8 @@ def generate_temporary_dataset_share_details(dataset_id: str, scope: str, share_
     return {
         "dataset_id": dataset_id,
         "scope": scope,
-        "share_id": share_id,
-        "share_token": share_token,
+        "access_id": access_id,
+        "access_token": access_token,
         "expires": expires_iso,
         "sitemap_url": sitemap_url,
         "resourcelist_url": resourcelist_url,
@@ -752,49 +771,155 @@ def generate_temporary_dataset_share_details(dataset_id: str, scope: str, share_
     }
 
 
-def authorize_temporary_dataset_share(
+def revoke_temporary_dataset_share_access(access_id: str) -> None:
+    """
+    Revoke the specified temporary dataset share access
+    """
+
+    if not access_id:
+        raise ValueError(f"Invalid access_id value: '{access_id}'")
+
+    download_cache_root = get_required_env_var("DOWNLOAD_CACHE_DIR")
+    share_dir = os.path.join(download_cache_root, "temporary-share-access-webdav", access_id)
+    auth_root = os.path.join(download_cache_root, "temporary-share-access-auth")
+
+    if not os.path.isdir(share_dir):
+        msg = f"The specified temporary dataset share access {access_id} does not exist"
+        sys.stderr.write(f"{msg}\n")
+        logger.error(msg)
+        raise Exception("Invalid access token")
+
+    success = True
+
+    print(f"Removing access folder and authentication files for temporary dataset share access {access_id} ...")
+    try:
+
+        # Restore write permissions to allow shutil/os to remove files cleanly
+        os.chmod(share_dir, os.stat(share_dir).st_mode | stat.S_IWUSR)
+
+        auth_suffixes = ["token", "dataset", "expiration"]
+        for suffix in auth_suffixes:
+            file_path = os.path.join(auth_root, f"{access_id}.{suffix}")
+            if os.path.exists(file_path):
+                os.chmod(file_path, os.stat(file_path).st_mode | stat.S_IWUSR)
+
+        # Remove the core share folder directory tree
+        shutil.rmtree(share_dir)
+    except Exception as e:
+        success = False
+        sys.stderr.write(f"Failed to remove folder for temporary dataset share access {access_id}: {e}\n")
+
+    # Remove the metadata/authentication tracker files
+    for suffix in auth_suffixes:
+        file_path = os.path.join(auth_root, f"{access_id}.{suffix}")
+        try:
+            if os.path.lexists(file_path):
+                os.remove(file_path)
+        except Exception as e:
+            success = False
+            sys.stderr.write(f"Failed to remove temporary share access authentication file {file_path}: {e}\n")
+
+    if not success:
+        msg = f"Failed to revoke temporary dataset share access {access_id}"
+        sys.stderr.write(f"{msg}\n")
+        raise Exception(msg)
+
+    print(f"Temporary dataset share access {access_id} revoked.")
+
+
+def revoke_all_temporary_dataset_share_access(dataset_id: Optional[str] = None) -> None:
+    """
+    Revoke all temporary dataset shares access from the cache, optionally limited to a specific dataset
+    """
+
+    download_cache_root = get_required_env_var("DOWNLOAD_CACHE_DIR")
+    access_webdav_root = os.path.join(download_cache_root, "temporary-share-access-webdav")
+    auth_root = os.path.join(download_cache_root, "temporary-share-access-auth")
+
+    if not os.path.isdir(access_webdav_root):
+        print("No temporary dataset share access root directory found, exiting.")
+        return
+
+    # Loop through directories found inside temporary-share-access-webdav
+    for access_id in os.listdir(access_webdav_root):
+        share_path = os.path.join(access_webdav_root, access_id)
+        
+        # Ensure it's a directory item, ignoring hidden or loose sidecar artifacts if any
+        if not os.path.isdir(share_path):
+            continue
+
+        dataset_mapping_file = os.path.join(auth_root, f"{access_id}.dataset")
+
+        try:
+            with open(dataset_mapping_file, "r", encoding="utf-8") as f:
+                share_dataset_id = f.read().strip()
+        except Exception:
+            sys.stderr.write(f"Failed to read dataset ID for temporary share access {access_id}, skipping\n")
+            continue
+
+        if not share_dataset_id:
+            sys.stderr.write(f"Failed to read dataset ID for temporary share access {access_id}, skipping\n")
+            continue
+
+        # Evaluate filter criteria match
+        flush_target = False
+        if not dataset_id:
+            flush_target = True
+        elif share_dataset_id == dataset_id:
+            flush_target = True
+
+        if flush_target:
+            print(f"Revoking temporary dataset share access {access_id} for dataset {share_dataset_id}")
+            try:
+                revoke_temporary_dataset_share_access(access_id)
+            except Exception as e:
+                sys.stderr.write(f"Failed to revoke temporary share access {access_id}: {e}, skipping\n")
+                continue
+
+
+def authorize_temporary_dataset_share_access(
         dataset_id: str,
         scope: str = None,
-        share_id: str = None,
-        share_token: str = None,
+        access_id: str = None,
+        access_token: str = None,
         lifespan: int = None
     ):
 
     if scope and scope.startswith('/'):
         scope = scope.lstrip('/')
 
-    logger.debug(f"AUTHORIZE PARAMETERS dataset_id={dataset_id}, scope={scope}, share_id={share_id}, share_token={share_token}, lifespan={lifespan}")
+    logger.debug(f"AUTHORIZE PARAMETERS dataset_id={dataset_id}, scope={scope}, access_id={access_id}, access_token={access_token}, lifespan={lifespan}")
 
     if not lifespan:
-        lifespan_env = get_required_env_var("DATASET_SHARE_TOKEN_LIFESPAN")
+        lifespan_env = get_required_env_var("DATASET_SHARE_ACCESS_TOKEN_LIFESPAN")
         lifespan = int(lifespan_env)
 
     expiration = None
 
-    if share_id and share_token:
+    if access_id and access_token:
         try:
-            expiration = validate_temporary_dataset_share_token(share_id, share_token)
+            expiration = validate_temporary_dataset_share_access_token(access_id, access_token)
         except:
             expiration = None
 
-    # if no share_id + share_token were provided, or the provided share_id + share_token are invalid (no expiration obtained)
+    # if no access_id + access_token were provided, or the provided access_id + access_token are invalid (no expiration obtained)
     # then generate a new temporary dataset share
 
     if not expiration:
-        share_details = generate_temporary_dataset_share(dataset_id, lifespan)
-        share_id = share_details['share_id']
-        share_token= share_details['share_token']
-        expiration = validate_temporary_dataset_share_token(share_id, share_token)
+        access_details = generate_temporary_dataset_share_access(dataset_id, lifespan)
+        access_id = access_details['access_id']
+        access_token= access_details['access_token']
+        expiration = validate_temporary_dataset_share_access_token(access_id, access_token)
 
-    if not (share_id and share_token and expiration):
+    if not (access_id and access_token and expiration):
         raise Exception (f"Failed to create new temporary dataset share for dataset {dataset_id}")
 
-    details = generate_temporary_dataset_share_details(dataset_id, scope, share_id, share_token)
+    details = generate_temporary_dataset_share_access_details(dataset_id, scope, access_id, access_token)
 
     if scope:
-        publish_metrics_event(f"{dataset_id} / AUTHORIZE / {share_id} / {normalize_metrics_event_pathname(scope)}")
+        publish_metrics_event(f"{dataset_id} / AUTHORIZE / {access_id} / {normalize_metrics_event_pathname(scope)}")
     else:
-        publish_metrics_event(f"{dataset_id} / AUTHORIZE / {share_id}")
+        publish_metrics_event(f"{dataset_id} / AUTHORIZE / {access_id}")
 
     return (details)
 
@@ -1431,6 +1556,125 @@ def fix_permissions(pathname: str):
                 print(f"Warning: could not update file {path}: {e}")
 
 
+def build_resourcesync_xml(resources, capability, output_path, is_change=False):
+
+    root = ET.Element("urlset")
+    
+    # ResourceSync Capability Metadata
+    rs_md = ET.SubElement(root, "{http://www.openarchives.org/rs/terms/}md")
+    rs_md.set("capability", capability)
+    rs_md.set("at", datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'))
+
+    for res in resources:
+        url_node = ET.SubElement(root, "url")
+        
+        loc = ET.SubElement(url_node, "loc")
+        loc.text = res["loc"]
+        
+        lastmod = ET.SubElement(url_node, "lastmod")
+        lastmod.text = res["lastmod"]
+        
+        # Link to the RO-Crate JSON directly
+        rs_ln = ET.SubElement(url_node, "{http://www.openarchives.org/rs/terms/}ln")
+        rs_ln.set("rel", "describedby")
+        rs_ln.set("href", res["metadata"])
+        rs_ln.set("type", "application/ld+json")
+        
+        if is_change:
+            # For a brute force crawl, we assume these are 'created' or 'updated'
+            res_md = ET.SubElement(url_node, "{http://www.openarchives.org/rs/terms/}md")
+            res_md.set("change", "created")
+
+    tree = ET.ElementTree(root)
+    ET.indent(tree, space="  ", level=0)
+    tree.write(output_path, encoding="utf-8", xml_declaration=True)
+
+
+def build_traditional_sitemap_xml(resources, output_path):
+
+    root = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
+    
+    for res in resources:
+        url_node = ET.SubElement(root, "url")
+        
+        # General bots only care about the human-readable Landing Page
+        loc = ET.SubElement(url_node, "loc")
+        loc.text = res["loc"]
+        
+        lastmod = ET.SubElement(url_node, "lastmod")
+        lastmod.text = res["lastmod"]
+        
+        # Optional: Tell Google how often these metadata pages change
+        changefreq = ET.SubElement(url_node, "changefreq")
+        changefreq.text = "monthly"
+
+    tree = ET.ElementTree(root)
+    ET.indent(tree, space="  ")
+    
+    tree.write(output_path, encoding="utf-8", xml_declaration=True)
+
+
+def generate_resourcesync():
+
+    # 1. Setup config from environment
+    cache_dir = os.getenv("DOWNLOAD_CACHE_DIR")
+    if not cache_dir:
+        print("Error: DOWNLOAD_CACHE_DIR environment variable not set.")
+        return
+
+    dataset_shares_root = os.path.join(cache_dir, "dataset-shares")
+    if not os.path.exists(dataset_shares_root):
+        print(f"Error: Directory not found: {dataset_shares_root}")
+        return
+
+    download_host = os.getenv("DOWNLOAD_HOST")
+    if not download_host:
+        print("Error: DOWNLOAD_HOST environment variable not set.")
+        return
+
+    # Configuration for EOSC-ready endpoints
+    PREVIEW_BASE = f"https://{download_host}/api/preview/"
+    METADATA_BASE = f"https://{download_host}/api/metadata/"
+    
+    # Namespaces
+    rs_ns = "http://www.openarchives.org/rs/terms/"
+    sitemap_ns = "http://www.sitemaps.org/schemas/sitemap/0.9"
+    ET.register_namespace('', sitemap_ns)
+    ET.register_namespace('rs', rs_ns)
+
+    # 2. Collect resources via "brute force" crawl
+    resources = []
+    for filename in os.listdir(dataset_shares_root):
+        if filename.endswith(".json"):
+            dataset_id = os.path.splitext(filename)[0]
+            full_path = os.path.join(dataset_shares_root, filename)
+            checksum_path = os.path.join(dataset_shares_root, dataset_id, "ro-crate-metadata.json.sha256")
+            if not os.path.exists(checksum_path):
+                print(f"Skipping {dataset_id}: checksum file missing: {checksum_path}")
+                continue
+            else:
+                print(f"Processing {dataset_id}")
+            # Get last modified time in ISO 8601 UTC
+            mtime = os.path.getmtime(full_path)
+            lastmod = datetime.fromtimestamp(mtime, tz=timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+            resources.append({
+                "loc": f"{PREVIEW_BASE}{dataset_id}",
+                "metadata": f"{METADATA_BASE}{dataset_id}",
+                "lastmod": lastmod
+            })
+
+    # 3. Build resourcelist.xml
+    build_resourcesync_xml(resources, "resourcelist", os.path.join(dataset_shares_root, "resourcelist.xml"))
+    
+    # 4. Build changelist.xml (Using 'created' as default for brute force)
+    build_resourcesync_xml(resources, "changelist", os.path.join(dataset_shares_root, "changelist.xml"), is_change=True)
+
+    # 5. Build traditional sitemap.xml
+    build_traditional_sitemap_xml(resources, os.path.join(dataset_shares_root, "sitemap.xml"))
+
+    print(f"Processed {len(resources)} datasets. Done.")
+
+
 def generate_dataset_share(dataset_id: str, force: bool = False):
 
     appsupport_root = get_required_env_var("APPSUPPORT_ROOT")
@@ -1453,8 +1697,7 @@ def generate_dataset_share(dataset_id: str, force: bool = False):
     if os.path.exists(dataset_share_root):
         if not force:
             raise Exception(f"Dataset share for dataset {dataset_id} already exists and generation not forced")
-        make_read_write(dataset_share_root)
-        shutil.rmtree(dataset_share_root)
+        flush_dataset_share(dataset_id)
 
     sys.stdout.write("Verifying dataset exists, is not deprecated, and has files in IDA ...\n")
 
@@ -1571,6 +1814,76 @@ def generate_dataset_share(dataset_id: str, force: bool = False):
 
     sys.stdout.write(f"Dataset share: {dataset_share_root}\n")
 
+
+def flush_dataset_share(dataset_id: str) -> None:
+    """
+    Flush a specific dataset share from the cache
+    """
+
+    if not dataset_id:
+        raise ValueError("A dataset_id value must be specified.")
+
+    print(f"Revoking all temporary dataset share access for dataset {dataset_id}")
+    revoke_all_temporary_dataset_share_access(dataset_id)
+
+    download_cache_root = get_required_env_var("DOWNLOAD_CACHE_DIR")
+    share_root = os.path.join(download_cache_root, "dataset-shares", dataset_id)
+    metadata_json_path = f"{share_root}.json"
+
+    print(f"Flushing dataset share {share_root}")
+
+    if os.path.isfile(metadata_json_path):
+        try:
+            os.remove(metadata_json_path)
+        except Exception as e:
+            raise Exception(f"Failed to flush dataset share detached RO-Crate metadata file for {dataset_id}: {e}\n")
+
+    if os.path.isdir(share_root):
+        try:
+            os.chmod(share_root, os.stat(share_root).st_mode | stat.S_IWUSR | stat.S_IRUSR)
+            for root, dirs, files in os.walk(share_root):
+                for d in dirs:
+                    dir_path = os.path.join(root, d)
+                    if not os.path.islink(dir_path):
+                        os.chmod(dir_path, os.stat(dir_path).st_mode | stat.S_IWUSR)
+                for f in files:
+                    file_path = os.path.join(root, f)
+                    if not os.path.islink(file_path):
+                        os.chmod(file_path, os.stat(file_path).st_mode | stat.S_IWUSR)
+        except Exception as e:
+            raise Exception(f"Failed to make dataset share writable for {dataset_id}: {e}\n")
+
+        try:
+            shutil.rmtree(share_root)
+        except Exception as e:
+            raise Exception(f"Failed to flush dataset share for {dataset_id}: {e}\n")
+        
+
+def flush_all_dataset_shares() -> None:
+    """
+    Flush all dataset shares and temporary dataset share access from the cache entirely
+    """
+
+    download_cache_root = get_required_env_var("DOWNLOAD_CACHE_DIR")
+    dataset_shares_root = os.path.join(download_cache_root, "dataset-shares")
+
+    if not os.path.isdir(dataset_shares_root):
+        raise Exception("No dataset shares folder found")
+    else:
+        for entry in os.listdir(dataset_shares_root):
+            entry_path = os.path.join(dataset_shares_root, entry)
+            if os.path.isdir(entry_path):
+                dataset_id = entry
+                try:
+                    flush_dataset_share(dataset_id)
+                except Exception as e:
+                    # Ignore individual flush errors and continue, but log error
+                    msg = f"Error: Failed to flush dataset share {dataset_id}: {e}"
+                    sys.stderr.write(f"{msg}\n")
+                    logger.error(msg)
+
+    generate_resourcesync()
+    
 
 def normalize_metrics_event_pathname(pathname):
     """

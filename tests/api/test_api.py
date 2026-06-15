@@ -40,7 +40,7 @@ class TestApi(unittest.TestCase):
         print("(initializing)")
 
         self.dataset_ids = []
-        self.share_ids = []
+        self.access_ids = []
 
         self.headers = { "Authorization": f"Bearer {os.environ['TRUSTED_SERVICE_TOKEN']}" }
 
@@ -163,23 +163,44 @@ class TestApi(unittest.TestCase):
         cmd_base = f"sudo -u download {os.environ['SERVICE_ROOT']}/appsupport"
 
         print(f"Generating dataset share for test dataset {dataset_id_1} ...")
-        cmd = f"{cmd_base}/generate-dataset-share {dataset_id_1}"
+        cmd = f"{cmd_base}/generate-dataset-share {dataset_id_1} >/dev/null"
         result = os.system(cmd)
         self.assertEqual(result, 0)
+        self.assertTrue(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_1}"))
+
+        print(f"Verifying dataset share for test dataset {dataset_id_1} is read-only ...")
+        self.assertTrue(verify_read_only(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_1}"))
+
+        print(f"Update (force regenerate) dataset share for test dataset {dataset_id_1}")
+        response = requests.post(f"https://{self.host}/api/update/{dataset_id_1}", headers=self.headers)
+        self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
+        self.assertTrue(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_1}"))
+
+        print(f"Flush dataset share for test dataset {dataset_id_1}")
+        response = requests.post(f"https://{self.host}/api/flush/{dataset_id_1}", headers=self.headers)
+        self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
+        self.assertFalse(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_1}"))
+
+        print(f"Regenerating dataset share for test dataset {dataset_id_1} ...")
+        cmd = f"{cmd_base}/generate-dataset-share {dataset_id_1} >/dev/null"
+        result = os.system(cmd)
+        self.assertEqual(result, 0)
+        self.assertTrue(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_1}"))
 
         print(f"Verifying dataset share for test dataset {dataset_id_1} is read-only ...")
         self.assertTrue(verify_read_only(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_1}"))
 
         print(f"Generating dataset share for test dataset {dataset_id_2} ...")
-        cmd = f"{cmd_base}/generate-dataset-share {dataset_id_2}"
+        cmd = f"{cmd_base}/generate-dataset-share {dataset_id_2} >/dev/null"
         result = os.system(cmd)
         self.assertEqual(result, 0)
+        self.assertTrue(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_2}"))
 
         print(f"Verifying dataset share for test dataset {dataset_id_2} is read-only ...")
         self.assertTrue(verify_read_only(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_2}"))
 
         print(f"Generating Resource Sync manifests for all dataset shares ...")
-        cmd = f"{cmd_base}/generate-resource-sync"
+        cmd = f"{cmd_base}/generate-resourcesync"
         result = os.system(cmd)
         self.assertEqual(result, 0)
 
@@ -278,12 +299,12 @@ class TestApi(unittest.TestCase):
         details = response.json()
         download_url = details.get('download_url')
         rclone_copy = details.get('rclone_copy')
-        share_id = details.get('share_id')
-        share_token = details.get('share_token')
+        access_id = details.get('access_id')
+        access_token = details.get('access_token')
         self.assertIsNotNone(download_url)
         self.assertIsNotNone(rclone_copy)
-        self.assertIsNotNone(share_id)
-        self.assertIsNotNone(share_token)
+        self.assertIsNotNone(access_id)
+        self.assertIsNotNone(access_token)
         self.assertEqual(details.get('dataset_id'), dataset_id_1)
         self.assertIsNone(details.get('scope'))
         self.assertIsNotNone(details.get('expires'))
@@ -300,8 +321,8 @@ class TestApi(unittest.TestCase):
         self.assertIsNotNone(details.get('linux_mount_en'))
         self.assertIsNotNone(details.get('linux_mount_fi'))
         self.assertIsNotNone(details.get('linux_mount_sv'))
-        self.share_ids.append(share_id)
-        print(f"Share Id: {share_id} Token: {share_token}")
+        self.access_ids.append(access_id)
+        print(f"Share Id: {access_id} Token: {access_token}")
 
         print("Download the complete dataset using the download URL")
         print(f"Download URL: {download_url}")
@@ -328,14 +349,14 @@ class TestApi(unittest.TestCase):
 
         print("Authorize download of a dataset file using the existing temporary dataset share")
         scope = "testdata/test01.dat"
-        data = { "dataset_id": dataset_id_1, "scope": scope, "share_id": share_id, "share_token": share_token}
+        data = { "dataset_id": dataset_id_1, "scope": scope, "access_id": access_id, "access_token": access_token}
         response = requests.post(f"https://{self.host}/api/authorize", json=data, headers=self.headers)
         self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
         details = response.json()
         self.assertEqual(details.get('dataset_id'), dataset_id_1)
         self.assertEqual(details.get('scope'), scope)
-        self.assertEqual(details.get('share_id'), share_id)
-        self.assertEqual(details.get('share_token'), share_token)
+        self.assertEqual(details.get('access_id'), access_id)
+        self.assertEqual(details.get('access_token'), access_token)
         download_url = details.get('download_url')
         print(f"Download URL: {download_url}")
 
@@ -348,14 +369,14 @@ class TestApi(unittest.TestCase):
 
         print("Authorize download of a dataset folder using the existing temporary dataset share")
         scope = "testdata/baseline"
-        data = { "dataset_id": dataset_id_1, "scope": scope, "share_id": share_id, "share_token": share_token}
+        data = { "dataset_id": dataset_id_1, "scope": scope, "access_id": access_id, "access_token": access_token}
         response = requests.post(f"https://{self.host}/api/authorize", json=data, headers=self.headers)
         self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
         details = response.json()
         self.assertEqual(details.get('dataset_id'), dataset_id_1)
         self.assertEqual(details.get('scope'), scope)
-        self.assertEqual(details.get('share_id'), share_id)
-        self.assertEqual(details.get('share_token'), share_token)
+        self.assertEqual(details.get('access_id'), access_id)
+        self.assertEqual(details.get('access_token'), access_token)
         download_url = details.get('download_url')
         print(f"Download URL: {download_url}")
 
@@ -366,7 +387,7 @@ class TestApi(unittest.TestCase):
         # name = dataset_id_1 + ".zip"
         # size = ???
 
-        # TODO: Authorize with invalid share token, resulting in new temporary dataset share being generated self.share_ids.append(share_id)
+        # TODO: Authorize with invalid share token, resulting in new temporary dataset share being generated self.access_ids.append(access_id)
 
         # --------------------------------------------------------------------------------
 
@@ -379,8 +400,8 @@ class TestApi(unittest.TestCase):
         guidance_url = "".join([
             f"/api/guidance?dataset_id={dataset_id_1}",
             f"&scope={scope}",
-            f"&share_id={share_id}",
-            f"&share_token={share_token}",
+            f"&access_id={access_id}",
+            f"&access_token={access_token}",
             f"&show_all=true",
             f"&language=en",
             f"&platform=windows"
@@ -391,6 +412,12 @@ class TestApi(unittest.TestCase):
 
         # TODO Test all permutations of POST /api/test requests and verify correct response
         # TODO Retrieve and check content of /api/guidance page
+
+        # --------------------------------------------------------------------------------
+
+        print("Revoke (flush) a temporary dataset share")
+        response = requests.post(f"https://{self.host}/api/revoke/{access_id}", headers=self.headers)
+        self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
 
         # --------------------------------------------------------------------------------
         # If all tests passed, record success, in which case tearDown will be done

@@ -1,3 +1,4 @@
+#!/usr/bin/env bash
 #--------------------------------------------------------------------------------
 # This file is part of the Fairdata Download Service - Version 2
 #
@@ -21,30 +22,29 @@
 # @link https://www.csc.fi/
 #--------------------------------------------------------------------------------
 
-import sys
-from download.core import get_required_env_var, validate_temporary_dataset_share_token
+SCRIPT_PATHNAME=$(realpath "$0")
+SCRIPT_DIR=$(dirname "$SCRIPT_PATHNAME")
+SCRIPT=$(basename "$SCRIPT_PATHNAME")
+ROOT=$(dirname "$SCRIPT_DIR")
 
+USAGE="
+Generate ResourceSync files
 
-def main():
+Usage: $SCRIPT
+       $SCRIPT -h
 
-    try:
+-h  display this message
+"
 
-        share_id = get_required_env_var("SHARE_ID")
-        share_token = get_required_env_var("SHARE_TOKEN")
+source "$SCRIPT_DIR/lib/init_appsupport_script.sh"
 
-        try:
-            expiration = validate_temporary_dataset_share_token(share_id, share_token)
-        except Exception:
-            print("Error: Invalid or expired token", file=sys.stderr)
-            sys.exit(1)
+#--------------------------------------------------------------------------------
 
-        print(expiration)
+export DOWNLOAD_HOST
+export DOWNLOAD_CACHE_DIR
 
-    except Exception as e:
-        print("Error: Failed to validate temporary dataset share token: {e}", file=sys.stderr)
-        sys.exit(1)
+cd $ROOT
+source $DOWNLOAD_VENV/bin/activate
 
-
-if __name__ == "__main__":
-    main()
+run_python "$SCRIPT_DIR/lib/generate_resourcesync.py"
 

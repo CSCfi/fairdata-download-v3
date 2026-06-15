@@ -30,15 +30,15 @@ ROOT=$(dirname "$SCRIPT_DIR")
 USAGE="
 Generate and return as JSON the details, including user guidance, for the specified temporary dataset share.
 
-Usage: $SCRIPT DATASET_ID SHARE_ID SHARE_TOKEN [SCOPE] [LIFESPAN]
+Usage: $SCRIPT DATASET_ID ACCESS_ID ACCESS_TOKEN [SCOPE] [LIFESPAN]
        $SCRIPT -h
 
-DATASET_ID   the ID of the dataset
-SHARE_ID     identifier of an existing temporary dataset share
-SHARE_TOKEN  authentication token for the temporary dataset share
-SCOPE        optional scope pathname
-LIFESPAN     optional lifespan of the new share, in days
--h           display this message
+DATASET_ID    the ID of the dataset
+ACCESS_ID     identifier of an existing temporary dataset share
+ACCESS_TOKEN  authentication token for the temporary dataset share
+SCOPE         optional scope pathname
+LIFESPAN      optional lifespan of the new share, in days
+-h            display this message
 "
 
 source "$SCRIPT_DIR/lib/init_appsupport_script.sh"
@@ -46,11 +46,11 @@ source "$SCRIPT_DIR/lib/init_appsupport_script.sh"
 DATASET_ID="$1"
 verify_required_value "DATASET_ID"
 
-SHARE_ID="$2"
-verify_required_value "SHARE_ID"
+ACCESS_ID="$2"
+verify_required_value "ACCESS_ID"
 
-SHARE_TOKEN="$3"
-verify_required_value "SHARE_TOKEN"
+ACCESS_TOKEN="$3"
+verify_required_value "ACCESS_TOKEN"
 
 shift
 shift
@@ -83,16 +83,16 @@ done
 if [ "$DEBUG" = "true" ]; then
     echo "DATASET_ID:            $DATASET_ID" >&2
     echo "SCOPE:                 $SCOPE" >&2
-    echo "SHARE_ID:              $SHARE_ID" >&2
-    echo "SHARE_TOKEN:           $SHARE_TOKEN" >&2
+    echo "ACCESS_ID:              $ACCESS_ID" >&2
+    echo "ACCESS_TOKEN:           $ACCESS_TOKEN" >&2
 fi
 
 #--------------------------------------------------------------------------------
 
 export DATASET_ID
 export SCOPE
-export SHARE_ID
-export SHARE_TOKEN
+export ACCESS_ID
+export ACCESS_TOKEN
 
 cd "$ROOT"
 source "$DOWNLOAD_VENV/bin/activate"

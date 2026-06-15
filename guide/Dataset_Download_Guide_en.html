@@ -70,13 +70,13 @@
             <a href="https://etsin.fairdata.fi" target="_blank">Etsin</a> and click on the "Download" button.
         </p>
         <p>
-            Each dataset package share will have a unique share ID and an authentication token, and can be accessed both via
+            Each dataset package share access will have a unique ACCESS_ID and an ACCESS_TOKEN, and can be accessed both via
             a download URL as well as via WebDAV, using any of a broad range of supported methods, as detailed below.
         </p>
         <p>
             Dataset package shares are time-limited and will expire after a pre-set period of time. If a share expires, one
-            must again request access to the dataset package, for which a new share will be created with a new share ID
-            and token.
+            must again request access to the dataset package, for which a new share will be created with a new ACCESS_ID
+            and ACCESS_TOKEN.
         </p>
 
         <h3 id="mounting_share">Mounting a Dataset Package Share</h3>
@@ -97,10 +97,10 @@
             <ol>
                 <li>Open File Explorer</li>
                 <li>Right click on "Network" in the left sidebar and select "Map Network Drive"</li>
-                <li>In the "Folder" field, enter <tt>\\download.fairdata.fi@SSL\webdav\SHARE_ID</tt>, select the option "Connect using different credentials", and click "Finish"</li>
+                <li>In the "Folder" field, enter <tt>\\download.fairdata.fi@SSL\webdav\ACCESS_ID</tt>, select the option "Connect using different credentials", and click "Finish"</li>
                 <li>When prompted for credentials, enter the following:<br>
-                    <b class="prompt">Username:</b> <tt>SHARE_ID</tt><br>
-                    <b class="prompt">Password:</b> <tt>SHARE_TOKEN</tt></li>
+                    <b class="prompt">Username:</b> <tt>ACCESS_ID</tt><br>
+                    <b class="prompt">Password:</b> <tt>ACCESS_TOKEN</tt></li>
             </ol>
         </p>
         <p>
@@ -115,14 +115,14 @@
         <p>
             <ol>
                 <li>Open the Finder and type Command-K or from the "Go" menu select "Connect to Server"</li>
-                <li>In the server URL input field, enter <tt>https://download.fairdata.fi/webdav/SHARE_ID</tt> and click "Connect"</li>
+                <li>In the server URL input field, enter <tt>https://download.fairdata.fi/webdav/ACCESS_ID</tt> and click "Connect"</li>
                 <li>When prompted for credentials, enter the following:<br>
-                    <b class="prompt">Name:</b> <tt>SHARE_ID</tt><br>
-                    <b class="prompt">Password:</b> <tt>SHARE_TOKEN</tt></li>
+                    <b class="prompt">Name:</b> <tt>ACCESS_ID</tt><br>
+                    <b class="prompt">Password:</b> <tt>ACCESS_TOKEN</tt></li>
             </ol>
         </p>
         <p>
-            The successfully mounted dataset package will be accessible as <tt>/Volumes/SHARE_ID/DATASET_ID</tt>
+            The successfully mounted dataset package will be accessible as <tt>/Volumes/ACCESS_ID/DATASET_ID</tt>
         </p>
 
         <h4 id="mounting_share_linux">Linux (Ubuntu GNOME/Nautilus)</h4>
@@ -134,16 +134,16 @@
                 <li>Open the <b>Files</b> application (Nautilus)</li>
                 <li>From the left sidebar, click <b>Other Locations</b></li>
                 <li>At the bottom, in the "Connect to Server" field, enter
-                    <tt>davs://download.fairdata.fi/webdav/SHARE_ID</tt>
+                    <tt>davs://download.fairdata.fi/webdav/ACCESS_ID</tt>
                     and click <b>Connect</b></li>
                 <li>When prompted, choose <b>Registered User</b> and enter:<br>
-                    <b class="prompt">Username:</b> <tt>SHARE_ID</tt><br>
-                    <b class="prompt">Password:</b> <tt>SHARE_TOKEN</tt></li>
+                    <b class="prompt">Username:</b> <tt>ACCESS_ID</tt><br>
+                    <b class="prompt">Password:</b> <tt>ACCESS_TOKEN</tt></li>
             </ol>
         </p>
         <p>
-            The mounted dataset package will appear in the left sidebar under "Other Locations" as <tt>SHARE_ID</tt> and can be
-            accessed under <tt>/run/user/&lt;uid&gt;/gvfs/dav:host=download.fairdata.fi,ssl=true,prefix=%2Fwebdav/SHARE_ID/DATASET_ID</tt>.
+            The mounted dataset package will appear in the left sidebar under "Other Locations" as <tt>ACCESS_ID</tt> and can be
+            accessed under <tt>/run/user/&lt;uid&gt;/gvfs/dav:host=download.fairdata.fi,ssl=true,prefix=%2Fwebdav/ACCESS_ID/DATASET_ID</tt>.
         </p>
         <p>
             Other variants of Linux should work similarly. Consult the user documentation for your specific variant of
@@ -158,8 +158,8 @@
 cd LOCAL_TARGET_DIRECTORY
 mkdir ./DATASET_ID
 rclone mount ':webdav:DATASET_ID' ./DATASET_ID \
-    --webdav-url 'https://download.fairdata.fi/webdav/SHARE_ID' 
-    --webdav-user SHARE_ID --webdav-pass $(rclone obscure SHARE_TOKEN) \
+    --webdav-url 'https://download.fairdata.fi/webdav/ACCESS_ID' 
+    --webdav-user ACCESS_ID --webdav-pass $(rclone obscure ACCESS_TOKEN) \
     --config /dev/null --dir-cache-time 60s --vfs-cache-mode full --vfs-cache-max-age 1h --vfs-cache-max-size 2G \
     --poll-interval 0 --read-only --no-modtime --umask 022 --allow-other</pre>
         <p>
@@ -201,14 +201,14 @@ rclone mount ':webdav:DATASET_ID' ./DATASET_ID \
             URL with the following parameters:
         </p>
         <p class="literal-example">
-            <tt>https://download.fairdata.fi/download?share_id=SHARE_ID?share_token=SHARE_TOKEN</tt>
+            <tt>https://download.fairdata.fi/download?access_id=ACCESS_ID?access_token=ACCESS_TOKEN</tt>
         </p>
         <p>
             A specific dataset folder can be downloaded as a Zip package using the download service using a
             download URL with the following parameters:
         </p>
         <p class="literal-example">
-            <tt>https://download.fairdata.fi/download?share_id=SHARE_ID?share_token=SHARE_TOKEN?scope=RELATIVE_FOLDER_PATHNAME</tt>
+            <tt>https://download.fairdata.fi/download?access_id=ACCESS_ID?access_token=ACCESS_TOKEN?scope=RELATIVE_FOLDER_PATHNAME</tt>
         </p>
         <p>
             where the <tt>RELATIVE_FOLDER_PATHNAME</tt> corresponds to the URL encoded relative pathname of the folder within the dataset.
@@ -228,7 +228,7 @@ rclone mount ':webdav:DATASET_ID' ./DATASET_ID \
             download URL with the following parameters:
         </p>
         <p class="literal-example">
-            <tt>https://download.fairdata.fi/download?share_id=SHARE_ID?share_token=SHARE_TOKEN?scope=RELATIVE_FILE_PATHNAME</tt>
+            <tt>https://download.fairdata.fi/download?access_id=ACCESS_ID?access_token=ACCESS_TOKEN?scope=RELATIVE_FILE_PATHNAME</tt>
         </p>
         <p>
             where the <tt>RELATIVE_FILE_PATHNAME</tt> corresponds to the URL encoded relative pathname of the file within the dataset.
@@ -260,8 +260,8 @@ rclone mount ':webdav:DATASET_ID' ./DATASET_ID \
 cd LOCAL_TARGET_DIRECTORY
 rclone copy ':webdav:DATASET_ID' ./DATASET_ID \
     --header 'Accept-Encoding: identity' \
-    --webdav-url 'https://download.fairdata.fi/webdav/SHARE_ID' \
-    --webdav-user SHARE_ID --webdav-pass $(rclone obscure SHARE_TOKEN) \
+    --webdav-url 'https://download.fairdata.fi/webdav/ACCESS_ID' \
+    --webdav-user ACCESS_ID --webdav-pass $(rclone obscure ACCESS_TOKEN) \
     --config /dev/null --progress --no-traverse --log-level NOTICE</pre>
         <p>
             A specific dataset folder can be downloaded using Rclone over WebDAV as follows:
@@ -270,8 +270,8 @@ rclone copy ':webdav:DATASET_ID' ./DATASET_ID \
 cd LOCAL_TARGET_DIRECTORY
 rclone copy ':webdav:DATASET_ID/content/RELATIVE_FOLDER_PATHNAME' ./FOLDER_NAME \
     --header 'Accept-Encoding: identity' \
-    --webdav-url 'https://download.fairdata.fi/webdav/SHARE_ID' \
-    --webdav-user SHARE_ID --webdav-pass $(rclone obscure SHARE_TOKEN) \
+    --webdav-url 'https://download.fairdata.fi/webdav/ACCESS_ID' \
+    --webdav-user ACCESS_ID --webdav-pass $(rclone obscure ACCESS_TOKEN) \
     --config /dev/null --progress --no-traverse --log-level NOTICE</pre>
         <p>
             where the <tt>RELATIVE_FOLDER_PATHNAME</tt> corresponds to the encoded relative pathname of the folder within the dataset
@@ -284,8 +284,8 @@ rclone copy ':webdav:DATASET_ID/content/RELATIVE_FOLDER_PATHNAME' ./FOLDER_NAME 
 cd LOCAL_TARGET_DIRECTORY
 rclone copy ':webdav:DATASET_ID/content/RELATIVE_FILE_PATHNAME' ./FILENAME \
     --header 'Accept-Encoding: identity' \
-    --webdav-url 'https://download.fairdata.fi/webdav/SHARE_ID' \
-    --webdav-user SHARE_ID --webdav-pass $(rclone obscure SHARE_TOKEN) \
+    --webdav-url 'https://download.fairdata.fi/webdav/ACCESS_ID' \
+    --webdav-user ACCESS_ID --webdav-pass $(rclone obscure ACCESS_TOKEN) \
     --config /dev/null --progress --no-traverse --log-level NOTICE</pre>
         <p>
             where the <tt>RELATIVE_FILE_PATHNAME</tt> corresponds to the encoded relative pathname of the file within the dataset and

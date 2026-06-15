@@ -50,12 +50,12 @@ if [ "$PROJECT" ]; then
     URL="${URL}&csc_projects=${PROJECT}"
 fi
 
-$CURL_GET -H "$METAX_AUTH_HEADER" "$URL" 2>$ERR >$OUT
+$CURL_GET -f -H "$METAX_AUTH_HEADER" "$URL" 2>"$ERR" >"$OUT"
 
-if [ -s $ERR ]; then
-    MSG=$(cat $ERR | tr '\n' ' ')
+if [ -s "$ERR" ]; then
+    MSG=$(cat "$ERR" | tr '\n' ' ')
     echo "Failed to fetch published datasets: $MSG" >&2
     exit 1
 fi
 
-cat $OUT | jq --indent 4
+cat "$OUT" | jq --indent 4
