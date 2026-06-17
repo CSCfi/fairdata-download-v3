@@ -163,9 +163,8 @@ class TestApi(unittest.TestCase):
         cmd_base = f"sudo -u download {os.environ['SERVICE_ROOT']}/appsupport"
 
         print(f"Generating dataset share for test dataset {dataset_id_1} ...")
-        cmd = f"{cmd_base}/generate-dataset-share {dataset_id_1} >/dev/null"
-        result = os.system(cmd)
-        self.assertEqual(result, 0)
+        response = requests.post(f"https://{self.host}/api/generate/{dataset_id_1}", headers=self.headers)
+        self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
         self.assertTrue(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_1}"))
 
         print(f"Verifying dataset share for test dataset {dataset_id_1} is read-only ...")
@@ -182,18 +181,16 @@ class TestApi(unittest.TestCase):
         self.assertFalse(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_1}"))
 
         print(f"Regenerating dataset share for test dataset {dataset_id_1} ...")
-        cmd = f"{cmd_base}/generate-dataset-share {dataset_id_1} >/dev/null"
-        result = os.system(cmd)
-        self.assertEqual(result, 0)
+        response = requests.post(f"https://{self.host}/api/generate/{dataset_id_1}", headers=self.headers)
+        self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
         self.assertTrue(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_1}"))
 
         print(f"Verifying dataset share for test dataset {dataset_id_1} is read-only ...")
         self.assertTrue(verify_read_only(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_1}"))
 
         print(f"Generating dataset share for test dataset {dataset_id_2} ...")
-        cmd = f"{cmd_base}/generate-dataset-share {dataset_id_2} >/dev/null"
-        result = os.system(cmd)
-        self.assertEqual(result, 0)
+        response = requests.post(f"https://{self.host}/api/generate/{dataset_id_2}", headers=self.headers)
+        self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
         self.assertTrue(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_2}"))
 
         print(f"Verifying dataset share for test dataset {dataset_id_2} is read-only ...")
