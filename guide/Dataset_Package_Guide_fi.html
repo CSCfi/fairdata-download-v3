@@ -135,16 +135,16 @@
         <h3 id="metadata">Metatiedot</h3>
         <p>
             Jokainen Fairdata-aineistopaketti sisältää useita metatiedostotiedostoja. Pääasiallinen metatiedostotiedosto
-            on Research Object Crate -metatiedosto <tt>ro-crate-metadata.json</tt>, joka on
+            on Research Object Crate -metatiedosto <code>ro-crate-metadata.json</code>, joka on
             <a href="https://www.w3.org/TR/json-ld/" target="_blank">JSON-LD</a>-koodattu kuvaus sekä aineistosta että
             kaikista sen sisältämistä tiedostoista.
-            Lisäksi mukana on tiedosto <tt>ro-crate-metadata.json.sha256</tt>, joka sisältää
-            tiedoston <tt>ro-crate-metadata.json</tt> SHA-256-tarkistussumman.
+            Lisäksi mukana on tiedosto <code>ro-crate-metadata.json.sha256</code>, joka sisältää
+            tiedoston <code>ro-crate-metadata.json</code> SHA-256-tarkistussumman.
         </p>
         <p>
-            Mukana on myös esikatselutiedosto <tt>ro-crate-preview.html</tt> (tämä tiedosto), joka tarjoaa ihmislukuisen
+            Mukana on myös esikatselutiedosto <code>ro-crate-preview.html</code> (tämä tiedosto), joka tarjoaa ihmislukuisen
             yhteenvedon tietoaineistosta sekä yleisiä ohjeita aineistopaketin rakenteesta ja siitä, miten aineistopaketin
-            sisältö voidaan vahvistaa. Tiedosto <tt>README.html</tt> uudelleenohjaa suoraan <tt>ro-crate-metadata.html</tt>
+            sisältö voidaan vahvistaa. Tiedosto <code>README.html</code> uudelleenohjaa suoraan <code>ro-crate-metadata.html</code>
             -tiedostoon tarjoten käyttäjäystävällisemmän ja intuitiivisemman aloituspisteen tietoaineiston metatiedoille
             ja dokumentaatiolle.
         </p>
@@ -152,7 +152,7 @@
         <h3 id="dataset">Aineiston sisältö</h3>
         <p>
             Julkaistuun tutkimusaineistoon kuuluvat varsinaiset tiedostot sijaitsevat Fairdata-aineistopaketin rakenteessa
-            alihakemistossa <tt>dataset/</tt>. Vain tassa alihakemistossa olevat tiedostot ovat osa julkaistua aineistoa.
+            alihakemistossa <code>dataset/</code>. Vain tassa alihakemistossa olevat tiedostot ovat osa julkaistua aineistoa.
             Kaikki muu Fairdata-aineistopakettiin sisaltyva tieto ja tiedostot dataset-alihakemiston ulkopuolella
             on tarjottu ainoastaan helpottamaan aineiston tehokasta jakelua ja hyodyntamista.
         </p>
@@ -173,23 +173,23 @@
             seuraavalla komennolla datasarjapaketin juurihakemistosta:
         </p>
         <p>
-            <tt>bash validate.sh</tt>
+            <code>bash validate.sh</code>
         </p>
         <p>
             Skripti:
         </p>
         <ul>
             <li>
-                varmista, että kaikki tiedostot, jotka on lueteltu tiedostossa <tt>ro-crate-metadata.json</tt>, ovat
+                varmista, että kaikki tiedostot, jotka on lueteltu tiedostossa <code>ro-crate-metadata.json</code>, ovat
                 mukana dataset-paketin paikallisessa kopiassa
             </li>
             <li>
                 varmista, että jokainen dataset-paketin paikallisen kopion tiedosto vastaa tiedostossa
-                <tt>ro-crate-metadata.json</tt> määritettyä kokoa ja tarkistussummaa
+                <code>ro-crate-metadata.json</code> määritettyä kokoa ja tarkistussummaa
             </li>
             <li>
                 varmista, ettei dataset-paketin paikallisessa tilassa ole odottamattomia tiedostoja, joita ei ole
-                sisällytetty tiedostoon <tt>ro-crate-metadata.json</tt>
+                sisällytetty tiedostoon <code>ro-crate-metadata.json</code>
             </li>
         </ul>
         <p>

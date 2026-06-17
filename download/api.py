@@ -254,7 +254,7 @@ async def api_status() -> PrettyJSONResponse:
         500: {"description": "Server Error"},
         503: {"description": "Service Unavailable"}
     },
-    summary="Check dataset availability",
+    summary="Check dataset share availability",
 )
 async def api_available(dataset_id: DatasetId = Path(
          ...,
@@ -402,7 +402,7 @@ async def api_get_metadata(
         500: {"description": "Server Error"},
         503: {"description": "Service Unavailable"}
     },
-    summary="Retrieve info about the metadata for a specific dataset",
+    summary="Retrieve info about the metadata for a specific dataset, including FAIR Signposting relations",
 )
 async def api_get_metadata_status(
     dataset_id: DatasetId = Path(
@@ -446,7 +446,7 @@ async def api_get_metadata_status(
         500: {"description": "Server Error"},
         503: {"description": "Service Unavailable"},
     },
-    summary="Download a zip package file containing the entire dataset package, a folder subset of the dataset content, or an individual file from the dataset content"
+    summary="Download a zip package file containing the entire dataset package, a specific dataset subfolder, or an individual dataset file"
 )
 async def api_download(
     access_id: SimpleToken = Query(
@@ -603,7 +603,7 @@ async def api_download(
         500: {"description": "Server Error"},
         503: {"description": "Service Unavailable"}
     },
-    summary="Provides web form for testing behavior of authorize endpoint, with results shown in user-friendly web page for evaluating service behavior",
+    summary="Provides web form for testing the behavior of the authorize endpoint, with results shown in user-friendly web page for evaluating service behavior",
 )
 async def api_test_form(request: Request) -> HTMLResponse:
 
@@ -664,23 +664,23 @@ async def api_test_form(request: Request) -> HTMLResponse:
         <table>
             <tr>
                 <td><label for="dataset_id">dataset_id</label></td>
-                <td><tt><input type="text" id="dataset_id" name="dataset_id" value="{dataset_id}"/></tt></td>
+                <td><code><input type="text" id="dataset_id" name="dataset_id" value="{dataset_id}"/></code></td>
             </tr>
             <tr>
                 <td><label for="scope">scope</label></td>
-                <td><tt><input type="text" id="scope" name="scope" value="{scope}"/></tt></td>
+                <td><code><input type="text" id="scope" name="scope" value="{scope}"/></code></td>
             </tr>
             <tr>
                 <td><label for="access_id">access_id</label></td>
-                <td><tt><input type="text" id="access_id" name="access_id" value="{access_id}"/></tt></td>
+                <td><code><input type="text" id="access_id" name="access_id" value="{access_id}"/></code></td>
             </tr>
             <tr>
                 <td><label for="access_token">access_token</label></td>
-                <td><tt><input type="text" id="access_token" name="access_token" value="{access_token}"/></tt></td>
+                <td><code><input type="text" id="access_token" name="access_token" value="{access_token}"/></code></td>
             </tr>
             <tr>
                 <td><label for="lifespan">lifespan</label></td>
-                <td><tt><input type="text" id="lifespan" name="lifespan" value="{lifespan}"/></tt></td>
+                <td><code><input type="text" id="lifespan" name="lifespan" value="{lifespan}"/></code></td>
             </tr>
             <tr>
                 <td><label for="options">Show</label></td>
@@ -743,7 +743,7 @@ async def api_test_form(request: Request) -> HTMLResponse:
         500: {"description": "Server Error"},
         503: {"description": "Service Unavailable"}
     },
-    summary="Returns results of test authentication in user-friendly web page for evaluating service behavior",
+    summary="Returns the results of test authentication in user-friendly web page for evaluating service behavior",
 )
 async def api_test(request: Request) -> RedirectResponse:
 
@@ -945,27 +945,27 @@ async def api_guidance(
 
     if show_all:
         html_content = f"""{html_content}
-        <tr><th>dataset_id</th><td><tt>{details.get('dataset_id')}</tt></td></tr>
-        <tr><th>scope</td><td><tt>{details.get('scope')}</tt></td></tr>
-        <tr><th>access_id</th><td><tt>{details.get('access_id')}</tt></td></tr>
-        <tr><th>access_token</th><td><tt>{details.get('access_token')}</tt></td></tr>
-        <tr><th>expires</th><td><tt>{details.get('expires')}</tt></td></tr>
-        <tr><th>sitemap.xml</th><td><tt><a href="{details.get('sitemap_url')}" target="_blank">{details.get('sitemap_url')}</a></tt></td></tr>
-        <tr><th>resourcelist.xml</th><td><tt><a href="{details.get('resourcelist_url')}" target="_blank">{details.get('resourcelist_url')}</a></tt></td></tr>
-        <tr><th>changelist.xml</th><td><tt><a href="{details.get('changelist_url')}" target="_blank">{details.get('changelist_url')}</a></tt></td></tr>
-        <tr><th>preview_url</th><td><tt><a href="{details.get('preview_url')}" target="_blank">{details.get('preview_url')}</a></tt></td></tr>
-        <tr><th>metadata_url</th><td><tt><a href="{details.get('metadata_url')}" target="_blank">{details.get('metadata_url')}</a></tt></td></tr>"""
+        <tr><th>dataset_id</th><td><code>{details.get('dataset_id')}</code></td></tr>
+        <tr><th>scope</td><td><code>{details.get('scope')}</code></td></tr>
+        <tr><th>access_id</th><td><code>{details.get('access_id')}</code></td></tr>
+        <tr><th>access_token</th><td><code>{details.get('access_token')}</code></td></tr>
+        <tr><th>expires</th><td><code>{details.get('expires')}</code></td></tr>
+        <tr><th>sitemap.xml</th><td><code><a href="{details.get('sitemap_url')}" target="_blank">{details.get('sitemap_url')}</a></code></td></tr>
+        <tr><th>resourcelist.xml</th><td><code><a href="{details.get('resourcelist_url')}" target="_blank">{details.get('resourcelist_url')}</a></code></td></tr>
+        <tr><th>changelist.xml</th><td><code><a href="{details.get('changelist_url')}" target="_blank">{details.get('changelist_url')}</a></code></td></tr>
+        <tr><th>preview_url</th><td><code><a href="{details.get('preview_url')}" target="_blank">{details.get('preview_url')}</a></code></td></tr>
+        <tr><th>metadata_url</th><td><code><a href="{details.get('metadata_url')}" target="_blank">{details.get('metadata_url')}</a></code></td></tr>"""
 
     html_content = f"""{html_content}
-        <tr><th>download_url</th><td><tt><a href="{details.get('download_url')}">{details.get('download_url')}</a></tt></td></tr>
-        <tr><th>curl</th><td><tt>{details.get('curl')}</tt></td></tr>
-        <tr><th>wget</th><td><tt>{details.get('wget')}</tt></td></tr>
-        <tr><th>rclone_copy</th><td><tt>{details.get('rclone_copy')}</tt></td></tr>"""
+        <tr><th>download_url</th><td><code><a href="{details.get('download_url')}">{details.get('download_url')}</a></code></td></tr>
+        <tr><th>curl</th><td><code>{details.get('curl')}</code></td></tr>
+        <tr><th>wget</th><td><code>{details.get('wget')}</code></td></tr>
+        <tr><th>rclone_copy</th><td><code>{details.get('rclone_copy')}</code></td></tr>"""
 
     if show_all:
         html_content = f"""{html_content}
-        <tr><th>rclone_ls</th><td><tt>{details.get('rclone_ls')}</tt></td></tr>
-        <tr><th>rclone_mount</th><td><tt>{details.get('rclone_mount')}</tt></td></tr>"""
+        <tr><th>rclone_ls</th><td><code>{details.get('rclone_ls')}</code></td></tr>
+        <tr><th>rclone_mount</th><td><code>{details.get('rclone_mount')}</code></td></tr>"""
 
     if show_all or (language == 'en' and platform == 'windows'):
             html_content = f"""{html_content}
@@ -1027,12 +1027,12 @@ async def api_guidance(
         500: {"description": "Server Error"},
         503: {"description": "Service Unavailable"}
     },
-    summary="Authorize access to dataset",
+    summary="Authorize access to a specific dataset share",
     dependencies=[Depends(require_bearer_token)],
 )
 async def api_authorize(payload: Authorize_POST):
     """
-    Authorizes access to a dataset share and returns authorization details
+    Authorizes access to a specific dataset share and returns authorization and access details
     """
 
     dataset_id = payload.dataset_id
@@ -1052,6 +1052,42 @@ async def api_authorize(payload: Authorize_POST):
 
 
 @app.post(
+    "/api/generate/{dataset_id}",
+    tags=["Restricted"],
+    responses={
+        200: {"description": "OK"},
+        400: {"description": "Bad Request"},
+        401: {"description": "Unauthorized"},
+        422: {"description": "Unprocessable Entity"},
+        500: {"description": "Server Error"},
+        503: {"description": "Service Unavailable"}
+    },
+    summary="Generate a dataset share for a specific dataset, if not already generated",
+    dependencies=[Depends(require_bearer_token)],
+)
+async def api_generate_dataset_share(
+    dataset_id: DatasetId = Path(
+         ...,
+         description="Dataset id",
+         example=DATASET_ID_EXAMPLE
+     )
+):
+    """
+    Generates a dataset share for a specific dataset, if not already generated
+    """
+
+    metadata_pathname = f"{get_required_env_var('DOWNLOAD_CACHE_DIR')}/dataset-shares/{dataset_id}/ro-crate-metadata.json"
+    checksum_pathname = f"{metadata_pathname}.sha256"
+
+    if os.path.exists(checksum_pathname):
+        raise HTTPException(status_code=404, detail="Dataset share already exists")
+
+    generate_dataset_share(dataset_id)
+
+    return Response(status_code=200)
+
+
+@app.post(
     "/api/flush/{dataset_id}",
     tags=["Restricted"],
     responses={
@@ -1063,7 +1099,7 @@ async def api_authorize(payload: Authorize_POST):
         500: {"description": "Server Error"},
         503: {"description": "Service Unavailable"}
     },
-    summary="flush an existing dataset share, revoking any existing temporary share access",
+    summary="Flush an existing dataset share, revoking all existing temporary dataset share access",
     dependencies=[Depends(require_bearer_token)],
 )
 async def api_flush_dataset_share(
@@ -1074,7 +1110,7 @@ async def api_flush_dataset_share(
      )
 ):
     """
-    Flushes an existing dataset share, revoking any existing temporary share access
+    Flushes an existing dataset share, revoking all existing temporary dataset share access
     """
 
     metadata_pathname = f"{get_required_env_var('DOWNLOAD_CACHE_DIR')}/dataset-shares/{dataset_id}/ro-crate-metadata.json"
@@ -1100,7 +1136,7 @@ async def api_flush_dataset_share(
         500: {"description": "Server Error"},
         503: {"description": "Service Unavailable"}
     },
-    summary="Update an existing dataset share, flushing any existing temporary shares and regenerating the dataset share",
+    summary="Update an existing dataset share, revoking all existing temporary dataset share access and regenerating the dataset share",
     dependencies=[Depends(require_bearer_token)],
 )
 async def api_update_dataset_share(
@@ -1111,7 +1147,7 @@ async def api_update_dataset_share(
      )
 ):
     """
-    Updates an existing dataset share, flushing any existing temporary shares and regenerating the dataset share
+    Updates an existing dataset share, revoking all existing temporary dataset share access and regenerating the dataset share
     """
 
     metadata_pathname = f"{get_required_env_var('DOWNLOAD_CACHE_DIR')}/dataset-shares/{dataset_id}/ro-crate-metadata.json"

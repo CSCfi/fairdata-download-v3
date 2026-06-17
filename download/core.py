@@ -545,15 +545,15 @@ def generate_temporary_dataset_share_access_details(dataset_id: str, scope: str,
         <ol>
             <li>Open File Explorer</li>
             <li>Right click on ”Network” in the left sidebar and select ”Map Network Drive”</li>
-            <li>In the ”Folder” field, enter <tt>\\\\{download_host}@SSL\\webdav\\{access_id}</tt>, select the option ”Connect using different credentials”, and click ”Finish”</li>
+            <li>In the ”Folder” field, enter <code>\\\\{download_host}@SSL\\webdav\\{access_id}</code>, select the option ”Connect using different credentials”, and click ”Finish”</li>
             <li>When prompted for credentials, enter the following:<br>
-                <b {label_bold}>Username:</b> <tt>{access_id}</tt><br>
-                <b {label_bold}>Password:</b> <tt>{access_token}</tt></li>
+                <b {label_bold}>Username:</b> <code>{access_id}</code><br>
+                <b {label_bold}>Password:</b> <code>{access_token}</code></li>
         </ol>
     </p>
     <p>
-        The successfully mounted dataset package will appear under <tt>This&nbsp;PC</tt> with the chosen drive letter and
-        the dataset package will be available in the subfolder <tt>{dataset_id}</tt>.
+        The successfully mounted dataset package will appear under <code>This&nbsp;PC</code> with the chosen drive letter and
+        the dataset package will be available in the subfolder <code>{dataset_id}</code>.
     </p>
 </div>
 """
@@ -566,15 +566,15 @@ def generate_temporary_dataset_share_access_details(dataset_id: str, scope: str,
         <ol>
             <li>Avaa Resurssienhallinta</li>
             <li>Napsauta hiiren kakkospainikkeella vasemman sivupalkin kohtaa ”Verkko” ja valitse ”Yhdistä verkkolevyyn”</li>
-            <li>Kirjoita ”Kansio”-kenttään <tt>\\\\{download_host}@SSL\\webdav\\{access_id}</tt>, valitse vaihtoehto ”Muodosta yhteys eri tunnistetiedoilla” ja napsauta ”Valmis”</li>
+            <li>Kirjoita ”Kansio”-kenttään <code>\\\\{download_host}@SSL\\webdav\\{access_id}</code>, valitse vaihtoehto ”Muodosta yhteys eri tunnistetiedoilla” ja napsauta ”Valmis”</li>
             <li>Kun järjestelmä kysyy tunnistetietoja, syötä seuraavat tiedot:<br>
-                <b {label_bold}>Käyttäjänimi:</b> <tt>{access_id}</tt><br>
-                <b {label_bold}>Salasana:</b> <tt>{access_token}</tt></li>
+                <b {label_bold}>Käyttäjänimi:</b> <code>{access_id}</code><br>
+                <b {label_bold}>Salasana:</b> <code>{access_token}</code></li>
         </ol>
     </p>
     <p>
-        Liitetty dataset-paketti näkyy <tt>Tämä&nbsp;PC</tt> -kohdassa valitulla asemakirjaimella ja dataset on
-        saatavilla alikansiossa <tt>{dataset_id}</tt>.
+        Liitetty dataset-paketti näkyy <code>Tämä&nbsp;PC</code> -kohdassa valitulla asemakirjaimella ja dataset on
+        saatavilla alikansiossa <code>{dataset_id}</code>.
     </p>
 </div>
 """
@@ -587,15 +587,15 @@ def generate_temporary_dataset_share_access_details(dataset_id: str, scope: str,
         <ol>
             <li>Öppna Utforskaren</li>
             <li>Högerklicka på ”Nätverk” i det vänstra sidofältet och välj ”Anslut nätverksenhet”</li>
-            <li>I fältet ”Mapp”, ange <tt>\\\\{download_host}@SSL\\webdav\\{access_id}</tt>, markera alternativet ”Anslut med andra autentiseringsuppgifter” och klicka på ”Slutför”</li>
+            <li>I fältet ”Mapp”, ange <code>\\\\{download_host}@SSL\\webdav\\{access_id}</code>, markera alternativet ”Anslut med andra autentiseringsuppgifter” och klicka på ”Slutför”</li>
             <li>När du blir ombedd att ange autentiseringsuppgifter, fyll i följande:<br>
-                <b {label_bold}>Användarnamn:</b> <tt>{access_id}</tt><br>
-                <b {label_bold}>Lösenord:</b> <tt>{access_token}</tt></li>
+                <b {label_bold}>Användarnamn:</b> <code>{access_id}</code><br>
+                <b {label_bold}>Lösenord:</b> <code>{access_token}</code></li>
         </ol>
     </p>
     <p>
-        Den monterade datasetpaketet visas under <tt>Den&nbsp;här&nbsp;datorn</tt> med den valda enhetsbeteckningen
-        och datasetpaketet finns tillgängligt i undermappen <tt>{dataset_id}</tt>.
+        Den monterade datasetpaketet visas under <code>Den&nbsp;här&nbsp;datorn</code> med den valda enhetsbeteckningen
+        och datasetpaketet finns tillgängligt i undermappen <code>{dataset_id}</code>.
     </p>
 </div>
 """
@@ -608,14 +608,14 @@ def generate_temporary_dataset_share_access_details(dataset_id: str, scope: str,
     <p>
         <ol>
             <li>Open the Finder and type Command-K or from the "Go" menu select "Connect to Server"</li>
-            <li>In the server URL input field, enter <tt>https://{download_host}/webdav/{access_id}</tt> and click "Connect"</li>
+            <li>In the server URL input field, enter <code>https://{download_host}/webdav/{access_id}</code> and click "Connect"</li>
             <li>When prompted for credentials, enter the following:<br>
-                <b {label_bold}>Name:</b> <tt>{access_id}</tt><br>
-                <b {label_bold}>Password:</b> <tt>{access_token}</tt></li>
+                <b {label_bold}>Name:</b> <code>{access_id}</code><br>
+                <b {label_bold}>Password:</b> <code>{access_token}</code></li>
         </ol>
     </p>
     <p>
-        The successfully mounted dataset package will be accessible as <tt>/Volumes/{access_id}/{dataset_id}</tt>
+        The successfully mounted dataset package will be accessible as <code>/Volumes/{access_id}/{dataset_id}</code>
     </p>
 </div>
 """
@@ -627,14 +627,14 @@ def generate_temporary_dataset_share_access_details(dataset_id: str, scope: str,
     <p>
         <ol>
             <li>Avaa Finder ja paina Command-K tai valitse "Go" → "Connect to Server"</li>
-            <li>Kirjoita palvelimen URL-kenttään <tt>https://{download_host}/webdav/{access_id}</tt> ja napsauta "Connect"</li>
+            <li>Kirjoita palvelimen URL-kenttään <code>https://{download_host}/webdav/{access_id}</code> ja napsauta "Connect"</li>
             <li>Kirjautumista pyydettäessä anna seuraavat tiedot:<br>
-                <b {label_bold}>Nimi:</b> <tt>{access_id}</tt><br>
-                <b {label_bold}>Salasana:</b> <tt>{access_token}</tt></li>
+                <b {label_bold}>Nimi:</b> <code>{access_id}</code><br>
+                <b {label_bold}>Salasana:</b> <code>{access_token}</code></li>
         </ol>
     </p>
     <p>
-        Liitetty dataset-paketti on käytettävissä polussa <tt>/Volumes/{access_id}/{dataset_id}</tt>
+        Liitetty dataset-paketti on käytettävissä polussa <code>/Volumes/{access_id}/{dataset_id}</code>
     </p>
 </div>
 """
@@ -646,14 +646,14 @@ def generate_temporary_dataset_share_access_details(dataset_id: str, scope: str,
     <p>
         <ol>
             <li>Öppna Finder och tryck Kommando-K eller välj ”Anslut till server” från menyn ”Gå”</li>
-            <li>I fältet för server-URL, ange <tt>https://{download_host}/webdav/{access_id}</tt> och klicka på ”Anslut”</li>
+            <li>I fältet för server-URL, ange <code>https://{download_host}/webdav/{access_id}</code> och klicka på ”Anslut”</li>
             <li>När du blir ombedd om inloggningsuppgifter, ange följande:<br>
-                <b {label_bold}>Namn:</b> <tt>{access_id}</tt><br>
-                <b {label_bold}>Lösenord:</b> <tt>{access_token}</tt></li>
+                <b {label_bold}>Namn:</b> <code>{access_id}</code><br>
+                <b {label_bold}>Lösenord:</b> <code>{access_token}</code></li>
         </ol>
     </p>
     <p>
-        Det monterade datasetpaketet kommer att vara tillgängligt som <tt>/Volumes/{access_id}/{dataset_id}</tt>
+        Det monterade datasetpaketet kommer att vara tillgängligt som <code>/Volumes/{access_id}/{dataset_id}</code>
     </p>
 </div>
 """
@@ -668,16 +668,16 @@ def generate_temporary_dataset_share_access_details(dataset_id: str, scope: str,
             <li>Open the <b>Files</b> application (Nautilus)</li>
             <li>From the left sidebar, click <b>Other Locations</b></li>
             <li>At the bottom, in the "Connect to Server" field, enter
-            <tt>davs://{download_host}/webdav/{access_id}</tt>
+            <code>davs://{access_id}@{download_host}/webdav/{access_id}</code>
             and click <b>Connect</b></li>
             <li>When prompted, choose <b>Registered User</b> and enter:<br>
-                <b {label_bold}>Username:</b> <tt>{access_id}</tt><br>
-                <b {label_bold}>Password:</b> <tt>{access_token}</tt></li>
+                <b {label_bold}>Username:</b> <code>{access_id}</code><br>
+                <b {label_bold}>Password:</b> <code>{access_token}</code></li>
         </ol>
     </p>
     <p>
-        The mounted dataset package will appear in the left sidebar under "Other Locations" as <tt>{access_id}</tt> and can be
-        accessed under <tt>/run/user/&lt;uid&gt;/gvfs/dav:host={download_host},ssl=true,prefix=%2Fwebdav/{access_id}/{dataset_id}</tt>.
+        The mounted dataset package will appear in the left sidebar under "Other Locations" as <code>{access_id}</code> and can be
+        accessed under <code>/run/user/&lt;uid&gt;/gvfs/dav:host={download_host},ssl=true,prefix=%2Fwebdav/{access_id}/{dataset_id}</code>.
     </p>
     <p>
         Other variants of Linux should work similarly. Consult the user documentation for your specific variant of
@@ -695,17 +695,17 @@ def generate_temporary_dataset_share_access_details(dataset_id: str, scope: str,
             <li>Avaa <b>Files</b>-sovellus (Nautilus)</li>
             <li>Vasemman sivupalkin kautta valitse <b>Other Locations</b></li>
             <li>Alareunassa "Connect to Server" -kenttään kirjoita
-                <tt>davs://{download_host}/webdav/{access_id}</tt>
+                <code>davs://{access_id}@{download_host}/webdav/{access_id}</code>
                 ja napsauta <b>Connect</b></li>
             <li>Kirjautumista pyydettäessä valitse <b>Registered User</b> ja anna:<br>
-                <b {label_bold_long}>Käyttäjätunnus:</b> <tt>{access_id}</tt><br>
-                <b {label_bold_long}>Salasana:</b> <tt>{access_token}</tt></li>
+                <b {label_bold_long}>Käyttäjätunnus:</b> <code>{access_id}</code><br>
+                <b {label_bold_long}>Salasana:</b> <code>{access_token}</code></li>
         </ol>
     </p>
     <p>
-        Liitetty dataset-paketti näkyy vasemmassa sivupalkissa "Other Locations" -kohdassa nimellä <tt>{access_id}</tt>
+        Liitetty dataset-paketti näkyy vasemmassa sivupalkissa "Other Locations" -kohdassa nimellä <code>{access_id}</code>
         ja siihen pääsee käsiksi polusta
-        <tt>/run/user/&lt;uid&gt;/gvfs/dav:host={download_host},ssl=true,prefix=%2Fwebdav/{access_id}/{dataset_id}</tt>.
+        <code>/run/user/&lt;uid&gt;/gvfs/dav:host={download_host},ssl=true,prefix=%2Fwebdav/{access_id}/{dataset_id}</code>.
     </p>
     <p>
         Muiden Linux-jakeluiden tulisi toimia samankaltaisesti. Katso käyttöohjeet omalle Linux-variantillesi tai
@@ -723,17 +723,17 @@ def generate_temporary_dataset_share_access_details(dataset_id: str, scope: str,
             <li>Öppna programmet <b>Filer</b> (Nautilus)</li>
             <li>Klicka på <b>Andra platser</b> i sidofältet till vänster</li>
             <li>Längst ned, i fältet ”Anslut till server”, ange
-                <tt>davs://{download_host}/webdav/{access_id}</tt>
+                <code>davs://{access_id}@{download_host}/webdav/{access_id}</code>
                 och klicka på <b>Anslut</b></li>
             <li>När du blir ombedd, välj <b>Registrerad användare</b> och ange:<br>
-                <b {label_bold_long}>Användarnamn:</b> <tt>{access_id}</tt><br>
-                <b {label_bold_long}>Lösenord:</b> <tt>{access_token}</tt></li>
+                <b {label_bold_long}>Användarnamn:</b> <code>{access_id}</code><br>
+                <b {label_bold_long}>Lösenord:</b> <code>{access_token}</code></li>
         </ol>
     </p>
     <p>
-        Det monterade datasetpaketet visas i sidofältet under ”Andra platser” som <tt>{access_id}</tt> och kan nås
+        Det monterade datasetpaketet visas i sidofältet under ”Andra platser” som <code>{access_id}</code> och kan nås
         under
-        <tt>/run/user/&lt;uid&gt;/gvfs/dav:host={download_host},ssl=true,prefix=%2Fwebdav/{access_id}/{dataset_id}</tt>.
+        <code>/run/user/&lt;uid&gt;/gvfs/dav:host={download_host},ssl=true,prefix=%2Fwebdav/{access_id}/{dataset_id}</code>.
     </p>
     <p>
         Andra Linux-varianter bör fungera på liknande sätt. Se användardokumentationen för din specifika

@@ -99,15 +99,15 @@
             <ol>
                 <li>Avaa Resurssienhallinta</li>
                 <li>Napsauta hiiren kakkospainikkeella vasemman sivupalkin kohtaa "Verkko" ja valitse "Yhdistä verkkolevyyn"</li>
-                <li>Kirjoita "Kansio"-kenttään <tt>\\download.fairdata.fi@SSL\webdav\ACCESS_ID</tt>, valitse vaihtoehto "Muodosta yhteys eri tunnistetiedoilla" ja napsauta "Valmis"</li>
+                <li>Kirjoita "Kansio"-kenttään <code>\\download.fairdata.fi@SSL\webdav\ACCESS_ID</code>, valitse vaihtoehto "Muodosta yhteys eri tunnistetiedoilla" ja napsauta "Valmis"</li>
                 <li>Kun järjestelmä kysyy tunnistetietoja, syötä seuraavat tiedot:<br>
-                    <b class="prompt">Käyttäjänimi:</b> <tt>ACCESS_ID</tt><br>
-                    <b class="prompt">Salasana:</b> <tt>ACCESS_TOKEN</tt></li>
+                    <b class="prompt">Käyttäjänimi:</b> <code>ACCESS_ID</code><br>
+                    <b class="prompt">Salasana:</b> <code>ACCESS_TOKEN</code></li>
             </ol>
         </p>
         <p>
-            Liitetty dataset-paketti näkyy <tt>Tämä&nbsp;PC</tt> -kohdassa valitulla asemakirjaimella ja dataset on
-            saatavilla alikansiossa <tt>DATASET_ID</tt>.
+            Liitetty dataset-paketti näkyy <code>Tämä&nbsp;PC</code> -kohdassa valitulla asemakirjaimella ja dataset on
+            saatavilla alikansiossa <code>DATASET_ID</code>.
         </p>
 
         <h4 id="mounting_share_mac">MacOS</h4>
@@ -117,16 +117,16 @@
         <p>
             <ol>
                 <li>Avaa Finder ja paina Command-K tai valitse "Go" → "Connect to Server"</li>
-                <li>Kirjoita palvelimen URL-kenttään <tt>https://download.fairdata.fi/webdav/ACCESS_ID</tt> ja napsauta
+                <li>Kirjoita palvelimen URL-kenttään <code>https://download.fairdata.fi/webdav/ACCESS_ID</code> ja napsauta
                     "Connect"</li>
                 <li>Kirjautumista pyydettäessä anna seuraavat tiedot:<br>
-                    <b class="prompt">Nimi:</b> <tt>ACCESS_ID</tt><br>
-                    <b class="prompt">Salasana:</b> <tt>ACCESS_TOKEN</tt>
+                    <b class="prompt">Nimi:</b> <code>ACCESS_ID</code><br>
+                    <b class="prompt">Salasana:</b> <code>ACCESS_TOKEN</code>
                 </li>
             </ol>
         </p>
         <p>
-            Liitetty dataset-paketti on käytettävissä polussa <tt>/Volumes/ACCESS_ID/DATASET_ID</tt>
+            Liitetty dataset-paketti on käytettävissä polussa <code>/Volumes/ACCESS_ID/DATASET_ID</code>
         </p>
 
         <h4 id="mounting_share_linux">Linux (Ubuntu GNOME/Nautilus)</h4>
@@ -138,19 +138,19 @@
                 <li>Avaa <b>Files</b>-sovellus (Nautilus)</li>
                 <li>Vasemman sivupalkin kautta valitse <b>Other Locations</b></li>
                 <li>Alareunassa "Connect to Server" -kenttään kirjoita
-                    <tt>davs://download.fairdata.fi/webdav/ACCESS_ID</tt>
+                    <code>davs://ACCESS_ID@download.fairdata.fi/webdav/ACCESS_ID</code>
                     ja napsauta <b>Connect</b>
                 </li>
                 <li>Kirjautumista pyydettäessä valitse <b>Registered User</b> ja anna:<br>
-                    <b class="prompt-long">Käyttäjätunnus:</b> <tt>ACCESS_ID</tt><br>
-                    <b class="prompt-long">Salasana:</b> <tt>ACCESS_TOKEN</tt>
+                    <b class="prompt-long">Käyttäjätunnus:</b> <code>ACCESS_ID</code><br>
+                    <b class="prompt-long">Salasana:</b> <code>ACCESS_TOKEN</code>
                 </li>
             </ol>
         </p>
         <p>
-            Liitetty dataset-paketti näkyy vasemmassa sivupalkissa "Other Locations" -kohdassa nimellä <tt>ACCESS_ID</tt>
+            Liitetty dataset-paketti näkyy vasemmassa sivupalkissa "Other Locations" -kohdassa nimellä <code>ACCESS_ID</code>
             ja siihen pääsee käsiksi polusta
-            <tt>/run/user/&lt;uid&gt;/gvfs/dav:host=download.fairdata.fi,ssl=true,prefix=%2Fwebdav/ACCESS_ID/DATASET_ID</tt>.
+            <code>/run/user/&lt;uid&gt;/gvfs/dav:host=download.fairdata.fi,ssl=true,prefix=%2Fwebdav/ACCESS_ID/DATASET_ID</code>.
         </p>
         <p>
             Muiden Linux-jakeluiden tulisi toimia samankaltaisesti. Katso käyttöohjeet omalle Linux-variantillesi tai
@@ -170,7 +170,7 @@ rclone mount ':webdav:DATASET_ID' ./DATASET_ID \
     --config /dev/null --dir-cache-time 60s --vfs-cache-mode full --vfs-cache-max-age 1h --vfs-cache-max-size 2G \
     --poll-interval 0 --read-only --no-modtime --umask 022 --allow-other</pre>
         <p>
-            Liitos pysyy aktiivisena kyseisessä komentorivissä kunnes painetaan <tt>Ctrl-C</tt>.
+            Liitos pysyy aktiivisena kyseisessä komentorivissä kunnes painetaan <code>Ctrl-C</code>.
         </p>
 
         <h2 id="downloading">Dataset-paketin lataaminen</h2>
@@ -204,16 +204,16 @@ rclone mount ':webdav:DATASET_ID' ./DATASET_ID \
             Koko dataset-paketti voidaan ladata Zip-pakettina latauspalvelun kautta seuraavalla URL:llä:
         </p>
         <p class="literal-example">
-            <tt>https://download.fairdata.fi/download?access_id=ACCESS_ID?access_token=ACCESS_TOKEN</tt>
+            <code>https://download.fairdata.fi/download?access_id=ACCESS_ID?access_token=ACCESS_TOKEN</code>
         </p>
         <p>
             Tietty dataset-kansio voidaan ladata Zip-pakettina latauspalvelun kautta seuraavalla URL:llä:
         </p>
         <p class="literal-example">
-            <tt>https://download.fairdata.fi/download?access_id=ACCESS_ID?access_token=ACCESS_TOKEN?scope=RELATIVE_FOLDER_PATHNAME</tt>
+            <code>https://download.fairdata.fi/download?access_id=ACCESS_ID?access_token=ACCESS_TOKEN?scope=RELATIVE_FOLDER_PATHNAME</code>
         </p>
         <p>
-            jossa <tt>RELATIVE_FOLDER_PATHNAME</tt> vastaa kansion suhteellista polkua datasetin sisällä.
+            jossa <code>RELATIVE_FOLDER_PATHNAME</code> vastaa kansion suhteellista polkua datasetin sisällä.
         </p>
         <p>
             Huom: Zip-pakettien lataamista ei suositella suurille dataset-paketeille tai kansioille, koska lataus voi
@@ -227,10 +227,10 @@ rclone mount ':webdav:DATASET_ID' ./DATASET_ID \
             Tietty dataset-tiedosto voidaan ladata latauspalvelun kautta seuraavalla URL:llä:
         </p>
         <p class="literal-example">
-            <tt>https://download.fairdata.fi/download?access_id=ACCESS_ID?access_token=ACCESS_TOKEN?scope=RELATIVE_FILE_PATHNAME</tt>
+            <code>https://download.fairdata.fi/download?access_id=ACCESS_ID?access_token=ACCESS_TOKEN?scope=RELATIVE_FILE_PATHNAME</code>
         </p>
         <p>
-            jossa <tt>RELATIVE_FILE_PATHNAME</tt> vastaa tiedoston suhteellista polkua datasetin sisällä.
+            jossa <code>RELATIVE_FILE_PATHNAME</code> vastaa tiedoston suhteellista polkua datasetin sisällä.
         </p>
 
         <h3 id="downloading_curl">curl-komennon käyttö lataus-URL:n kanssa</h3>
@@ -238,7 +238,7 @@ rclone mount ':webdav:DATASET_ID' ./DATASET_ID \
             Lataettaessa curl:lla, suositeltu komento optimaaliparametreilla on seuraava:
         </p>
         <p class="literal-example">
-            <tt>curl -C - -O --retry 999 --retry-delay 5 --connect-timeout 30 --progress-bar 'DOWNLOAD_URL'</tt>
+            <code>curl -C - -O --retry 999 --retry-delay 5 --connect-timeout 30 --progress-bar 'DOWNLOAD_URL'</code>
         </p>
 
         <h3 id="downloading_curl">wget-komennon käyttö lataus-URL:n kanssa</h3>
@@ -246,7 +246,7 @@ rclone mount ':webdav:DATASET_ID' ./DATASET_ID \
             Lataettaessa wget:llä, suositeltu komento optimaaliparametreilla on seuraava:
         </p>
         <p class="literal-example">
-            <tt>wget -c --timeout=30 --tries=0 --retry-connrefused --waitretry=5 --show-progress 'DOWNLOAD_URL'</tt>
+            <code>wget -c --timeout=30 --tries=0 --retry-connrefused --waitretry=5 --show-progress 'DOWNLOAD_URL'</code>
         </p>
 
         <h3 id="downloading_rclone">Rclone kopio WebDAV:n kautta</h3>
@@ -271,7 +271,7 @@ rclone copy ':webdav:DATASET_ID/content/RELATIVE_FOLDER_PATHNAME' ./FOLDER_NAME 
     --webdav-user ACCESS_ID --webdav-pass $(rclone obscure ACCESS_TOKEN) \
     --config /dev/null --progress --no-traverse --log-level NOTICE</pre>
         <p>
-            jossa <tt>RELATIVE_FOLDER_PATHNAME</tt> vastaa kansion suhteellista polkua datasetin sisällä ja <tt>FOLDER_NAME</tt> on
+            jossa <code>RELATIVE_FOLDER_PATHNAME</code> vastaa kansion suhteellista polkua datasetin sisällä ja <code>FOLDER_NAME</code> on
             kansion alkuperäinen nimi.
         </p>
         <p>
@@ -285,7 +285,7 @@ rclone copy ':webdav:DATASET_ID/content/RELATIVE_FILE_PATHNAME' ./FILENAME \
     --webdav-user ACCESS_ID --webdav-pass $(rclone obscure ACCESS_TOKEN) \
     --config /dev/null --progress --no-traverse --log-level NOTICE</pre>
         <p>
-            jossa <tt>RELATIVE_FILE_PATHNAME</tt> vastaa tiedoston suhteellista polkua datasetin sisällä ja <tt>FILENAME</tt> on tiedoston
+            jossa <code>RELATIVE_FILE_PATHNAME</code> vastaa tiedoston suhteellista polkua datasetin sisällä ja <code>FILENAME</code> on tiedoston
             alkuperäinen nimi.
         </p>
         <p>

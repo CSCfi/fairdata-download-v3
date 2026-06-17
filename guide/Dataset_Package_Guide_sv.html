@@ -131,24 +131,24 @@
         <h3 id="metadata">Metadata</h3>
         <p>
             Flera metadatafiler ingår i varje Fairdata-datasetpaket. Den primära metadatafilen är Research Object
-            Crate-metadatafilen <tt>ro-crate-metadata.json</tt> som är en
+            Crate-metadatafilen <code>ro-crate-metadata.json</code> som är en
             <a href="https://www.w3.org/TR/json-ld/" target="_blank">JSON-LD</a>-kodad beskrivning av både datasetet
             och alla filer som ingår.
-            Dessutom finns filen <tt>ro-crate-metadata.json.sha256</tt>, som innehåller
-            SHA-256-kontrollsumman för filen <tt>ro-crate-metadata.json</tt>.
+            Dessutom finns filen <code>ro-crate-metadata.json.sha256</code>, som innehåller
+            SHA-256-kontrollsumman för filen <code>ro-crate-metadata.json</code>.
         </p>
         <p>
-            En förhandsgranskningsfil <tt>ro-crate-preview.html</tt> (denna fil) ingår också, vilken ger en läsbar
+            En förhandsgranskningsfil <code>ro-crate-preview.html</code> (denna fil) ingår också, vilken ger en läsbar
             sammanfattning av datamängden, samt allmän vägledning om datamängdspaketets struktur och hur man validerar
-            innehållet i datamängdspaketet. Filen <tt>README.html</tt> omdirigerar helt enkelt till filen
-            <tt>ro-crate-metadata.html</tt>, vilket ger en mer användarvänlig och intuitiv ingångspunkt till datamängdens
+            innehållet i datamängdspaketet. Filen <code>README.html</code> omdirigerar helt enkelt till filen
+            <code>ro-crate-metadata.html</code>, vilket ger en mer användarvänlig och intuitiv ingångspunkt till datamängdens
             metadata och dokumentation.
        </p>
 
         <h3 id="dataset">Datasetets innehåll</h3>
         <p>
             De faktiska filerna som tillhor det publicerade datasetet finns i Fairdata-datasetpaketets struktur
-            i underkatalogen <tt>dataset/</tt>. Endast filer i denna underkatalog ar en del av det publicerade datasetet.
+            i underkatalogen <code>dataset/</code>. Endast filer i denna underkatalog ar en del av det publicerade datasetet.
             All annan information och alla andra filer som ingar i Fairdata-datasetpaketet utanfor dataset-underkatalogen
             tillhandahalls enbart for att underlatta effektiv distribution och anvandning av datasetet.
         </p>
@@ -170,23 +170,23 @@
             kommando från roten av det datasetpaketet:
         </p>
         <p>
-            <tt>bash validate.sh</tt>
+            <code>bash validate.sh</code>
         </p>
         <p>
             Skriptet kommer att:
         </p>
         <ul>
             <li>
-                verifiera att alla filer som listas i <tt>ro-crate-metadata.json</tt> finns med i den lokala kopian
+                verifiera att alla filer som listas i <code>ro-crate-metadata.json</code> finns med i den lokala kopian
                 av datasetpaketet
             </li>
             <li>
                 verifiera att varje fil i den lokala kopian av datasetpaketet matchar den storlek och kontrollsumma
-                som anges i <tt>ro-crate-metadata.json</tt>
+                som anges i <code>ro-crate-metadata.json</code>
             </li>
             <li>
                 verifiera att det inte finns några oväntade filer i det lokala utrymmet för datasetpaketet som inte
-                ingår i <tt>ro-crate-metadata.json</tt>
+                ingår i <code>ro-crate-metadata.json</code>
             </li>
         </ul>
         <p>
