@@ -692,7 +692,10 @@ class TestAppsupport(unittest.TestCase):
         self.assertEqual(result.returncode, 0)
         self.assertTrue(f"Usage: {script}" in result.stdout, result.stdout)
 
-        # TODO actual testing
+        print("Flush all deprecated dataset shares")
+        cmd = f"{cmd_base}/{script}"
+        result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0)
 
         # revoke-expired-temporary-dataset-share-access
 
@@ -704,7 +707,10 @@ class TestAppsupport(unittest.TestCase):
         self.assertEqual(result.returncode, 0)
         self.assertTrue(f"Usage: {script}" in result.stdout, result.stdout)
 
-        # TODO actual testing
+        print("Revoke all expired temporary dataset share access")
+        cmd = f"{cmd_base}/{script}"
+        result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0)
 
         # Generate dataset shares for all static test datasets
 

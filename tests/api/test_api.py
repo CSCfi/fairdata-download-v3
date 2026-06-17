@@ -206,38 +206,44 @@ class TestApi(unittest.TestCase):
         print("Retrieve /robots.txt")
         response = requests.get(f"https://{self.host}/robots.txt", headers=self.headers)
         self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
-        # TODO: spot check particular content is contained in response
+        content = response.content.decode(sys.stdout.encoding)
+        self.assertIn("Disallow: /webdav/", content)
 
         print("Retrieve /sitemap.xml")
         response = requests.get(f"https://{self.host}/sitemap.xml", headers=self.headers)
         self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
-        # TODO: spot check particular content is contained in response
+        content = response.content.decode(sys.stdout.encoding)
+        self.assertIn("<urlset ", content)
 
         print("Retrieve /.well-known/security.txt")
         response = requests.get(f"https://{self.host}/.well-known/security.txt", headers=self.headers)
         self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
-        # TODO: spot check particular content is contained in response
+        content = response.content.decode(sys.stdout.encoding)
+        self.assertIn("Contact: mailto:security@csc.fi", content)
 
         print("Retrieve /.well-known/resourcesync")
         response = requests.get(f"https://{self.host}/.well-known/resourcesync", headers=self.headers)
         self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
-        # TODO: spot check particular content is contained in response
+        content = response.content.decode(sys.stdout.encoding)
+        self.assertIn("<rs:md capability=\"resourcelist\"/>", content)
 
         print("Retrieve /.well-known/resourcesync/resourcelist.xml")
         response = requests.get(f"https://{self.host}/.well-known/resourcesync/resourcelist.xml", headers=self.headers)
         self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
-        # TODO: spot check particular content is contained in response
+        content = response.content.decode(sys.stdout.encoding)
+        self.assertIn("<rs:md capability=\"resourcelist\" ", content)
 
         print("Retrieve /.well-known/resourcesync/changelist.xml")
         response = requests.get(f"https://{self.host}/.well-known/resourcesync/changelist.xml", headers=self.headers)
         self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
-        # TODO: spot check particular content is contained in response
+        content = response.content.decode(sys.stdout.encoding)
+        self.assertIn("<rs:md capability=\"changelist\" ", content)
 
         print("Retrieve and verify service status")
         response = requests.get(f"https://{self.host}/api/status")
         self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
         details = response.json()
-        # TODO: verify details of status response, including that IDA is online and that downloads are supported
+        self.assertIsNotNone(details.get('service_started'))
 
         print("Check availability of a dataset that does not exist")
         response = requests.get(f"https://{self.host}/api/available/no-such-dataset", headers=self.headers)
