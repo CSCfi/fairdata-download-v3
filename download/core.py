@@ -677,7 +677,7 @@ def generate_temporary_dataset_share_access_details(dataset_id: str, scope: str,
     </p>
     <p>
         The mounted dataset package will appear in the left sidebar under "Other Locations" as <code>{access_id}</code> and can be
-        accessed under <code>/run/user/&lt;uid&gt;/gvfs/dav:host={download_host},ssl=true,prefix=%2Fwebdav/{access_id}/{dataset_id}</code>.
+        accessed under <code>/run/user/&lt;uid&gt;/gvfs/dav:host={download_host},ssl=true,user={access_id},prefix=%2Fwebdav/{access_id}/{dataset_id}</code>.
     </p>
     <p>
         Other variants of Linux should work similarly. Consult the user documentation for your specific variant of
@@ -705,7 +705,7 @@ def generate_temporary_dataset_share_access_details(dataset_id: str, scope: str,
     <p>
         Liitetty dataset-paketti näkyy vasemmassa sivupalkissa "Other Locations" -kohdassa nimellä <code>{access_id}</code>
         ja siihen pääsee käsiksi polusta
-        <code>/run/user/&lt;uid&gt;/gvfs/dav:host={download_host},ssl=true,prefix=%2Fwebdav/{access_id}/{dataset_id}</code>.
+        <code>/run/user/&lt;uid&gt;/gvfs/dav:host={download_host},ssl=true,user={access_id},prefix=%2Fwebdav/{access_id}/{dataset_id}</code>.
     </p>
     <p>
         Muiden Linux-jakeluiden tulisi toimia samankaltaisesti. Katso käyttöohjeet omalle Linux-variantillesi tai
@@ -732,8 +732,7 @@ def generate_temporary_dataset_share_access_details(dataset_id: str, scope: str,
     </p>
     <p>
         Det monterade datasetpaketet visas i sidofältet under ”Andra platser” som <code>{access_id}</code> och kan nås
-        under
-        <code>/run/user/&lt;uid&gt;/gvfs/dav:host={download_host},ssl=true,prefix=%2Fwebdav/{access_id}/{dataset_id}</code>.
+        under <code>/run/user/&lt;uid&gt;/gvfs/dav:host={download_host},ssl=true,user={access_id},prefix=%2Fwebdav/{access_id}/{dataset_id}</code>.
     </p>
     <p>
         Andra Linux-varianter bör fungera på liknande sätt. Se användardokumentationen för din specifika
