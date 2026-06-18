@@ -98,7 +98,10 @@ class TestAppsupport(unittest.TestCase):
            package generation, retrieval of authorization tokens, and download of individual files.
         """
 
-        cmd_base = f"sudo -u download {os.environ['SERVICE_ROOT']}/appsupport"
+        cmd_base = f"sudo -E -u download {os.environ['SERVICE_ROOT']}/appsupport"
+
+        env_copy = os.environ.copy()
+        env_copy["TESTING"] = "true"
 
         print("Freezing folder")
         data = {"project": self.ida_project, "pathname": "/testdata"}
@@ -720,7 +723,7 @@ class TestAppsupport(unittest.TestCase):
 
         for dataset_id in dataset_ids:
             print(f"Generating dataset share for test dataset {dataset_id} ...")
-            cmd = f"sudo -u download TEST_DATASET_ID={dataset_id} {os.environ['SERVICE_ROOT']}/appsupport/generate-dataset-share {dataset_id} --force"
+            cmd = f"sudo -u download TEST_DATASET_ID={dataset_id} {os.environ['SERVICE_ROOT']}/appsupport/generate-dataset-share {dataset_id} --force >/dev/null"
             result = os.system(cmd)
             self.assertEqual(result, 0)
 
@@ -735,13 +738,13 @@ class TestAppsupport(unittest.TestCase):
         self.assertTrue(f"Usage: {script}" in result.stdout, result.stdout)
 
         print("Generate all dataset shares (skipping existing)")
-        cmd = f"{cmd_base}/{script} {dataset_id_1} {dataset_id_2}"
-        result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
+        cmd = f"{cmd_base}/{script}"
+        result = subprocess.run(cmd, shell=True, capture_output=True, text=True, env=env_copy)
         self.assertEqual(result.returncode, 0)
 
         print("Force regenerate all dataset shares")
-        cmd = f"{cmd_base}/{script} {dataset_id_1} {dataset_id_2} -force"
-        result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
+        cmd = f"{cmd_base}/{script} -force"
+        result = subprocess.run(cmd, shell=True, capture_output=True, text=True, env=env_copy)
         self.assertEqual(result.returncode, 0)
 
         # generate-resourcesync

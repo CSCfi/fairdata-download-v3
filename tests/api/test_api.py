@@ -418,7 +418,7 @@ class TestApi(unittest.TestCase):
 
         # --------------------------------------------------------------------------------
 
-        print("Revoke (flush) a temporary dataset share")
+        print("Revoke a specific temporary dataset share access")
         response = requests.post(f"https://{self.host}/api/revoke/{access_id}", headers=self.headers)
         self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
 

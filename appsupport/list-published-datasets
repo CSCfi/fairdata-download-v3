@@ -44,7 +44,9 @@ PROJECT="$1"
 
 #--------------------------------------------------------------------------------
 
-DEBUG=false $SCRIPT_DIR/fetch-published-datasets "$PROJECT" 2>$ERR >$OUT
+DEBUG=false
+
+$SCRIPT_DIR/fetch-published-datasets "$PROJECT" 2>$ERR >$OUT
 
 if [ -s $ERR ]; then
     MSG=$(cat $ERR | tr '\n' ' ')
@@ -53,4 +55,3 @@ if [ -s $ERR ]; then
 fi
 
 cat $OUT | jq -r 'if type=="array" then .[] | .id else empty end' | sort -u
-

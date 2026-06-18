@@ -8,12 +8,12 @@ ID=$(id -u -n)
 
 if [ "$RUN_AS_ROOT" = "true" ]; then
     if [ "$ID" != "root" ]; then
-        sudo "$0" "$@"
+        sudo -E "$0" "$@"
         exit 0
     fi
 else
     if [ "$ID" != "download" ]; then
-        sudo -u download "$0" "$@"
+        sudo -E -u download "$0" "$@"
         exit 0
     fi
 fi
@@ -224,3 +224,4 @@ export TEST_DATASET_FILES_JSON
 export TEST_DATASET_DATACITE
 export TEST_DATASET_FROZEN_AREA_ROOT
 export PYTHON
+export TESTING
