@@ -779,10 +779,10 @@ def revoke_temporary_dataset_share_access(access_id: str) -> None:
         raise ValueError(f"Invalid access_id value: '{access_id}'")
 
     download_cache_root = get_required_env_var("DOWNLOAD_CACHE_DIR")
-    share_dir = os.path.join(download_cache_root, "temporary-share-access-webdav", access_id)
+    webdav_root = os.path.join(download_cache_root, "temporary-share-access-webdav", access_id)
     auth_root = os.path.join(download_cache_root, "temporary-share-access-auth")
 
-    if not os.path.isdir(share_dir):
+    if not os.path.isdir(webdav_root):
         msg = f"The specified temporary dataset share access {access_id} does not exist"
         sys.stderr.write(f"{msg}\n")
         logger.error(msg)
@@ -794,7 +794,7 @@ def revoke_temporary_dataset_share_access(access_id: str) -> None:
     try:
 
         # Restore write permissions to allow shutil/os to remove files cleanly
-        os.chmod(share_dir, os.stat(share_dir).st_mode | stat.S_IWUSR)
+        make_read_write(webdav_root)
 
         auth_suffixes = ["token", "dataset", "expiration"]
         for suffix in auth_suffixes:
@@ -803,7 +803,7 @@ def revoke_temporary_dataset_share_access(access_id: str) -> None:
                 os.chmod(file_path, os.stat(file_path).st_mode | stat.S_IWUSR)
 
         # Remove the core share folder directory tree
-        shutil.rmtree(share_dir)
+        shutil.rmtree(webdav_root)
     except Exception as e:
         success = False
         sys.stderr.write(f"Failed to remove folder for temporary dataset share access {access_id}: {e}\n")
@@ -1839,16 +1839,7 @@ def flush_dataset_share(dataset_id: str) -> None:
 
     if os.path.isdir(share_root):
         try:
-            os.chmod(share_root, os.stat(share_root).st_mode | stat.S_IWUSR | stat.S_IRUSR)
-            for root, dirs, files in os.walk(share_root):
-                for d in dirs:
-                    dir_path = os.path.join(root, d)
-                    if not os.path.islink(dir_path):
-                        os.chmod(dir_path, os.stat(dir_path).st_mode | stat.S_IWUSR)
-                for f in files:
-                    file_path = os.path.join(root, f)
-                    if not os.path.islink(file_path):
-                        os.chmod(file_path, os.stat(file_path).st_mode | stat.S_IWUSR)
+            make_read_write(share_root)
         except Exception as e:
             raise Exception(f"Failed to make dataset share writable for {dataset_id}: {e}\n")
 

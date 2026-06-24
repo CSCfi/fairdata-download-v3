@@ -73,6 +73,7 @@ class Authorize_POST(BaseModel):
     access_id: Optional[SimpleToken] = None
     access_token: Optional[Base62Token] = None
 
+
 class Authorization(BaseModel):
     dataset_id: DatasetId
     scope: Optional[RelativePathname] = None
@@ -95,3 +96,8 @@ class Authorization(BaseModel):
     linux_mount_en: String
     linux_mount_fi: String
     linux_mount_sv: String
+
+
+class Validate_POST(BaseModel):
+    access_id: SimpleToken
+    access_token: Base62Token

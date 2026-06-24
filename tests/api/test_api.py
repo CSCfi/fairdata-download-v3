@@ -99,7 +99,7 @@ class TestApi(unittest.TestCase):
         """
 
         print("Freezing folder")
-        data = {"project": self.ida_project, "pathname": "/testdata"}
+        data = { "project": self.ida_project, "pathname": "/testdata" }
         response = requests.post(f"{os.environ['IDA_URL']}/apps/ida/api/freeze", json=data, auth=self.ida_user_auth, verify=False)
         self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
         action_data = response.json()
@@ -325,7 +325,17 @@ class TestApi(unittest.TestCase):
         self.assertIsNotNone(details.get('linux_mount_fi'))
         self.assertIsNotNone(details.get('linux_mount_sv'))
         self.access_ids.append(access_id)
-        print(f"Share Id: {access_id} Token: {access_token}")
+        print(f"Access Id: {access_id} Token: {access_token}")
+
+        print("Attempt to validate invalid access token")
+        data = { "access_id": access_id, "access_token": "notavalidtoken" }
+        response = requests.post(f"https://{self.host}/api/validate", json=data, headers=self.headers)
+        self.assertEqual(response.status_code, 401, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
+
+        print("Validate access token")
+        data = { "access_id": access_id, "access_token": access_token }
+        response = requests.post(f"https://{self.host}/api/validate", json=data, headers=self.headers)
+        self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
 
         print("Download the complete dataset using the download URL")
         print(f"Download URL: {download_url}")
@@ -352,7 +362,7 @@ class TestApi(unittest.TestCase):
 
         print("Authorize download of a dataset file using the existing temporary dataset share")
         scope = "testdata/test01.dat"
-        data = { "dataset_id": dataset_id_1, "scope": scope, "access_id": access_id, "access_token": access_token}
+        data = { "dataset_id": dataset_id_1, "scope": scope, "access_id": access_id, "access_token": access_token }
         response = requests.post(f"https://{self.host}/api/authorize", json=data, headers=self.headers)
         self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
         details = response.json()
@@ -372,7 +382,7 @@ class TestApi(unittest.TestCase):
 
         print("Authorize download of a dataset folder using the existing temporary dataset share")
         scope = "testdata/baseline"
-        data = { "dataset_id": dataset_id_1, "scope": scope, "access_id": access_id, "access_token": access_token}
+        data = { "dataset_id": dataset_id_1, "scope": scope, "access_id": access_id, "access_token": access_token }
         response = requests.post(f"https://{self.host}/api/authorize", json=data, headers=self.headers)
         self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
         details = response.json()
@@ -399,15 +409,19 @@ class TestApi(unittest.TestCase):
         self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
         # TODO: spot check particular content is contained in response
 
-        print("Retrieve and verify the guidance page")
+        print("Submit test form and verify results")
+        data = { "dataset_id": dataset_id_1, "access_id": access_id, "access_token": access_token }
+        response = requests.post(f"https://{self.host}/api/test", data=data)
+        self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
+        # TODO: spot check particular content is contained in response
+
+        print("Retrieve and verify the full guidance details")
         guidance_url = "".join([
             f"/api/guidance?dataset_id={dataset_id_1}",
             f"&scope={scope}",
             f"&access_id={access_id}",
             f"&access_token={access_token}",
-            f"&show_all=true",
-            f"&language=en",
-            f"&platform=windows"
+            f"&show_all=true"
         ])
         response = requests.get(f"https://{self.host}{guidance_url}")
         self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")

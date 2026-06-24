@@ -328,7 +328,7 @@ async def api_get_preview(
         raise HTTPException(status_code=404, detail="Preview HTML file not found")
     except Exception as e:
         logger.error(f"Unexpected error serving preview for {dataset_id}: {e}")
-        raise HTTPException(status_code=500, detail="Internal server error")
+        raise HTTPException(status_code=500, detail=f"Internal server error: {e}")
 
 
 @app.get(
@@ -1191,3 +1191,28 @@ async def api_revoke_temporary_dataset_share(
 
     return Response(status_code=200)
 
+
+@app.post(
+    "/api/validate",
+    tags=["Restricted"],
+    responses={
+        200: {"description": "OK"},
+        400: {"description": "Bad Request"},
+        401: {"description": "Unauthorized"},
+        404: {"description": "Not Found"},
+        422: {"description": "Unprocessable Entity"},
+        500: {"description": "Server Error"},
+        503: {"description": "Service Unavailable"}
+    },
+    summary="Validate access_token against access_id in token payload and ensure token is not expired",
+    dependencies=[Depends(require_bearer_token)],
+)
+async def api_validate_access_token(payload: Validate_POST):
+    """
+    Validates access token against access id in token payload and ensures token is not expired
+    """
+    try:
+        validate_temporary_dataset_share_access_token(payload.access_id, payload.access_token)
+        return Response(status_code=200)
+    except Exception as e:
+        raise HTTPException(status_code=401, detail=f"Token validation failed: {e}")
