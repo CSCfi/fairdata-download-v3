@@ -29,17 +29,62 @@ The `mime_magic_module` must be removed from `/etc/httpd/conf-modules.d/00-base.
 
     sudo ln -s /usr/local/fd/fairdata-download-v2/fairdata-download-v2.service /etc/systemd/system/fairdata-download-v2.service
 
-### Create a link for the WsgiDAV service definition
+### Install and configure PHP + SabreDAV
 
-    sudo ln -s /usr/local/fd/fairdata-download-v2/wsgidav.service /etc/systemd/system/wsgidav.service
+C.f. https://sabre.io/dav/install
 
-### Setup WsgiDAV logs
+Install essential PHP components:
 
-    sudo touch /var/log/httpd/wsgidav-access.log /var/log/httpd/wsgidav-error.log
-    sudo chown download:apache /var/log/httpd/wsgidav-*.log
-    sudo chmod 640 /var/log/httpd/wsgidav-*.log
+    sudo dnf install php-fpm php-cli php-json php-xml php-mbstring php-curl -y
 
-### Create settings.cfg
+Install SabreDAV:
+
+    mkdir /tmp/sabredav-build
+    cd /tmp/sabredav-build
+    /usr/local/bin/composer require sabre/dav "~4.6.0"
+    cd /var/www
+    sudo mv /tmp/sabredav-build ./sabredav
+
+Link download service customized components:
+
+    sudo ln -s /usr/local/fd/fairdata-download-v2/sabredav/server.php /var/www/sabredav/server.php
+    sudo ln -s /usr/local/fd/fairdata-download-v2/sabredav/validate.php /var/www/sabredav/validate.php
+
+Fix ownership and permissions:
+
+    sudo chown -R apache:apache /var/www/sabredav
+    sudo chmod -R 755 /var/www/sabredav
+
+Open `/etc/httpd/conf.modules.d/00-mpm.conf` and ensure that `mod_mpm_event.so` is enabled (uncommented) and
+that `mod_mpm_prefork.so` is disabled (commented out).
+
+Open `/etc/php-fpm.d/www.conf` and ensure the following settings are defined:
+
+    user = apache
+    group = apache
+
+    listen = /run/php-fpm/www.sock
+    listen.owner = apache
+    listen.group = apache
+    listen.mode = 0660
+
+    pm = dynamic
+    pm.max_children = 150
+    pm.start_servers = 20
+    pm.min_spare_servers = 10
+    pm.max_spare_servers = 30
+    pm.max_requests = 1000
+
+    ; Define to agree with Download Service v2 settings.cfg:
+    env[DOWNLOAD_CACHE_DIR] = "/mnt/download-cache"
+    env[DOWNLOAD_HOST] = "download.fd-dev.csc.fi"
+    env[TRUSTED_SERVICE_TOKEN] = "DEFINE_ME"
+
+Enable PHP-FPM service:
+
+    sudo systemctl enable --now php-fpm
+
+### Create Download Service settings.cfg
 
 Create the file `/usr/local/fd/fairdata-download-v2/settings.cfg` based on the template `/usr/local/fd/fairdata-download-v2/templates/settings.cfg` with the appropriate values defined for the environment.
 
