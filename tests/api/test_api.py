@@ -354,7 +354,7 @@ class TestApi(unittest.TestCase):
             result = subprocess.run(cmd, shell=True, capture_output=True, text=True, check=True)
             # TODO: verify downloaded dataset content in /tmp
         except subprocess.CalledProcessError as e:
-            print(f"Rclone copy ommand failed: {e.stderr}")
+            print(f"Rclone copy command failed: {e.stderr}")
             raise
         finally:
             if os.path.exists(temp_dir):
