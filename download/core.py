@@ -539,7 +539,7 @@ def generate_temporary_dataset_share_access_details(dataset_id: str, scope: str,
     windows_mount_en = f"""
 <div {snippet}>
     <p>
-        To mount the dataset share locally in Windows:
+        To mount the dataset locally in Windows:
     </p>
     <p>
         <ol>
@@ -552,15 +552,15 @@ def generate_temporary_dataset_share_access_details(dataset_id: str, scope: str,
         </ol>
     </p>
     <p>
-        The successfully mounted dataset package will appear under <code>This&nbsp;PC</code> with the chosen drive letter and
-        the dataset package will be available in the subfolder <code>{dataset_id}</code>.
+        The successfully mounted dataset will appear under <code>This&nbsp;PC</code> with the chosen drive letter and
+        the dataset will be available in the subfolder <code>{dataset_id}</code>.
     </p>
 </div>
 """
     windows_mount_fi = f"""
 <div {snippet}>
     <p>
-        Dataset-jaon liittäminen paikallisesti Windowsissa:
+        Aineiston liittäminen paikallisesti Windowsissa:
     </p>
     <p>
         <ol>
@@ -573,7 +573,7 @@ def generate_temporary_dataset_share_access_details(dataset_id: str, scope: str,
         </ol>
     </p>
     <p>
-        Liitetty dataset-paketti näkyy <code>Tämä&nbsp;PC</code> -kohdassa valitulla asemakirjaimella ja dataset on
+        Liitetty aineisto näkyy <code>Tämä&nbsp;PC</code> -kohdassa valitulla asemakirjaimella ja aineisto on
         saatavilla alikansiossa <code>{dataset_id}</code>.
     </p>
 </div>
@@ -581,7 +581,7 @@ def generate_temporary_dataset_share_access_details(dataset_id: str, scope: str,
     windows_mount_sv = f"""
 <div {snippet}>
     <p>
-        För att montera en datasetdelning lokalt i Windows:
+        För att montera en dataset lokalt i Windows:
     </p>
     <p>
         <ol>
@@ -594,8 +594,8 @@ def generate_temporary_dataset_share_access_details(dataset_id: str, scope: str,
         </ol>
     </p>
     <p>
-        Den monterade datasetpaketet visas under <code>Den&nbsp;här&nbsp;datorn</code> med den valda enhetsbeteckningen
-        och datasetpaketet finns tillgängligt i undermappen <code>{dataset_id}</code>.
+        Den monterade dataset visas under <code>Den&nbsp;här&nbsp;datorn</code> med den valda enhetsbeteckningen
+        och dataset finns tillgängligt i undermappen <code>{dataset_id}</code>.
     </p>
 </div>
 """
@@ -603,7 +603,7 @@ def generate_temporary_dataset_share_access_details(dataset_id: str, scope: str,
     macos_mount_en = f"""
 <div {snippet}>
     <p>
-        To mount the dataset share locally in MacOS:
+        To mount the dataset locally in MacOS:
     </p>
     <p>
         <ol>
@@ -615,14 +615,14 @@ def generate_temporary_dataset_share_access_details(dataset_id: str, scope: str,
         </ol>
     </p>
     <p>
-        The successfully mounted dataset package will be accessible as <code>/Volumes/{access_id}/{dataset_id}</code>
+        The successfully mounted dataset will be accessible as <code>/Volumes/{access_id}/{dataset_id}</code>
     </p>
 </div>
 """
     macos_mount_fi = f"""
 <div {snippet}>
     <p>
-        Dataset-jaon liittäminen paikallisesti MacOS:ssa:
+        Aineiston liittäminen paikallisesti MacOS:ssa:
     </p>
     <p>
         <ol>
@@ -634,14 +634,14 @@ def generate_temporary_dataset_share_access_details(dataset_id: str, scope: str,
         </ol>
     </p>
     <p>
-        Liitetty dataset-paketti on käytettävissä polussa <code>/Volumes/{access_id}/{dataset_id}</code>
+        Liitetty aineisto on käytettävissä polussa <code>/Volumes/{access_id}/{dataset_id}</code>
     </p>
 </div>
 """
     macos_mount_sv = f"""
 <div {snippet}>
     <p>
-        För att montera en datasetdelning lokalt i MacOS:
+        För att montera en dataset lokalt i MacOS:
     </p>
     <p>
         <ol>
@@ -653,7 +653,7 @@ def generate_temporary_dataset_share_access_details(dataset_id: str, scope: str,
         </ol>
     </p>
     <p>
-        Det monterade datasetpaketet kommer att vara tillgängligt som <code>/Volumes/{access_id}/{dataset_id}</code>
+        Det monterade dataset kommer att vara tillgängligt som <code>/Volumes/{access_id}/{dataset_id}</code>
     </p>
 </div>
 """
@@ -661,7 +661,7 @@ def generate_temporary_dataset_share_access_details(dataset_id: str, scope: str,
     linux_mount_en = f"""
 <div {snippet}>
     <p>
-        To mount the dataset share locally in Linux Ubuntu (GNOME/Nautilus):
+        To mount the dataset locally in Linux Ubuntu (GNOME/Nautilus):
     </p>
     <p>
         <ol>
@@ -676,7 +676,7 @@ def generate_temporary_dataset_share_access_details(dataset_id: str, scope: str,
         </ol>
     </p>
     <p>
-        The mounted dataset package will appear in the left sidebar under "Other Locations" as <code>{access_id}</code> and can be
+        The mounted dataset will appear in the left sidebar under "Other Locations" as <code>{access_id}</code> and can be
         accessed under <code>/run/user/&lt;uid&gt;/gvfs/dav:host={download_host},ssl=true,user={access_id},prefix=%2Fwebdav/{access_id}/{dataset_id}</code>.
     </p>
     <p>
@@ -688,7 +688,7 @@ def generate_temporary_dataset_share_access_details(dataset_id: str, scope: str,
     linux_mount_fi = f"""
 <div {snippet}>
     <p>
-        Dataset-jaon liittäminen paikallisesti Linux Ubuntussa (GNOME/Nautilus):
+        Aineiston liittäminen paikallisesti Linux Ubuntussa (GNOME/Nautilus):
     </p>
     <p>
         <ol>
@@ -703,7 +703,7 @@ def generate_temporary_dataset_share_access_details(dataset_id: str, scope: str,
         </ol>
     </p>
     <p>
-        Liitetty dataset-paketti näkyy vasemmassa sivupalkissa "Other Locations" -kohdassa nimellä <code>{access_id}</code>
+        Liitetty aineisto näkyy vasemmassa sivupalkissa "Other Locations" -kohdassa nimellä <code>{access_id}</code>
         ja siihen pääsee käsiksi polusta
         <code>/run/user/&lt;uid&gt;/gvfs/dav:host={download_host},ssl=true,user={access_id},prefix=%2Fwebdav/{access_id}/{dataset_id}</code>.
     </p>
@@ -716,7 +716,7 @@ def generate_temporary_dataset_share_access_details(dataset_id: str, scope: str,
     linux_mount_sv = f"""
 <div {snippet}>
     <p>
-        För att montera en datasetdelning lokalt i Linux Ubuntu (GNOME/Nautilus):
+        För att montera en dataset lokalt i Linux Ubuntu (GNOME/Nautilus):
     </p>
     <p>
         <ol>
@@ -731,12 +731,92 @@ def generate_temporary_dataset_share_access_details(dataset_id: str, scope: str,
         </ol>
     </p>
     <p>
-        Det monterade datasetpaketet visas i sidofältet under ”Andra platser” som <code>{access_id}</code> och kan nås
+        Det monterade dataset visas i sidofältet under ”Andra platser” som <code>{access_id}</code> och kan nås
         under <code>/run/user/&lt;uid&gt;/gvfs/dav:host={download_host},ssl=true,user={access_id},prefix=%2Fwebdav/{access_id}/{dataset_id}</code>.
     </p>
     <p>
         Andra Linux-varianter bör fungera på liknande sätt. Se användardokumentationen för din specifika
         Linux-variant eller skrivbordsmiljö för instruktioner om hur man monterar fjärrdelningar via WebDAV.
+    </p>
+</div>
+"""
+
+    rclone_mount_en = f"""
+<div {snippet}>
+    <p>
+        To mount the dataset locally using rclone, execute the following command in a terminal:
+    </p>
+    <p>
+        <code>{rclone_mount}</code>
+    </p>
+    <p>
+        The successfully mounted dataset will be available in <code>./{target}</code>
+    </p>
+</div>
+"""
+    rclone_mount_fi = f"""
+<div {snippet}>
+    <p>
+        Liittääksesi aineiston paikallisesti rclonen avulla, suorita seuraava komento terminaalissa:
+    </p>
+    <p>
+        <code>{rclone_mount}</code>
+    </p>
+    <p>
+        Onnistuneesti liitetty aineisto on saatavilla kohteessa <code>./{target}</code>
+    </p>
+</div>
+"""
+    rclone_mount_sv = f"""
+<div {snippet}>
+    <p>
+        För att montera dataset lokalt med rclone, kör följande kommando i en terminal:
+    </p>
+    <p>
+        <code>{rclone_mount}</code>
+    </p>
+    <p>
+        Det monterade dataset kommer att finnas tillgängligt i <code>./{target}</code>
+    </p>
+</div>
+"""
+
+    rclone_copy_en = f"""
+<div {snippet}>
+    <p>
+        To download the dataset using rclone, execute the following command in a terminal:
+    </p>
+    <p>
+        <code>{rclone_copy}</code>
+    </p>
+    <p>
+        The successfully downloaded dataset will be available in <code>./{dataset_id}</code>
+    </p>
+</div>
+"""
+    rclone_copy_fi = f"""
+<div {snippet}>
+    <p>
+        Ladataksesi aineiston rclonen avulla, suorita seuraava komento terminaalissa:
+    </p>
+    <p>
+        <code>{rclone_copy}</code>
+    </p>
+    <p>
+        <code>Onnistuneesti ladattu aineisto on saatavilla kohteessa <code>./{dataset_id}</code>
+    </p>
+</div>
+"""
+    rclone_copy_sv = f"""
+<div {snippet}>
+    <p>
+        För att ladda ner datasetet med rclone, kör följande kommando i en terminal:
+    </p>
+    <p>
+        <code>{rclone_copy}</code>
+    </p>
+    <p>
+        <code>Det nedladdade datasetet kommer att finnas tillgängligt i <code>./{dataset_id}</code>
     </p>
 </div>
 """
@@ -766,7 +846,13 @@ def generate_temporary_dataset_share_access_details(dataset_id: str, scope: str,
         "macos_mount_sv": macos_mount_sv,
         "linux_mount_en": linux_mount_en,
         "linux_mount_fi": linux_mount_fi,
-        "linux_mount_sv": linux_mount_sv
+        "linux_mount_sv": linux_mount_sv,
+        "rclone_mount_en": rclone_mount_en,
+        "rclone_mount_fi": rclone_mount_fi,
+        "rclone_mount_sv": rclone_mount_sv,
+        "rclone_copy_en": rclone_copy_en,
+        "rclone_copy_fi": rclone_copy_fi,
+        "rclone_copy_sv": rclone_copy_sv
     }
 
 

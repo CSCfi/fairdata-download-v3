@@ -60,7 +60,7 @@ String = Annotated[str, StringConstraints(max_length=MAX_STRING_VALUE_LENGTH)]
 
 
 BooleanString = Literal["true", "false", ""]
-Platform = Literal["windows", "macos", "linux", ""]
+Platform = Literal["windows", "macos", "linux", "other", ""]
 Language = Literal["en", "fi", "sv", ""]
 
 

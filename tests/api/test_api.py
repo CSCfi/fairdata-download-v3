@@ -337,14 +337,6 @@ class TestApi(unittest.TestCase):
         response = requests.post(f"https://{self.host}/api/validate", json=data, headers=self.headers)
         self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
 
-        print("Download the complete dataset using the download URL")
-        print(f"Download URL: {download_url}")
-        response = requests.get(download_url)
-        self.assertEqual(response.status_code, 200)
-        # TODO: verify name and size of downloaded zip file
-        # name = dataset_id_1 + ".zip"
-        # size = ???
-
         print("Download the complete dataset using rclone copy command")
         print(f"Rclone copy command: {rclone_copy}")
         unique_id = uuid.uuid4().hex[:8]
@@ -359,6 +351,14 @@ class TestApi(unittest.TestCase):
         finally:
             if os.path.exists(temp_dir):
                 subprocess.run(f"rm -rf {temp_dir}", shell=True)
+
+        print("Download the complete dataset using the download URL")
+        print(f"Download URL: {download_url}")
+        response = requests.get(download_url)
+        self.assertEqual(response.status_code, 200)
+        # TODO: verify name and size of downloaded zip file
+        # name = dataset_id_1 + ".zip"
+        # size = ???
 
         print("Authorize download of a dataset file using the existing temporary dataset share")
         scope = "testdata/test01.dat"
