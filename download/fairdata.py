@@ -21621,7 +21621,9 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
         "name": "CSC - IT Center for Science Ltd",
         "relatedLink": [
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/09206320"
-        ]
+        ],
+        "email": "servicedesk@csc.fi",
+        "url": "https://www.csc.fi"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/430001": {
         "@type": "Organization",

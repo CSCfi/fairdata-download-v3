@@ -181,6 +181,10 @@ ADDITIONAL_DETAILS = {
         "url": "https://opensource.org/license/mit-0/",
         "sameAs": "https://opensource.org/license/mit-0"
     },
+    "http://uri.suomi.fi/codelist/fairdata/organization/code/09206320": {
+        "email": "servicedesk@csc.fi", # CSC
+        "url": "https://www.csc.fi"
+    },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01901": {
         "url": "https://www.helsinki.fi/en",
         "sameAs": "https://ror.org/040af2s02" # University of Helsinki

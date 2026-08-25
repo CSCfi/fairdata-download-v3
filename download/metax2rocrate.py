@@ -24,18 +24,18 @@
 # TODO:
 # Ensure all timestamps in Metax metadata are represented in ISO 8601 UTC Zulu format
 # Add JSON-LD descriptions for all Fairdata reference values
-# Review all Metax fields and values to ensure nothing is being missed
+# Review all Metax v3 fields and values to ensure nothing is being missed
 
 import sys
 import socket
-import copy
 import urllib
 import urllib.parse
 import urllib3
 import uuid
 import rfc3986
-from typing import Dict, Tuple, Any, Optional
+from typing import Dict, Any, Optional
 from datetime import datetime, timezone
+from rocrate_validator import services, models
 from download.fairdata import FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS
 
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
@@ -66,7 +66,7 @@ def is_absolute_uri(uri: str) -> bool:
 
 
 def generate_rocrate_id(id):
-    """If the provided ID is not a URI, treat it as a local graph identifier."""
+    """If the provided ID is not a URI, treat it as a local graph identifier"""
     if not is_absolute_uri(id):
         if not id.startswith('#'):
             id = f"#{id}"
@@ -208,28 +208,37 @@ def purge_empty_values(obj, exempt_fields=[]):
     return obj
 
 
-def convert_metax_to_rocrate(metax_dataset, metax_dataset_files) -> Tuple[Dict[str, Any], Dict[str, Any]]:
+def convert_metax_to_detached_rocrate(metax_dataset, metax_dataset_files) -> Dict[str, Any]:
     """
-    Create an RO-Crate metadata description from the provided Metax dataset and file metadata.
+    Create a detached RO-Crate metadata description from the provided Metax dataset and file metadata
 
     Args:
-        metax_dataset (dict):       Metax v3 dataset metadata.
-        metax_dataset_files (dict): Metax v3 file metadata.
+        metax_dataset (dict):       Metax v3 dataset metadata
+        metax_dataset_files (dict): Metax v3 file metadata
 
     Returns:
-        dict, dict: Tuple of RO-Crate object and dataset object as Python dictionaries.
+        dict: Detached RO-Crate metadata as a Python dictionary
     """
+
+    fqdn = socket.getfqdn()
+    domain = '.'.join(fqdn.split('.')[1:]) if '.' in fqdn else fqdn
+
+    # Keep track of reference descriptions added to graph as needed so there is only one copy ever added to the graph
+    added_to_graph = {}
+
+    # Identifier
+    metax_dataset_id = metax_dataset["id"]
+    dataset_identifier = metax_dataset.get("persistent_identifier", f"https://metax.{domain}/v3/datasets/{metax_dataset_id}")
 
     rocrate = {
         "@context": [
-            "https://w3id.org/ro/crate/1.1/context",
+            "https://w3id.org/ro/crate/1.2/context",
             {
                 # These Schema.org properties are valid for use in the context of the resource types
                 # defined in the RO-Crate JSON-LD, but the roc-validator does not allow any properties
                 # which are not explicitly defined in the RO-Crate context, unless we add them explicitly
                 # to the context here to keep the validator happy.
                 "relatedLink": "https://schema.org/relatedLink",
-                "sameAs": "https://schema.org/sameAs",
                 "sha256": "https://schema.org/sha256",
                 # We use the IANA "describedby" relation (same as used in FAIR Signposting) to map from 
                 # the suomi.fi license URLs to their JSON-LD SPDX descriptions.
@@ -243,8 +252,9 @@ def convert_metax_to_rocrate(metax_dataset, metax_dataset_files) -> Tuple[Dict[s
     }
 
     rocrate_dataset = {
-        "@id": "./",
+        "@id": dataset_identifier,
         "@type": "Dataset",
+        "mentions": { "@id": "ro-crate-metadata.json" },
         "hasPart": []
     }
 
@@ -252,27 +262,24 @@ def convert_metax_to_rocrate(metax_dataset, metax_dataset_files) -> Tuple[Dict[s
         {
             "@id": "ro-crate-metadata.json",
             "@type": "CreativeWork",
-            "conformsTo": {"@id": "https://w3id.org/ro/crate/1.1"},
-            "about": {"@id": "./"},
+            "description": "RO-Crate Metadata (Detached Dataset)",
+            "conformsTo": { "@id": "https://w3id.org/ro/crate/1.2" },
+            "about": { "@id": dataset_identifier },
+            "creator": { "@id": "http://uri.suomi.fi/codelist/fairdata/organization/code/09206320" },
+            "copyrightHolder": { "@id": "http://uri.suomi.fi/codelist/fairdata/organization/code/09206320" },
+            "publisher": { "@id": "http://uri.suomi.fi/codelist/fairdata/organization/code/09206320" },
             "license": { "@id": "http://uri.suomi.fi/codelist/fairdata/license/code/CC0-1.0" },
-            "description": "RO-Crate Metadata File Descriptor (this file)",
             "dateCreated": datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
         },
         rocrate_dataset
     ]
 
-    # Identifier
-    metax_dataset_id = metax_dataset["id"]
-    dataset_identifier = metax_dataset.get("persistent_identifier", metax_dataset_id)
-    rocrate_dataset["identifier"] = dataset_identifier
-
     # URL
     if dataset_identifier.startswith("doi:"):
-        rocrate_dataset["url"] = f"https://doi.org/{dataset_identifier[4:]}"
+        dataset_url = f"https://doi.org/{dataset_identifier[4:]}"
     else:
-        fqdn = socket.getfqdn()
-        domain = '.'.join(fqdn.split('.')[1:]) if '.' in fqdn else fqdn
-        rocrate_dataset["url"] = f"https://etsin.{domain}/dataset/{metax_dataset_id}"
+        dataset_url = f"https://etsin.{domain}/dataset/{metax_dataset_id}"
+    rocrate_dataset["url"] = dataset_url
 
     # Name
     rocrate_dataset["name"] = get_lang_string(metax_dataset.get("title"))
@@ -301,7 +308,6 @@ def convert_metax_to_rocrate(metax_dataset, metax_dataset_files) -> Tuple[Dict[s
 
     # Licenses
     licenses = []
-    added_to_graph = {}
     for license in metax_dataset.get("access_rights", {}).get("license", []):
         id = generate_rocrate_id(get_first_key_value(license, [ "custom_url", "url", "id" ]))
         # License (mapped to SPDX URL where possible, else as defined in Metax metadata)
@@ -355,7 +361,6 @@ def convert_metax_to_rocrate(metax_dataset, metax_dataset_files) -> Tuple[Dict[s
     publishers = []
     editors = []
     holders = []
-    added_to_graph = {}
     for actor in metax_dataset.get("actors", []):
         person = actor.get("person")
         org = actor.get("organization")
@@ -385,7 +390,7 @@ def convert_metax_to_rocrate(metax_dataset, metax_dataset_files) -> Tuple[Dict[s
                     "affiliation": affiliation
                 })
                 added_to_graph[id] = True
-            # TODO: Check if suomi.fi organization URI, and if so, get description from FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS
+            # Check if suomi.fi organization URI, and if so, get description from FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS
             if affiliation and not added_to_graph.get(orgid):
                 org_description = FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS.get(orgid)
                 if org_description:
@@ -409,7 +414,6 @@ def convert_metax_to_rocrate(metax_dataset, metax_dataset_files) -> Tuple[Dict[s
 
     # Field of Science
     audiences = []
-    added_to_graph = {}
     for field in metax_dataset.get("field_of_science", []):
         id = generate_rocrate_id(get_first_key_value(field, [ "url", "id" ]))
         audiences.append({ "@id": id })
@@ -420,11 +424,11 @@ def convert_metax_to_rocrate(metax_dataset, metax_dataset_files) -> Tuple[Dict[s
                 "description": get_lang_string(field.get("description")),
                 "name": get_lang_string(field.get("pref_label"))
             })
+            added_to_graph[id] = True
     rocrate_dataset["audience"] = audiences[0] if audiences and len(audiences) == 1 else (audiences or None)
 
     # Themes
     themes = []
-    added_to_graph = {}
     for theme in metax_dataset.get("theme", []):
         id = generate_rocrate_id(get_first_key_value(theme, [ "url", "id" ]))
         themes.append({ "@id": id })
@@ -434,11 +438,11 @@ def convert_metax_to_rocrate(metax_dataset, metax_dataset_files) -> Tuple[Dict[s
                 "@type": "DefinedTerm",
                 "name": get_lang_string(theme.get("pref_label"))
             })
+            added_to_graph[id] = True
     rocrate_dataset["about"] = themes[0] if themes and len(themes) == 1 else (themes or None)
 
     # Spatial coverage
     locations = []
-    added_to_graph = {}
     for spatial in metax_dataset.get("spatial", []):
         ref = spatial.get("reference", {})
         id = generate_rocrate_id(ref.get("url") or generate_local_graph_id())
@@ -469,6 +473,7 @@ def convert_metax_to_rocrate(metax_dataset, metax_dataset_files) -> Tuple[Dict[s
 
         locations.append({ "@id": id })
         rocrate_graph.append(place_entity)
+        added_to_graph[id] = True
 
         if geo:
             rocrate_graph.append(geo)
@@ -492,14 +497,21 @@ def convert_metax_to_rocrate(metax_dataset, metax_dataset_files) -> Tuple[Dict[s
     # remote_resources
     # metadata_owner
 
+    # Add CSC organization details if not already in graph
+    orgid = "http://uri.suomi.fi/codelist/fairdata/organization/code/09206320"
+    if not added_to_graph.get(orgid):
+        org_description = FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS.get(orgid)
+        org_description["@id"] = orgid
+        rocrate_graph.append(org_description)
+        added_to_graph[orgid] = True
+
     # Add files in metax_dataset_files to hasPart and graph
     for file in metax_dataset_files:
         pathname = file["pathname"].lstrip("/")
-        id = url_escape_rocrate_id(f"dataset/{pathname}")
+        id = url_escape_rocrate_id(f"{dataset_identifier}#{pathname}")
         ro_file = {
             "@id": id,
             "@type": "File",
-            "sameAs": { "@id": url_escape_rocrate_id(f"{dataset_identifier}#{pathname}") },
             "contentSize": file["size"],
             "sha256": file["checksum"].replace("sha256:", "")
         }
@@ -511,64 +523,22 @@ def convert_metax_to_rocrate(metax_dataset, metax_dataset_files) -> Tuple[Dict[s
 
     purge_empty_values(rocrate)
 
-    return rocrate, rocrate_dataset
+    # Validate detached RO-Crate
+    settings = services.ValidationSettings(
+        metadata_dict=rocrate,
+        rocrate_uri="#",
+        metadata_only=True,
+        profile_identifier='ro-crate-1.2',
+        requirement_severity=models.Severity.REQUIRED,
+    )
+    result = services.validate(settings)
+    if result.has_issues():
+        messages = ""
+        for issue in result.get_issues():
+            message = f"Detected detached RO-Crate {issue.severity.name} issue with check \"{issue.check.identifier}\": {issue.message}\n"
+            messages += message
+            sys.stderr.write(message)
+        raise Exception(f"Detached RO-Crate is invalid:\n{messages}")
 
+    return rocrate
 
-def convert_package_rocrate_to_detached_rocrate(package_rocrate: dict) -> dict:
-    """
-    Create a detached RO-Crate from a package RO-Crate
-
-    Args:
-        package_rocrate (dict): Package RO-Crate
-
-    Returns:
-        dict: Detached RO-Crate object as a Python dictionary
-    """
-
-    detached_rocrate = copy.deepcopy(package_rocrate)
-
-    detached_rocrate["@context"] = [
-        "https://w3id.org/ro/crate/1.2/context",
-        {
-            "relatedLink": "https://schema.org/relatedLink",
-            "sameAs": "https://schema.org/sameAs",
-            "sha256": "https://schema.org/sha256",
-            "describedby": "http://www.w3.org/7/01/iana-registry/describedby",
-            "wkt": "http://www.opengis.net/ont/geosparql#asWKT"
-        }
-    ]
-
-    file_map = {}
-
-    for object in detached_rocrate["@graph"]:
-
-        id = object["@id"]
-
-        if id == "ro-crate-metadata.json":
-            rocrate_metadata_object = object
-        elif id == "./":
-            dataset = object
-            dataset_identifier = object["identifier"]
-            new_dataset_id = generate_rocrate_id(dataset_identifier)
-            object["@id"] = new_dataset_id
-            object["mentions"] = { "@id": "ro-crate-metadata.json" }
-        elif object["@type"] == "File":
-            same_as = object.get("sameAs")
-            if same_as:
-                new_id = same_as["@id"]
-                object["@id"] = new_id
-                object["sameAs"] = None
-                file_map[id] = new_id
-
-    rocrate_metadata_object["about"]["@id"] = new_dataset_id
-    rocrate_metadata_object["conformsTo"]["@id"] = "https://w3id.org/ro/crate/1.2"
-    rocrate_metadata_object["description"] = "RO-Crate Metadata (Detached Dataset)"
-
-    for part in dataset["hasPart"]:
-        new_file_id = file_map.get(part["@id"])
-        if new_file_id:
-             part["@id"] = new_file_id
-
-    purge_empty_values(detached_rocrate)
-
-    return detached_rocrate

@@ -26,6 +26,7 @@ import sys
 import string
 import re
 import random
+import copy
 import hmac
 import hashlib
 import time
@@ -40,15 +41,15 @@ import urllib3
 import pathlib
 import requests
 import logging
-from typing import Any, Dict, Optional
+from typing import Any, Dict, Tuple, Optional
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
 from datetime import datetime, timezone
-from xml.etree import ElementTree as ET
 from json_canonical import canonicalize
+from xml.etree import ElementTree as ET
 from rocrate_validator import services, models
 from download.fairdata import FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS
-from download.metax2rocrate import convert_metax_to_rocrate, convert_package_rocrate_to_detached_rocrate, \
-                                   convert_bytes_to_human_friendly_string, url_escape_rocrate_id
+from download.metax2rocrate import convert_metax_to_detached_rocrate, convert_bytes_to_human_friendly_string, \
+                                   url_escape_rocrate_id, purge_empty_values
 
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
@@ -1085,7 +1086,6 @@ def add_dataset_package_resources(content_directory: str, rocrate: dict, rocrate
         "@type": "CreativeWork",
         "name": "Dataset Package Resources",
         "description": "Files which are part of the dataset package resources are not part of the published dataset content produced by the attributed creators and contributors, but are metadata, package documentation, validation utilities, and other supporting resources which facilitate the distribution and consumption of the dataset content.",
-        "license": { "@id": "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-4.0" },
         "hasPart": []
     }
 
@@ -1138,8 +1138,10 @@ def add_dataset_package_resources(content_directory: str, rocrate: dict, rocrate
                 "contentSize": size,
                 "sha256": checksum.replace("sha256:", "")
             }
-            if relative_pathname == "validate.sh":
+            if relative_pathname in [ "validate.sh" ]:
                 ro_file["license"] = { "@id": "https://www.gnu.org/licenses/agpl-3.0.html" }
+            elif relative_pathname in [ "ro-crate-metadata.html", "README.html" ]:
+                ro_file["license"] = { "@id": "http://uri.suomi.fi/codelist/fairdata/license/code/CC0-1.0" }
             rocrate["@graph"].append(ro_file)
             supporting_resources["hasPart"].append({ "@id": id })
 
@@ -1148,7 +1150,8 @@ def add_dataset_package_resources(content_directory: str, rocrate: dict, rocrate
         "@type": "CreativeWork",
         "name": "Checksum of ro-crate-metadata.json file",
         "encodingFormat": "text/plain",
-        "description": "SHA256 checksum for verifying the integrity of the ro-crate-metadata.json file."
+        "description": "SHA256 checksum for verifying the integrity of the ro-crate-metadata.json file.",
+        "license": { "@id": "http://uri.suomi.fi/codelist/fairdata/license/code/CC0-1.0" }
     })
 
     supporting_resources["hasPart"].append({ "@id": "ro-crate-metadata.json" })
@@ -1515,35 +1518,6 @@ def extract_template_values_from_metax_dataset(dataset: Dict[str, Any]) -> Dict[
     return values
 
 
-def add_file_pathnames_to_template_values(values: dict, dataset_files: list) -> dict:
-    """
-    Add an array of file pathname strings from the given file metadata objects
-    to the provided values dict under key 'file_pathnames'.
-
-    Args:
-        values (dict): The dictionary to update (for Jinja2 template context).
-        dataset_files (list): A list of file metadata dicts, each with a 'pathname' key.
-
-    Returns:
-        dict: The updated values dict with 'file_pathnames' added.
-    """
-
-    if not isinstance(values, dict):
-        raise TypeError("values must be a dictionary")
-    if not isinstance(dataset_files, list):
-        raise TypeError("files must be a list")
-
-    pathnames = sorted(
-        f["pathname"]
-        for f in dataset_files
-        if isinstance(f, dict) and "pathname" in f
-    )
-
-    values["file_pathnames"] = pathnames
-
-    return values
-
-
 def serialize_json(object) -> str:
     """
         Produce an RFC-8785 compliant canonical JSON serialization, except using indentation
@@ -1639,6 +1613,82 @@ def fix_permissions(pathname: str):
                 os.chmod(path, stat.S_IRUSR | stat.S_IWUSR | stat.S_IRGRP)
             except Exception as e:
                 print(f"Warning: could not update file {path}: {e}")
+
+
+def convert_detached_rocrate_to_package_rocrate(detached_rocrate: dict) -> Tuple[Dict[str, Any], Dict[str, Any]]:
+    """
+    Create a package RO-Crate from a detached RO-Crate
+
+    Args:
+        detached_rocrate (dict): Detached RO-Crate
+
+    Returns:
+        dict, dict: Tuple of RO-Crate object and dataset object as Python dictionaries
+    """
+
+    package_rocrate = copy.deepcopy(detached_rocrate)
+
+    file_map = {}
+
+    package_rocrate["@context"].append({
+        "isBasedOn": "https://schema.org/isBasedOn",
+        "sameAs": "https://schema.org/sameAs"
+    })
+
+    graph = package_rocrate["@graph"]
+
+    for object in graph:
+
+        object_id = object["@id"]
+        object_type = object["@type"]
+
+        if object_id == "ro-crate-metadata.json":
+            rocrate_metadata_object = object
+        elif object_type == "Dataset":
+            detached_dataset = object
+            dataset_identifier = object_id
+            detached_dataset["@id"] = "dataset/"
+            detached_dataset["sameAs"] = dataset_identifier
+        elif object_type == "File":
+            pathname = object_id.split("#")[-1]
+            package_id = f"dataset/{pathname}"
+            object["@id"] = package_id
+            object["sameAs"] = object_id
+            file_map[object_id] = package_id
+
+    for part in detached_dataset["hasPart"]:
+        new_file_id = file_map.get(part["@id"])
+        if new_file_id:
+             part["@id"] = new_file_id
+
+    rocrate_metadata_object["about"]["@id"] = "./"
+    rocrate_metadata_object["description"] = "RO-Crate Metadata File Descriptor (this file)"
+    # The following are defined for "#dataset_package_resources" of which this file is a part,
+    # so we remove the redundant attribution statements which will otherwise be inherited
+    rocrate_metadata_object["creator"] = None
+    rocrate_metadata_object["copyrightHolder"] = None
+    rocrate_metadata_object["publisher"] = None
+    
+    package_dataset = {
+        "@id": "./",
+        "@type": "Dataset",
+        "name": f"{detached_dataset["name"]} [Dataset Package]",
+        "description": f"{detached_dataset["description"]}\n\n(Includes dataset package resources not part of the originally published dataset)",
+        "datePublished": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "isBasedOn": dataset_identifier,
+        "url": detached_dataset["url"],
+        "creator": { "@id": "http://uri.suomi.fi/codelist/fairdata/organization/code/09206320" },
+        "copyrightHolder": { "@id": "http://uri.suomi.fi/codelist/fairdata/organization/code/09206320" },
+        "publisher": { "@id": "http://uri.suomi.fi/codelist/fairdata/organization/code/09206320" },
+        "license": { "@id": "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-4.0" },
+        "hasPart": [{ "@id": "dataset/" }]
+    }
+
+    graph.append(package_dataset)
+
+    purge_empty_values(package_rocrate)
+
+    return package_rocrate, package_dataset
 
 
 def build_resourcesync_xml(resources, capability, output_path, is_change=False):
@@ -1786,18 +1836,18 @@ def generate_dataset_share(dataset_id: str, force: bool = False):
 
     sys.stdout.write("Verifying dataset exists, is not deprecated, and has files in IDA ...\n")
 
-    dataset = None
+    metax_dataset = None
 
     try:
         result = subprocess.run([f"{appsupport_root}/fetch-dataset", str(dataset_id)], check=True, capture_output=True, text=True)
-        dataset = json.loads(result.stdout)
+        metax_dataset = json.loads(result.stdout)
     except:
         pass
 
-    if not dataset:
+    if not metax_dataset:
         raise Exception("The specified dataset does not exist")
 
-    template_values = extract_template_values_from_metax_dataset(dataset)
+    template_values = extract_template_values_from_metax_dataset(metax_dataset)
 
     download_host = get_required_env_var('DOWNLOAD_HOST')
     template_values['download_host'] = download_host
@@ -1805,10 +1855,10 @@ def generate_dataset_share(dataset_id: str, force: bool = False):
     generated = new_timestamp()
     template_values['generated'] = generated
 
-    if dataset.get("state") != "published":
+    if metax_dataset.get("state") != "published":
         raise Exception("The specified dataset is not published")
 
-    fileset = dataset.get("fileset")
+    fileset = metax_dataset.get("fileset")
 
     if not fileset:
         raise Exception("The specified dataset does not have any files")
@@ -1842,46 +1892,61 @@ def generate_dataset_share(dataset_id: str, force: bool = False):
     sys.stdout.write(f"Generating preview ...\n")
     create_file_from_template(template_values, f"{dataset_share_root}/ro-crate-metadata.html", f"{appsupport_root}/lib/templates/ro-crate-metadata.html")
 
-    sys.stdout.write(f"Generating RO-Crate ...\n")
-    template_values = add_file_pathnames_to_template_values(template_values, dataset_files)
-    package_rocrate, package_dataset = convert_metax_to_rocrate(dataset, dataset_files)
-    detached_rocrate = convert_package_rocrate_to_detached_rocrate(package_rocrate)
-    add_dataset_package_resources(f"{dataset_share_root}", package_rocrate, package_dataset)
+    sys.stdout.write(f"Generating detached RO-Crate ...\n")
+    # If generation fails, the dataset share won't be available for use, as no sentinel file will be created below
+    try:
+        detached_rocrate = convert_metax_to_detached_rocrate(metax_dataset, dataset_files)
+    except Exception as e:
+        logging.error(f"Failed to generate detached RO-Crate for dataset {dataset_id}: {e}")
+        raise e
 
-    # Produce canonical alphanumeric ordering of hasPart and graph arrays, but keeping ro-crate-metadata.json
-    # and the root Dataset objects at the start of the graph, to align better with common practice
-    priority_order = ["ro-crate-metadata.json", "./", "./dataset/"]
-    def rocrate_sort_key(obj):
-        # Give priority: 0 for metadata, 1 for dataset root, 2+ for everything else
-        if obj["@id"] in priority_order:
-            return (priority_order.index(obj["@id"]), "")
-        else:
-            return (2, obj["@id"])
-    package_rocrate["@graph"].sort(key=rocrate_sort_key)
-    package_dataset["hasPart"].sort(key=lambda x: x["@id"])
-    create_output_file(f"{dataset_share_root}.json", serialize_json(detached_rocrate))
-    create_output_file(f"{dataset_share_root}/ro-crate-metadata.json", serialize_json(package_rocrate))
+    sys.stdout.write(f"Generating package RO-Crate ...\n")
+    try:
+        # If generation or validation fails, the dataset share won't be available for use, as no sentinel file will be created below
+        package_rocrate, package_dataset = convert_detached_rocrate_to_package_rocrate(detached_rocrate)
 
-    sys.stdout.write(f"Fixing permissions ...\n")
-    fix_permissions(dataset_share_root)
+        sys.stdout.write(f"Adding package resources to package RO-Crate...\n")
+        add_dataset_package_resources(f"{dataset_share_root}", package_rocrate, package_dataset)
 
-    sys.stdout.write(f"Validating RO-Crate...\n")
-    # Validate ro-crate per https://rocrate-validator.readthedocs.io/en/latest/3_usage_api/
-    # If validation fails, the dataset share won't be available for use, as no README.html file will be created.
-    settings = services.ValidationSettings(
-        rocrate_uri=dataset_share_root,
-        profile_identifier='ro-crate-1.1',
-        requirement_severity=models.Severity.REQUIRED,
-    )
-    result = services.validate(settings)
-    if result.has_issues():
-        for issue in result.get_issues():
-            sys.stderr.write(f"Detected RO-Crate {issue.severity.name} issue with check \"{issue.check.identifier}\": {issue.message}\n")
-        raise Exception("RO-Crate is invalid!")
+        # Produce canonical alphanumeric ordering of hasPart and graph arrays, but keeping ro-crate-metadata.json
+        # and the root Dataset objects at the start of the graph, to align better with common practice
+        priority_order = ["ro-crate-metadata.json", "./", "dataset/", "#dataset_package_resources"]
+        def rocrate_sort_key(obj):
+            # Give priority: 0 for metadata, 1 for dataset root, 2+ for everything else
+            if obj["@id"] in priority_order:
+                return (priority_order.index(obj["@id"]), "")
+            else:
+                return (2, obj["@id"])
+        package_rocrate["@graph"].sort(key=rocrate_sort_key)
+        package_dataset["hasPart"].sort(key=lambda x: x["@id"])
+        create_output_file(f"{dataset_share_root}.json", serialize_json(detached_rocrate))
+        create_output_file(f"{dataset_share_root}/ro-crate-metadata.json", serialize_json(package_rocrate))
+
+        sys.stdout.write(f"Fixing package permissions ...\n")
+        fix_permissions(dataset_share_root)
+
+        sys.stdout.write(f"Validating package RO-Crate...\n")
+        settings = services.ValidationSettings(
+            rocrate_uri=dataset_share_root,
+            profile_identifier='ro-crate-1.2',
+            requirement_severity=models.Severity.REQUIRED,
+        )
+        result = services.validate(settings)
+        if result.has_issues():
+            messages = ""
+            for issue in result.get_issues():
+                message = f"Detected package RO-Crate {issue.severity.name} issue with check \"{issue.check.identifier}\": {issue.message}\n"
+                messages += message
+                sys.stderr.write(message)
+            raise Exception(f"Package RO-Crate is invalid:\n{messages}")
+
+    except Exception as e:
+        logging.error(f"Failed to generate package RO-Crate for dataset {dataset_id}: {e}")
+        raise e
 
     # NOTE: the 'ro-crate-metadata.json.sha256' checksum file is the very last file added to the dataset share and is used
     # as a sentinel file, indicating that the dataset share generation is complete and ready for consumption by users.
-    sys.stdout.write(f"Generating RO-Crate checksum...\n")
+    sys.stdout.write(f"Generating package RO-Crate checksum...\n")
 
     csum_result = subprocess.run(
         ["sha256sum", "ro-crate-metadata.json"],
