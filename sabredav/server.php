@@ -24,9 +24,6 @@ $authBackend = new ValidateDownloadServiceToken($validationEndpoint, $trustedTok
 $authPlugin = new \Sabre\DAV\Auth\Plugin($authBackend);
 $server->addPlugin($authPlugin);
 
-// Disable browser plugin
-$server->addPlugin(new \Sabre\DAV\Browser\Plugin(false));
-
 // Strip all quota and locking properties from PROPFIND responses to prevent MacOS Finder
 // background probes resulting in mount delays
 $server->on('propFind', function(\Sabre\DAV\PropFind $propFind, \Sabre\DAV\INode $node) {

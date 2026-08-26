@@ -497,11 +497,23 @@ def generate_temporary_dataset_share_access_details(dataset_id: str, scope: str,
     metadata_url = f"https://{download_host}/api/metadata/{dataset_id}"
     download_url = f"https://{download_host}/api/download?access_id={access_id}&access_token={access_token}"
 
+    rclone_copy_command = "copy"
+
     if scope:
         encoded_scope = urllib.parse.quote(scope, safe="")
         download_url += f"&scope={encoded_scope}"
         share_path = f"{dataset_id}/dataset/{scope}"
         target = scope.split("/")[-1]
+        base_dir = os.path.join(get_required_env_var("DOWNLOAD_CACHE_DIR"), "dataset-shares", dataset_id, "dataset")
+        scope_path = os.path.abspath(os.path.join(base_dir, scope))
+        logger.debug(f"Scope path: '{scope_path}'")
+        if not scope_path.startswith(base_dir) or not os.path.exists(scope_path):
+            msg = f"Invalid scope: '{scope}'"
+            logger.debug(msg)
+            raise ValueError(msg)
+        if os.path.isfile(scope_path):
+            rclone_copy_command = "copyto"
+        logger.debug(f"Rclone copy command: '{rclone_copy_command}'")
     else:
         share_path = dataset_id
         target = dataset_id
@@ -513,7 +525,7 @@ def generate_temporary_dataset_share_access_details(dataset_id: str, scope: str,
         f"--webdav-user {access_id} --webdav-pass $(rclone obscure {access_token}) --config /dev/null"
     )
     rclone_copy = (
-        f"rclone copy ':webdav:{share_path}' './{target}' "
+        f"rclone {rclone_copy_command} ':webdav:{share_path}' './{target}' "
         f"--header 'Accept-Encoding: identity' " # Fixes .Rdata size mismatch with 9.7 kernel FUSE updates
         f"--webdav-url 'https://{download_host}/webdav/{access_id}' "
         f"--webdav-user {access_id} --webdav-pass $(rclone obscure {access_token}) "

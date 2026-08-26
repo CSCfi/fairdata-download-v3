@@ -466,9 +466,6 @@ async def api_download(
     )
 ):
 
-    #if not os.environ.get("ZIP_DOWNLOAD_ENABLED", "false").lower() == "true":
-    #    raise HTTPException(status_code=400, detail=f"Zip download is currently disabled")
-
     logger.debug(f"DOWNLOAD PARAMETERS access_id={access_id}, access_token={access_token}, scope={scope}")
 
     try:
@@ -668,17 +665,11 @@ async def api_test_form(request: Request) -> HTMLResponse:
             <tr>
                 <td><label for="dataset_id">dataset_id</label></td>
                 <td><code><input type="text" id="dataset_id" name="dataset_id" value="{dataset_id}"/></code></td>
-            </tr>"""
-
-
-    if os.environ.get("ZIP_DOWNLOAD_ENABLED", "false").lower() == "true":
-        html_content = f"""{html_content}
+            </tr>
             <tr>
                 <td><label for="scope">scope</label></td>
                 <td><code><input type="text" id="scope" name="scope" value="{scope}"/></code></td>
-            </tr>"""
-
-    html_content = f"""{html_content}
+            </tr>
             <tr>
                 <td><label for="access_id">access_id</label></td>
                 <td><code><input type="text" id="access_id" name="access_id" value="{access_id}"/></code></td>
@@ -868,192 +859,186 @@ async def api_guidance(
     )
 ) -> HTMLResponse:
 
-    if os.environ.get("ENVIRONMENT") == "PRODUCTION":
-        raise HTTPException(status_code=403, detail="Forbidden")
+    try:
 
-    details = generate_temporary_dataset_share_access_details(dataset_id, scope, access_id, access_token)
+        if os.environ.get("ENVIRONMENT") == "PRODUCTION":
+            raise HTTPException(status_code=403, detail="Forbidden")
 
-    zip_download_enabled = os.environ.get("ZIP_DOWNLOAD_ENABLED", "false").lower() == "true"
+        details = generate_temporary_dataset_share_access_details(dataset_id, scope, access_id, access_token)
 
-    if not language:
-        accept_language = request.headers.get("accept-language")
-        detected_lang = None
-        if accept_language:
-            detected_lang = accept_language.split(",")[0].split("-")[0].strip().lower()
-        if detected_lang in ("en", "fi", "sv"):
-            language = detected_lang
+        if not language:
+            accept_language = request.headers.get("accept-language")
+            detected_lang = None
+            if accept_language:
+                detected_lang = accept_language.split(",")[0].split("-")[0].strip().lower()
+            if detected_lang in ("en", "fi", "sv"):
+                language = detected_lang
+            else:
+                language = "en"
+
+        if platform == "other":
+            platform = None
+        elif not platform:
+            ua = request.headers.get("user-agent", "").lower()
+            if "mac" in ua:
+                platform = "macos"
+            elif "win" in ua:
+                platform = "windows"
+            elif "linux" in ua:
+                platform = "linux"
+
+        html_content = f"""
+    <!doctype html>
+    <html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <title>Temporary Dataset Share Details</title>
+        <style>
+            body {{
+                font-family: Arial, Helvetica, sans-serif;
+                font-weight: 100;
+                font-style: normal;
+                font-size: 1em;
+                text-align: center;
+                margin: 2em;
+                background-color: #ffffff;
+            }}
+            table {{
+                border-collapse: collapse;
+                border: 1px solid black;
+                margin: auto;
+            }}
+            th, td {{
+                border: 1px solid black;
+                text-align: left;
+                padding: 10px;
+            }}
+            a {{
+                color: #0076a3;
+                text-decoration: none;
+            }}
+            a:hover {{
+                text-decoration: underline;
+            }}
+            tt {{
+                color: #595959;
+                font-size: 1em;
+            }}
+        </style>
+    </head>
+    <body>"""
+
+        if language == 'fi':
+            html_content = f"""{html_content}
+        <p>
+            <a href="https://{get_required_env_var('DOWNLOAD_HOST')}/guide/Dataset_Download_Guide_fi.html" target="_blank">Fairdata Aineiston Latausopas</a>
+        </p>"""
+        elif language == 'sv':
+            html_content = f"""{html_content}
+        <p>
+            <a href="https://{get_required_env_var('DOWNLOAD_HOST')}/guide/Dataset_Download_Guide_sv.html" target="_blank">Fairdata Dataset Nedladdningsguide</a>
+        </p>"""
         else:
-            language = "en"
+            html_content = f"""{html_content}
+        <p>
+            <a href="https://{get_required_env_var('DOWNLOAD_HOST')}/guide/Dataset_Download_Guide_en.html" target="_blank">Fairdata Dataset Download Guide</a>
+        </p>"""
 
-    if platform == "other":
-        platform = None
-    elif not platform:
-        ua = request.headers.get("user-agent", "").lower()
-        if "mac" in ua:
-            platform = "macos"
-        elif "win" in ua:
-            platform = "windows"
-        elif "linux" in ua:
-            platform = "linux"
-
-    html_content = f"""
-<!doctype html>
-<html lang="en">
-<head>
-    <meta charset="utf-8" />
-    <title>Temporary Dataset Share Details</title>
-    <style>
-        body {{
-            font-family: Arial, Helvetica, sans-serif;
-            font-weight: 100;
-            font-style: normal;
-            font-size: 1em;
-            text-align: center;
-            margin: 2em;
-            background-color: #ffffff;
-        }}
-        table {{
-            border-collapse: collapse;
-            border: 1px solid black;
-            margin: auto;
-        }}
-        th, td {{
-            border: 1px solid black;
-            text-align: left;
-            padding: 10px;
-        }}
-        a {{
-            color: #0076a3;
-            text-decoration: none;
-        }}
-        a:hover {{
-            text-decoration: underline;
-        }}
-        tt {{
-            color: #595959;
-            font-size: 1em;
-        }}
-    </style>
-</head>
-<body>"""
-
-    if language == 'fi':
         html_content = f"""{html_content}
-    <p>
-        <a href="https://{get_required_env_var('DOWNLOAD_HOST')}/guide/Dataset_Download_Guide_fi.html" target="_blank">Fairdata Aineiston Latausopas</a>
-    </p>"""
-    elif language == 'sv':
+        <table>"""
+
+        if show_all:
+            html_content = f"""{html_content}
+            <tr><th>dataset_id</th><td><code>{details.get('dataset_id')}</code></td></tr>
+            <tr><th>scope</td><td><code>{details.get('scope')}</code></td></tr>
+            <tr><th>access_id</th><td><code>{details.get('access_id')}</code></td></tr>
+            <tr><th>access_token</th><td><code>{details.get('access_token')}</code></td></tr>
+            <tr><th>expires</th><td><code>{details.get('expires')}</code></td></tr>
+            <tr><th>sitemap.xml</th><td><code><a href="{details.get('sitemap_url')}" target="_blank">{details.get('sitemap_url')}</a></code></td></tr>
+            <tr><th>resourcelist.xml</th><td><code><a href="{details.get('resourcelist_url')}" target="_blank">{details.get('resourcelist_url')}</a></code></td></tr>
+            <tr><th>changelist.xml</th><td><code><a href="{details.get('changelist_url')}" target="_blank">{details.get('changelist_url')}</a></code></td></tr>
+            <tr><th>preview_url</th><td><code><a href="{details.get('preview_url')}" target="_blank">{details.get('preview_url')}</a></code></td></tr>
+            <tr><th>metadata_url</th><td><code><a href="{details.get('metadata_url')}" target="_blank">{details.get('metadata_url')}</a></code></td></tr>"""
+
         html_content = f"""{html_content}
-    <p>
-        <a href="https://{get_required_env_var('DOWNLOAD_HOST')}/guide/Dataset_Download_Guide_sv.html" target="_blank">Fairdata Dataset Nedladdningsguide</a>
-    </p>"""
-    else:
+            <tr><th>download_url</th><td><code><a href="{details.get('download_url')}">{details.get('download_url')}</a></code></td></tr>
+            <tr><th>curl</th><td><code>{details.get('curl')}</code></td></tr>
+            <tr><th>wget</th><td><code>{details.get('wget')}</code></td></tr>
+            <tr><th>rclone_copy</th><td><code>{details.get('rclone_copy')}</code></td></tr>"""
+
+        if show_all:
+            html_content = f"""{html_content}
+            <tr><th>rclone_ls</th><td><code>{details.get('rclone_ls')}</code></td></tr>
+            <tr><th>rclone_mount</th><td><code>{details.get('rclone_mount')}</code></td></tr>"""
+
+        if show_all or (language == 'en' and platform == 'windows'):
+            html_content = f"""{html_content}
+            <tr><th>windows_mount_en</th><td>{details.get('windows_mount_en')}</td></tr>"""
+
+        if show_all or (language == 'en' and platform == 'macos'):
+            html_content = f"""{html_content}
+            <tr><th>macos_mount_en</th><td>{details.get('macos_mount_en')}</td></tr>"""
+
+        if show_all or (language == 'en' and platform == 'linux'):
+            html_content = f"""{html_content}
+            <tr><th>linux_mount_en</th><td>{details.get('linux_mount_en')}</td></tr>"""
+
+        if show_all or (language == 'fi' and platform == 'windows'):
+            html_content = f"""{html_content}
+            <tr><th>windows_mount_fi</th><td>{details.get('windows_mount_fi')}</td></tr>"""
+
+        if show_all or (language == 'fi' and platform == 'macos'):
+            html_content = f"""{html_content}
+            <tr><th>macos_mount_fi</th><td>{details.get('macos_mount_fi')}</td></tr>"""
+
+        if show_all or (language == 'fi' and platform == 'linux'):
+            html_content = f"""{html_content}
+            <tr><th>linux_mount_fi</th><td>{details.get('linux_mount_fi')}</td></tr>"""
+
+        if show_all or (language == 'sv' and platform == 'windows'):
+            html_content = f"""{html_content}
+            <tr><th>windows_mount_sv</th><td>{details.get('windows_mount_sv')}</td></tr>"""
+
+        if show_all or (language == 'sv' and platform == 'macos'):
+            html_content = f"""{html_content}
+            <tr><th>macos_mount_sv</th><td>{details.get('macos_mount_sv')}</td></tr>"""
+
+        if show_all or (language == 'sv' and platform == 'linux'):
+            html_content = f"""{html_content}
+            <tr><th>linux_mount_sv</th><td>{details.get('linux_mount_sv')}</td></tr>"""
+
+        if show_all or (language == 'en' and platform not in ('windows', 'macos', 'linux')):
+            html_content = f"""{html_content}
+            <tr><th>rclone_mount_en</th><td><code>{details.get('rclone_mount_en')}</code></td></tr>"""
+
+        if show_all or (language == 'fi' and platform not in ('windows', 'macos', 'linux')):
+            html_content = f"""{html_content}
+            <tr><th>rclone_mount_fi</th><td><code>{details.get('rclone_mount_fi')}</code></td></tr>"""
+
+        if show_all or (language == 'sv' and platform not in ('windows', 'macos', 'linux')):
+            html_content = f"""{html_content}
+            <tr><th>rclone_mount_sv</th><td><code>{details.get('rclone_mount_sv')}</code></td></tr>"""
+
+        if show_all or language == 'en':
+            html_content = f"""{html_content}
+            <tr><th>rclone_copy_en</th><td><code>{details.get('rclone_copy_en')}</code></td></tr>"""
+
+        if show_all or language == 'fi':
+            html_content = f"""{html_content}
+            <tr><th>rclone_copy_fi</th><td><code>{details.get('rclone_copy_fi')}</code></td></tr>"""
+
+        if show_all or language == 'sv':
+            html_content = f"""{html_content}
+            <tr><th>rclone_copy_sv</th><td><code>{details.get('rclone_copy_sv')}</code></td></tr>"""
+
         html_content = f"""{html_content}
-    <p>
-        <a href="https://{get_required_env_var('DOWNLOAD_HOST')}/guide/Dataset_Download_Guide_en.html" target="_blank">Fairdata Dataset Download Guide</a>
-    </p>"""
-
-    html_content = f"""{html_content}
-    <table>"""
-
-    if show_all:
-        html_content = f"""{html_content}
-        <tr><th>dataset_id</th><td><code>{details.get('dataset_id')}</code></td></tr>"""
-
-    if zip_download_enabled:
-        html_content = f"""{html_content}
-        <tr><th>scope</td><td><code>{details.get('scope')}</code></td></tr>"""
-
-    if show_all:
-        html_content = f"""{html_content}
-        <tr><th>access_id</th><td><code>{details.get('access_id')}</code></td></tr>
-        <tr><th>access_token</th><td><code>{details.get('access_token')}</code></td></tr>
-        <tr><th>expires</th><td><code>{details.get('expires')}</code></td></tr>
-        <tr><th>sitemap.xml</th><td><code><a href="{details.get('sitemap_url')}" target="_blank">{details.get('sitemap_url')}</a></code></td></tr>
-        <tr><th>resourcelist.xml</th><td><code><a href="{details.get('resourcelist_url')}" target="_blank">{details.get('resourcelist_url')}</a></code></td></tr>
-        <tr><th>changelist.xml</th><td><code><a href="{details.get('changelist_url')}" target="_blank">{details.get('changelist_url')}</a></code></td></tr>
-        <tr><th>preview_url</th><td><code><a href="{details.get('preview_url')}" target="_blank">{details.get('preview_url')}</a></code></td></tr>
-        <tr><th>metadata_url</th><td><code><a href="{details.get('metadata_url')}" target="_blank">{details.get('metadata_url')}</a></code></td></tr>"""
-
-    if zip_download_enabled:
-        html_content = f"""{html_content}
-        <tr><th>download_url</th><td><code><a href="{details.get('download_url')}">{details.get('download_url')}</a></code></td></tr>
-        <tr><th>curl</th><td><code>{details.get('curl')}</code></td></tr>
-        <tr><th>wget</th><td><code>{details.get('wget')}</code></td></tr>"""
-
-    if show_all:
-        html_content = f"""{html_content}
-        <tr><th>rclone_ls</th><td><code>{details.get('rclone_ls')}</code></td></tr>
-        <tr><th>rclone_mount</th><td><code>{details.get('rclone_mount')}</code></td></tr>
-        <tr><th>rclone_copy</th><td><code>{details.get('rclone_copy')}</code></td></tr>"""
-
-    if show_all or (language == 'en' and platform == 'windows'):
-        html_content = f"""{html_content}
-        <tr><th>windows_mount_en</th><td>{details.get('windows_mount_en')}</td></tr>"""
-
-    if show_all or (language == 'en' and platform == 'macos'):
-        html_content = f"""{html_content}
-        <tr><th>macos_mount_en</th><td>{details.get('macos_mount_en')}</td></tr>"""
-
-    if show_all or (language == 'en' and platform == 'linux'):
-        html_content = f"""{html_content}
-        <tr><th>linux_mount_en</th><td>{details.get('linux_mount_en')}</td></tr>"""
-
-    if show_all or (language == 'fi' and platform == 'windows'):
-        html_content = f"""{html_content}
-        <tr><th>windows_mount_fi</th><td>{details.get('windows_mount_fi')}</td></tr>"""
-
-    if show_all or (language == 'fi' and platform == 'macos'):
-        html_content = f"""{html_content}
-        <tr><th>macos_mount_fi</th><td>{details.get('macos_mount_fi')}</td></tr>"""
-
-    if show_all or (language == 'fi' and platform == 'linux'):
-        html_content = f"""{html_content}
-        <tr><th>linux_mount_fi</th><td>{details.get('linux_mount_fi')}</td></tr>"""
-
-    if show_all or (language == 'sv' and platform == 'windows'):
-        html_content = f"""{html_content}
-        <tr><th>windows_mount_sv</th><td>{details.get('windows_mount_sv')}</td></tr>"""
-
-    if show_all or (language == 'sv' and platform == 'macos'):
-        html_content = f"""{html_content}
-        <tr><th>macos_mount_sv</th><td>{details.get('macos_mount_sv')}</td></tr>"""
-
-    if show_all or (language == 'sv' and platform == 'linux'):
-        html_content = f"""{html_content}
-        <tr><th>linux_mount_sv</th><td>{details.get('linux_mount_sv')}</td></tr>"""
-
-    if show_all or (language == 'en' and platform not in ('windows', 'macos', 'linux')):
-        html_content = f"""{html_content}
-        <tr><th>rclone_mount_en</th><td><code>{details.get('rclone_mount_en')}</code></td></tr>"""
-
-    if show_all or (language == 'fi' and platform not in ('windows', 'macos', 'linux')):
-        html_content = f"""{html_content}
-        <tr><th>rclone_mount_fi</th><td><code>{details.get('rclone_mount_fi')}</code></td></tr>"""
-
-    if show_all or (language == 'sv' and platform not in ('windows', 'macos', 'linux')):
-        html_content = f"""{html_content}
-        <tr><th>rclone_mount_sv</th><td><code>{details.get('rclone_mount_sv')}</code></td></tr>"""
-
-    if show_all or language == 'en':
-        html_content = f"""{html_content}
-        <tr><th>rclone_copy_en</th><td><code>{details.get('rclone_copy_en')}</code></td></tr>"""
-
-    if show_all or language == 'fi':
-        html_content = f"""{html_content}
-        <tr><th>rclone_copy_fi</th><td><code>{details.get('rclone_copy_fi')}</code></td></tr>"""
-
-    if show_all or language == 'sv':
-        html_content = f"""{html_content}
-        <tr><th>rclone_copy_sv</th><td><code>{details.get('rclone_copy_sv')}</code></td></tr>"""
-
-    html_content = f"""{html_content}
-    </table>
-</body>
-</html>
-"""
-    return HTMLResponse(content=html_content, status_code=200)
-
+        </table>
+    </body>
+    </html>
+    """
+        return HTMLResponse(content=html_content, status_code=200)
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
 
 # === Restricted endpoints (bearer token required) ===
 
