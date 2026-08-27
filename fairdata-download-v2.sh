@@ -44,6 +44,11 @@ export APPSUPPORT_ROOT
 source "${SERVICE_ROOT}/venv/bin/activate"
 trap "deactivate" EXIT
 
+# Ensure UTF-8
+export LANG=C.UTF-8
+export LC_ALL=C.UTF-8
+export PYTHONIOENCODING=utf-8
+
 if [[ "$ENVIRONMENT" == "DEV" || "$ENVIRONMENT" == "TEST" || "$ENVIRONMENT" == "STAGING" ]]; then
 
     export COVERAGE_PROCESS_START="${SERVICE_ROOT}/.coveragerc"
