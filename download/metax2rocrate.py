@@ -526,7 +526,7 @@ def convert_metax_to_detached_rocrate(metax_dataset, metax_dataset_files) -> Dic
     # Validate detached RO-Crate
     settings = services.ValidationSettings(
         metadata_dict=rocrate,
-        rocrate_uri="#",
+        rocrate_uri="memory://",
         metadata_only=True,
         profile_identifier='ro-crate-1.2',
         requirement_severity=models.Severity.REQUIRED,
