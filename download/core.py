@@ -1913,7 +1913,7 @@ def generate_dataset_share(dataset_id: str, force: bool = False):
         logging.error(f"Failed to generate detached RO-Crate for dataset {dataset_id}: {e}")
         raise e
 
-    sys.stdout.write(f"Validating detached RO-Crate...\n")
+    sys.stdout.write(f"Validating detached RO-Crate ...\n")
     settings = services.ValidationSettings(
         rocrate_uri=f"{dataset_share_root}.json",
         metadata_only=True,
@@ -1934,7 +1934,7 @@ def generate_dataset_share(dataset_id: str, force: bool = False):
         # If generation or validation fails, the dataset share won't be available for use, as no sentinel file will be created below
         package_rocrate, package_dataset = convert_detached_rocrate_to_package_rocrate(detached_rocrate)
 
-        sys.stdout.write(f"Adding package resources to package RO-Crate...\n")
+        sys.stdout.write(f"Adding package resources to package RO-Crate ...\n")
         add_dataset_package_resources(f"{dataset_share_root}", package_rocrate, package_dataset)
 
         # Produce canonical alphanumeric ordering of hasPart and graph arrays, but keeping ro-crate-metadata.json
@@ -1953,7 +1953,7 @@ def generate_dataset_share(dataset_id: str, force: bool = False):
         sys.stdout.write(f"Fixing package permissions ...\n")
         fix_permissions(dataset_share_root)
 
-        sys.stdout.write(f"Validating package RO-Crate...\n")
+        sys.stdout.write(f"Validating package RO-Crate ...\n")
         settings = services.ValidationSettings(
             rocrate_uri=dataset_share_root,
             profile_identifier='ro-crate-1.2',
@@ -1974,7 +1974,7 @@ def generate_dataset_share(dataset_id: str, force: bool = False):
 
     # NOTE: the 'ro-crate-metadata.json.sha256' checksum file is the very last file added to the dataset share and is used
     # as a sentinel file, indicating that the dataset share generation is complete and ready for consumption by users.
-    sys.stdout.write(f"Generating package RO-Crate checksum...\n")
+    sys.stdout.write(f"Generating package RO-Crate checksum ...\n")
 
     csum_result = subprocess.run(
         ["sha256sum", "ro-crate-metadata.json"],

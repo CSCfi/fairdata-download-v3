@@ -523,3 +523,4 @@ def convert_metax_to_detached_rocrate(metax_dataset, metax_dataset_files) -> Dic
     purge_empty_values(rocrate)
 
     return rocrate
+ 
