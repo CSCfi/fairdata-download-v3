@@ -35,7 +35,6 @@ import uuid
 import rfc3986
 from typing import Dict, Any, Optional
 from datetime import datetime, timezone
-from rocrate_validator import services, models
 from download.fairdata import FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS
 
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
@@ -523,22 +522,4 @@ def convert_metax_to_detached_rocrate(metax_dataset, metax_dataset_files) -> Dic
 
     purge_empty_values(rocrate)
 
-    # Validate detached RO-Crate
-    settings = services.ValidationSettings(
-        metadata_dict=rocrate,
-        rocrate_uri="memory://",
-        metadata_only=True,
-        profile_identifier='ro-crate-1.2',
-        requirement_severity=models.Severity.REQUIRED,
-    )
-    result = services.validate(settings)
-    if result.has_issues():
-        messages = ""
-        for issue in result.get_issues():
-            message = f"Detected detached RO-Crate {issue.severity.name} issue with check \"{issue.check.identifier}\": {issue.message}\n"
-            messages += message
-            sys.stderr.write(message)
-        raise Exception(f"Detached RO-Crate is invalid:\n{messages}")
-
     return rocrate
-

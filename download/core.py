@@ -1908,9 +1908,26 @@ def generate_dataset_share(dataset_id: str, force: bool = False):
     # If generation fails, the dataset share won't be available for use, as no sentinel file will be created below
     try:
         detached_rocrate = convert_metax_to_detached_rocrate(metax_dataset, dataset_files)
+        create_output_file(f"{dataset_share_root}.json", serialize_json(detached_rocrate))
     except Exception as e:
         logging.error(f"Failed to generate detached RO-Crate for dataset {dataset_id}: {e}")
         raise e
+
+    sys.stdout.write(f"Validating detached RO-Crate...\n")
+    settings = services.ValidationSettings(
+        rocrate_uri=f"{dataset_share_root}.json",
+        metadata_only=True,
+        profile_identifier='ro-crate-1.2',
+        requirement_severity=models.Severity.REQUIRED,
+    )
+    result = services.validate(settings)
+    if result.has_issues():
+        messages = ""
+        for issue in result.get_issues():
+            message = f"Detected detached RO-Crate {issue.severity.name} issue with check \"{issue.check.identifier}\": {issue.message}\n"
+            messages += message
+            sys.stderr.write(message)
+        raise Exception(f"Detached RO-Crate is invalid:\n{messages}")
 
     sys.stdout.write(f"Generating package RO-Crate ...\n")
     try:
@@ -1931,7 +1948,6 @@ def generate_dataset_share(dataset_id: str, force: bool = False):
                 return (2, obj["@id"])
         package_rocrate["@graph"].sort(key=rocrate_sort_key)
         package_dataset["hasPart"].sort(key=lambda x: x["@id"])
-        create_output_file(f"{dataset_share_root}.json", serialize_json(detached_rocrate))
         create_output_file(f"{dataset_share_root}/ro-crate-metadata.json", serialize_json(package_rocrate))
 
         sys.stdout.write(f"Fixing package permissions ...\n")
