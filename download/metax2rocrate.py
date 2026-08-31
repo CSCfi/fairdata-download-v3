@@ -507,7 +507,7 @@ def convert_metax_to_detached_rocrate(metax_dataset, metax_dataset_files) -> Dic
     # Add files in metax_dataset_files to hasPart and graph
     for file in metax_dataset_files:
         pathname = file["pathname"].lstrip("/")
-        id = url_escape_rocrate_id(f"{dataset_identifier}#{pathname}")
+        id = f"{dataset_identifier}#{url_escape_rocrate_id(pathname)}"
         ro_file = {
             "@id": id,
             "@type": "File",
