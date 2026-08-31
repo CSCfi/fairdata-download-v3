@@ -1932,6 +1932,17 @@ def generate_dataset_share(dataset_id: str, force: bool = False):
             sys.stderr.write(message)
         raise Exception(f"Detached RO-Crate is invalid:\n{messages}")
 
+    sys.stdout.write(f"Generating detached RO-Crate checksum ...\n")
+    csum_result = subprocess.run(
+        ["sha256sum", f"{dataset_share_root}.json"],
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
+        check=True,
+    )
+    checksum, _ = csum_result.stdout.strip().split(maxsplit=1)
+    create_output_file(f"{dataset_share_root}.json.sha256", checksum)
+
     sys.stdout.write(f"Generating package RO-Crate ...\n")
     try:
         # If generation or validation fails, the dataset share won't be available for use, as no sentinel file will be created below
