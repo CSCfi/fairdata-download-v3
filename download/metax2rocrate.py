@@ -478,9 +478,11 @@ def convert_metax_to_detached_rocrate(metax_dataset, metax_dataset_files) -> Dic
         if geoid:
             place_entity["geo"] = { "@id": geoid }
 
-        locations.append({ "@id": id })
-        rocrate_graph.append(place_entity)
-        added_to_graph[id] = True
+        # Ensure no duplicates, which can occur in some datasets
+        if not added_to_graph.get(id):
+            locations.append({ "@id": id })
+            rocrate_graph.append(place_entity)
+            added_to_graph[id] = True
 
         if geo:
             rocrate_graph.append(geo)
