@@ -1656,6 +1656,16 @@ def convert_detached_rocrate_to_package_rocrate(detached_rocrate: dict) -> Tuple
 
         if object_id == "ro-crate-metadata.json":
             rocrate_metadata_object = object
+            rocrate_metadata_object["about"]["@id"] = "./"
+            rocrate_metadata_object["description"] = "RO-Crate Metadata File Descriptor (this file)"
+            # Even though the dataset package is itself a Dataset, we emphasize that the main entity being
+            # provided is the published dataset content located in the dataset/ subdirectory
+            rocrate_metadata_object["mainEntity"] = { "@id": "dataset/" }
+            # The following are defined for "#dataset_package_resources" of which this file is a part,
+            # so we remove the redundant attribution statements which will otherwise be inherited
+            rocrate_metadata_object["creator"] = None
+            rocrate_metadata_object["copyrightHolder"] = None
+            rocrate_metadata_object["publisher"] = None
         elif object_type == "Dataset":
             detached_dataset = object
             dataset_identifier = object_id
@@ -1673,13 +1683,6 @@ def convert_detached_rocrate_to_package_rocrate(detached_rocrate: dict) -> Tuple
         if new_file_id:
              part["@id"] = new_file_id
 
-    rocrate_metadata_object["about"]["@id"] = "./"
-    rocrate_metadata_object["description"] = "RO-Crate Metadata File Descriptor (this file)"
-    # The following are defined for "#dataset_package_resources" of which this file is a part,
-    # so we remove the redundant attribution statements which will otherwise be inherited
-    rocrate_metadata_object["creator"] = None
-    rocrate_metadata_object["copyrightHolder"] = None
-    rocrate_metadata_object["publisher"] = None
     
     package_dataset = {
         "@id": "./",

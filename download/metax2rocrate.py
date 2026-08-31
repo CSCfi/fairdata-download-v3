@@ -66,10 +66,14 @@ def is_absolute_uri(uri: str) -> bool:
 
 def generate_rocrate_id(id):
     """If the provided ID is not a URI, treat it as a local graph identifier"""
-    if not is_absolute_uri(id):
-        if not id.startswith('#'):
-            id = f"#{id}"
-    return url_escape_rocrate_id(id)
+    if not id:
+        return None
+    if is_absolute_uri(id):
+        return url_escape_rocrate_id(id)
+    id = url_escape_rocrate_id(id)
+    if not id.startswith('#'):
+        id = f"#{id}"
+    return id
 
 
 def generate_local_graph_id() -> str:
@@ -444,7 +448,11 @@ def convert_metax_to_detached_rocrate(metax_dataset, metax_dataset_files) -> Dic
     locations = []
     for spatial in metax_dataset.get("spatial", []):
         ref = spatial.get("reference", {})
-        id = generate_rocrate_id(ref.get("url") or generate_local_graph_id())
+        url = ref.get("url")
+        if url:
+            id = generate_rocrate_id(url)
+        else:
+            id = generate_local_graph_id()
         name = get_lang_string(ref.get("pref_label")) or spatial.get("geographic_name")
         address = spatial.get("full_address")
         geo = None

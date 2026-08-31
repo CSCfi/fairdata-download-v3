@@ -24,6 +24,7 @@ import sys
 import stat
 import time
 import requests
+import urllib.parse
 
 
 DATASET_TEMPLATE_V3 = {
@@ -127,13 +128,18 @@ def upload_test_data(self):
     response = requests.request("MKCOL", url, auth=self.ida_user_auth, verify=False)
     self.assertEqual(response.status_code, 201,  "%s %s" % (response.status_code, response.content.decode(sys.stdout.encoding)[:1000]))
 
-    # Upload /testdata/test0[1-5].dat to staging
+    # Upload /testdata/test[01-05,##].dat to staging
 
-    for count in [ 1, 2, 3, 4, 5 ]:
+    for count in [ "01", "02", "03", "04", "05", "##" ]:
 
-        pathname = "testdata/test0%d.dat" % count
+        pathname = f"testdata/test{count}.dat"
+        url_pathname = urllib.parse.quote(pathname)
         localpath = "%s/tests/%s" % (os.environ['SERVICE_ROOT'], pathname)
-        url = "%s/remote.php/webdav/%s+/%s" % (os.environ['IDA_URL'], os.environ['IDA_TEST_PROJECT'], pathname)
+        url = "%s/remote.php/webdav/%s+/%s" % (os.environ['IDA_URL'], os.environ['IDA_TEST_PROJECT'], url_pathname)
+        #print(f"PATHNAME:     {pathname}")
+        #print(f"URL PATHNAME: {url_pathname}")
+        #print(f"LOCALPATH:    {localpath}")
+        #print(f"URL:          {url}")
 
         with open(localpath, 'rb') as file:
             response = requests.put(url, data=file, auth=self.ida_user_auth, verify=False)
@@ -145,13 +151,18 @@ def upload_test_data(self):
     response = requests.request("MKCOL", url, auth=self.ida_user_auth, verify=False)
     self.assertEqual(response.status_code, 201,  "%s %s" % (response.status_code, response.content.decode(sys.stdout.encoding)[:1000]))
 
-    # Upload /testdata/baseline/test0[1-5].dat to staging
+    # Upload /testdata/baseline/test[01-05,##].dat to staging
 
-    for count in [ 1, 2, 3, 4, 5 ]:
+    for count in [ "01", "02", "03", "04", "05", "##" ]:
 
-        pathname = "testdata/baseline/test0%d.dat" % count
+        pathname = f"testdata/baseline/test{count}.dat"
+        url_pathname = urllib.parse.quote(pathname)
         localpath = "%s/tests/%s" % (os.environ['SERVICE_ROOT'], pathname)
-        url = "%s/remote.php/webdav/%s+/%s" % (os.environ['IDA_URL'], os.environ['IDA_TEST_PROJECT'], pathname)
+        url = "%s/remote.php/webdav/%s+/%s" % (os.environ['IDA_URL'], os.environ['IDA_TEST_PROJECT'], url_pathname)
+        #print(f"PATHNAME:     {pathname}")
+        #print(f"URL PATHNAME: {url_pathname}")
+        #print(f"LOCALPATH:    {localpath}")
+        #print(f"URL:          {url}")
 
         with open(localpath, 'rb') as file:
             response = requests.put(url, data=file, auth=self.ida_user_auth, verify=False)

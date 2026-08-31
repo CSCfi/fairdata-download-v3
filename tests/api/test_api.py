@@ -114,7 +114,7 @@ class TestApi(unittest.TestCase):
         response = requests.get(f"{os.environ['IDA_URL']}/apps/ida/api/files/action/{action_data['pid']}", auth=self.ida_user_auth, verify=False)
         self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
         files = response.json()
-        self.assertEqual(len(files), 10)
+        self.assertEqual(len(files), 12)
 
         print("Creating dataset containing all files in scope of frozen folder")
         dataset_data = DATASET_TEMPLATE_V3
