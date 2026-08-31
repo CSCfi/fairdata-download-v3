@@ -46,7 +46,7 @@ if sys.version_info < (3, 9):
 # and common filesystem punctuation that do not require escaping for interpretation of JSON-LD "@id" values as URIs, while
 # forcing the encoding of spaces, double quotes, question marks, percent signs, etc. which must always be escaped:
 
-SAFE_JSONLD_ID_CHARS = "/:#[]@!$&'()*+,;="
+SAFE_JSONLD_ID_CHARS = "/:[]@!$&'()*+,;="
 
 
 def url_escape_rocrate_id(id):
