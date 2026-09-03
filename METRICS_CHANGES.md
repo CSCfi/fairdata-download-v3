@@ -48,7 +48,7 @@ Legacy v1 download events will be analyzed, and ACCESS creation events per v2 wi
 the correlation will be imperfect.
 
 All legacy DOWNLOAD events for a given user on a given date will be counted as a single ACCESS event
-for that user, with a dynamically generated simulated share access id starting with 'xxx' generated and the
+for that user, with a dynamically generated simulated share access id starting with 'xxx_' generated and the
 datetime for the event normalized to noon on that date
 
 ### Reporting changes:
