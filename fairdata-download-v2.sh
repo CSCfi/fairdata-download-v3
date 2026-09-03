@@ -39,10 +39,13 @@ else
     exit 1
 fi
 
-export APPSUPPORT_ROOT
-
 source "${SERVICE_ROOT}/venv/bin/activate"
 trap "deactivate" EXIT
+
+export FDWE_API
+export FDWE_TOKEN
+export ENVIRONMENT
+export APPSUPPORT_ROOT
 
 # Ensure UTF-8
 export LANG=C.UTF-8

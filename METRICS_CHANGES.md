@@ -35,28 +35,9 @@ track the frequency of zip downloads and the ratio of complete, partial, and fil
 
 ### WebDAV access events:
 
-WebDAV access will be reported for the total number of unique webdav access ids per dataset per day
+WebDAV access will be reported for the total number of unique webdav access ids per dataset per day:
 
-A custom apache log will be generated (rotated daily) collecting the details for all
-WebDAV PROPFIND requests:
-
-    {YYYY-MM-DDThh:mm:ssZ} "PROPFIND /webdav/ACCESS_ID/... Depth: ..." 207
-
-E.g.
-
-    2025-10-16T07:53:40Z "PROPFIND /webdav/j8d851/ Depth: 1" 207
-    2025-10-16T07:54:12Z "PROPFIND /webdav/a116b9/baseline/ Depth: 1" 207
-    2025-10-16T07:55:03Z "PROPFIND /webdav/42f66e/2025/02/run32/results.csv Depth: 0" 207
-
-As a daily cron job, the WebDAV access log entries for the previous day will be mapped to metrics
-events, reported to the metrics service, where the DATASET_ID is derived from the access events and the log
-TIMESTAMP is normalized to T12:00:00Z on the logged date, distilling log entries into to a single
-temporary dataset share access event per day:
-
-    {YYYY-MM-DDT12:00:00Z} {ENVIRONMENT} / DOWNLOAD / {DATASET_ID} / WEBDAV / {ACCESS_ID}
-
-Note: distillation of WebDAV requests to metrics events should be done before the scheduled
-generation of each previous day's daily report, so that those events are included.
+    {ENVIRONMENT} / DOWNLOAD / {DATASET_ID} / WEBDAV / {ACCESS_ID}
 
 Note: public reports will not include such events, but they will be recorded for internal use, to track
 the frequency of WebDAV access
