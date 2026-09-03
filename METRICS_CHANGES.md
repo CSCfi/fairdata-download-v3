@@ -31,7 +31,7 @@ to WebDAV mounts, indicating how users are preferring to obtain dataset content:
     {ENVIRONMENT} / DOWNLOAD / {DATASET_ID} / FILE / {SCOPE}
 
 Note: public reports will no longer include such events, but they will be recorded for internal use, to
-track the frequency of zip downloads and the ratio of complete, partial, and file downloads
+track the frequency of zip downloads and the ratio of complete, partial, and file downloads.
 
 ### WebDAV access events:
 
@@ -40,29 +40,29 @@ WebDAV access will be reported for the total number of unique webdav access ids 
     {ENVIRONMENT} / DOWNLOAD / {DATASET_ID} / WEBDAV / {ACCESS_ID}
 
 Note: public reports will not include such events, but they will be recorded for internal use, to track
-the frequency of WebDAV access
+the frequency of WebDAV access.
 
 ### Interpretaton and Mapping of Legacy Metrics:
 
 Legacy v1 download events will be analyzed, and ACCESS creation events per v2 will be created, though
 the correlation will be imperfect.
 
-All legacy DOWNLOAD events for a given user on a given date will be counted as a single ACCESS event
-for that user, with a dynamically generated simulated share access id starting with 'xxx_' generated and the
-datetime for the event normalized to noon on that date
+All legacy DOWNLOAD events based on each unique authorized download token will be counted as a single ACCESS
+event with a dynamically generated simulated share access id starting with 'xxx_' generated and using the
+start timestamp for the emulated ACCESS event.
 
 ### Reporting changes:
 
 Reporting will be based exclusively on ACCESS creation events which will be added as a new initial column to
 the existing views table, which will be renamed accordingly:
 
-Dataset | Access Granted | Total Views | Details Views | Data Views | Events Views | Maps Views
+Dataset | Total Views | Details Views | Data Views | Events Views | Maps Views | Access Granted
 
 For dataset publishers, the total occurrences of access granted will be the only truly meaningful metric
 regarding consumption, indicating how many unique users (technically browsers) requested and were granted
 access to the dataset.
 
 The other metrics will be primarily for our use, to track zip download vs WebDAV access of dataset shares. An internal
-report may later be generated which details the following:
+report may later be generated which details more specific events such as the following:
 
-    Dataset | New Access | Complete Downloads |  Folder Downloads | File Downloads | WebDAV Access
+    Dataset | Complete Downloads |  Folder Downloads | File Downloads | WebDAV Access
