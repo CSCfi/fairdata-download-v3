@@ -557,8 +557,12 @@ def sanitize_files_from_detached_rocrate(detached_rocrate: dict) -> Dict[str, An
         object_type = object["@type"]
 
         if object_id == "ro-crate-metadata.json":
+            if object.get("about", {}).get("@id") == "./":
+                raise Exception("RO-Crate dataset is not a detached dataset")
             new_graph.append(object)
         elif object_type == "Dataset":
+            if object_id == "./":
+                raise Exception("RO-Crate dataset is not a detached dataset")
             object["hasPart"] = [ { "@id": "#restricted_dataset_files" } ]
             new_graph.append(object)
             new_graph.append({

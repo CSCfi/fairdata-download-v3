@@ -2105,6 +2105,7 @@ def flush_dataset_share(dataset_id: str) -> None:
     download_cache_root = get_required_env_var("DOWNLOAD_CACHE_DIR")
     share_root = os.path.join(download_cache_root, "dataset-shares", dataset_id)
     metadata_json_path = f"{share_root}.json"
+    metadata_json_checksum_path = f"{metadata_json_path}.sha256"
 
     print(f"Flushing dataset share {share_root}")
 
@@ -2113,6 +2114,12 @@ def flush_dataset_share(dataset_id: str) -> None:
             os.remove(metadata_json_path)
         except Exception as e:
             raise Exception(f"Failed to flush dataset share detached RO-Crate metadata file for {dataset_id}: {e}\n")
+
+    if os.path.isfile(metadata_json_checksum_path):
+        try:
+            os.remove(metadata_json_checksum_path)
+        except Exception as e:
+            raise Exception(f"Failed to flush dataset share detached RO-Crate metadata checksum file for {dataset_id}: {e}\n")
 
     if os.path.isdir(share_root):
         try:
