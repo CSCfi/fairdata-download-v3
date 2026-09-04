@@ -26,6 +26,7 @@ import sys
 import socket
 import subprocess
 import uuid
+import json
 from common.utils import *
 
 
@@ -81,6 +82,31 @@ class TestApi(unittest.TestCase):
         self.assertTrue(self.success)
 
 
+    def files_are_sanitized(self, rocrate_pathname: str) -> bool:
+        """Verifies that an RO-Crate JSON file has no 'File' type objects in @graph and that 
+           the 'Dataset' object's 'hasPart' array equals [{'@id': '#restricted_dataset_files'}]"""
+
+        with open(rocrate_pathname, "r", encoding="utf-8") as f:
+            crate_data = json.load(f)
+
+        graph = crate_data.get("@graph", [])
+
+        no_files_in_graph = True
+        dataset_has_part_ok = False
+
+        for object in graph:
+            if object.get("@id") == "ro-crate-metadata.json":
+                continue
+            elif object.get("@type") == "Dataset":
+                has_part = object.get("hasPart")
+                if len(has_part) == 1 and has_part[0].get("@id") == "#restricted_dataset_files":
+                    dataset_has_part_ok = True
+            elif object.get("@type") == "File":
+                no_files_in_graph = False
+
+        return no_files_in_graph and dataset_has_part_ok
+
+
     def test_api(self):
 
         """
@@ -116,7 +142,7 @@ class TestApi(unittest.TestCase):
         files = response.json()
         self.assertEqual(len(files), 12)
 
-        print("Creating dataset containing all files in scope of frozen folder")
+        print("Creating open dataset containing all files in scope of frozen folder")
         dataset_data = DATASET_TEMPLATE_V3
         dataset_data['metadata_owner']['user'] = self.ida_user
         dataset_data['title'] = DATASET_TITLES[0]
@@ -137,10 +163,11 @@ class TestApi(unittest.TestCase):
         self.assertIsNotNone(dataset_id_1)
         self.dataset_ids.append(dataset_id_1)
 
-        print("Creating dataset containing all files in scope of frozen baseline/ subfolder")
+        print("Creating restricted dataset containing all files in scope of frozen baseline/ subfolder")
         dataset_data = DATASET_TEMPLATE_V3
         dataset_data['metadata_owner']['user'] = self.ida_user
         dataset_data['title'] = DATASET_TITLES[1]
+        dataset_data['access_rights'] = RESTRICTED_ACCESS_RIGHTS
         dataset_data['fileset'] = {
             "storage_service": "ida",
             "csc_project": self.ida_project,
@@ -162,39 +189,59 @@ class TestApi(unittest.TestCase):
 
         cmd_base = f"sudo -u download {os.environ['SERVICE_ROOT']}/appsupport"
 
-        print(f"Generating dataset share for test dataset {dataset_id_1} ...")
+        print(f"Generating dataset share for open test dataset {dataset_id_1} ...")
         response = requests.post(f"https://{self.host}/api/generate/{dataset_id_1}", headers=self.headers)
         self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
         self.assertTrue(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_1}"))
+        self.assertTrue(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_1}.json"))
+        self.assertTrue(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_1}.json.sha256"))
+        self.assertTrue(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_1}/ro-crate-metadata.json"))
+        self.assertTrue(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_1}/ro-crate-metadata.json.sha256"))
 
-        print(f"Verifying dataset share for test dataset {dataset_id_1} is read-only ...")
+        print(f"Verifying dataset share for open test dataset {dataset_id_1} is read-only ...")
         self.assertTrue(verify_read_only(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_1}"))
 
-        print(f"Update (force regenerate) dataset share for test dataset {dataset_id_1}")
+        print(f"Verifying files are not sanitized from detached RO-Crate for open test dataset {dataset_id_1} ...")
+        self.assertFalse(self.files_are_sanitized(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_1}.json"))
+
+        print(f"Verifying files are not sanitized from package RO-Crate for open test dataset {dataset_id_1} ...")
+        self.assertFalse(self.files_are_sanitized(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_1}/ro-crate-metadata.json"))
+
+        print(f"Update (force regenerate) dataset share for open test dataset {dataset_id_1}")
         response = requests.post(f"https://{self.host}/api/update/{dataset_id_1}", headers=self.headers)
         self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
         self.assertTrue(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_1}"))
 
-        print(f"Flush dataset share for test dataset {dataset_id_1}")
+        print(f"Flush dataset share for open test dataset {dataset_id_1}")
         response = requests.post(f"https://{self.host}/api/flush/{dataset_id_1}", headers=self.headers)
         self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
         self.assertFalse(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_1}"))
 
-        print(f"Regenerating dataset share for test dataset {dataset_id_1} ...")
+        print(f"Regenerating dataset share for open test dataset {dataset_id_1} ...")
         response = requests.post(f"https://{self.host}/api/generate/{dataset_id_1}", headers=self.headers)
         self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
         self.assertTrue(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_1}"))
 
-        print(f"Verifying dataset share for test dataset {dataset_id_1} is read-only ...")
+        print(f"Verifying dataset share for open test dataset {dataset_id_1} is read-only ...")
         self.assertTrue(verify_read_only(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_1}"))
 
-        print(f"Generating dataset share for test dataset {dataset_id_2} ...")
+        print(f"Generating dataset share for restricted test dataset {dataset_id_2} ...")
         response = requests.post(f"https://{self.host}/api/generate/{dataset_id_2}", headers=self.headers)
         self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
         self.assertTrue(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_2}"))
+        self.assertTrue(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_2}.json"))
+        self.assertTrue(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_2}.json.sha256"))
+        self.assertTrue(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_2}/ro-crate-metadata.json"))
+        self.assertTrue(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_2}/ro-crate-metadata.json.sha256"))
 
-        print(f"Verifying dataset share for test dataset {dataset_id_2} is read-only ...")
+        print(f"Verifying dataset share for restricted test dataset {dataset_id_2} is read-only ...")
         self.assertTrue(verify_read_only(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_2}"))
+
+        print(f"Verifying files are sanitized from detached RO-Crate for restricted test dataset {dataset_id_2} ...")
+        self.assertTrue(self.files_are_sanitized(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_2}.json"))
+
+        print(f"Verifying files are not sanitized from package RO-Crate for restricted test dataset {dataset_id_2} ...")
+        self.assertFalse(self.files_are_sanitized(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_2}/ro-crate-metadata.json"))
 
         print(f"Generating Resource Sync manifests for all dataset shares ...")
         cmd = f"{cmd_base}/generate-resourcesync"
@@ -249,47 +296,47 @@ class TestApi(unittest.TestCase):
         response = requests.get(f"https://{self.host}/api/available/no-such-dataset", headers=self.headers)
         self.assertEqual(response.status_code, 404, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
 
-        print(f"Check availability of test dataset {dataset_id_1}")
+        print(f"Check availability of open test dataset {dataset_id_1}")
         response = requests.get(f"https://{self.host}/api/available/{dataset_id_1}", headers=self.headers)
         self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
 
-        print(f"Check availability of test dataset {dataset_id_2}")
+        print(f"Check availability of restricted test dataset {dataset_id_2}")
         response = requests.get(f"https://{self.host}/api/available/{dataset_id_2}", headers=self.headers)
         self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
 
-        print(f"Retrieve and check dataset RO-Crate preview for test dataset {dataset_id_1}")
+        print(f"Retrieve and check dataset RO-Crate preview for open test dataset {dataset_id_1}")
         response = requests.get(f"https://{self.host}/api/preview/{dataset_id_1}", headers=self.headers)
         self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
         # TODO: spot check particular content is contained in response
 
-        print(f"Retrieve and check dataset RO-Crate preview for test dataset {dataset_id_2}")
+        print(f"Retrieve and check dataset RO-Crate preview for restricted test dataset {dataset_id_2}")
         response = requests.get(f"https://{self.host}/api/preview/{dataset_id_2}", headers=self.headers)
         self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
         # TODO: spot check particular content is contained in response
 
-        print(f"Retrieve and check the status of the dataset RO-Crate metadata for test dataset {dataset_id_1}")
+        print(f"Retrieve and check the status of the dataset RO-Crate metadata for open test dataset {dataset_id_1}")
         response = requests.head(f"https://{self.host}/api/metadata/{dataset_id_1}", headers=self.headers)
         self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
         # TODO: spot check particular content is contained in response
 
-        print(f"Retrieve and check the status of the dataset RO-Crate metadata for test dataset {dataset_id_2}")
+        print(f"Retrieve and check the status of the dataset RO-Crate metadata for restricted test dataset {dataset_id_2}")
         response = requests.head(f"https://{self.host}/api/metadata/{dataset_id_2}", headers=self.headers)
         self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
         # TODO: spot check particular content is contained in response
 
-        print(f"Retrieve and check dataset RO-Crate metadata for test dataset {dataset_id_2}")
+        print(f"Retrieve and check dataset RO-Crate metadata for restricted test dataset {dataset_id_2}")
         response = requests.get(f"https://{self.host}/api/metadata/{dataset_id_2}", headers=self.headers)
         self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
         details = response.json()
         # TODO: verify RO-Crate metadata
 
-        print(f"Retrieve and check dataset RO-Crate metadata for test dataset {dataset_id_1}")
+        print(f"Retrieve and check dataset RO-Crate metadata for open test dataset {dataset_id_1}")
         response = requests.get(f"https://{self.host}/api/metadata/{dataset_id_1}", headers=self.headers)
         self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
         details = response.json()
         # TODO: verify RO-Crate metadata
 
-        print(f"Retrieve and check dataset RO-Crate metadata for test dataset {dataset_id_2}")
+        print(f"Retrieve and check dataset RO-Crate metadata for restricted test dataset {dataset_id_2}")
         response = requests.get(f"https://{self.host}/api/metadata/{dataset_id_2}", headers=self.headers)
         self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
         details = response.json()

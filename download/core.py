@@ -41,7 +41,7 @@ import urllib3
 import pathlib
 import requests
 import logging
-from typing import Any, Dict, Tuple, Optional
+from typing import Any, Dict, Tuple, Optional, List
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
 from datetime import datetime, timezone
 from json_canonical import canonicalize
@@ -49,7 +49,7 @@ from xml.etree import ElementTree as ET
 from rocrate_validator import services, models
 from download.fairdata import FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS
 from download.metax2rocrate import convert_metax_to_detached_rocrate, convert_bytes_to_human_friendly_string, \
-                                   url_escape_rocrate_id, purge_empty_values
+                                   url_escape_rocrate_id, purge_empty_values, sanitize_files_from_detached_rocrate
 
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
@@ -310,6 +310,91 @@ def decode_signed_token(token_secret: str, token: str) -> dict:
         raise ValueError("Invalid payload format") from e
 
     return payload
+
+
+def fetch_metax_dataset(dataset_id: str, datacite: bool = False) -> Dict[str, Any]:
+    """
+    Fetches dataset metadata from Metax or local test files.
+    """
+    environment = os.getenv("ENVIRONMENT")
+    test_dataset_id = os.getenv("TEST_DATASET_ID")
+
+    # Non-production mock handling
+    if environment != "PRODUCTION" and dataset_id == test_dataset_id:
+        if datacite:
+            test_file = os.getenv("TEST_DATASET_DATACITE")
+            if test_file and os.path.exists(test_file):
+                with open(test_file, "r") as f:
+                    return json.load(f)
+        else:
+            test_file = os.getenv("TEST_DATASET_JSON")
+            if test_file and os.path.exists(test_file):
+                with open(test_file, "r") as f:
+                    return json.load(f)
+
+    metax_url = get_required_env_var("METAX_URL").rstrip("/")
+    metax_pass = os.getenv("METAX_PASS")
+    headers = {}
+    if metax_pass:
+        headers["Authorization"] = f"Token {metax_pass}"
+
+    if datacite:
+        # First try format datacite, else fall back to fairdata-datacite
+        url1 = f"{metax_url}/datasets/{dataset_id}/metadata-download?format=datacite"
+        url2 = f"{metax_url}/datasets/{dataset_id}/metadata-download?format=fairdata-datacite"
+
+        response = requests.get(url1, headers=headers)
+
+        if response.status_code == 404:
+            response = requests.get(url2, headers=headers)
+
+        if response.status_code == 404:
+            raise Exception("The specified dataset does not exist")
+
+        if not response.ok:
+            raise Exception("Failed to retrieve dataset details from Metax")
+
+        return response.json()
+    else:
+        url = f"{metax_url}/datasets/{dataset_id}"
+        response = requests.get(url, headers=headers)
+
+        if response.status_code == 404:
+            raise Exception("The specified dataset does not exist")
+
+        if not response.ok:
+            raise Exception("Failed to retrieve dataset details from Metax")
+
+        return response.json()
+
+
+def fetch_metax_dataset_files(dataset_id: str) -> List[Dict[str, Any]]:
+    """
+    Fetches files associated with a dataset from Metax or local test files.
+    """
+    environment = os.getenv("ENVIRONMENT")
+    test_dataset_id = os.getenv("TEST_DATASET_ID")
+
+    # Non-production mock handling
+    if environment != "PRODUCTION" and dataset_id == test_dataset_id:
+        test_file = os.getenv("TEST_DATASET_FILES_JSON")
+        if test_file and os.path.exists(test_file):
+            with open(test_file, "r") as f:
+                return json.load(f)
+
+    metax_url = get_required_env_var("METAX_URL").rstrip("/")
+    metax_pass = os.getenv("METAX_PASS")
+    headers = {}
+    if metax_pass:
+        headers["Authorization"] = f"Token {metax_pass}"
+
+    url = f"{metax_url}/datasets/{dataset_id}/files?pagination=false"
+    response = requests.get(url, headers=headers)
+
+    if not response.ok:
+        raise Exception(f"Query to Metax failed: {response.status_code} {response.text}")
+
+    return response.json()
 
 
 def generate_temporary_dataset_share_access_id() -> str:
@@ -1851,16 +1936,7 @@ def generate_dataset_share(dataset_id: str, force: bool = False):
 
     sys.stdout.write("Verifying dataset exists, is not deprecated, and has files in IDA ...\n")
 
-    metax_dataset = None
-
-    try:
-        result = subprocess.run([f"{appsupport_root}/fetch-dataset", str(dataset_id)], check=True, capture_output=True, text=True)
-        metax_dataset = json.loads(result.stdout)
-    except:
-        pass
-
-    if not metax_dataset:
-        raise Exception("The specified dataset does not exist")
+    metax_dataset = fetch_metax_dataset(dataset_id)
 
     template_values = extract_template_values_from_metax_dataset(metax_dataset)
 
@@ -1890,12 +1966,16 @@ def generate_dataset_share(dataset_id: str, force: bool = False):
 
     frozen_area_root = f"{ida_data_root}/{PROJECT_USER_PREFIX}{project}/files/{project}"
 
+    show_file_metadata = metax_dataset.get("access_rights", {}).get("show_file_metadata", True)
+
     sys.stdout.write("Mirroring dataset files ...\n")
-    result = subprocess.run([f"{appsupport_root}/fetch-dataset-files", str(dataset_id)], check=True, capture_output=True, text=True)
-    dataset_files = json.loads(result.stdout)
+    dataset_files = fetch_metax_dataset_files(dataset_id)
     filecount = len(dataset_files)
     if filecount == 0:
-        raise Exception("The specified dataset does not have any files available for download")
+        if show_file_metadata:
+            raise Exception("Failed to retrieve dataset file metadata from Metax")
+        else:
+            raise Exception("Insufficient privileges to retrieve restricted dataset file metadata from Metax")
     sys.stdout.write(f"Dataset file count: {filecount}\n")
     mirror_dataset_files(dataset_id, dataset_files, frozen_area_root, dataset_share_root)
 
@@ -1910,7 +1990,11 @@ def generate_dataset_share(dataset_id: str, force: bool = False):
     sys.stdout.write(f"Generating detached RO-Crate ...\n")
     # If generation fails, the dataset share won't be available for use, as no sentinel file will be created below
     try:
-        detached_rocrate = convert_metax_to_detached_rocrate(metax_dataset, dataset_files)
+        detached_rocrate_with_files = convert_metax_to_detached_rocrate(metax_dataset, dataset_files)
+        if not show_file_metadata:
+            detached_rocrate = sanitize_files_from_detached_rocrate(detached_rocrate_with_files)
+        else:
+            detached_rocrate = detached_rocrate_with_files
         create_output_file(f"{dataset_share_root}.json", serialize_json(detached_rocrate))
     except Exception as e:
         logging.error(f"Failed to generate detached RO-Crate for dataset {dataset_id}: {e}")
@@ -1946,7 +2030,7 @@ def generate_dataset_share(dataset_id: str, force: bool = False):
     sys.stdout.write(f"Generating package RO-Crate ...\n")
     try:
         # If generation or validation fails, the dataset share won't be available for use, as no sentinel file will be created below
-        package_rocrate, package_dataset = convert_detached_rocrate_to_package_rocrate(detached_rocrate)
+        package_rocrate, package_dataset = convert_detached_rocrate_to_package_rocrate(detached_rocrate_with_files)
 
         sys.stdout.write(f"Adding package resources to package RO-Crate ...\n")
         add_dataset_package_resources(f"{dataset_share_root}", package_rocrate, package_dataset)

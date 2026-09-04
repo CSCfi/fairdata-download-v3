@@ -33,6 +33,7 @@ import urllib.parse
 import urllib3
 import uuid
 import rfc3986
+import copy
 from typing import Dict, Any, Optional
 from datetime import datetime, timezone
 from download.fairdata import FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS
@@ -534,3 +535,42 @@ def convert_metax_to_detached_rocrate(metax_dataset, metax_dataset_files) -> Dic
 
     return rocrate
  
+
+def sanitize_files_from_detached_rocrate(detached_rocrate: dict) -> Dict[str, Any]:
+    """
+    Sanitize all file metadata from a detached RO-Crate (used for restricted datasets where file metadata should not be shown)
+
+    Args:
+        detached_rocrate (dict): Detached RO-Crate
+
+    Returns:
+        dict: The sanitized detached RO-Crate object as a Python dictionary
+    """
+
+    sanitized_rocrate = copy.deepcopy(detached_rocrate)
+    graph = sanitized_rocrate["@graph"]
+    new_graph = []
+
+    for object in graph:
+
+        object_id = object["@id"]
+        object_type = object["@type"]
+
+        if object_id == "ro-crate-metadata.json":
+            new_graph.append(object)
+        elif object_type == "Dataset":
+            object["hasPart"] = [ { "@id": "#restricted_dataset_files" } ]
+            new_graph.append(object)
+            new_graph.append({
+                "@id": "#restricted_dataset_files",
+                "@type": "CreativeWork",
+                "name": "Restricted Dataset Files",
+                "description": "The metadata describing the files which are part of the published dataset content are not included in this detached RO-Crate, and are only available to authorized users."
+            })
+        elif object_type != "File":
+            new_graph.append(object)
+
+    sanitized_rocrate["@graph"] = new_graph
+
+    return sanitized_rocrate
+

@@ -121,7 +121,7 @@ class TestAppsupport(unittest.TestCase):
         files = response.json()
         self.assertEqual(len(files), 12)
 
-        print("Creating dataset containing all files in scope of frozen folder")
+        print("Creating open dataset containing all files in scope of frozen folder")
         dataset_data = DATASET_TEMPLATE_V3
         dataset_data['metadata_owner']['user'] = self.ida_user
         dataset_data['title'] = DATASET_TITLES[0]
@@ -142,10 +142,11 @@ class TestAppsupport(unittest.TestCase):
         self.assertIsNotNone(dataset_id_1)
         self.dataset_ids.append(dataset_id_1)
 
-        print("Creating dataset containing all files in scope of frozen baseline/ subfolder")
+        print("Creating restricted dataset containing all files in scope of frozen baseline/ subfolder")
         dataset_data = DATASET_TEMPLATE_V3
         dataset_data['metadata_owner']['user'] = self.ida_user
         dataset_data['title'] = DATASET_TITLES[1]
+        dataset_data['access_rights'] = RESTRICTED_ACCESS_RIGHTS
         dataset_data['fileset'] = {
             "storage_service": "ida",
             "csc_project": self.ida_project,
@@ -165,12 +166,12 @@ class TestAppsupport(unittest.TestCase):
 
         # --------------------------------------------------------------------------------
 
-        print(f"Generating dataset share for test dataset {dataset_id_1} ...")
+        print(f"Generating dataset share for open test dataset {dataset_id_1} ...")
         cmd = f"{cmd_base}/generate-dataset-share {dataset_id_1} >/dev/null"
         result = os.system(cmd)
         self.assertEqual(result, 0)
 
-        print(f"Generating dataset share for test dataset {dataset_id_2} ...")
+        print(f"Generating dataset share for restricted test dataset {dataset_id_2} ...")
         cmd = f"{cmd_base}/generate-dataset-share {dataset_id_2} >/dev/null"
         result = os.system(cmd)
         self.assertEqual(result, 0)

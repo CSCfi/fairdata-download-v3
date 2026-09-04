@@ -36,13 +36,20 @@ DATASET_TEMPLATE_V3 = {
     },
     "access_rights": {
         "access_type": {
-            "url": "http://uri.suomi.fi/codelist/fairdata/access_type/code/open"
+            "url": "http://uri.suomi.fi/codelist/fairdata/access_type/code/open",
+            "in_scheme": "http://uri.suomi.fi/codelist/fairdata/access_type",
+            "pref_label": {
+                "en": "Open",
+                "fi": "Avoin"
+            }
         },
-       "license": [
+        "license": [
 			{
 				"url": "http://uri.suomi.fi/codelist/fairdata/license/code/CC0-1.0"
 			}
-		]
+		],
+        "restriction_grounds": [],
+        "show_file_metadata": True
     },
     "actors": [
         {
@@ -65,6 +72,43 @@ DATASET_TEMPLATE_V3 = {
     },
     "state": "published"
 }
+
+RESTRICTED_ACCESS_RIGHTS = {
+    "description": {
+        "en": "Reuse of the dataset is subject to approval in accordance with institutional and project-level policies."
+    },
+    "access_type": {
+        "url": "http://uri.suomi.fi/codelist/fairdata/access_type/code/restricted",
+        "in_scheme": "http://uri.suomi.fi/codelist/fairdata/access_type",
+        "pref_label": {
+            "en": "Restricted use",
+            "fi": "Saatavuutta rajoitettu"
+        }
+    },
+    "license": [
+        {
+            "url": "http://uri.suomi.fi/codelist/fairdata/license/code/other",
+            "in_scheme": "http://uri.suomi.fi/codelist/fairdata/license",
+            "pref_label": {
+                "en": "Other",
+                "fi": "Muu"
+            }
+        }
+    ],
+    "restriction_grounds": [
+        {
+            "url": "http://uri.suomi.fi/codelist/fairdata/restriction_grounds/code/national_interest",
+            "in_scheme": "http://uri.suomi.fi/codelist/fairdata/restriction_grounds",
+            "pref_label": {
+                "en": "Restricted access due to international relations, public security or national defense",
+                "fi": "Saatavuutta rajoitettu kansainvälisiin suhteisiin, yleiseen turvallisuuteen tai kansalliseen puolustukseen perustuen",
+                "sv": "Begränsad åtkomst på grund av nationellt intresse eller säkerhet"
+            }
+        }
+    ],
+    "show_file_metadata": False
+}
+
 
 DATASET_TITLES = [
     { "en": "Lake Chl-a products from Finland (MERIS, FRESHMON)" },
