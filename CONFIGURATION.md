@@ -1,4 +1,6 @@
 
+# Configuration
+
 It is expected that the deployment directory is `/usr/local/fd/fairdata-download-v3`.
 
 During the testing and piloting phases, it is expected that v3 of the download service is deployed in parallel with the current download service, in all environments, including production, and available via port 4321.
@@ -7,7 +9,7 @@ The existing `download` user and group will be used, the same as for the current
 
 The steps detailed below are intended for manual configuration of the new download service. Automated configuration using ansible will need to achieve the same end results, even if orchestrated differently.
 
-### Apache MUST be configured such that MIME Magic is fully disabled
+## Apache MUST be configured such that MIME Magic is fully disabled
 
 The new version of the download service will run behind apache, which will provide webdav access to dataset shares.
 
@@ -15,21 +17,21 @@ No special / extra apache modules are required; however, the default apache conf
 
 The `mime_magic_module` must be removed from `/etc/httpd/conf-modules.d/00-base.conf` !!! THIS IS CRITICAL
 
-### Create a new directory for the service sock with the needed ownership and permissions
+## Create a new directory for the service sock with the needed ownership and permissions
 
     sudo mkdir /run/fairdata-download-v3
     sudo chown download:apache /run/fairdata-download-v3
     sudo chmod ug+rwx,o-rwx /run/fairdata-download-v3
 
-### Create a link for the apache configuration
+## Create a link for the apache configuration
 
     sudo ln -s /usr/local/fd/fairdata-download-v3/fairdata-download-v3.httpd.conf /etc/httpd/conf.d/fairdata-download-v3.conf
 
-### Create a link for the service definition
+## Create a link for the service definition
 
     sudo ln -s /usr/local/fd/fairdata-download-v3/fairdata-download-v3.service /etc/systemd/system/fairdata-download-v3.service
 
-### Install and configure PHP + SabreDAV
+## Install and configure PHP + SabreDAV
 
 C.f. https://sabre.io/dav/install
 
@@ -84,11 +86,11 @@ Enable PHP-FPM service:
 
     sudo systemctl enable --now php-fpm
 
-### Create Download Service settings.cfg
+## Create Download Service settings.cfg
 
 Create the file `/usr/local/fd/fairdata-download-v3/settings.cfg` based on the template `/usr/local/fd/fairdata-download-v3/templates/settings.cfg` with the appropriate values defined for the environment.
 
-### Create read only mount to IDA storage root
+## Create read only mount to IDA storage root
 
 The IDA data storage root must be made accessible to the download service via a read-only mount that utilizes bindfs + fuse on the IDA service side with symlink resolution, to hide all glusterfs/symlink aspects. The bindfs mount should be created on one of the IDA front end servers and shared to the download service over NFS.
 
@@ -132,7 +134,7 @@ Ensure the mount is mounted and the IDA content is accessible read-only on the d
 
 Note: The above configuration does not include the use of TLS for the read-only NFS mount, which should be used in production (at least).
 
-### Configure the download service v3 cache subdirectories
+## Configure the download service v3 cache subdirectories
 
 The new version of the download service uses the existing NFS mounted volume `/mnt/download-cache` but has entirely separate subdirectories from the current download service; however, the group for the `/mnt/download-cache` directory tree will be changed to `apache` (which will not affect the current download service but is necessary for the webdav functionality of v3).
 
@@ -145,19 +147,19 @@ The new version of the download service uses the existing NFS mounted volume `/m
 
 Note: Any playbooks for the current download service which affect the group settings of `/mnt/download-cache` should be tweaked to define `apache` as the group rather than `download` so that on subsequent deployments the ownership and permissions are not reset to `download:download` but remain `download:apache`.
 
-### Generate the Python3 environment
+## Generate the Python3 environment
 
     /usr/local/fd/fairdata-download-v3/utils/initialize-venv
 
 
-### Start the service and run the automated tests to ensure all is well
+## Start the service and run the automated tests to ensure all is well
 
     systemctl daemon-reload
     systemctl enable fairdata-download-v3
     systemctl start fairdata-download-v3
     /usr/local/fd/fairdata-download-v3/tests/run-tests
 
-### Configure the following cron jobs
+## Configure the following cron jobs
 
     # Add dataset shares for newly published datasets
     # Run every 5 minutes, but only if not already running
@@ -180,7 +182,7 @@ Note: Any playbooks for the current download service which affect the group sett
     # Any dataset shares still being regenerated will be skipped / ignored
     0 0 * * * flock -n /tmp/validate-all-dataset-shares.lock /usr/local/fd/fairdata-download-v3/appsupport/validate-all-dataset-shares >/dev/null
 
-### Configuring git to ignore files in tests/datasets
+## Configuring git to ignore files in tests/datasets
 
 There are currently large test datasets managed statically as part of the repository, but their size causes most git operations to be slow if it is included, so it is good to ignore them. If they ever change, it will be necessary to temporarily revert ignoring them in order to commit the changes, and then re-ignore them.
 
