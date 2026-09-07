@@ -1,0 +1,94 @@
+#!/usr/bin/env bash
+#--------------------------------------------------------------------------------
+# This file is part of the Fairdata Download Service - Version 2
+#
+# Copyright (C) 2026 CSC - IT Center for Science Ltd.
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU Affero General Public License as published
+# by the Free Software Foundation, either version 3 of the License,
+# or (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful, but
+# WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+# or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero General Public
+# License for more details.
+#
+# You should have received a copy of the GNU Affero General Public License
+# along with this program. If not, see <http://www.gnu.org/licenses/>.
+#
+# @author CSC - IT Center for Science Ltd., Espoo Finland <servicedesk@csc.fi>
+# @license GNU Affero General Public License, version 3
+# @link https://www.csc.fi/
+#--------------------------------------------------------------------------------
+# Force execute the validate.sh script within the dataset share root, and
+# report any errors
+
+SCRIPT_PATHNAME=$(realpath "$0")
+SCRIPT_DIR=$(dirname "$SCRIPT_PATHNAME")
+SCRIPT=$(basename "$SCRIPT_PATHNAME")
+ROOT=$(dirname "$SCRIPT_DIR")
+
+USAGE="
+Validate the dataset share in the cache.
+
+Usage: $SCRIPT DATASET_ID
+       $SCRIPT [-h]
+
+DATASET_ID  the ID of the dataset
+-h          display this message
+"
+
+DATASET_ID="$1"
+
+if [ -z "$DATASET_ID" ]; then
+    echo "$USAGE"
+    exit 1
+fi
+
+source "$SCRIPT_DIR/lib/init_appsupport_script.sh"
+
+#--------------------------------------------------------------------------------
+
+DATASET_SHARE="${DOWNLOAD_CACHE_DIR}/dataset-shares/${DATASET_ID}"
+
+if [ ! -d "$DATASET_SHARE" ]; then
+    echo "ERROR: Dataset share root does not exist: $DATASET_SHARE" >&2
+    exit 1
+fi
+
+# If dataset share sentinel file does not exist, skip
+
+if [ ! -e "${DATASET_SHARE}/ro-crate-metadata.json.sha256" ]; then
+    echo "The dataset share is not yet ready for consumption. Skipping ..."
+    exit
+fi
+
+# Validate dataset share package
+
+echo "Validating dataset share ${DATASET_SHARE}/ ..."
+
+FORCE_VALIDATION=true bash "${DATASET_SHARE}/validate.sh" > "$OUT" 2>&1
+
+OK=$(cat "$OUT" | grep "Dataset package is valid")
+
+if [ -z "$OK" ]; then
+    cat "$OUT" > "$ERR"
+fi
+
+# Validate checksum of detached RO-Crate metadata, if it is generated
+
+if [ -e "${DATASET_SHARE}.json.sha256" ]; then
+    echo "Validating detached RO-Create metadata ..."
+    calc=$(sha256sum "${DATASET_SHARE}.json" | awk '{print $1}')
+    hash=$(awk '{print $1}' "${DATASET_SHARE}.json.sha256")
+    if [ "$calc" != "$hash" ]; then
+        echo "INVALID: ${DATASET_SHARE}.json" >>"$ERR"
+    fi
+fi
+
+if [ -s "$ERR" ]; then
+    cat "$ERR" >&2
+    echo "" >&2
+    exit 1
+fi

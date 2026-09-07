@@ -37,8 +37,6 @@ DATASET_ID  the ID of the dataset
 -h          display this message
 "
 
-source "$SCRIPT_DIR/lib/init_appsupport_script.sh"
-
 DATASET_ID="$1"
 
 if [ -z "$DATASET_ID" ]; then
