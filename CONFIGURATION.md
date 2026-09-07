@@ -3,7 +3,10 @@
 
 It is expected that the deployment directory is `/usr/local/fd/fairdata-download-v3`.
 
-During the testing and piloting phases, it is expected that v3 of the download service is deployed in parallel with the current download service, in all environments, including production, and available via port 4321.
+During the testing and piloting phases, it is expected that v3 of the download service is deployed in parallel with the current download service, in all environments, including production, using the hostname `download-v3.<DOMAIN>` and available via port 443.
+
+Once the new version of the service is taken into use, the old version of the service will be renamed `download-v2.<DOMAIN>` until
+those servers are fully ramped down, and the new version of the service renamed `download.<DOMAIN>`.
 
 The existing `download` user and group will be used, the same as for the current download service.
 
