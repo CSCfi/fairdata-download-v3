@@ -160,20 +160,25 @@ Note: Any playbooks for the current download service which affect the group sett
 ### Configure the following cron jobs
 
     # Add dataset shares for newly published datasets
-    # Run every 5 minutes
-    */5 * * * * /usr/local/fd/fairdata-download-v2/appsupport/generate-new-dataset-shares
+    # Run every 5 minutes, but only if not already running
+    */5 * * * * flock -n /tmp/generate-new-dataset-shares.lock /usr/local/fd/fairdata-download-v2/appsupport/generate-new-dataset-shares >/dev/null
 
     # Flush shares for datasets that are no longer published
-    # Run every night at 01:00
-    0 1 * * * * /usr/local/fd/fairdata-download-v2/appsupport/flush-deprecated-dataset-shares
+    # Run every 5 minutes, with 1 minute offset, but only if not already running
+    */5 * * * * sleep 60; flock -n /tmp/flush-deprecated-dataset-shares.lock /usr/local/fd/fairdata-download-v2/appsupport/flush-deprecated-dataset-shares >/dev/null
 
     # Revoke temporary dataset share access where tokens have expired or where the dataset share no longer exists
-    # Run every night at 02:00
-    0 2 * * * * /usr/local/fd/fairdata-download-v2/appsupport/revoke-expired-temporary-dataset-share-access
+    # Run every 5 minutes, with 2 minute offset, but only if not already running
+    */5 * * * * sleep 120; flock -n /tmp/revoke-expired-temporary-dataset-share-access.lock /usr/local/fd/fairdata-download-v2/appsupport/revoke-expired-temporary-dataset-share-access >/dev/null
 
     # Update dataset shares for datasets that have changed
-    # Run every night at 03:00
-    0 2 * * * * /usr/local/fd/fairdata-download-v2/appsupport/update-dataset-shares
+    # Run every 5 minutes, with 3 minute offset, but only if not already running
+    */5 * * * * sleep 180; flock -n /tmp/update-dataset-shares.lock /usr/local/fd/fairdata-download-v2/appsupport/update-dataset-shares >/dev/null
+
+    # Validate all dataset shares (regularly scheduled fixity checks)
+    # Run every night at midnight, but only if not already running
+    # Any dataset shares still being regenerated will be skipped / ignored
+    0 0 * * * flock -n /tmp/validate-all-dataset-shares.lock /usr/local/fd/fairdata-download-v2/appsupport/validate-all-dataset-shares >/dev/null
 
 ### Configuring git to ignore files in tests/datasets
 
