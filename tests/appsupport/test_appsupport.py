@@ -39,6 +39,9 @@ class TestAppsupport(unittest.TestCase):
 
         print("(initializing)")
 
+        self.assertNotEqual(os.environ.get('SIMULATE_DATASET_SHARE_FILE_LINKS'), "true")
+        self.assertNotEqual(os.environ.get('SIMULATE_PRODUCTION'), "true")
+
         self.dataset_ids = []
         self.access_ids = []
 
@@ -178,6 +181,22 @@ class TestAppsupport(unittest.TestCase):
 
         # --------------------------------------------------------------------------------
 
+        # validate-all-dataset-shares (validate-dataset-share, validate.sh)
+
+        script = "validate-all-dataset-shares"
+
+        print(f"Verify usage guidance for script {script}")
+        cmd = f"{cmd_base}/{script} -h"
+        result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertTrue(f"Usage: {script}" in result.stdout, result.stdout)
+
+        print("Validate all dataset shares")
+        cmd = f"{cmd_base}/{script}"
+        result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        print(result.stdout.strip())
+
         # authorize-temporary-dataset-share-access
 
         script = "authorize-temporary-dataset-share-access"
@@ -185,7 +204,7 @@ class TestAppsupport(unittest.TestCase):
         print(f"Verify usage guidance for script {script}")
         cmd = f"{cmd_base}/{script} -h"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
-        self.assertEqual(result.returncode, 0)
+        self.assertEqual(result.returncode, 0, result.stderr)
         self.assertTrue(f"Usage: {script}" in result.stdout, result.stdout)
 
         print("Attempt to authorize download of a complete dataset that does not exist")
@@ -197,7 +216,7 @@ class TestAppsupport(unittest.TestCase):
         print("Authorize download of the complete dataset, with text output")
         cmd = f"{cmd_base}/{script} {dataset_id_1}"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
-        self.assertEqual(result.returncode, 0)
+        self.assertEqual(result.returncode, 0, result.stderr)
         values = result.stdout.strip().split()
         self.assertEqual(len(values), 4, f"Expected 4 values, got {len(values)}: {values}")
         dataset_id, access_id, access_token, expires = values
@@ -212,7 +231,7 @@ class TestAppsupport(unittest.TestCase):
         print("Authorize download of a complete dataset, with JSON output")
         cmd = f"{cmd_base}/{script} {dataset_id_1} --json"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
-        self.assertEqual(result.returncode, 0)
+        self.assertEqual(result.returncode, 0, result.stderr)
         details = json.loads(result.stdout.strip())
         download_url = details.get('download_url')
         access_id = details.get('access_id')
@@ -247,7 +266,7 @@ class TestAppsupport(unittest.TestCase):
         scope = "testdata/test01.dat"
         cmd = f"{cmd_base}/{script} {dataset_id_1} 999 --json"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
-        self.assertEqual(result.returncode, 0)
+        self.assertEqual(result.returncode, 0, result.stderr)
         details = json.loads(result.stdout.strip())
         self.assertEqual(details.get('dataset_id'), dataset_id_1)
         access_id = details.get('access_id')
@@ -267,7 +286,7 @@ class TestAppsupport(unittest.TestCase):
         scope = "testdata/test01.dat"
         cmd = f"{cmd_base}/{script} {dataset_id_1} \"/{scope}\" {access_id} {access_token} --json"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
-        self.assertEqual(result.returncode, 0)
+        self.assertEqual(result.returncode, 0, result.stderr)
         details = json.loads(result.stdout.strip())
         self.assertEqual(details.get('dataset_id'), dataset_id_1)
         self.assertEqual(details.get('scope'), scope)
@@ -279,7 +298,7 @@ class TestAppsupport(unittest.TestCase):
         scope = "testdata/baseline"
         cmd = f"{cmd_base}/{script} {dataset_id_1} \"/{scope}\" {access_id} {access_token} --json"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
-        self.assertEqual(result.returncode, 0)
+        self.assertEqual(result.returncode, 0, result.stderr)
         details = json.loads(result.stdout.strip())
         self.assertEqual(details.get('dataset_id'), dataset_id_1)
         self.assertEqual(details.get('scope'), scope)
@@ -291,7 +310,7 @@ class TestAppsupport(unittest.TestCase):
         scope = "testdata/test01.dat"
         cmd = f"{cmd_base}/{script} {dataset_id_1} \"/{scope}\" {access_id} {access_token} 999 --json"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
-        self.assertEqual(result.returncode, 0)
+        self.assertEqual(result.returncode, 0, result.stderr)
         details = json.loads(result.stdout.strip())
         self.assertEqual(details.get('dataset_id'), dataset_id_1)
         self.assertEqual(details.get('scope'), scope)
@@ -306,13 +325,13 @@ class TestAppsupport(unittest.TestCase):
         print(f"Verify usage guidance for script {script}")
         cmd = f"{cmd_base}/{script} -h"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
-        self.assertEqual(result.returncode, 0)
+        self.assertEqual(result.returncode, 0, result.stderr)
         self.assertTrue(f"Usage: {script}" in result.stdout, result.stdout)
 
         print("Fetch metadata for test dataset from Metax")
         cmd = f"{cmd_base}/{script} {dataset_id_1}"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
-        self.assertEqual(result.returncode, 0)
+        self.assertEqual(result.returncode, 0, result.stderr)
         details = json.loads(result.stdout.strip())
         self.assertEqual(details.get('id'), dataset_id_1)
 
@@ -323,13 +342,13 @@ class TestAppsupport(unittest.TestCase):
         print(f"Verify usage guidance for script {script}")
         cmd = f"{cmd_base}/{script} -h"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
-        self.assertEqual(result.returncode, 0)
+        self.assertEqual(result.returncode, 0, result.stderr)
         self.assertTrue(f"Usage: {script}" in result.stdout, result.stdout)
 
         print("Fetch files for test dataset from Metax")
         cmd = f"{cmd_base}/{script} {dataset_id_1}"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
-        self.assertEqual(result.returncode, 0)
+        self.assertEqual(result.returncode, 0, result.stderr)
         details = json.loads(result.stdout.strip())
         self.assertTrue(len(details) > 0)
         file_id = details[0]['storage_identifier']
@@ -341,13 +360,13 @@ class TestAppsupport(unittest.TestCase):
         print(f"Verify usage guidance for script {script}")
         cmd = f"{cmd_base}/{script} -h"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
-        self.assertEqual(result.returncode, 0)
+        self.assertEqual(result.returncode, 0, result.stderr)
         self.assertTrue(f"Usage: {script}" in result.stdout, result.stdout)
 
         print("Fetch file metadata for test dataset from Metax")
         cmd = f"{cmd_base}/{script} {file_id}"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
-        self.assertEqual(result.returncode, 0)
+        self.assertEqual(result.returncode, 0, result.stderr)
         details = json.loads(result.stdout.strip())
         self.assertTrue(len(details) > 0)
         self.assertEqual(details['storage_identifier'], file_id)
@@ -359,13 +378,13 @@ class TestAppsupport(unittest.TestCase):
         print(f"Verify usage guidance for script {script}")
         cmd = f"{cmd_base}/{script} -h"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
-        self.assertEqual(result.returncode, 0)
+        self.assertEqual(result.returncode, 0, result.stderr)
         self.assertTrue(f"Usage: {script}" in result.stdout, result.stdout)
 
         print(f"Fetch listing of all published datasets")
         cmd = f"{cmd_base}/{script}"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
-        self.assertEqual(result.returncode, 0)
+        self.assertEqual(result.returncode, 0, result.stderr)
         details = json.loads(result.stdout.strip())
         self.assertTrue(len(details) > 0)
 
@@ -376,13 +395,13 @@ class TestAppsupport(unittest.TestCase):
         print(f"Verify usage guidance for script {script}")
         cmd = f"{cmd_base}/{script} -h"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
-        self.assertEqual(result.returncode, 0)
+        self.assertEqual(result.returncode, 0, result.stderr)
         self.assertTrue(f"Usage: {script}" in result.stdout, result.stdout)
 
         print(f"Fix all temporary dataset share access permissions")
         cmd = f"{cmd_base}/{script}"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
-        self.assertEqual(result.returncode, 0)
+        self.assertEqual(result.returncode, 0, result.stderr)
 
         # generate-dataset-share
 
@@ -391,7 +410,7 @@ class TestAppsupport(unittest.TestCase):
         print(f"Verify usage guidance for script {script}")
         cmd = f"{cmd_base}/{script} -h"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
-        self.assertEqual(result.returncode, 0)
+        self.assertEqual(result.returncode, 0, result.stderr)
         self.assertTrue(f"Usage: {script}" in result.stdout, result.stdout)
 
         print("Attempt to generate dataset share for a dataset that does not exist")
@@ -409,7 +428,7 @@ class TestAppsupport(unittest.TestCase):
         print("Force regenerate existing dataset share for dataset")
         cmd = f"{cmd_base}/{script} {dataset_id_1} --force"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
-        self.assertEqual(result.returncode, 0)
+        self.assertEqual(result.returncode, 0, result.stderr)
 
         # generate-resourcesync
 
@@ -418,13 +437,13 @@ class TestAppsupport(unittest.TestCase):
         print(f"Verify usage guidance for script {script}")
         cmd = f"{cmd_base}/{script} -h"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
-        self.assertEqual(result.returncode, 0)
+        self.assertEqual(result.returncode, 0, result.stderr)
         self.assertTrue(f"Usage: {script}" in result.stdout, result.stdout)
 
         print("Generate ResourceSync for all dataset shares")
         cmd = f"{cmd_base}/{script}"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
-        self.assertEqual(result.returncode, 0)
+        self.assertEqual(result.returncode, 0, result.stderr)
 
         # generate-temporary-dataset-share-access
 
@@ -433,13 +452,13 @@ class TestAppsupport(unittest.TestCase):
         print(f"Verify usage guidance for script {script}")
         cmd = f"{cmd_base}/{script} -h"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
-        self.assertEqual(result.returncode, 0)
+        self.assertEqual(result.returncode, 0, result.stderr)
         self.assertTrue(f"Usage: {script}" in result.stdout, result.stdout)
 
         print("Generate new temporary dataset share access for test dataset")
         cmd = f"{cmd_base}/{script} {dataset_id_1}"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
-        self.assertEqual(result.returncode, 0)
+        self.assertEqual(result.returncode, 0, result.stderr)
         details = json.loads(result.stdout.strip())
         access_id = details.get('access_id')
         access_token = details.get('access_token')
@@ -455,7 +474,7 @@ class TestAppsupport(unittest.TestCase):
         print("Generate new temporary dataset share access for test dataset with explicit lifespan of 5 days")
         cmd = f"{cmd_base}/{script} {dataset_id_1} 5"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
-        self.assertEqual(result.returncode, 0)
+        self.assertEqual(result.returncode, 0, result.stderr)
         details = json.loads(result.stdout.strip())
         access_id = details.get('access_id')
         access_token = details.get('access_token')
@@ -475,13 +494,13 @@ class TestAppsupport(unittest.TestCase):
         print(f"Verify usage guidance for script {script}")
         cmd = f"{cmd_base}/{script} -h"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
-        self.assertEqual(result.returncode, 0)
+        self.assertEqual(result.returncode, 0, result.stderr)
         self.assertTrue(f"Usage: {script}" in result.stdout, result.stdout)
 
         print("Generate temporary dataset share access details for dataset temporary share access")
         cmd = f"{cmd_base}/{script} {dataset_id_1} {access_id} {access_token}"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
-        self.assertEqual(result.returncode, 0)
+        self.assertEqual(result.returncode, 0, result.stderr)
         details = json.loads(result.stdout.strip())
         self.assertEqual(details.get('dataset_id'), dataset_id_1)
         self.assertEqual(details.get('access_id'), access_id)
@@ -512,13 +531,13 @@ class TestAppsupport(unittest.TestCase):
         print(f"Verify usage guidance for script {script}")
         cmd = f"{cmd_base}/{script} -h"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
-        self.assertEqual(result.returncode, 0)
+        self.assertEqual(result.returncode, 0, result.stderr)
         self.assertTrue(f"Usage: {script}" in result.stdout, result.stdout)
 
         print("Generate new temporary dataset share access id")
         cmd = f"{cmd_base}/{script}"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
-        self.assertEqual(result.returncode, 0)
+        self.assertEqual(result.returncode, 0, result.stderr)
         self.assertNotIn(result.stdout.strip(), self.access_ids)
 
         # generate-temporary-dataset-share-access-token
@@ -528,19 +547,19 @@ class TestAppsupport(unittest.TestCase):
         print(f"Verify usage guidance for script {script}")
         cmd = f"{cmd_base}/{script} -h"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
-        self.assertEqual(result.returncode, 0)
+        self.assertEqual(result.returncode, 0, result.stderr)
         self.assertTrue(f"Usage: {script}" in result.stdout, result.stdout)
 
         print("Generate new temporary dataset share access token")
         cmd = f"{cmd_base}/{script} {access_id}"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
-        self.assertEqual(result.returncode, 0)
+        self.assertEqual(result.returncode, 0, result.stderr)
         self.assertTrue(len(result.stdout.strip()) > 0)
 
         print("Generate new temporary dataset share access token with lifespan of 5 days")
         cmd = f"{cmd_base}/{script} {access_id} 5"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
-        self.assertEqual(result.returncode, 0)
+        self.assertEqual(result.returncode, 0, result.stderr)
         self.assertTrue(len(result.stdout.strip()) > 0)
 
         # list-dataset-files
@@ -550,13 +569,13 @@ class TestAppsupport(unittest.TestCase):
         print(f"Verify usage guidance for script {script}")
         cmd = f"{cmd_base}/{script} -h"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
-        self.assertEqual(result.returncode, 0)
+        self.assertEqual(result.returncode, 0, result.stderr)
         self.assertTrue(f"Usage: {script}" in result.stdout, result.stdout)
 
         print("List the relative pathnames of all files in dataset")
         cmd = f"{cmd_base}/{script} {dataset_id_1}"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
-        self.assertEqual(result.returncode, 0)
+        self.assertEqual(result.returncode, 0, result.stderr)
         self.assertTrue(len(result.stdout.strip()) > 0)
 
         # list-published-datasets
@@ -566,19 +585,19 @@ class TestAppsupport(unittest.TestCase):
         print(f"Verify usage guidance for script {script}")
         cmd = f"{cmd_base}/{script} -h"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
-        self.assertEqual(result.returncode, 0)
+        self.assertEqual(result.returncode, 0, result.stderr)
         self.assertTrue(f"Usage: {script}" in result.stdout, result.stdout)
 
         print("List the identifiers of all published datasets")
         cmd = f"{cmd_base}/{script}"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
-        self.assertEqual(result.returncode, 0)
+        self.assertEqual(result.returncode, 0, result.stderr)
         self.assertTrue(len(result.stdout.strip()) > 0)
 
         print("List the identifiers of all published datasets for project {self.ida_project}")
         cmd = f"{cmd_base}/{script} {self.ida_project}"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
-        self.assertEqual(result.returncode, 0)
+        self.assertEqual(result.returncode, 0, result.stderr)
         self.assertTrue(len(result.stdout.strip()) > 0)
 
         # validate-ro-crate
@@ -588,13 +607,13 @@ class TestAppsupport(unittest.TestCase):
         print(f"Verify usage guidance for script {script}")
         cmd = f"{cmd_base}/{script} -h"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
-        self.assertEqual(result.returncode, 0)
+        self.assertEqual(result.returncode, 0, result.stderr)
         self.assertTrue(f"Usage: {script}" in result.stdout, result.stdout)
 
         print("Validate RO-Crate metadata for dataset share")
         cmd = f"{cmd_base}/{script} {dataset_id_1}"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
-        self.assertEqual(result.returncode, 0)
+        self.assertEqual(result.returncode, 0, result.stderr)
 
         # validate-temporary-dataset-share-access-token
 
@@ -603,7 +622,7 @@ class TestAppsupport(unittest.TestCase):
         print(f"Verify usage guidance for script {script}")
         cmd = f"{cmd_base}/{script} -h"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
-        self.assertEqual(result.returncode, 0)
+        self.assertEqual(result.returncode, 0, result.stderr)
         self.assertTrue(f"Usage: {script}" in result.stdout, result.stdout)
 
         print("Attempt to validate temporary dataset share access token for dataset temporary share access with missing token")
@@ -624,7 +643,7 @@ class TestAppsupport(unittest.TestCase):
         print("Validate temporary dataset share access token for dataset temporary share access")
         cmd = f"{cmd_base}/{script} {access_id} {access_token}"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
-        self.assertEqual(result.returncode, 0)
+        self.assertEqual(result.returncode, 0, result.stderr)
 
         # revoke-temporary-dataset-share-access
 
@@ -633,13 +652,13 @@ class TestAppsupport(unittest.TestCase):
         print(f"Verify usage guidance for script {script}")
         cmd = f"{cmd_base}/{script} -h"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
-        self.assertEqual(result.returncode, 0)
+        self.assertEqual(result.returncode, 0, result.stderr)
         self.assertTrue(f"Usage: {script}" in result.stdout, result.stdout)
 
         print("Revoke temporary dataset share access")
         cmd = f"{cmd_base}/{script} {access_id} --force"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
-        self.assertEqual(result.returncode, 0)
+        self.assertEqual(result.returncode, 0, result.stderr)
 
         # flush-dataset-share
 
@@ -648,13 +667,13 @@ class TestAppsupport(unittest.TestCase):
         print(f"Verify usage guidance for script {script}")
         cmd = f"{cmd_base}/{script} -h"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
-        self.assertEqual(result.returncode, 0)
+        self.assertEqual(result.returncode, 0, result.stderr)
         self.assertTrue(f"Usage: {script}" in result.stdout, result.stdout)
 
         print("Flush dataset share")
         cmd = f"{cmd_base}/{script} {dataset_id_1}"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
-        self.assertEqual(result.returncode, 0)
+        self.assertEqual(result.returncode, 0, result.stderr)
 
         # revoke-all-temporary-dataset-share-access
 
@@ -663,13 +682,13 @@ class TestAppsupport(unittest.TestCase):
         print(f"Verify usage guidance for script {script}")
         cmd = f"{cmd_base}/{script} -h"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
-        self.assertEqual(result.returncode, 0)
+        self.assertEqual(result.returncode, 0, result.stderr)
         self.assertTrue(f"Usage: {script}" in result.stdout, result.stdout)
 
         print("Revoke all temporary dataset share access")
         cmd = f"{cmd_base}/{script}"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
-        self.assertEqual(result.returncode, 0)
+        self.assertEqual(result.returncode, 0, result.stderr)
 
         # flush-all-dataset-shares
 
@@ -678,13 +697,13 @@ class TestAppsupport(unittest.TestCase):
         print(f"Verify usage guidance for script {script}")
         cmd = f"{cmd_base}/{script} -h"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
-        self.assertEqual(result.returncode, 0)
+        self.assertEqual(result.returncode, 0, result.stderr)
         self.assertTrue(f"Usage: {script}" in result.stdout, result.stdout)
 
         print("Flush all dataset shares")
         cmd = f"{cmd_base}/{script}"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
-        self.assertEqual(result.returncode, 0)
+        self.assertEqual(result.returncode, 0, result.stderr)
 
         # flush-deprecated-dataset-shares
 
@@ -693,13 +712,13 @@ class TestAppsupport(unittest.TestCase):
         print(f"Verify usage guidance for script {script}")
         cmd = f"{cmd_base}/{script} -h"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
-        self.assertEqual(result.returncode, 0)
+        self.assertEqual(result.returncode, 0, result.stderr)
         self.assertTrue(f"Usage: {script}" in result.stdout, result.stdout)
 
         print("Flush all deprecated dataset shares")
         cmd = f"{cmd_base}/{script}"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
-        self.assertEqual(result.returncode, 0)
+        self.assertEqual(result.returncode, 0, result.stderr)
 
         # revoke-expired-temporary-dataset-share-access
 
@@ -708,13 +727,13 @@ class TestAppsupport(unittest.TestCase):
         print(f"Verify usage guidance for script {script}")
         cmd = f"{cmd_base}/{script} -h"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
-        self.assertEqual(result.returncode, 0)
+        self.assertEqual(result.returncode, 0, result.stderr)
         self.assertTrue(f"Usage: {script}" in result.stdout, result.stdout)
 
         print("Revoke all expired temporary dataset share access")
         cmd = f"{cmd_base}/{script}"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
-        self.assertEqual(result.returncode, 0)
+        self.assertEqual(result.returncode, 0, result.stderr)
 
         # Generate dataset shares for all static test datasets
 
@@ -735,18 +754,18 @@ class TestAppsupport(unittest.TestCase):
         print(f"Verify usage guidance for script {script}")
         cmd = f"{cmd_base}/{script} -h"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
-        self.assertEqual(result.returncode, 0)
+        self.assertEqual(result.returncode, 0, result.stderr)
         self.assertTrue(f"Usage: {script}" in result.stdout, result.stdout)
 
         print("Generate all dataset shares (skipping existing)")
         cmd = f"{cmd_base}/{script}"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True, env=env_copy)
-        self.assertEqual(result.returncode, 0)
+        self.assertEqual(result.returncode, 0, result.stderr)
 
         print("Force regenerate all dataset shares")
         cmd = f"{cmd_base}/{script} -force"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True, env=env_copy)
-        self.assertEqual(result.returncode, 0)
+        self.assertEqual(result.returncode, 0, result.stderr)
 
         # generate-resourcesync
 
@@ -755,13 +774,13 @@ class TestAppsupport(unittest.TestCase):
         print(f"Verify usage guidance for script {script}")
         cmd = f"{cmd_base}/{script} -h"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
-        self.assertEqual(result.returncode, 0)
+        self.assertEqual(result.returncode, 0, result.stderr)
         self.assertTrue(f"Usage: {script}" in result.stdout, result.stdout)
 
         print("Generate ResourceSync for all dataset shares")
         cmd = f"{cmd_base}/{script}"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
-        self.assertEqual(result.returncode, 0)
+        self.assertEqual(result.returncode, 0, result.stderr)
 
         # --------------------------------------------------------------------------------
         # If all tests passed, record success, in which case tearDown will be done
