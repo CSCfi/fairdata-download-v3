@@ -1,7 +1,7 @@
 
-It is expected that the deployment directory is `/usr/local/fd/fairdata-download-v2`.
+It is expected that the deployment directory is `/usr/local/fd/fairdata-download-v3`.
 
-During the testing and piloting phases, it is expected that v2 of the download service is deployed in parallel with the current download service, in all environments, including production, and available via port 4321.
+During the testing and piloting phases, it is expected that v3 of the download service is deployed in parallel with the current download service, in all environments, including production, and available via port 4321.
 
 The existing `download` user and group will be used, the same as for the current download service.
 
@@ -17,17 +17,17 @@ The `mime_magic_module` must be removed from `/etc/httpd/conf-modules.d/00-base.
 
 ### Create a new directory for the service sock with the needed ownership and permissions
 
-    sudo mkdir /run/fairdata-download-v2
-    sudo chown download:apache /run/fairdata-download-v2
-    sudo chmod ug+rwx,o-rwx /run/fairdata-download-v2
+    sudo mkdir /run/fairdata-download-v3
+    sudo chown download:apache /run/fairdata-download-v3
+    sudo chmod ug+rwx,o-rwx /run/fairdata-download-v3
 
 ### Create a link for the apache configuration
 
-    sudo ln -s /usr/local/fd/fairdata-download-v2/fairdata-download-v2.httpd.conf /etc/httpd/conf.d/fairdata-download-v2.conf
+    sudo ln -s /usr/local/fd/fairdata-download-v3/fairdata-download-v3.httpd.conf /etc/httpd/conf.d/fairdata-download-v3.conf
 
 ### Create a link for the service definition
 
-    sudo ln -s /usr/local/fd/fairdata-download-v2/fairdata-download-v2.service /etc/systemd/system/fairdata-download-v2.service
+    sudo ln -s /usr/local/fd/fairdata-download-v3/fairdata-download-v3.service /etc/systemd/system/fairdata-download-v3.service
 
 ### Install and configure PHP + SabreDAV
 
@@ -47,8 +47,8 @@ Install SabreDAV:
 
 Link download service customized components:
 
-    sudo ln -s /usr/local/fd/fairdata-download-v2/sabredav/server.php /var/www/sabredav/server.php
-    sudo ln -s /usr/local/fd/fairdata-download-v2/sabredav/validate.php /var/www/sabredav/validate.php
+    sudo ln -s /usr/local/fd/fairdata-download-v3/sabredav/server.php /var/www/sabredav/server.php
+    sudo ln -s /usr/local/fd/fairdata-download-v3/sabredav/validate.php /var/www/sabredav/validate.php
 
 Fix ownership and permissions:
 
@@ -75,7 +75,7 @@ Open `/etc/php-fpm.d/www.conf` and ensure the following settings are defined:
     pm.max_spare_servers = 30
     pm.max_requests = 1000
 
-    ; Define to agree with Download Service v2 settings.cfg:
+    ; Define to agree with Download Service v3 settings.cfg:
     env[DOWNLOAD_CACHE_DIR] = "/mnt/download-cache"
     env[DOWNLOAD_HOST] = "download.fd-dev.csc.fi"
     env[TRUSTED_SERVICE_TOKEN] = "DEFINE_ME"
@@ -86,7 +86,7 @@ Enable PHP-FPM service:
 
 ### Create Download Service settings.cfg
 
-Create the file `/usr/local/fd/fairdata-download-v2/settings.cfg` based on the template `/usr/local/fd/fairdata-download-v2/templates/settings.cfg` with the appropriate values defined for the environment.
+Create the file `/usr/local/fd/fairdata-download-v3/settings.cfg` based on the template `/usr/local/fd/fairdata-download-v3/templates/settings.cfg` with the appropriate values defined for the environment.
 
 ### Create read only mount to IDA storage root
 
@@ -132,9 +132,9 @@ Ensure the mount is mounted and the IDA content is accessible read-only on the d
 
 Note: The above configuration does not include the use of TLS for the read-only NFS mount, which should be used in production (at least).
 
-### Configure the download service v2 cache subdirectories
+### Configure the download service v3 cache subdirectories
 
-The new version of the download service uses the existing NFS mounted volume `/mnt/download-cache` but has entirely separate subdirectories from the current download service; however, the group for the `/mnt/download-cache` directory tree will be changed to `apache` (which will not affect the current download service but is necessary for the webdav functionality of v2).
+The new version of the download service uses the existing NFS mounted volume `/mnt/download-cache` but has entirely separate subdirectories from the current download service; however, the group for the `/mnt/download-cache` directory tree will be changed to `apache` (which will not affect the current download service but is necessary for the webdav functionality of v3).
 
     sudo mkdir /mnt/download-cache/dataset-shares
     sudo mkdir /mnt/download-cache/temporary-share-access
@@ -147,38 +147,38 @@ Note: Any playbooks for the current download service which affect the group sett
 
 ### Generate the Python3 environment
 
-    /usr/local/fd/fairdata-download-v2/utils/initialize-venv
+    /usr/local/fd/fairdata-download-v3/utils/initialize-venv
 
 
 ### Start the service and run the automated tests to ensure all is well
 
     systemctl daemon-reload
-    systemctl enable fairdata-download-v2
-    systemctl start fairdata-download-v2
-    /usr/local/fd/fairdata-download-v2/tests/run-tests
+    systemctl enable fairdata-download-v3
+    systemctl start fairdata-download-v3
+    /usr/local/fd/fairdata-download-v3/tests/run-tests
 
 ### Configure the following cron jobs
 
     # Add dataset shares for newly published datasets
     # Run every 5 minutes, but only if not already running
-    */5 * * * * flock -n /tmp/generate-new-dataset-shares.lock /usr/local/fd/fairdata-download-v2/appsupport/generate-new-dataset-shares >/dev/null
+    */5 * * * * flock -n /tmp/generate-new-dataset-shares.lock /usr/local/fd/fairdata-download-v3/appsupport/generate-new-dataset-shares >/dev/null
 
     # Flush shares for datasets that are no longer published
     # Run every 5 minutes, with 1 minute offset, but only if not already running
-    */5 * * * * sleep 60; flock -n /tmp/flush-deprecated-dataset-shares.lock /usr/local/fd/fairdata-download-v2/appsupport/flush-deprecated-dataset-shares >/dev/null
+    */5 * * * * sleep 60; flock -n /tmp/flush-deprecated-dataset-shares.lock /usr/local/fd/fairdata-download-v3/appsupport/flush-deprecated-dataset-shares >/dev/null
 
     # Revoke temporary dataset share access where tokens have expired or where the dataset share no longer exists
     # Run every 5 minutes, with 2 minute offset, but only if not already running
-    */5 * * * * sleep 120; flock -n /tmp/revoke-expired-temporary-dataset-share-access.lock /usr/local/fd/fairdata-download-v2/appsupport/revoke-expired-temporary-dataset-share-access >/dev/null
+    */5 * * * * sleep 120; flock -n /tmp/revoke-expired-temporary-dataset-share-access.lock /usr/local/fd/fairdata-download-v3/appsupport/revoke-expired-temporary-dataset-share-access >/dev/null
 
     # Update dataset shares for datasets that have changed
     # Run every 5 minutes, with 3 minute offset, but only if not already running
-    */5 * * * * sleep 180; flock -n /tmp/update-dataset-shares.lock /usr/local/fd/fairdata-download-v2/appsupport/update-dataset-shares >/dev/null
+    */5 * * * * sleep 180; flock -n /tmp/update-dataset-shares.lock /usr/local/fd/fairdata-download-v3/appsupport/update-dataset-shares >/dev/null
 
     # Validate all dataset shares (regularly scheduled fixity checks)
     # Run every night at midnight, but only if not already running
     # Any dataset shares still being regenerated will be skipped / ignored
-    0 0 * * * flock -n /tmp/validate-all-dataset-shares.lock /usr/local/fd/fairdata-download-v2/appsupport/validate-all-dataset-shares >/dev/null
+    0 0 * * * flock -n /tmp/validate-all-dataset-shares.lock /usr/local/fd/fairdata-download-v3/appsupport/validate-all-dataset-shares >/dev/null
 
 ### Configuring git to ignore files in tests/datasets
 

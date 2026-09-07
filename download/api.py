@@ -132,7 +132,7 @@ app = FastAPI(
 
 service_started = new_timestamp()
 
-logger.info("Download Service v2 API Started")
+logger.info("Download Service v3 API Started")
 
 
 # === Utilities ===

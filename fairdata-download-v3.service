@@ -1,0 +1,22 @@
+[Unit]
+Description=Fairdata Download Service v3
+After=network.target
+
+[Service]
+User=download
+Group=apache
+WorkingDirectory=/usr/local/fd/fairdata-download-v3
+ExecStart=/usr/local/fd/fairdata-download-v3/fairdata-download-v3.sh
+StandardOutput=append:/var/log/fairdata-download-v3/download.log
+StandardError=inherit
+RuntimeDirectory=fairdata-download-v3
+Environment="PYTHONUNBUFFERED=1"
+Environment="COVERAGE_PROCESS_START=/usr/local/fd/fairdata-download-v3/.coveragerc"
+Environment="COVERAGE_FILE=/usr/local/fd/fairdata-download-v3/.coverage"
+# Ensure UTF-8
+Environment="LANG=C.UTF-8"
+Environment="LC_ALL=C.UTF-8"
+Environment="PYTHONIOENCODING=utf-8"
+
+[Install]
+WantedBy=multi-user.target

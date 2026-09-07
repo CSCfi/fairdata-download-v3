@@ -19,15 +19,15 @@ ROOT=$(dirname "$SCRIPT_DIR")
 $ROOT/utils/fix-permissions
 
 systemctl daemon-reload
-systemctl stop fairdata-download-v2
+systemctl stop fairdata-download-v3
 systemctl stop php-fpm
 systemctl stop httpd
-systemctl start fairdata-download-v2
+systemctl start fairdata-download-v3
 systemctl start php-fpm
 systemctl start httpd
 systemctl status --no-pager --plain --no-legend httpd
 systemctl status --no-pager --plain --no-legend php-fpm
-systemctl status --no-pager --plain --no-legend fairdata-download-v2
+systemctl status --no-pager --plain --no-legend fairdata-download-v3
 
 echo ""
 

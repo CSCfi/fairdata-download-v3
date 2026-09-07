@@ -1,5 +1,5 @@
 [tool.poetry]
-name = "fairdata-download-v2"
+name = "fairdata-download-v3"
 version = "2"
 description = "The Fairdata Download Service provides secure access to Fairdata published datasets via on-the-fly zip packaging and download of published datasets, or subsets of datasets, individual dataset file download, as well as support for read-only mounts via WebDAV"
 authors = ["Fairdata Developers <fairdata-dev@listat.csc.fi>"]

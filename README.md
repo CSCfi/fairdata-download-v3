@@ -1,6 +1,6 @@
-# fairdata-download-v2
+# fairdata-download-v3
 
-`fairdata-download-v2` provides secure access to Fairdata published datasets via on-the-fly zip packaging and download of published datasets, or subsets of datasets, individual dataset file download, as well as support for read-only mounts via WebDAV.
+`fairdata-download-v3` provides secure access to Fairdata published datasets via on-the-fly zip packaging and download of published datasets, or subsets of datasets, individual dataset file download, as well as support for read-only mounts via WebDAV.
 
 ## Legal stuff
 

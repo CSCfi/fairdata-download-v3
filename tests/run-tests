@@ -72,7 +72,7 @@ export NO_FLUSH_AFTER_TESTS
 #--------------------------------------------------------------------------------
 
 function report_coverage() {
-    systemctl stop fairdata-download-v2
+    systemctl stop fairdata-download-v3
     sleep 3
     cd $SERVICE_ROOT
     find "$SERVICE_ROOT" -maxdepth 1 -name ".coverage.*" -exec mv {} "$SERVICE_ROOT/.coverage/" \; 2>/dev/null
@@ -86,7 +86,7 @@ function report_coverage() {
     echo ""
     python -m coverage xml -o "$SERVICE_ROOT/.coverage/coverage.xml"
     python -m coverage html --directory "$SERVICE_ROOT/.coverage/htmlcov"
-    systemctl start fairdata-download-v2
+    systemctl start fairdata-download-v3
     sleep 3
 }
 
@@ -150,7 +150,7 @@ $SERVICE_ROOT/utils/restart >/dev/null
 # CRITICAL: Wait for the socket to be ready and workers to spawn
 echo "Waiting for Gunicorn to stabilize..."
 for i in {1..10}; do
-    if [ -S /run/fairdata-download-v2/fairdata-download-v2.sock ]; then
+    if [ -S /run/fairdata-download-v3/fairdata-download-v3.sock ]; then
         echo "Service socket found."
         break
     fi

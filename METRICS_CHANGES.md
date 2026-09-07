@@ -1,5 +1,5 @@
 
-Dataset download metrics reporting will be simplified in v2 of the service.
+Dataset download metrics reporting will be simplified in v3 of the service.
 
 ### New temporary dataset share access generation events:
 
@@ -44,7 +44,7 @@ the frequency of WebDAV access.
 
 ### Interpretaton and Mapping of Legacy Metrics:
 
-Legacy v1 download events will be analyzed, and ACCESS creation events per v2 will be created, though
+Legacy download events will be analyzed, and ACCESS creation events per v3 will be created, though
 the correlation will be imperfect.
 
 All legacy DOWNLOAD events based on each unique authorized download token will be counted as a single ACCESS

@@ -13,10 +13,10 @@ disable_warnings = module-not-imported
 
 [paths]
 source =
-    /usr/local/fd/fairdata-download-v2/
-    /usr/local/fd/fairdata-download-v2/download/
-    /usr/local/fd/fairdata-download-v2/appsupport/
-    /usr/local/fd/fairdata-download-v2/common/
+    /usr/local/fd/fairdata-download-v3/
+    /usr/local/fd/fairdata-download-v3/download/
+    /usr/local/fd/fairdata-download-v3/appsupport/
+    /usr/local/fd/fairdata-download-v3/common/
     ./
     download/
     appsupport/
