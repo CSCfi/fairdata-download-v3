@@ -6,6 +6,10 @@ the Fairdata Download Service v3.
 
 ## Key Deficiencies of v2 of the Fairdata Download Service
 
+There are several identified deficiencies in v2 of the Fairdata Download service which have resulted
+in an suboptimal user experience and cumbersome management overhead, all of which are resolved in
+v3 of the service:
+
 * Zip packages are not suitable for larger datasets, such that there are many published datasets which
 could not be downloaded without custom manual assistance due to their size.
 
@@ -34,6 +38,8 @@ be reliably reported.
 other international partnerships and workflows.
 
 ## Key Features and Improvements of v3 of the Fairdata Download Service
+
+The deficiencies of v2 of the service are resolved in v3 of the service by the following key features and improvements:
 
 * A consistent dataset package structure used for all datasets, which bundles the dataset content with metadata,
 essential documentation, and validation utilities, and which provides users with a minimally cluttered and approachable
@@ -89,17 +95,12 @@ appropriate Metax URLs for obtaining the detached dataset RO-Crate metadata for 
 
 ## Additional requirements for Fairdata Dataset RO-Crate metadata not required by the RO-Crate standard
 
-The RO-Crate metadata produced for each packaged dataset share and detached dataset include several features
+The RO-Crate metadata produced for each detached dataset and dataset package include several features
 which are compatible with, and even recommended but not strictly mandated by the RO-Crate standard itself, but
 which are considered essential for persistently trustworthy and efficient dissemination and consumption of
 dataset content:
 
-### For every dataset published in Metax
-
-* There will be a detached dataset RO-Crate metadata definition available from Metax, regardless where the
-dataset content is stored and what the dataset access rights are. In the case of restricted datasets where
-file metadata may not be shown, file metadata will be omitted from the detached dataset RO-Crate, and a
-placeholder notification will be included informing of the omission.
+### Requirements for every detached dataset RO-Crate
 
 * The `@id` value of the `Dataset` resource in the detached dataset RO-Crate metadata will be the canonical
 PID URI of the published dataset.
@@ -107,11 +108,12 @@ PID URI of the published dataset.
 * The `Dataset` resource designated by the `about` property of `ro-crate-metadata.json` will have a `url` value
 corresponding to the globally resolvable canonical URL which will ultimately resolve to the official landing page
 of the published dataset and will have a `hasPart` array that includes every file included in the published
-dataset.
+dataset. In the case of restricted datasets where file metadata may not be shown, file metadata will be omitted
+from the detached dataset RO-Crate, and a placeholder notification will be included informing of the omission.
 
-* The detached dataset RO-Crate metadata will contain a `File` description of every file included in the published dataset,
-which will specify the file size in bytes and the SHA-256 checksum of the file, such that the RO-Crate metadata
-serves as an exhaustive manifest of the published dataset content.
+* The detached dataset RO-Crate metadata will contain a `File` description of every file included in the published dataset
+(unless omitted due to restrictions), which will specify the file size in bytes and the SHA-256 checksum of the file,
+such that the RO-Crate metadata serves as an exhaustive manifest of the published dataset content.
 
 * The `@id` value of each `File` resource in the detached dataset RO-Crate metadata will be comprised of the
 canonical PID URI of the published dataset, with a URI fragment identifier (without initial forward slash)
@@ -120,7 +122,7 @@ identifier as stored in some non-hierarchical repository.
 
 E.g.
 
-```json
+```text
 @graph": [
     {
         "@id": "ro-crate-metadata.json",
@@ -151,28 +153,25 @@ E.g.
 ]
 ```
 
-### For every dataset published in Metax with data stored in IDA
+### Requirements for every dataset package RO-Crate
 
-* There will be dataset package RO-Crate metadata included as part of the dataset share which is a superset
-of, and semantically compatible with, the detached dataset RO-Crate metadata, and which will contain
-a 'dataset/' part which will correspond to the detached dataset RO-Crate of the published dataset.
-
-* The `Dataset` resource designated by the `about` property of `ro-crate-metadata.json` will have a `url` value
+* The package `Dataset` resource with `@id` value `./` will have a `url` value
 corresponding to the globally resolvable canonical URL which will ultimately resolve to the official landing page
-of the published dataset, and will have a `hasPart` array that includes every file included in the dataset package.
+of the published dataset, and will have a `hasPart` array that includes a `dataset/` part, corresponding to
+the published dataset, and a `#dataset_package_resources` part corresponding to all other package files.
 
 * The relationship between the detached dataset RO-Crate and the dataset package RO-Crate will be defined by
-specifying that the dataset package RO-Crate `Dataset` resource is `isBasedOn` the published dataset per its
+specifying that the package `Dataset` resource `isBasedOn` the published dataset per its
 canonical PID and that the `dataset/` part is the `sameAs` the published dataset per its canonical PID.
 
-* The dataset package RO-Crate metadata will contain a `File` description of every file included in the dataset package,
-which will specify the file size in bytes and the SHA-256 checksum of the file, such that the RO-Crate metadata
+* The description of every `File` resource included in the published dataset will
+specify the file size in bytes and the SHA-256 checksum of the file, such that the RO-Crate metadata
 serves as an exhaustive manifest of the dataset package content.
 
 * The description of every `File` resource included in the published dataset will include a `sameAs` property
 where the value corresponds to the canonical file `@id` value as specified in the detached dataset RO-Crate.
 
-* The dataset package RO-Crate metadata definition will include a part `#dataset_package_resources` which will
+* The `#dataset_package_resources` part will
 contain as its subparts all files in the dataset package which are not part of the dataset itself, but which are required
 for understanding and validating the dataset package; including:
 
@@ -190,7 +189,7 @@ ro-crate-metadta.json exist in the package space.
 
 E.g.
 
-```json
+```text
 @graph": [
     {
         "@id": "ro-crate-metadata.json",
