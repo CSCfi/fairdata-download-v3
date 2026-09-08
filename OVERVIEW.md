@@ -2,7 +2,7 @@
 # Overview
 
 This document provides an overview of the motivations for and the key features of v3
-the Fairdata Download Service v3.
+the Fairdata Download Service.
 
 ## Key Deficiencies of v2 of the Fairdata Download Service
 
