@@ -75,8 +75,8 @@ between partners.
 ## Reference Implementation Features for Eventual Adoption by Metax and Etsin
 
 A number of features are included in v3 of the Fairdata Download Service to serve as reference implementations
-of features that eventually should be provided by Metax or Etsin, and once implemented thus can/will be deprecated
-and removed:
+of features that eventually should be provided by Metax or Etsin, and once implemented by Metax and Etsin
+can be deprecated and removed from the Download Service:
 
 * Detached dataset RO-Crate metadata which is semantically consistent and mergeable with the dataset package RO-Crate
 metadata defined for each dataset share; which eventually should be offered by Metax for all published datasets,
@@ -164,16 +164,17 @@ the published dataset, and a `#dataset_package_resources` part corresponding to 
 specifying that the package `Dataset` resource `isBasedOn` the published dataset per its
 canonical PID and that the `dataset/` part is the `sameAs` the published dataset per its canonical PID.
 
-* The description of every `File` resource included in the published dataset will
-specify the file size in bytes and the SHA-256 checksum of the file, such that the RO-Crate metadata
+* Every file included in the dataset package will have a `File` resource description included in the dataset package
+RO-Crate metadata, which will have an `@id` value corresponding to its relative pathname within the dataset package,
+and will specify the file size in bytes and the SHA-256 checksum of the file, such that the RO-Crate metadata
 serves as an exhaustive manifest of the dataset package content.
 
-* The description of every `File` resource included in the published dataset will include a `sameAs` property
-where the value corresponds to the canonical file `@id` value as specified in the detached dataset RO-Crate.
+* Every file included in the dataset package which is included in the detached dataset RO-Crate metadata of the published
+dataset will have in its `File` resource description a `sameAs` property where the value corresponds to the canonical
+file `@id` value as specified in the detached dataset RO-Crate.
 
-* The `#dataset_package_resources` part will
-contain as its subparts all files in the dataset package which are not part of the dataset itself, but which are required
-for understanding and validating the dataset package; including:
+* The `#dataset_package_resources` part will contain as its subparts all files in the dataset package which are not
+part of the dataset itself, but which are required for understanding and validating the dataset package; including:
 
 ```text
 README.html                       # Stub HTML page that redirects to ro-crate-metadata.html
@@ -183,9 +184,15 @@ ro-crate-metadata.json.sha256     # Contains the SHA-256 checksum of the ro-crat
 validate.sh                       # Validation utility
 ```
 
-* The dataset package RO-Crate will contain a utility 'validate.sh' which will check that all files in the package
+* The dataset package will include a utility `validate.sh` which will check that all files in the package
 space are valid according to their checksums as specified in ro-crate-metadata.json and that no files not defined in
 ro-crate-metadta.json exist in the package space.
+
+* The dataset pacakge will include the file `ro-crate-metadata.json.sha256` which contains the SHA-256 checksum
+of the `ro-crate-metadata.json` file, which contains the checksums of all other files included in the dataset package,
+thus enabling checksum validation of every file in the dataset package, including the RO-Crate metadata file itself.
+The `ro-crate-metadata.json.sha256` file is generated last when generating a dataset share, and serves as a sentinel
+file indicating whether the share generation is complete and the share is ready for consumption.
 
 E.g.
 
