@@ -155,13 +155,13 @@ E.g.
 
 ### Requirements for every attached dataset RO-Crate
 
-* The package `Dataset` resource with `@id` value `./` will have a `url` value
+* The attached `Dataset` resource with `@id` value `./` will have a `url` value
 corresponding to the globally resolvable canonical URL which will ultimately resolve to the official landing page
 of the published dataset, and will have a `hasPart` array that includes a `dataset/` part, corresponding to
 the published dataset, and a `#dataset_package_resources` part corresponding to all other package files.
 
 * The relationship between the detached dataset RO-Crate and the attached dataset RO-Crate will be defined by
-specifying that the package `Dataset` resource `isBasedOn` the published dataset per its
+specifying that the attached `Dataset` resource `isBasedOn` the published dataset per its
 canonical PID and that the `dataset/` part is the `sameAs` the published dataset per its canonical PID.
 
 * Every file included in the attached dataset package will have a `File` resource description included in the attached dataset
