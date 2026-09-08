@@ -23,8 +23,8 @@
 
 import os
 import sys
-import string
 import re
+import string
 import random
 import copy
 import hmac
@@ -2009,7 +2009,8 @@ def generate_dataset_share(dataset_id: str, force: bool = False):
         rocrate_uri=f"{dataset_share_root}-ro-crate-metadata.json",
         metadata_only=True,
         profile_identifier='ro-crate-1.2',
-        requirement_severity=models.Severity.REQUIRED,
+        cache_path=pathlib.Path("/var/cache/fairdata-download-v3/rocrate-validator/http_cache"),
+        requirement_severity=models.Severity.REQUIRED
     )
     result = services.validate(settings)
     if result.has_issues():
@@ -2059,7 +2060,8 @@ def generate_dataset_share(dataset_id: str, force: bool = False):
         settings = services.ValidationSettings(
             rocrate_uri=dataset_share_root,
             profile_identifier='ro-crate-1.2',
-            requirement_severity=models.Severity.REQUIRED,
+            cache_path=pathlib.Path("/var/cache/fairdata-download-v3/rocrate-validator/http_cache"),
+            requirement_severity=models.Severity.REQUIRED
         )
         result = services.validate(settings)
         if result.has_issues():

@@ -65,9 +65,11 @@ fi
 cd $ROOT
 source $DOWNLOAD_VENV/bin/activate
 
+VALIDATION_CACHE="/var/cache/fairdata-download-v3/rocrate-validator/http_cache"
+
 if [ "$JSON" = 0 ]; then
-    venv/bin/rocrate-validator validate -v "$RO_CRATE"
+    venv/bin/rocrate-validator validate --cache-path "$VALIDATION_CACHE" -v "$RO_CRATE"
 else
-    venv/bin/rocrate-validator validate -f json "$RO_CRATE" | jq --indent 4
+    venv/bin/rocrate-validator validate --cache-path "$VALIDATION_CACHE" -f json "$RO_CRATE" | jq --indent 4
 fi
 
