@@ -78,12 +78,12 @@ fi
 
 # Validate checksum of detached RO-Crate metadata, if it is generated
 
-if [ -e "${DATASET_SHARE}.json.sha256" ]; then
+if [ -e "${DATASET_SHARE}-ro-crate-metadata.json.sha256" ]; then
     echo "Validating detached RO-Create metadata ..."
-    calc=$(sha256sum "${DATASET_SHARE}.json" | awk '{print $1}')
-    hash=$(awk '{print $1}' "${DATASET_SHARE}.json.sha256")
+    calc=$(sha256sum "${DATASET_SHARE}-ro-crate-metadata.json" | awk '{print $1}')
+    hash=$(awk '{print $1}' "${DATASET_SHARE}-ro-crate-metadata.json.sha256")
     if [ "$calc" != "$hash" ]; then
-        echo "INVALID: ${DATASET_SHARE}.json" >>"$ERR"
+        echo "INVALID: ${DATASET_SHARE}-ro-crate-metadata.json" >>"$ERR"
     fi
 fi
 

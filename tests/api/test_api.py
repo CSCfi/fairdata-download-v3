@@ -193,8 +193,9 @@ class TestApi(unittest.TestCase):
         response = requests.post(f"https://{self.host}/api/generate/{dataset_id_1}", headers=self.headers)
         self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
         self.assertTrue(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_1}"))
-        self.assertTrue(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_1}.json"))
-        self.assertTrue(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_1}.json.sha256"))
+        self.assertTrue(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_1}-ro-crate-metadata.json"))
+        self.assertTrue(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_1}-ro-crate-metadata.json.sha256"))
+        self.assertTrue(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_1}/ro-crate-preview.html"))
         self.assertTrue(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_1}/ro-crate-metadata.json"))
         self.assertTrue(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_1}/ro-crate-metadata.json.sha256"))
 
@@ -202,9 +203,9 @@ class TestApi(unittest.TestCase):
         self.assertTrue(verify_read_only(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_1}"))
 
         print(f"Verifying files are not sanitized from detached RO-Crate for open test dataset {dataset_id_1} ...")
-        self.assertFalse(self.files_are_sanitized(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_1}.json"))
+        self.assertFalse(self.files_are_sanitized(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_1}-ro-crate-metadata.json"))
 
-        print(f"Verifying files are not sanitized from package RO-Crate for open test dataset {dataset_id_1} ...")
+        print(f"Verifying files are not sanitized from attached RO-Crate for open test dataset {dataset_id_1} ...")
         self.assertFalse(self.files_are_sanitized(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_1}/ro-crate-metadata.json"))
 
         print(f"Update (force regenerate) dataset share for open test dataset {dataset_id_1}")
@@ -229,8 +230,9 @@ class TestApi(unittest.TestCase):
         response = requests.post(f"https://{self.host}/api/generate/{dataset_id_2}", headers=self.headers)
         self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
         self.assertTrue(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_2}"))
-        self.assertTrue(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_2}.json"))
-        self.assertTrue(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_2}.json.sha256"))
+        self.assertTrue(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_2}-ro-crate-metadata.json"))
+        self.assertTrue(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_2}-ro-crate-metadata.json.sha256"))
+        self.assertTrue(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_2}/ro-crate-preview.html"))
         self.assertTrue(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_2}/ro-crate-metadata.json"))
         self.assertTrue(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_2}/ro-crate-metadata.json.sha256"))
 
@@ -238,13 +240,13 @@ class TestApi(unittest.TestCase):
         self.assertTrue(verify_read_only(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_2}"))
 
         print(f"Verifying files are sanitized from detached RO-Crate for restricted test dataset {dataset_id_2} ...")
-        self.assertTrue(self.files_are_sanitized(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_2}.json"))
+        self.assertTrue(self.files_are_sanitized(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_2}-ro-crate-metadata.json"))
 
-        print(f"Verifying files are not sanitized from package RO-Crate for restricted test dataset {dataset_id_2} ...")
+        print(f"Verifying files are not sanitized from attached RO-Crate for restricted test dataset {dataset_id_2} ...")
         self.assertFalse(self.files_are_sanitized(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_2}/ro-crate-metadata.json"))
 
-        print(f"Generating Resource Sync manifests for all dataset shares ...")
-        cmd = f"{cmd_base}/generate-resourcesync"
+        print(f"Generating Sitemap and ResourceSync manifests for all dataset shares ...")
+        cmd = f"{cmd_base}/generate-manifests"
         result = os.system(cmd)
         self.assertEqual(result, 0)
 

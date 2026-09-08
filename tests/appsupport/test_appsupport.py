@@ -430,9 +430,9 @@ class TestAppsupport(unittest.TestCase):
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stderr)
 
-        # generate-resourcesync
+        # generate-manifests
 
-        script = "generate-resourcesync"
+        script = "generate-manifests"
 
         print(f"Verify usage guidance for script {script}")
         cmd = f"{cmd_base}/{script} -h"
@@ -440,7 +440,7 @@ class TestAppsupport(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertTrue(f"Usage: {script}" in result.stdout, result.stdout)
 
-        print("Generate ResourceSync for all dataset shares")
+        print("Generate Sitemap and ResourceSync manifests for all dataset shares")
         cmd = f"{cmd_base}/{script}"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stderr)
@@ -767,9 +767,9 @@ class TestAppsupport(unittest.TestCase):
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True, env=env_copy)
         self.assertEqual(result.returncode, 0, result.stderr)
 
-        # generate-resourcesync
+        # generate-manifests
 
-        script = "generate-resourcesync"
+        script = "generate-manifests"
 
         print(f"Verify usage guidance for script {script}")
         cmd = f"{cmd_base}/{script} -h"
@@ -777,7 +777,7 @@ class TestAppsupport(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertTrue(f"Usage: {script}" in result.stdout, result.stdout)
 
-        print("Generate ResourceSync for all dataset shares")
+        print("Generate Sitemap and ResourceSync manifests for all dataset shares")
         cmd = f"{cmd_base}/{script}"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stderr)

@@ -78,7 +78,7 @@ A number of features are included in v3 of the Fairdata Download Service to serv
 of features that eventually should be provided by Metax or Etsin, and once implemented by Metax and Etsin
 can be deprecated and removed from the Download Service:
 
-* Detached dataset RO-Crate metadata which is semantically consistent and mergeable with the dataset package RO-Crate
+* Detached dataset RO-Crate metadata which is semantically consistent and mergeable with the attached dataset RO-Crate
 metadata defined for each dataset share; which eventually should be offered by Metax for all published datasets,
 regardless of where the dataset content is stored, as one of the metadata options available for every published dataset,
 in addition to Metax DCAT-3 and Datacite.
@@ -95,7 +95,7 @@ appropriate Metax URLs for obtaining the detached dataset RO-Crate metadata for 
 
 ## Additional requirements for Fairdata Dataset RO-Crate metadata not required by the RO-Crate standard
 
-The RO-Crate metadata produced for each detached dataset and dataset package include several features
+The RO-Crate metadata produced for each detached dataset and attached dataset package include several features
 which are compatible with, and even recommended but not strictly mandated by the RO-Crate standard itself, but
 which are considered essential for persistently trustworthy and efficient dissemination and consumption of
 dataset content:
@@ -153,44 +153,44 @@ E.g.
 ]
 ```
 
-### Requirements for every dataset package RO-Crate
+### Requirements for every attached dataset RO-Crate
 
 * The package `Dataset` resource with `@id` value `./` will have a `url` value
 corresponding to the globally resolvable canonical URL which will ultimately resolve to the official landing page
 of the published dataset, and will have a `hasPart` array that includes a `dataset/` part, corresponding to
 the published dataset, and a `#dataset_package_resources` part corresponding to all other package files.
 
-* The relationship between the detached dataset RO-Crate and the dataset package RO-Crate will be defined by
+* The relationship between the detached dataset RO-Crate and the attached dataset RO-Crate will be defined by
 specifying that the package `Dataset` resource `isBasedOn` the published dataset per its
 canonical PID and that the `dataset/` part is the `sameAs` the published dataset per its canonical PID.
 
-* Every file included in the dataset package will have a `File` resource description included in the dataset package
-RO-Crate metadata, which will have an `@id` value corresponding to its relative pathname within the dataset package,
+* Every file included in the attached dataset package will have a `File` resource description included in the attached dataset
+RO-Crate metadata, which will have an `@id` value corresponding to its relative pathname within the attached dataset package,
 and will specify the file size in bytes and the SHA-256 checksum of the file, such that the RO-Crate metadata
-serves as an exhaustive manifest of the dataset package content.
+serves as an exhaustive manifest of the attached dataset package content.
 
-* Every file included in the dataset package which is included in the detached dataset RO-Crate metadata of the published
+* Every file included in the attached dataset package which is included in the detached dataset RO-Crate metadata of the published
 dataset will have in its `File` resource description a `sameAs` property where the value corresponds to the canonical
 file `@id` value as specified in the detached dataset RO-Crate.
 
-* The `#dataset_package_resources` part will contain as its subparts all files in the dataset package which are not
-part of the dataset itself, but which are required for understanding and validating the dataset package; including:
+* The `#dataset_package_resources` part will contain as its subparts all files in the attached dataset package which are not
+part of the published dataset itself, but which are required for understanding and validating the attached dataset package; including:
 
 ```text
-README.html                       # Stub HTML page that redirects to ro-crate-metadata.html
+README.html                       # Stub HTML page that redirects to ro-crate-preview.html
+ro-crate-preview.html             # RO-Crate Preview of the dataset
 ro-crate-metadata.json            # RO-Crate metadata, including exaustive manifest of file metadata
-ro-crate-metadata.html            # RO-Crate Preview of the dataset
 ro-crate-metadata.json.sha256     # Contains the SHA-256 checksum of the ro-crate-metadata.json file
 validate.sh                       # Validation utility
 ```
 
-* The dataset package will include a utility `validate.sh` which will check that all files in the package
+* The attached dataset package will include a utility `validate.sh` which will check that all files in the package
 space are valid according to their checksums as specified in ro-crate-metadata.json and that no files not defined in
 ro-crate-metadta.json exist in the package space.
 
-* The dataset pacakge will include the file `ro-crate-metadata.json.sha256` which contains the SHA-256 checksum
-of the `ro-crate-metadata.json` file, which contains the checksums of all other files included in the dataset package,
-thus enabling checksum validation of every file in the dataset package, including the RO-Crate metadata file itself.
+* The attached dataset package will include the file `ro-crate-metadata.json.sha256` which contains the SHA-256 checksum
+of the `ro-crate-metadata.json` file, which contains the checksums of all other files included in the attached dataset package,
+thus enabling checksum validation of every file in the attached dataset package, including the RO-Crate metadata file itself.
 The `ro-crate-metadata.json.sha256` file is generated last when generating a dataset share, and serves as a sentinel
 file indicating whether the share generation is complete and the share is ready for consumption.
 
@@ -235,7 +235,7 @@ E.g.
         "hasPart": [
             { "@id": "README.html" },
             { "@id": "validate.sh" },
-            { "@id": "ro-crate-metadata.html" },
+            { "@id": "ro-crate-preview.html" },
             { "@id": "ro-crate-metadata.json" },
             { "@id": "ro-crate-metadata.json.sha256" }
         ]

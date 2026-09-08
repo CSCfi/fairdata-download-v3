@@ -144,9 +144,9 @@ def hex_to_base64_digest(hex_str: str) -> str:
     return base64.b64encode(bytes_obj).decode('utf-8')
 
 
-def serve_static_xml_file(filename: str):
-    dataset_shares_root = f"{get_required_env_var('DOWNLOAD_CACHE_DIR')}/dataset-shares"
-    file_path = os.path.join(dataset_shares_root, filename)
+def serve_manifest_file(filename: str):
+    cache_dir = get_required_env_var('DOWNLOAD_CACHE_DIR')
+    file_path = os.path.join(cache_dir, "manifests", filename)
     if not os.path.exists(file_path):
         raise HTTPException(status_code=404, detail=f"ResourceSync file {filename} not found")
     return FileResponse(
@@ -182,7 +182,7 @@ Sitemap: https://{download_host}/.well-known/resourcesync
 
 @app.get("/sitemap.xml", include_in_schema=False)
 async def get_sitemap_xml():
-    return serve_static_xml_file("sitemap.xml")
+    return serve_manifest_file("sitemap.xml")
 
 
 @app.get("/.well-known/security.txt", include_in_schema=False)
@@ -215,12 +215,12 @@ async def get_resourcesync_source_description():
 
 @app.get("/.well-known/resourcesync/resourcelist.xml", include_in_schema=False)
 async def get_resourcesync_resourcelist():
-    return serve_static_xml_file("resourcelist.xml")
+    return serve_manifest_file("resourcelist.xml")
 
 
 @app.get("/.well-known/resourcesync/changelist.xml", include_in_schema=False)
 async def get_resourcesync_changelist():
-    return serve_static_xml_file("changelist.xml")
+    return serve_manifest_file("changelist.xml")
 
 
 # === Public endpoints ===
@@ -287,9 +287,9 @@ async def api_get_preview(
         example=DATASET_ID_EXAMPLE 
     )
 ):
-    metadata_basename = f"{get_required_env_var('DOWNLOAD_CACHE_DIR')}/dataset-shares/{dataset_id}/ro-crate-metadata"
-    checksum_pathname = f"{metadata_basename}.json.sha256"
-    preview_pathname = f"{metadata_basename}.html"
+    dataset_share_root = f"{get_required_env_var('DOWNLOAD_CACHE_DIR')}/dataset-shares/{dataset_id}"
+    checksum_pathname = f"{dataset_share_root}/ro-crate-metadata.json.sha256"
+    preview_pathname = f"{dataset_share_root}/ro-crate-preview.html"
 
     if not os.path.exists(checksum_pathname):
         raise HTTPException(status_code=404, detail="Dataset share not found or not ready")
@@ -363,7 +363,7 @@ async def api_get_metadata(
     if package == "true":
         metadata_pathname = f"{dataset_share_root}/ro-crate-metadata.json"
     else:
-        metadata_pathname = f"{dataset_share_root}.json"
+        metadata_pathname = f"{dataset_share_root}-ro-crate-metadata.json"
 
     if not os.path.exists(metadata_pathname):
         raise HTTPException(status_code=404, detail="Dataset share not found or not ready")

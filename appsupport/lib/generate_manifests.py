@@ -1,8 +1,7 @@
-#!/usr/bin/env bash
 #--------------------------------------------------------------------------------
 # This file is part of the Fairdata Download Service - Version 3
 #
-# Copyright (C) 2025 CSC - IT Center for Science Ltd.
+# Copyright (C) 2026 CSC - IT Center for Science Ltd.
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU Affero General Public License as published
@@ -22,29 +21,8 @@
 # @link https://www.csc.fi/
 #--------------------------------------------------------------------------------
 
-SCRIPT_PATHNAME=$(realpath "$0")
-SCRIPT_DIR=$(dirname "$SCRIPT_PATHNAME")
-SCRIPT=$(basename "$SCRIPT_PATHNAME")
-ROOT=$(dirname "$SCRIPT_DIR")
+from download.core import generate_manifests
 
-USAGE="
-Generate ResourceSync files
 
-Usage: $SCRIPT
-       $SCRIPT -h
-
--h  display this message
-"
-
-source "$SCRIPT_DIR/lib/init_appsupport_script.sh"
-
-#--------------------------------------------------------------------------------
-
-export DOWNLOAD_HOST
-export DOWNLOAD_CACHE_DIR
-
-cd $ROOT
-source $DOWNLOAD_VENV/bin/activate
-
-run_python "$SCRIPT_DIR/lib/generate_resourcesync.py"
-
+if __name__ == "__main__":
+    generate_manifests()

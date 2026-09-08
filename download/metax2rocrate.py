@@ -258,7 +258,6 @@ def convert_metax_to_detached_rocrate(metax_dataset, metax_dataset_files) -> Dic
     rocrate_dataset = {
         "@id": dataset_identifier,
         "@type": "Dataset",
-        "mentions": { "@id": "ro-crate-metadata.json" },
         "hasPart": []
     }
 

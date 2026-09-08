@@ -63,4 +63,4 @@ for DATASET_ID in $DATASET_IDS; do
 
 done
 
-"$SCRIPT_DIR/generate-resourcesync"
+"$SCRIPT_DIR/generate-manifests"

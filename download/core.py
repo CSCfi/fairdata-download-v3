@@ -1237,7 +1237,7 @@ def add_dataset_package_resources(content_directory: str, rocrate: dict, rocrate
             }
             if relative_pathname in [ "validate.sh" ]:
                 ro_file["license"] = { "@id": "https://www.gnu.org/licenses/agpl-3.0.html" }
-            elif relative_pathname in [ "ro-crate-metadata.html", "README.html" ]:
+            elif relative_pathname in [ "ro-crate-preview.html", "README.html" ]:
                 ro_file["license"] = { "@id": "http://uri.suomi.fi/codelist/fairdata/license/code/CC0-1.0" }
             rocrate["@graph"].append(ro_file)
             supporting_resources["hasPart"].append({ "@id": id })
@@ -1712,9 +1712,9 @@ def fix_permissions(pathname: str):
                 print(f"Warning: could not update file {path}: {e}")
 
 
-def convert_detached_rocrate_to_package_rocrate(detached_rocrate: dict) -> Tuple[Dict[str, Any], Dict[str, Any]]:
+def convert_detached_rocrate_to_attached_rocrate(detached_rocrate: dict) -> Tuple[Dict[str, Any], Dict[str, Any]]:
     """
-    Create a package RO-Crate from a detached RO-Crate
+    Create an attached RO-Crate from a detached RO-Crate
 
     Args:
         detached_rocrate (dict): Detached RO-Crate
@@ -1723,16 +1723,16 @@ def convert_detached_rocrate_to_package_rocrate(detached_rocrate: dict) -> Tuple
         dict, dict: Tuple of RO-Crate object and dataset object as Python dictionaries
     """
 
-    package_rocrate = copy.deepcopy(detached_rocrate)
+    attached_rocrate = copy.deepcopy(detached_rocrate)
 
     file_map = {}
 
-    package_rocrate["@context"].append({
+    attached_rocrate["@context"].append({
         "isBasedOn": "https://schema.org/isBasedOn",
         "sameAs": "https://schema.org/sameAs"
     })
 
-    graph = package_rocrate["@graph"]
+    graph = attached_rocrate["@graph"]
 
     for object in graph:
 
@@ -1769,7 +1769,7 @@ def convert_detached_rocrate_to_package_rocrate(detached_rocrate: dict) -> Tuple
              part["@id"] = new_file_id
 
     
-    package_dataset = {
+    attached_dataset = {
         "@id": "./",
         "@type": "Dataset",
         "name": f"{detached_dataset["name"]} [Dataset Package]",
@@ -1784,11 +1784,11 @@ def convert_detached_rocrate_to_package_rocrate(detached_rocrate: dict) -> Tuple
         "hasPart": [{ "@id": "dataset/" }]
     }
 
-    graph.append(package_dataset)
+    graph.append(attached_dataset)
 
-    purge_empty_values(package_rocrate)
+    purge_empty_values(attached_rocrate)
 
-    return package_rocrate, package_dataset
+    return attached_rocrate, attached_dataset
 
 
 def build_resourcesync_xml(resources, capability, output_path, is_change=False):
@@ -1845,11 +1845,10 @@ def build_traditional_sitemap_xml(resources, output_path):
 
     tree = ET.ElementTree(root)
     ET.indent(tree, space="  ")
-    
     tree.write(output_path, encoding="utf-8", xml_declaration=True)
 
 
-def generate_resourcesync():
+def generate_manifests():
 
     # 1. Setup config from environment
     cache_dir = os.getenv("DOWNLOAD_CACHE_DIR")
@@ -1880,8 +1879,8 @@ def generate_resourcesync():
     # 2. Collect resources via "brute force" crawl
     resources = []
     for filename in os.listdir(dataset_shares_root):
-        if filename.endswith(".json"):
-            dataset_id = os.path.splitext(filename)[0]
+        if filename.endswith("-ro-crate-metadata.json"):
+            dataset_id = filename.removesuffix("-ro-crate-metadata.json")
             full_path = os.path.join(dataset_shares_root, filename)
             checksum_path = os.path.join(dataset_shares_root, dataset_id, "ro-crate-metadata.json.sha256")
             if not os.path.exists(checksum_path):
@@ -1898,14 +1897,19 @@ def generate_resourcesync():
                 "lastmod": lastmod
             })
 
+    manifests_dir = os.path.join(cache_dir, "manifests")
+
+    # Ensure manifests directory exists
+    os.makedirs(manifests_dir, exist_ok=True)
+
     # 3. Build resourcelist.xml
-    build_resourcesync_xml(resources, "resourcelist", os.path.join(dataset_shares_root, "resourcelist.xml"))
+    build_resourcesync_xml(resources, "resourcelist", os.path.join(manifests_dir, "resourcelist.xml"))
     
     # 4. Build changelist.xml (Using 'created' as default for brute force)
-    build_resourcesync_xml(resources, "changelist", os.path.join(dataset_shares_root, "changelist.xml"), is_change=True)
+    build_resourcesync_xml(resources, "changelist", os.path.join(manifests_dir, "changelist.xml"), is_change=True)
 
     # 5. Build traditional sitemap.xml
-    build_traditional_sitemap_xml(resources, os.path.join(dataset_shares_root, "sitemap.xml"))
+    build_traditional_sitemap_xml(resources, os.path.join(manifests_dir, "sitemap.xml"))
 
     print(f"Processed {len(resources)} datasets. Done.")
 
@@ -1985,7 +1989,7 @@ def generate_dataset_share(dataset_id: str, force: bool = False):
     make_executable(f"{dataset_share_root}/validate.sh")
 
     sys.stdout.write(f"Generating preview ...\n")
-    create_file_from_template(template_values, f"{dataset_share_root}/ro-crate-metadata.html", f"{appsupport_root}/lib/templates/ro-crate-metadata.html")
+    create_file_from_template(template_values, f"{dataset_share_root}/ro-crate-preview.html", f"{appsupport_root}/lib/templates/ro-crate-preview.html")
 
     sys.stdout.write(f"Generating detached RO-Crate ...\n")
     # If generation fails, the dataset share won't be available for use, as no sentinel file will be created below
@@ -1995,14 +1999,14 @@ def generate_dataset_share(dataset_id: str, force: bool = False):
             detached_rocrate = sanitize_files_from_detached_rocrate(detached_rocrate_with_files)
         else:
             detached_rocrate = detached_rocrate_with_files
-        create_output_file(f"{dataset_share_root}.json", serialize_json(detached_rocrate))
+        create_output_file(f"{dataset_share_root}-ro-crate-metadata.json", serialize_json(detached_rocrate))
     except Exception as e:
         logging.error(f"Failed to generate detached RO-Crate for dataset {dataset_id}: {e}")
         raise e
 
     sys.stdout.write(f"Validating detached RO-Crate ...\n")
     settings = services.ValidationSettings(
-        rocrate_uri=f"{dataset_share_root}.json",
+        rocrate_uri=f"{dataset_share_root}-ro-crate-metadata.json",
         metadata_only=True,
         profile_identifier='ro-crate-1.2',
         requirement_severity=models.Severity.REQUIRED,
@@ -2018,22 +2022,22 @@ def generate_dataset_share(dataset_id: str, force: bool = False):
 
     sys.stdout.write(f"Generating detached RO-Crate checksum ...\n")
     csum_result = subprocess.run(
-        ["sha256sum", f"{dataset_share_root}.json"],
+        ["sha256sum", f"{dataset_share_root}-ro-crate-metadata.json"],
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
         text=True,
         check=True,
     )
     checksum, _ = csum_result.stdout.strip().split(maxsplit=1)
-    create_output_file(f"{dataset_share_root}.json.sha256", checksum)
+    create_output_file(f"{dataset_share_root}-ro-crate-metadata.json.sha256", checksum)
 
-    sys.stdout.write(f"Generating package RO-Crate ...\n")
+    sys.stdout.write(f"Generating attached RO-Crate ...\n")
     try:
         # If generation or validation fails, the dataset share won't be available for use, as no sentinel file will be created below
-        package_rocrate, package_dataset = convert_detached_rocrate_to_package_rocrate(detached_rocrate_with_files)
+        attached_rocrate, attached_dataset = convert_detached_rocrate_to_attached_rocrate(detached_rocrate_with_files)
 
-        sys.stdout.write(f"Adding package resources to package RO-Crate ...\n")
-        add_dataset_package_resources(f"{dataset_share_root}", package_rocrate, package_dataset)
+        sys.stdout.write(f"Adding package resources to attached RO-Crate ...\n")
+        add_dataset_package_resources(f"{dataset_share_root}", attached_rocrate, attached_dataset)
 
         # Produce canonical alphanumeric ordering of hasPart and graph arrays, but keeping ro-crate-metadata.json
         # and the root Dataset objects at the start of the graph, to align better with common practice
@@ -2044,14 +2048,14 @@ def generate_dataset_share(dataset_id: str, force: bool = False):
                 return (priority_order.index(obj["@id"]), "")
             else:
                 return (2, obj["@id"])
-        package_rocrate["@graph"].sort(key=rocrate_sort_key)
-        package_dataset["hasPart"].sort(key=lambda x: x["@id"])
-        create_output_file(f"{dataset_share_root}/ro-crate-metadata.json", serialize_json(package_rocrate))
+        attached_rocrate["@graph"].sort(key=rocrate_sort_key)
+        attached_dataset["hasPart"].sort(key=lambda x: x["@id"])
+        create_output_file(f"{dataset_share_root}/ro-crate-metadata.json", serialize_json(attached_rocrate))
 
         sys.stdout.write(f"Fixing package permissions ...\n")
         fix_permissions(dataset_share_root)
 
-        sys.stdout.write(f"Validating package RO-Crate ...\n")
+        sys.stdout.write(f"Validating attached RO-Crate ...\n")
         settings = services.ValidationSettings(
             rocrate_uri=dataset_share_root,
             profile_identifier='ro-crate-1.2',
@@ -2061,18 +2065,18 @@ def generate_dataset_share(dataset_id: str, force: bool = False):
         if result.has_issues():
             messages = ""
             for issue in result.get_issues():
-                message = f"Detected package RO-Crate {issue.severity.name} issue with check \"{issue.check.identifier}\": {issue.message}\n"
+                message = f"Detected attached RO-Crate {issue.severity.name} issue with check \"{issue.check.identifier}\": {issue.message}\n"
                 messages += message
                 sys.stderr.write(message)
-            raise Exception(f"Package RO-Crate is invalid:\n{messages}")
+            raise Exception(f"Attached RO-Crate is invalid:\n{messages}")
 
     except Exception as e:
-        logging.error(f"Failed to generate package RO-Crate for dataset {dataset_id}: {e}")
+        logging.error(f"Failed to generate attached RO-Crate for dataset {dataset_id}: {e}")
         raise e
 
     # NOTE: the 'ro-crate-metadata.json.sha256' checksum file is the very last file added to the dataset share and is used
     # as a sentinel file, indicating that the dataset share generation is complete and ready for consumption by users.
-    sys.stdout.write(f"Generating package RO-Crate checksum ...\n")
+    sys.stdout.write(f"Generating attached RO-Crate checksum ...\n")
 
     csum_result = subprocess.run(
         ["sha256sum", "ro-crate-metadata.json"],
@@ -2104,7 +2108,7 @@ def flush_dataset_share(dataset_id: str) -> None:
 
     download_cache_root = get_required_env_var("DOWNLOAD_CACHE_DIR")
     share_root = os.path.join(download_cache_root, "dataset-shares", dataset_id)
-    metadata_json_path = f"{share_root}.json"
+    metadata_json_path = f"{share_root}-ro-crate-metadata.json"
     metadata_json_checksum_path = f"{metadata_json_path}.sha256"
 
     print(f"Flushing dataset share {share_root}")
@@ -2156,7 +2160,7 @@ def flush_all_dataset_shares() -> None:
                     sys.stderr.write(f"{msg}\n")
                     logger.error(msg)
 
-    generate_resourcesync()
+    generate_manifests()
     
 
 def normalize_metrics_event_pathname(pathname):
