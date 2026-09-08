@@ -1,5 +1,5 @@
 #--------------------------------------------------------------------------------
-# This file is part of the Fairdata Download Service - Version 2
+# This file is part of the Fairdata Download Service - Version 3
 #
 # Copyright (C) 2026 CSC - IT Center for Science Ltd.
 #
