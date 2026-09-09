@@ -29,7 +29,6 @@ import base64
 import logging
 import anyio
 from datetime import datetime, timedelta, timezone
-from typing import Optional, Any
 from wsgiref.handlers import format_date_time
 from fastapi import FastAPI, Request, Response, HTTPException, status, Depends, Path, Query
 from fastapi.responses import RedirectResponse, PlainTextResponse, JSONResponse, HTMLResponse, FileResponse, StreamingResponse
@@ -94,21 +93,21 @@ def require_bearer_token(credentials: HTTPAuthorizationCredentials = Depends(sec
 
 
 class CanonicalJSONResponse(JSONResponse):
-    def render(self, content: Any) -> bytes:
+    def render(self, content) -> bytes:
         if content is None:
             return b"null"
         return canonicalize(content).encode("utf-8")
 
 
 class PrettyCanonicalJSONResponse(JSONResponse):
-    def render(self, content: Any) -> bytes:
+    def render(self, content) -> bytes:
         if content is None:
             return b"null\n"
         return (json.dumps(canonicalize(content), indent=4) + "\n").encode("utf-8")
 
 
 class PrettyJSONResponse(JSONResponse):
-    def render(self, content: Any) -> bytes:
+    def render(self, content) -> bytes:
         if content is None:
             return b"null\n"
         return (json.dumps(content, indent=4) + "\n").encode("utf-8")
@@ -257,7 +256,6 @@ async def api_status() -> PrettyJSONResponse:
     summary="Check dataset share availability",
 )
 async def api_available(dataset_id: DatasetId = Path(
-         ...,
          description="Dataset id",
          example=DATASET_ID_EXAMPLE
      )):
@@ -282,7 +280,6 @@ async def api_get_preview(
     request: Request,
     
     dataset_id: DatasetId = Path(
-        ...,
         description="Dataset id",
         example=DATASET_ID_EXAMPLE 
     )
@@ -345,7 +342,6 @@ async def api_get_preview(
 async def api_get_metadata(
     request: Request,
     dataset_id: DatasetId = Path(
-         ...,
          description="Dataset id",
          example=DATASET_ID_EXAMPLE
     ),
@@ -406,7 +402,6 @@ async def api_get_metadata(
 )
 async def api_get_metadata_status(
     dataset_id: DatasetId = Path(
-         ...,
          description="Dataset id",
          example=DATASET_ID_EXAMPLE
      )
@@ -450,19 +445,17 @@ async def api_get_metadata_status(
 )
 async def api_download(
     access_id: SimpleToken = Query(
-         ...,
-         description="Temporary dataset share access id",
-         example=SIMPLE_TOKEN_EXAMPLE
+        description="Temporary dataset share access id",
+        example=SIMPLE_TOKEN_EXAMPLE
     ),
     access_token: Base62Token = Query(
-         ...,
-         description="Temporary dataset share access token",
-         example=BASE62_TOKEN_EXAMPLE
+        description="Temporary dataset share access token",
+        example=BASE62_TOKEN_EXAMPLE
     ),
-    scope: Optional[RelativePathname] = Query(
-         "",
-         description="Scope corresponding to a relative pathname of a folder or file",
-         example=PATHNAME_EXAMPLE
+    scope: RelativePathname | None = Query(
+        default=None,
+        description="Scope corresponding to a relative pathname of a folder or file",
+        example=PATHNAME_EXAMPLE
     )
 ):
 
@@ -823,37 +816,33 @@ async def api_test(request: Request) -> RedirectResponse:
 async def api_guidance(
     request: Request,
     dataset_id: DatasetId = Query(
-         ...,
          description="Dataset id",
          example=DATASET_ID_EXAMPLE
     ),
     scope: Pathname = Query(
-         ...,
          description="Scope corresponding to a relative pathname of a folder or file",
          example=PATHNAME_EXAMPLE
     ),
     access_id: SimpleToken = Query(
-         ...,
          description="Temporary dataset share access id",
          example=SIMPLE_TOKEN_EXAMPLE
     ),
     access_token: Base62Token = Query(
-         ...,
          description="Temporary dataset share access token",
          example=BASE62_TOKEN_EXAMPLE
     ),
-    show_all: Optional[BooleanString] = Query(
-         "",
+    show_all: BooleanString | None = Query(
+         default=None,
          description="Show all details",
          example="true"
     ),
-    language: Optional[Language] = Query(
-         "",
+    language: Language | None = Query(
+         default=None,
          description="Show specified language options",
          example="fi"
     ),
-    platform: Optional[Platform] = Query(
-         "",
+    platform: Platform | None = Query(
+         default=None,
          description="Show specified platform options",
          example="windows"
     )
@@ -1096,7 +1085,6 @@ async def api_authorize(payload: Authorize_POST):
 )
 async def api_generate_dataset_share(
     dataset_id: DatasetId = Path(
-         ...,
          description="Dataset id",
          example=DATASET_ID_EXAMPLE
      )
@@ -1133,7 +1121,6 @@ async def api_generate_dataset_share(
 )
 async def api_flush_dataset_share(
     dataset_id: DatasetId = Path(
-         ...,
          description="Dataset id",
          example=DATASET_ID_EXAMPLE
      )
@@ -1170,7 +1157,6 @@ async def api_flush_dataset_share(
 )
 async def api_update_dataset_share(
     dataset_id: DatasetId = Path(
-         ...,
          description="Dataset id",
          example=DATASET_ID_EXAMPLE
      )
@@ -1207,7 +1193,6 @@ async def api_update_dataset_share(
 )
 async def api_revoke_temporary_dataset_share(
     access_id: SimpleToken = Path(
-         ...,
          description="Temporary dataset share access id",
          example=SIMPLE_TOKEN_EXAMPLE
      )

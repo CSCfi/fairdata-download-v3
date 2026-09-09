@@ -41,7 +41,6 @@ import urllib3
 import pathlib
 import requests
 import logging
-from typing import Any, Dict, Tuple, Optional, List
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
 from datetime import datetime, timezone
 from json_canonical import canonicalize
@@ -312,7 +311,7 @@ def decode_signed_token(token_secret: str, token: str) -> dict:
     return payload
 
 
-def fetch_metax_dataset(dataset_id: str, datacite: bool = False) -> Dict[str, Any]:
+def fetch_metax_dataset(dataset_id: str, datacite: bool = False) -> dict:
     """
     Fetches dataset metadata from Metax or local test files.
     """
@@ -368,7 +367,7 @@ def fetch_metax_dataset(dataset_id: str, datacite: bool = False) -> Dict[str, An
         return response.json()
 
 
-def fetch_metax_dataset_files(dataset_id: str) -> List[Dict[str, Any]]:
+def fetch_metax_dataset_files(dataset_id: str) -> list[dict]:
     """
     Fetches files associated with a dataset from Metax or local test files.
     """
@@ -1010,7 +1009,7 @@ def revoke_temporary_dataset_share_access(access_id: str) -> None:
     print(f"Temporary dataset share access {access_id} revoked.")
 
 
-def revoke_all_temporary_dataset_share_access(dataset_id: Optional[str] = None) -> None:
+def revoke_all_temporary_dataset_share_access(dataset_id: str | None = None) -> None:
     """
     Revoke all temporary dataset shares access from the cache, optionally limited to a specific dataset
     """
@@ -1107,7 +1106,7 @@ def authorize_temporary_dataset_share_access(
     return (details)
 
 
-def get_pref_label(pref_label_obj: Dict[str, Any]) -> Optional[str]:
+def get_pref_label(pref_label_obj: dict) -> str | None:
     if not pref_label_obj:
         return None
     if isinstance(pref_label_obj, dict):
@@ -1119,7 +1118,7 @@ def get_pref_label(pref_label_obj: Dict[str, Any]) -> Optional[str]:
     return None
 
 
-def convert_iso_timestamp_to_date(s: Optional[str]) -> str:
+def convert_iso_timestamp_to_date(s: str | None) -> str:
     if not s:
         return ""
     try:
@@ -1258,11 +1257,11 @@ def add_dataset_package_resources(content_directory: str, rocrate: dict, rocrate
     rocrate_dataset["hasPart"].append({ "@id": "#dataset_package_resources" })
 
 
-def extract_template_values_from_metax_dataset(dataset: Dict[str, Any]) -> Dict[str, Any]:
+def extract_template_values_from_metax_dataset(dataset: dict) -> dict:
     """
     Return a dict of value strings to be injected into a template, derived from a Metax dataset.
     """
-    values: dict[str, Any] = {
+    values: dict = {
         "label_details": "Dataset&nbsp;Details",
         "label_identifier": "Identifier",
         "label_dataset_id": "Dataset&nbsp;Identifier",
@@ -1712,7 +1711,7 @@ def fix_permissions(pathname: str):
                 print(f"Warning: could not update file {path}: {e}")
 
 
-def convert_detached_rocrate_to_attached_rocrate(detached_rocrate: dict) -> Tuple[Dict[str, Any], Dict[str, Any]]:
+def convert_detached_rocrate_to_attached_rocrate(detached_rocrate: dict) -> tuple[dict, dict]:
     """
     Create an attached RO-Crate from a detached RO-Crate
 
@@ -1839,7 +1838,7 @@ def build_traditional_sitemap_xml(resources, output_path):
         lastmod = ET.SubElement(url_node, "lastmod")
         lastmod.text = res["lastmod"]
         
-        # Optional: Tell Google how often these metadata pages change
+        # Tell how often these metadata pages change
         changefreq = ET.SubElement(url_node, "changefreq")
         changefreq.text = "monthly"
 

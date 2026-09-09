@@ -34,7 +34,6 @@ import urllib3
 import uuid
 import rfc3986
 import copy
-from typing import Dict, Any, Optional
 from datetime import datetime, timezone
 from download.fairdata import FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS
 
@@ -50,7 +49,7 @@ if sys.version_info < (3, 9):
 SAFE_JSONLD_ID_CHARS = "/:[]@!$&'()*+,;="
 
 
-def url_escape_rocrate_id(id):
+def url_escape_rocrate_id(id: str):
     """JSON-LD "@id" values must be valid URIs, so we need to ensure that any special characters in the
     raw ID are properly escaped. However, we want to allow common URI and filesystem characters to remain
     unescaped for readability, so we use a custom safe character set when encoding."""
@@ -65,7 +64,7 @@ def is_absolute_uri(uri: str) -> bool:
         return False
 
 
-def generate_rocrate_id(id):
+def generate_rocrate_id(id: str):
     """If the provided ID is not a URI, treat it as a local graph identifier"""
     if not id:
         return None
@@ -83,7 +82,7 @@ def generate_local_graph_id() -> str:
     return f"#{id}"
 
 
-def get_pref_label(pref_label_obj: Dict[str, Any]) -> Optional[str]:
+def get_pref_label(pref_label_obj: dict) -> str | None:
     if not pref_label_obj:
         return None
     if isinstance(pref_label_obj, dict):
@@ -156,7 +155,7 @@ def convert_bytes_to_human_friendly_string(n_bytes: int) -> str:
     return f"{n_bytes}B"  # smaller than 1K
 
 
-def purge_none_values(obj):
+def purge_none_values(obj: dict | list):
     """Recursively remove (in place) all fields with value None, and all None values in lists"""
     if isinstance(obj, dict):
         for key in list(obj.keys()):
@@ -171,14 +170,17 @@ def purge_none_values(obj):
             purge_none_values(value)
 
 
-def purge_empty_values(obj, exempt_fields=[]):
+def purge_empty_values(obj: dict | list, exempt_fields: list[str] | None = None):
     """
     Recursively removes None values, empty lists, and empty dictionaries.
 
     Args:
-        obj: The object to purge (dict or list).
-        exempt_fields: Optional list of keys to keep even if they are None/empty.
+        obj (dict | list):     The object to purge
+        exempt_fields (list):  Optional list of keys to keep even if they are None/empty.
     """
+
+    if exempt_fields is None:
+        exempt_fields = []
 
     if isinstance(obj, dict):
 
@@ -212,13 +214,13 @@ def purge_empty_values(obj, exempt_fields=[]):
     return obj
 
 
-def convert_metax_to_detached_rocrate(metax_dataset, metax_dataset_files) -> Dict[str, Any]:
+def convert_metax_to_detached_rocrate(metax_dataset: dict, metax_dataset_files: list[dict]) -> dict:
     """
     Create a detached RO-Crate metadata description from the provided Metax dataset and file metadata
 
     Args:
-        metax_dataset (dict):       Metax v3 dataset metadata
-        metax_dataset_files (dict): Metax v3 file metadata
+        metax_dataset (dict):             Metax v3 dataset metadata
+        metax_dataset_files (list[dict]): Metax v3 file metadata
 
     Returns:
         dict: Detached RO-Crate metadata as a Python dictionary
@@ -535,7 +537,7 @@ def convert_metax_to_detached_rocrate(metax_dataset, metax_dataset_files) -> Dic
     return rocrate
  
 
-def sanitize_files_from_detached_rocrate(detached_rocrate: dict) -> Dict[str, Any]:
+def sanitize_files_from_detached_rocrate(detached_rocrate: dict) -> dict:
     """
     Sanitize all file metadata from a detached RO-Crate (used for restricted datasets where file metadata should not be shown)
 

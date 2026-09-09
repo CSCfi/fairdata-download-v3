@@ -21,7 +21,7 @@
 # @link https://www.csc.fi/
 #--------------------------------------------------------------------------------
 
-from typing import Optional, Annotated, Literal
+from typing import Annotated, Literal
 from pydantic import BaseModel, HttpUrl, StringConstraints
 
 
@@ -69,14 +69,14 @@ Language = Literal["en", "fi", "sv", ""]
 
 class Authorize_POST(BaseModel):
     dataset_id: DatasetId
-    scope: Optional[RelativePathname] = None
-    access_id: Optional[SimpleToken] = None
-    access_token: Optional[Base62Token] = None
+    scope: RelativePathname | None = None
+    access_id: SimpleToken | None = None
+    access_token: Base62Token | None = None
 
 
 class Authorization(BaseModel):
     dataset_id: DatasetId
-    scope: Optional[RelativePathname] = None
+    scope: RelativePathname | None = None
     access_id: SimpleToken
     access_token: Base62Token
     lifespan: int
