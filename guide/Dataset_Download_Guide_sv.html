@@ -51,8 +51,8 @@
                 <li><a href="#downloading">Nedladdning av ett datasetpaket</a>
                     <ul style="list-style: none; padding-left: 1em; margin: 0;">
                         <li><a href="#downloading_share">Lokal kopia från monterad delning</a></li>
-                        <li><a href="#downloading_zip">Zip-paketnedladdning via nedladdnings-URL</a></li>
                         <li><a href="#downloading_rclone">Rclone-kopiering via WebDAV</a></li>
+                        <li><a href="#downloading_zip">Zip-paketnedladdning via nedladdnings-URL</a></li>
                     </ul>
                 </li>
             </ul>
@@ -174,16 +174,17 @@ rclone mount ':webdav:DATASET_ID' ./DATASET_ID \
 
         <h2 id="downloading">Nedladdning av ett datasetpaket</h2>
         <p>
-            Datasetpaket kan laddas ner via antingen Fairdata Download Service API eller WebDAV, helt eller delvis.
-        </p>
-        <p>
-            Vid nedladdning av ett komplett datasetpaket eller en specifik datasetmapp via API:t returneras innehållet
-            som en enda Zip-fil. Vid nedladdning av en enskild datasetfil via API:t returneras filen som en bilaga med
-            filens grundnamn för lokal lagring.
+            Datasetpaket kan laddas ned, antingen helt eller delvis, via antingen WebDAV (rekommenderas) eller via
+            Fairdatas nedladdningstjänsts API.
         </p>
         <p>
             Vid nedladdning via WebDAV, oavsett om det gäller en komplett eller partiell nedladdning, sparas innehållet
             till den lokala lagringen utan Zip-paketering och följer filsystemets struktur för paketets innehåll.
+        </p>
+        <p>
+            Vid nedladdning av ett komplett datasetpaket eller en specifik datasetmapp via API:t returneras innehållet
+            som en enda dynamiskt genererat Zip-fil. Vid nedladdning av en enskild datasetfil via API:t returneras filen
+            som en bilaga med filens grundnamn för lokal lagring.
         </p>
 
         <h3 id="downloading_share">Lokal kopia från monterad delning</h3>
@@ -197,16 +198,58 @@ rclone mount ':webdav:DATASET_ID' ./DATASET_ID \
             delningen till lokal lagring.
         </p>
 
+        <h3 id="downloading_rclone">Rclone-kopiering via WebDAV</h3>
+        <p>
+            Ett komplett datasetpaket kan laddas ner mest effektivt med Rclone via WebDAV enligt följande:
+        </p>
+        <pre class="literal-example">
+cd LOCAL_TARGET_DIRECTORY
+rclone copy ':webdav:DATASET_ID' ./DATASET_ID \
+    --header 'Accept-Encoding: identity' \
+    --webdav-url 'https://download.fairdata.fi/webdav/ACCESS_ID' \
+    --webdav-user ACCESS_ID --webdav-pass $(rclone obscure ACCESS_TOKEN) \
+    --config /dev/null --progress --no-traverse --log-level NOTICE</pre>
+        <p>
+            En specifik datasetmapp kan laddas ner med Rclone via WebDAV enligt följande:
+        </p>
+        <pre class="literal-example">
+cd LOCAL_TARGET_DIRECTORY
+rclone copy ':webdav:DATASET_ID/content/RELATIVE_FOLDER_PATHNAME' ./FOLDER_NAME \
+    --webdav-url 'https://download.fairdata.fi/webdav/ACCESS_ID' \
+    --webdav-user ACCESS_ID --webdav-pass $(rclone obscure ACCESS_TOKEN) \
+    --config /dev/null --progress --no-traverse --log-level NOTICE</pre>
+        <p>
+            där <code>RELATIVE_FOLDER_PATHNAME</code> motsvarar den kodade relativa sökvägen till mappen inom datasetet och
+            <code>FOLDER_NAME</code> motsvarar mappens grundnamn.
+        </p>
+        <p> En specifik datasetfil kan laddas ner med Rclone via WebDAV enligt följande:
+
+        </p>
+        <pre class="literal-example">
+cd LOCAL_TARGET_DIRECTORY
+rclone copy ':webdav:DATASET_ID/content/RELATIVE_FILE_PATHNAME' ./FILENAME \
+    --webdav-url 'https://download.fairdata.fi/webdav/ACCESS_ID' \
+    --webdav-user ACCESS_ID --webdav-pass $(rclone obscure ACCESS_TOKEN) \
+    --config /dev/null --progress --no-traverse --log-level NOTICE</pre>
+        <p>
+            där <code>RELATIVE_FILE_PATHNAME</code> motsvarar den kodade relativa sökvägen till filen inom datasetet och
+            <code>FILENAME</code> motsvarar filens grundnamn.
+            </p>
+        <p>
+            Observera att ovanstående Rclone-kommandon kan köras så ofta som behövs vid avbrutna nedladdningar och
+            återupptar nedladdningen där avbrottet inträffade, och därför inte laddar ner data på nytt i onödan.
+        </p>
+
         <h3 id="downloading_zip">Zip-paketnedladdning via nedladdnings-URL</h3>
         <p>
-            Ett komplett datasetpaket kan laddas ner som ett Zip-paket med hjälp av nedladdningstjänsten via en URL med
+            Ett komplett datasetpaket kan laddas ner som ett dynamiskt genererat Zip-paket med hjälp av nedladdningstjänsten via en URL med
             följande parametrar:
         </p>
         <p class="literal-example">
             <code>https://download.fairdata.fi/download?access_id=ACCESS_ID?access_token=ACCESS_TOKEN</code>
         </p>
         <p>
-            En specifik datasetmapp kan laddas ner som ett Zip-paket via en nedladdnings-URL med följande parametrar:
+            En specifik datasetmapp kan laddas ner som ett dynamiskt genererat Zip-paket via en nedladdnings-URL med följande parametrar:
         </p>
         <p class="literal-example">
             <code>https://download.fairdata.fi/download?access_id=ACCESS_ID?access_token=ACCESS_TOKEN?scope=RELATIVE_FOLDER_PATHNAME</code>
@@ -248,48 +291,6 @@ rclone mount ':webdav:DATASET_ID' ./DATASET_ID \
         </p>
         <p class="literal-example">
             <code>wget -c --timeout=30 --tries=0 --retry-connrefused --waitretry=5 --show-progress 'DOWNLOAD_URL'</code>
-        </p>
-
-        <h3 id="downloading_rclone">Rclone-kopiering via WebDAV</h3>
-        <p>
-            Ett komplett datasetpaket kan laddas ner med Rclone via WebDAV enligt följande:
-        </p>
-        <pre class="literal-example">
-cd LOCAL_TARGET_DIRECTORY
-rclone copy ':webdav:DATASET_ID' ./DATASET_ID \
-    --header 'Accept-Encoding: identity' \
-    --webdav-url 'https://download.fairdata.fi/webdav/ACCESS_ID' \
-    --webdav-user ACCESS_ID --webdav-pass $(rclone obscure ACCESS_TOKEN) \
-    --config /dev/null --progress --no-traverse --log-level NOTICE</pre>
-        <p>
-            En specifik datasetmapp kan laddas ner med Rclone via WebDAV enligt följande:
-        </p>
-        <pre class="literal-example">
-cd LOCAL_TARGET_DIRECTORY
-rclone copy ':webdav:DATASET_ID/content/RELATIVE_FOLDER_PATHNAME' ./FOLDER_NAME \
-    --webdav-url 'https://download.fairdata.fi/webdav/ACCESS_ID' \
-    --webdav-user ACCESS_ID --webdav-pass $(rclone obscure ACCESS_TOKEN) \
-    --config /dev/null --progress --no-traverse --log-level NOTICE</pre>
-        <p>
-            där <code>RELATIVE_FOLDER_PATHNAME</code> motsvarar den kodade relativa sökvägen till mappen inom datasetet och
-            <code>FOLDER_NAME</code> motsvarar mappens grundnamn.
-        </p>
-        <p> En specifik datasetfil kan laddas ner med Rclone via WebDAV enligt följande:
-
-        </p>
-        <pre class="literal-example">
-cd LOCAL_TARGET_DIRECTORY
-rclone copy ':webdav:DATASET_ID/content/RELATIVE_FILE_PATHNAME' ./FILENAME \
-    --webdav-url 'https://download.fairdata.fi/webdav/ACCESS_ID' \
-    --webdav-user ACCESS_ID --webdav-pass $(rclone obscure ACCESS_TOKEN) \
-    --config /dev/null --progress --no-traverse --log-level NOTICE</pre>
-        <p>
-            där <code>RELATIVE_FILE_PATHNAME</code> motsvarar den kodade relativa sökvägen till filen inom datasetet och
-            <code>FILENAME</code> motsvarar filens grundnamn.
-            </p>
-        <p>
-            Observera att ovanstående Rclone-kommandon kan köras så ofta som behövs vid avbrutna nedladdningar och
-            återupptar nedladdningen där avbrottet inträffade, och därför inte laddar ner data på nytt i onödan.
         </p>
 
     </main>

@@ -51,8 +51,8 @@
                 <li><a href="#downloading">Dataset-paketin lataaminen</a>
                     <ul style="list-style: none; padding-left: 1em; margin: 0;">
                         <li><a href="#downloading_share">Paikallinen kopio liitetyltä jaolta</a></li>
-                        <li><a href="#downloading_zip">Zip-paketin lataus lataus-URL:n avulla</a></li>
                         <li><a href="#downloading_rclone">Rclone kopio WebDAVin kautta</a></li>
+                        <li><a href="#downloading_zip">Zip-paketin lataus lataus-URL:n avulla</a></li>
                     </ul>
                 </li>
             </ul>
@@ -174,17 +174,17 @@ rclone mount ':webdav:DATASET_ID' ./DATASET_ID \
 
         <h2 id="downloading">Dataset-paketin lataaminen</h2>
         <p>
-            Dataset-paketit voidaan ladata joko Fairdata Download Service -rajapinnan tai WebDAV:n kautta, kokonaan tai
-            osittain.
-        </p>
-        <p>
-            Kokonaisen dataset-paketin tai tietyn dataset-kansion lataaminen API:n kautta palauttaa sisällön yhtenä
-            Zip-tiedostona. Yhden dataset-tiedoston lataaminen API:n kautta palauttaa tiedoston liitteenä käyttäen
-            tiedoston alkuperäistä nimeä paikallista tallennusta varten.
+            Dataset-paketit voidaan ladata kokonaan tai osittain joko WebDAV:n kautta (suositeltu) tai Fairdata Download
+            Service -rajapinnan kautta.  
         </p>
         <p>
             WebDAV:in kautta lataaminen tallentaa sisällön paikallisesti ilman Zip-pakkausta ja säilyttää paketin
             tiedostojärjestyksen.
+        </p>
+        <p>
+            Kokonaisen dataset-paketin tai tietyn dataset-kansion lataaminen API:n kautta palauttaa sisällön yhtenä
+            dynaamisesti luotuna Zip-tiedostona. Yhden dataset-tiedoston lataaminen API:n kautta palauttaa tiedoston liitteenä käyttäen
+            tiedoston alkuperäistä nimeä paikallista tallennusta varten.
         </p>
 
         <h3 id="downloading_share">Paikallinen kopio liitetyltä jaolta</h3>
@@ -198,59 +198,9 @@ rclone mount ':webdav:DATASET_ID' ./DATASET_ID \
             tallennukseen.
         </p>
 
-        <h3 id="downloading_zip">Zip-paketin lataus lataus-URL:n avulla</h3>
-        <p>
-            Koko dataset-paketti voidaan ladata Zip-pakettina latauspalvelun kautta seuraavalla URL:llä:
-        </p>
-        <p class="literal-example">
-            <code>https://download.fairdata.fi/download?access_id=ACCESS_ID?access_token=ACCESS_TOKEN</code>
-        </p>
-        <p>
-            Tietty dataset-kansio voidaan ladata Zip-pakettina latauspalvelun kautta seuraavalla URL:llä:
-        </p>
-        <p class="literal-example">
-            <code>https://download.fairdata.fi/download?access_id=ACCESS_ID?access_token=ACCESS_TOKEN?scope=RELATIVE_FOLDER_PATHNAME</code>
-        </p>
-        <p>
-            jossa <code>RELATIVE_FOLDER_PATHNAME</code> vastaa kansion suhteellista polkua datasetin sisällä.
-        </p>
-        <p>
-            Huom: Zip-pakettien lataamista ei suositella suurille dataset-paketeille tai kansioille, koska lataus voi
-            epäonnistua verkon katkoksien tai aikakatkaisujen vuoksi. Tällöin suositellaan muita latausvaihtoehtoja,
-            kuten <a href="#downloading_share">paikallisen liitetyn jaon kopiointi</a> tai <a
-                href="#downloading_rclone">Rclone WebDAV:n kautta</a>.
-        </p>
-
-        <h3 id="downloading_zip">Yksittäisen tiedoston lataus lataus-URL:n avulla</h3>
-        <p>
-            Tietty dataset-tiedosto voidaan ladata latauspalvelun kautta seuraavalla URL:llä:
-        </p>
-        <p class="literal-example">
-            <code>https://download.fairdata.fi/download?access_id=ACCESS_ID?access_token=ACCESS_TOKEN?scope=RELATIVE_FILE_PATHNAME</code>
-        </p>
-        <p>
-            jossa <code>RELATIVE_FILE_PATHNAME</code> vastaa tiedoston suhteellista polkua datasetin sisällä.
-        </p>
-
-        <h3 id="downloading_curl">curl-komennon käyttö lataus-URL:n kanssa</h3>
-        <p>
-            Lataettaessa curl:lla, suositeltu komento optimaaliparametreilla on seuraava:
-        </p>
-        <p class="literal-example">
-            <code>curl -C - -O --retry 999 --retry-delay 5 --connect-timeout 30 --progress-bar 'DOWNLOAD_URL'</code>
-        </p>
-
-        <h3 id="downloading_curl">wget-komennon käyttö lataus-URL:n kanssa</h3>
-        <p>
-            Lataettaessa wget:llä, suositeltu komento optimaaliparametreilla on seuraava:
-        </p>
-        <p class="literal-example">
-            <code>wget -c --timeout=30 --tries=0 --retry-connrefused --waitretry=5 --show-progress 'DOWNLOAD_URL'</code>
-        </p>
-
         <h3 id="downloading_rclone">Rclone kopio WebDAV:n kautta</h3>
         <p>
-            Koko dataset-paketti voidaan ladata Rclone:lla WebDAV:n kautta seuraavasti:
+            Koko dataset-paketti voidaan ladata tehokkaimmin Rclone:lla WebDAV:n kautta seuraavasti:
         </p>
         <pre class="literal-example">
 cd LOCAL_TARGET_DIRECTORY
@@ -290,6 +240,56 @@ rclone copy ':webdav:DATASET_ID/content/RELATIVE_FILE_PATHNAME' ./FILENAME \
         <p>
             Huom: yllä olevia Rclone-komentoja voidaan suorittaa niin usein kuin tarvitaan katkoksien yhteydessä. Ne
             jatkavat latausta katkoksen kohdalta, eikä tietoja ladata turhaan uudelleen.
+        </p>
+
+        <h3 id="downloading_zip">Zip-paketin lataus lataus-URL:n avulla</h3>
+        <p>
+            Koko dataset-paketti voidaan ladata dynaamisesti luotuna Zip-pakettina latauspalvelun kautta seuraavalla URL:llä:
+        </p>
+        <p class="literal-example">
+            <code>https://download.fairdata.fi/download?access_id=ACCESS_ID?access_token=ACCESS_TOKEN</code>
+        </p>
+        <p>
+            Tietty dataset-kansio voidaan ladata dynaamisesti luotuna Zip-pakettina latauspalvelun kautta seuraavalla URL:llä:
+        </p>
+        <p class="literal-example">
+            <code>https://download.fairdata.fi/download?access_id=ACCESS_ID?access_token=ACCESS_TOKEN?scope=RELATIVE_FOLDER_PATHNAME</code>
+        </p>
+        <p>
+            jossa <code>RELATIVE_FOLDER_PATHNAME</code> vastaa kansion suhteellista polkua datasetin sisällä.
+        </p>
+        <p>
+            Huom: Zip-pakettien lataamista ei suositella suurille dataset-paketeille tai kansioille, koska lataus voi
+            epäonnistua verkon katkoksien tai aikakatkaisujen vuoksi. Tällöin suositellaan muita latausvaihtoehtoja,
+            kuten <a href="#downloading_share">paikallisen liitetyn jaon kopiointi</a> tai <a
+                href="#downloading_rclone">Rclone WebDAV:n kautta</a>.
+        </p>
+
+        <h3 id="downloading_zip">Yksittäisen tiedoston lataus lataus-URL:n avulla</h3>
+        <p>
+            Tietty dataset-tiedosto voidaan ladata latauspalvelun kautta seuraavalla URL:llä:
+        </p>
+        <p class="literal-example">
+            <code>https://download.fairdata.fi/download?access_id=ACCESS_ID?access_token=ACCESS_TOKEN?scope=RELATIVE_FILE_PATHNAME</code>
+        </p>
+        <p>
+            jossa <code>RELATIVE_FILE_PATHNAME</code> vastaa tiedoston suhteellista polkua datasetin sisällä.
+        </p>
+
+        <h3 id="downloading_curl">curl-komennon käyttö lataus-URL:n kanssa</h3>
+        <p>
+            Lataettaessa curl:lla, suositeltu komento optimaaliparametreilla on seuraava:
+        </p>
+        <p class="literal-example">
+            <code>curl -C - -O --retry 999 --retry-delay 5 --connect-timeout 30 --progress-bar 'DOWNLOAD_URL'</code>
+        </p>
+
+        <h3 id="downloading_curl">wget-komennon käyttö lataus-URL:n kanssa</h3>
+        <p>
+            Lataettaessa wget:llä, suositeltu komento optimaaliparametreilla on seuraava:
+        </p>
+        <p class="literal-example">
+            <code>wget -c --timeout=30 --tries=0 --retry-connrefused --waitretry=5 --show-progress 'DOWNLOAD_URL'</code>
         </p>
 
     </main>

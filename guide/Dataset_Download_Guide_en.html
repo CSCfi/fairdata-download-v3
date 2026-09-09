@@ -49,8 +49,8 @@
                 <li><a href="#downloading">Downloading a Dataset Package</a>
                     <ul style="list-style: none; padding-left: 1em; margin: 0;">
                         <li><a href="#downloading_share">Local copy from mounted share</a></li>
-                        <li><a href="#downloading_zip">Zip package download using download URL</a></li>
                         <li><a href="#downloading_rclone">Rclone copy over WebDAV</a></li>
+                        <li><a href="#downloading_zip">Zip package download using download URL</a></li>
                     </ul>
                 </li>
             </ul>
@@ -168,19 +168,18 @@ rclone mount ':webdav:DATASET_ID' ./DATASET_ID \
 
         <h2 id="downloading">Downloading a Dataset Package</h2>
         <p>
-            Dataset packages can be downloaded via either the Fairdata Download Service API or WebDAV,
-            either fully or partially.
-        </p>
-        <p>
-            When downloading a complete dataset package or a specific dataset folder via the API, the
-            content will be returned as a single Zip file. When downloading a single dataset file via the API,
-            the individual file will be returned as an attachment using the basename of the file for
-            local storage. 
+            Dataset packages can be downloaded, either fully or partially, via either WebDAV (recommended) or via the Fairdata Download Service API.
         </p>
         <p>
             When downloading via WebDAV, whether a complete or partial download, the content is saved to
             the local storage without any Zip packaging following the filesystem organization of the
             package contents.
+        </p>
+        <p>
+            When downloading a complete dataset package or a specific dataset folder via the API, the
+            content will be returned as a single dynamically generated Zip file. When downloading a single dataset file via the API,
+            the individual file will be returned as an attachment using the basename of the file for
+            local storage. 
         </p>
 
         <h3 id="downloading_share">Local copy from mounted share</h3>
@@ -195,16 +194,60 @@ rclone mount ':webdav:DATASET_ID' ./DATASET_ID \
             the mounted share to local storage.
         </p>
 
+        <h3 id="downloading_rclone">Rclone copy over WebDAV</h3>
+        <p>
+            A complete dataset package can be most efficiently downloaded using Rclone over WebDAV as follows:
+        </p>
+        <pre class="literal-example">
+cd LOCAL_TARGET_DIRECTORY
+rclone copy ':webdav:DATASET_ID' ./DATASET_ID \
+    --header 'Accept-Encoding: identity' \
+    --webdav-url 'https://download.fairdata.fi/webdav/ACCESS_ID' \
+    --webdav-user ACCESS_ID --webdav-pass $(rclone obscure ACCESS_TOKEN) \
+    --config /dev/null --progress --no-traverse --log-level NOTICE</pre>
+        <p>
+            A specific dataset folder can be downloaded using Rclone over WebDAV as follows:
+        </p>
+        <pre class="literal-example">
+cd LOCAL_TARGET_DIRECTORY
+rclone copy ':webdav:DATASET_ID/content/RELATIVE_FOLDER_PATHNAME' ./FOLDER_NAME \
+    --header 'Accept-Encoding: identity' \
+    --webdav-url 'https://download.fairdata.fi/webdav/ACCESS_ID' \
+    --webdav-user ACCESS_ID --webdav-pass $(rclone obscure ACCESS_TOKEN) \
+    --config /dev/null --progress --no-traverse --log-level NOTICE</pre>
+        <p>
+            where the <code>RELATIVE_FOLDER_PATHNAME</code> corresponds to the encoded relative pathname of the folder within the dataset
+            and <code>FOLDER_NAME</code> corresponds to the basename of the folder.
+        </p>
+        <p>
+            A specific dataset file can be downloaded using Rclone over WebDAV as follows:
+        </p>
+        <pre class="literal-example">
+cd LOCAL_TARGET_DIRECTORY
+rclone copy ':webdav:DATASET_ID/content/RELATIVE_FILE_PATHNAME' ./FILENAME \
+    --header 'Accept-Encoding: identity' \
+    --webdav-url 'https://download.fairdata.fi/webdav/ACCESS_ID' \
+    --webdav-user ACCESS_ID --webdav-pass $(rclone obscure ACCESS_TOKEN) \
+    --config /dev/null --progress --no-traverse --log-level NOTICE</pre>
+        <p>
+            where the <code>RELATIVE_FILE_PATHNAME</code> corresponds to the encoded relative pathname of the file within the dataset and
+            <code>FILENAME</code> corresponds to the basename of the file.
+        </p>
+        <p>
+            Note that the above Rclone commands can be executed as frequently as necessary, in the case of interrupted downloads,
+            and will resume download where an interruption occurred, and thus will not download any data redundantly.
+        </p>
+
         <h3 id="downloading_zip">Zip package download using download URL</h3>
         <p>
-            A complete dataset package can be downloaded as a Zip package using the download service using a download
+            A complete dataset package can be downloaded as a dynamically generated Zip package using the download service using a download
             URL with the following parameters:
         </p>
         <p class="literal-example">
             <code>https://download.fairdata.fi/download?access_id=ACCESS_ID?access_token=ACCESS_TOKEN</code>
         </p>
         <p>
-            A specific dataset folder can be downloaded as a Zip package using the download service using a
+            A specific dataset folder can be downloaded as a dynamically generated Zip package using the download service using a
             download URL with the following parameters:
         </p>
         <p class="literal-example">
@@ -250,50 +293,6 @@ rclone mount ':webdav:DATASET_ID' ./DATASET_ID \
         </p>
         <p class="literal-example">
             <code>wget -c --timeout=30 --tries=0 --retry-connrefused --waitretry=5 --show-progress 'DOWNLOAD_URL'</code>
-        </p>
-
-        <h3 id="downloading_rclone">Rclone copy over WebDAV</h3>
-        <p>
-            A complete dataset package can be downloaded using Rclone over WebDAV as follows:
-        </p>
-        <pre class="literal-example">
-cd LOCAL_TARGET_DIRECTORY
-rclone copy ':webdav:DATASET_ID' ./DATASET_ID \
-    --header 'Accept-Encoding: identity' \
-    --webdav-url 'https://download.fairdata.fi/webdav/ACCESS_ID' \
-    --webdav-user ACCESS_ID --webdav-pass $(rclone obscure ACCESS_TOKEN) \
-    --config /dev/null --progress --no-traverse --log-level NOTICE</pre>
-        <p>
-            A specific dataset folder can be downloaded using Rclone over WebDAV as follows:
-        </p>
-        <pre class="literal-example">
-cd LOCAL_TARGET_DIRECTORY
-rclone copy ':webdav:DATASET_ID/content/RELATIVE_FOLDER_PATHNAME' ./FOLDER_NAME \
-    --header 'Accept-Encoding: identity' \
-    --webdav-url 'https://download.fairdata.fi/webdav/ACCESS_ID' \
-    --webdav-user ACCESS_ID --webdav-pass $(rclone obscure ACCESS_TOKEN) \
-    --config /dev/null --progress --no-traverse --log-level NOTICE</pre>
-        <p>
-            where the <code>RELATIVE_FOLDER_PATHNAME</code> corresponds to the encoded relative pathname of the folder within the dataset
-            and <code>FOLDER_NAME</code> corresponds to the basename of the folder.
-        </p>
-        <p>
-            A specific dataset file can be downloaded using Rclone over WebDAV as follows:
-        </p>
-        <pre class="literal-example">
-cd LOCAL_TARGET_DIRECTORY
-rclone copy ':webdav:DATASET_ID/content/RELATIVE_FILE_PATHNAME' ./FILENAME \
-    --header 'Accept-Encoding: identity' \
-    --webdav-url 'https://download.fairdata.fi/webdav/ACCESS_ID' \
-    --webdav-user ACCESS_ID --webdav-pass $(rclone obscure ACCESS_TOKEN) \
-    --config /dev/null --progress --no-traverse --log-level NOTICE</pre>
-        <p>
-            where the <code>RELATIVE_FILE_PATHNAME</code> corresponds to the encoded relative pathname of the file within the dataset and
-            <code>FILENAME</code> corresponds to the basename of the file.
-        </p>
-        <p>
-            Note that the above Rclone commands can be executed as frequently as necessary, in the case of interrupted downloads,
-            and will resume download where an interruption occurred, and thus will not download any data redundantly.
         </p>
 
     </main>
