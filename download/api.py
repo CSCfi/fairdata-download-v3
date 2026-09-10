@@ -54,7 +54,7 @@ except ImportError:
 def save_coverage(signum, frame):
     if _cov:
         _cov.save()
-    
+
 if _cov:
     signal.signal(signal.SIGTERM, save_coverage)
 
@@ -149,9 +149,9 @@ def serve_manifest_file(filename: str):
     if not os.path.exists(file_path):
         raise HTTPException(status_code=404, detail=f"ResourceSync file {filename} not found")
     return FileResponse(
-        path=file_path, 
+        path=file_path,
         media_type="application/xml",
-        content_disposition_type="inline" 
+        content_disposition_type="inline"
     )
 
 
@@ -234,7 +234,7 @@ async def get_resourcesync_changelist():
         500: {"description": "Server Error"},
         503: {"description": "Service Unavailable"} # Also if IDA is offline, since then files are not available
     },
-    summary="Reports the current status of the service" 
+    summary="Reports the current status of the service"
 )
 async def api_status() -> PrettyJSONResponse:
     if os.path.exists(f"{get_required_env_var('IDA_DATA_ROOT')}/control/OFFLINE"):
@@ -278,10 +278,10 @@ async def api_available(dataset_id: DatasetId = Path(
 )
 async def api_get_preview(
     request: Request,
-    
+
     dataset_id: DatasetId = Path(
         description="Dataset id",
-        example=DATASET_ID_EXAMPLE 
+        example=DATASET_ID_EXAMPLE
     )
 ):
     dataset_share_root = f"{get_required_env_var('DOWNLOAD_CACHE_DIR')}/dataset-shares/{dataset_id}"
@@ -328,6 +328,78 @@ async def api_get_preview(
         raise HTTPException(status_code=500, detail=f"Internal server error: {e}")
 
 
+@app.head(
+    "/api/preview/{dataset_id}",
+    tags=["Public"],
+    responses={
+        200: {"description": "OK with FAIR Signposting Link headers"},
+        404: {"description": "Not Found"},
+        500: {"description": "Server Error"},
+    },
+    summary="Retrieve HTTP headers and FAIR Signposting metadata for a specific dataset preview",
+)
+async def api_head_preview(
+    request: Request,
+    dataset_id: DatasetId = Path(
+        description="Dataset id",
+        example=DATASET_ID_EXAMPLE
+    )
+):
+    dataset_share_root = f"{get_required_env_var('DOWNLOAD_CACHE_DIR')}/dataset-shares/{dataset_id}"
+    checksum_pathname = f"{dataset_share_root}/ro-crate-metadata.json.sha256"
+    preview_pathname = f"{dataset_share_root}/ro-crate-preview.html"
+
+    if not os.path.exists(checksum_pathname):
+        raise HTTPException(status_code=404, detail="Dataset share not found or not ready")
+
+    try:
+        with open(preview_pathname, "r", encoding="utf-8") as f:
+            html_content = f.read()
+
+        soup = BeautifulSoup(html_content, "html.parser")
+
+        # Extract all FAIR Signposting <link> elements from <head>
+        link_headers = []
+        for link_tag in soup.find_all("link"):
+            rel = link_tag.get("rel")
+            href = link_tag.get("href")
+            media_type = link_tag.get("type")
+
+            if not rel or not href:
+                continue
+
+            # Format multiple 'rel' values cleanly if present as a list
+            rel_str = " ".join(rel) if isinstance(rel, list) else rel
+
+            # Format RFC 8288 / RFC 5988 HTTP Link header
+            link_entry = f'<{href}>; rel="{rel_str}"'
+            if media_type:
+                link_entry += f'; type="{media_type}"'
+
+            link_headers.append(link_entry)
+
+        headers = {
+            "Content-Type": "text/html; charset=utf-8",
+        }
+
+        # Join extracted links as a comma-separated list per RFC 8288
+        if link_headers:
+            headers["Link"] = ", ".join(link_headers)
+
+        # HEAD responses MUST NOT return a body
+        return Response(
+            status_code=200,
+            headers=headers,
+            media_type="text/html"
+        )
+
+    except FileNotFoundError:
+        raise HTTPException(status_code=404, detail="Preview HTML file not found")
+    except Exception as e:
+        logger.error(f"Unexpected error extracting headers for {dataset_id}: {e}")
+        raise HTTPException(status_code=500, detail=f"Internal server error: {e}")
+
+
 @app.get(
     "/api/metadata/{dataset_id}",
     tags=["Public"],
@@ -346,7 +418,7 @@ async def api_get_metadata(
          example=DATASET_ID_EXAMPLE
     ),
     package: Literal["true", "false"] = Query(
-        "false", 
+        "false",
         description="Specify whether the RO-Crate metadata should describe the abstract detached dataset (default) or the package dataset"
     )
 ):
@@ -514,7 +586,7 @@ async def api_download(
             except Exception:
                 publish_metrics_event(f"{event_base} / FAILURE")
                 raise
-    
+
         return StreamingResponse(
             _file_sender(),
             media_type="application/octet-stream",
