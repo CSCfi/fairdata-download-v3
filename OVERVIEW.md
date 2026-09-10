@@ -102,31 +102,41 @@ dataset content:
 
 ### Requirements for every detached dataset RO-Crate
 
-* The `@id` value of the `Dataset` resource in the detached dataset RO-Crate metadata will be the canonical
-PID URI of the published dataset.
+* The `@id` value of the detached dataset RO-Crate metadata file descriptor resource object will match the
+prefixed pattern `{metax_dataset_id}-ro-crate-metadata.json`.
 
-* The `Dataset` resource designated by the `about` property of `ro-crate-metadata.json` will have a `url` value
-corresponding to the globally resolvable canonical URL which will ultimately resolve to the official landing page
-of the published dataset and will have a `hasPart` array that includes every file included in the published
-dataset. In the case of restricted datasets where file metadata may not be shown, file metadata will be omitted
-from the detached dataset RO-Crate, and a placeholder notification will be included informing of the omission.
+* The `@id` value of the root `Dataset` resource object designated by the `about` property of the
+RO-Crate metadata resource object with the `@id` value `{metax_dataset_id}-ro-crate-metadata.json` will
+be the canonical PID URI of the published dataset.
 
-* The detached dataset RO-Crate metadata will contain a `File` description of every file included in the published dataset
-(unless omitted due to restrictions), which will specify the file size in bytes and the SHA-256 checksum of the file,
-such that the RO-Crate metadata serves as an exhaustive manifest of the published dataset content.
+* The root `Dataset` resource object will have a `url` value corresponding to the globally resolvable canonical
+URL which will ultimately resolve to the official landing page of the published dataset.
 
-* The `@id` value of each `File` resource in the detached dataset RO-Crate metadata will be comprised of the
-canonical PID URI of the published dataset, with a URI fragment identifier (without initial forward slash)
-corresponding to either the relative pathname of the file as stored in some filesystem or the unique file
-identifier as stored in some non-hierarchical repository.
+* The root `Dataset` resource object will have a `hasPart` array that includes every file included
+in the published dataset. In the case of restricted datasets where file metadata may not be shown, file metadata
+will be omitted from the detached dataset RO-Crate, and a placeholder notification will be included informing of
+the omission.
+
+* The detached dataset RO-Crate graph will contain a `File` resource object for every file included in the published dataset
+(unless omitted due to restrictions) such that the RO-Crate metadata serves as an exhaustive manifest of the published
+dataset content, whereby:
+
+  * the `@id` value is be comprised of the canonical PID URI of the published dataset, with a URI fragment identifier
+    (without initial forward slash) corresponding to either the relative pathname of the file as stored in some filesystem
+    or the unique file identifier as stored in some non-hierarchical repository: `{dataset_pid_uri}#{file_identifier}`
+
+  * the file `contentSize` is specified in bytes
+
+  * the `sha256` checksum of the file is specified
 
 E.g.
 
 ```text
 @graph": [
     {
-        "@id": "ro-crate-metadata.json",
+        "@id": "264e619c-2b14-4db3-8274-e94280d98283-ro-crate-metadata.json",
         "@type": "CreativeWork",
+        "description": "RO-Crate Metadata File Descriptor (Detached Dataset)",
         "about": { "@id": "doi:10.23729/fd-9428b6d1-e0a6-3bb6-b98c-a813d9180045" },
         ...
     },
@@ -155,26 +165,22 @@ E.g.
 
 ### Requirements for every attached dataset RO-Crate
 
-* The attached `Dataset` resource with `@id` value `./` will have a `url` value
+* The RO-Crate metadata file descriptor resource object will have the `@id` value `ro-crate-metadata.json`, will
+specify that it is `about` the `Dataset` resource object with `@id` value `./` and that the `mainEntity` is the
+`Dataset` resource object with `@id` value `dataset/`.
+
+* The root `Dataset` resource object with `@id` value `./` will have a `url` value
 corresponding to the globally resolvable canonical URL which will ultimately resolve to the official landing page
 of the published dataset, and will have a `hasPart` array that includes a `dataset/` part, corresponding to
-the published dataset, and a `#dataset_package_resources` part corresponding to all other package files.
+the published dataset, and a `#dataset_package_resources` part corresponding to all other dataset package files.
 
-* The relationship between the detached dataset RO-Crate and the attached dataset RO-Crate will be defined by
-specifying that the attached `Dataset` resource `isBasedOn` the published dataset per its
-canonical PID and that the `dataset/` part is the `sameAs` the published dataset per its canonical PID.
+* The non-root `Dataset` resource object with `@id` value `dataset/` will have a `hasPart` array containing the `@id` values
+of all files which are included in the published dataset, corresponding to the files described in the detached dataset RO-Create
+metadata.
 
-* Every file included in the attached dataset package will have a `File` resource description included in the attached dataset
-RO-Crate metadata, which will have an `@id` value corresponding to its relative pathname within the attached dataset package,
-and will specify the file size in bytes and the SHA-256 checksum of the file, such that the RO-Crate metadata
-serves as an exhaustive manifest of the attached dataset package content.
-
-* Every file included in the attached dataset package which is included in the detached dataset RO-Crate metadata of the published
-dataset will have in its `File` resource description a `sameAs` property where the value corresponds to the canonical
-file `@id` value as specified in the detached dataset RO-Crate.
-
-* The `#dataset_package_resources` part will contain as its subparts all files in the attached dataset package which are not
-part of the published dataset itself, but which are required for understanding and validating the attached dataset package; including:
+* The resource object with `@id` value `#dataset_package_resources` will have a `hasPart` array containing the `@id` values
+of all files which are not part of the published dataset itself, but which are required for understanding
+and validating the attached dataset package; including:
 
 ```text
 README.html                       # Stub HTML page that redirects to ro-crate-preview.html
@@ -194,6 +200,25 @@ thus enabling checksum validation of every file in the attached dataset package,
 The `ro-crate-metadata.json.sha256` file is generated last when generating a dataset share, and serves as a sentinel
 file indicating whether the share generation is complete and the share is ready for consumption.
 
+* The attached dataset RO-Crate graph will contain a `File` resource object for every file included in the dataset package
+such that the RO-Crate metadata serves as an exhaustive manifest of the published dataset content, whereby:
+
+  * the `@id` value corresponds to the relative pathname of the file within the dataset package, without initial forward slash
+
+  * the file `contentSize` is specified in bytes
+
+  * the `sha256` checksum of the file is specified
+
+  * files which are part of the published dataset will have an `@id` value beginning with the prefix `dataset/`
+
+  * files which are part of the published dataset will be specified as the `sameAs` the `@id` of the same file as identified
+    in the corresponding detached dataset RO-Crate
+
+* The relationship between the detached dataset RO-Crate and the attached dataset RO-Crate will be defined by
+specifying in the attached dataset RO-Crate metadata that the root `Dataset` resource object with `@id` value
+`./` `isBasedOn` the published dataset per its canonical PID, and that its non-root `Dataset` resource object
+with `@id` value `dataset/` is the `sameAs` the published dataset per its canonical PID.
+
 E.g.
 
 ```text
@@ -201,6 +226,7 @@ E.g.
     {
         "@id": "ro-crate-metadata.json",
         "@type": "CreativeWork",
+        "description": "RO-Crate Metadata File Descriptor (Fairdata Dataset Package)"
         "about": { "@id": "./" },
         "mainEntity": { "@id": "dataset/" },
         ...

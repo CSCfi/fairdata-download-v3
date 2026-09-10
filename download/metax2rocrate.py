@@ -265,9 +265,9 @@ def convert_metax_to_detached_rocrate(metax_dataset: dict, metax_dataset_files: 
 
     rocrate_graph = [
         {
-            "@id": "ro-crate-metadata.json",
+            "@id": f"{metax_dataset_id}-ro-crate-metadata.json",
             "@type": "CreativeWork",
-            "description": "RO-Crate Metadata (Detached Dataset)",
+            "description": "RO-Crate Metadata File Descriptor (Detached Dataset)",
             "conformsTo": { "@id": "https://w3id.org/ro/crate/1.2" },
             "about": { "@id": dataset_identifier },
             "creator": { "@id": "http://uri.suomi.fi/codelist/fairdata/organization/code/09206320" },
@@ -557,7 +557,7 @@ def sanitize_files_from_detached_rocrate(detached_rocrate: dict) -> dict:
         object_id = object["@id"]
         object_type = object["@type"]
 
-        if object_id == "ro-crate-metadata.json":
+        if object_id.endswith("ro-crate-metadata.json"):
             if object.get("about", {}).get("@id") == "./":
                 raise Exception("RO-Crate dataset is not a detached dataset")
             new_graph.append(object)

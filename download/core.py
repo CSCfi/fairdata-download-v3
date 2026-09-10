@@ -1726,9 +1726,11 @@ def convert_detached_rocrate_to_attached_rocrate(detached_rocrate: dict) -> tupl
 
     file_map = {}
 
+    #"sameAs": "https://schema.org/sameAs"
+
     attached_rocrate["@context"].append({
         "isBasedOn": "https://schema.org/isBasedOn",
-        "sameAs": "https://schema.org/sameAs"
+        "sameAs": "http://www.w3.org/2002/07/owl#sameAs"
     })
 
     graph = attached_rocrate["@graph"]
@@ -1738,23 +1740,26 @@ def convert_detached_rocrate_to_attached_rocrate(detached_rocrate: dict) -> tupl
         object_id = object["@id"]
         object_type = object["@type"]
 
+        if object_id.endswith("-ro-crate-metadata.json"):
+            object_id = "ro-crate-metadata.json"
+            object["@id"] = object_id
+
         if object_id == "ro-crate-metadata.json":
-            rocrate_metadata_object = object
-            rocrate_metadata_object["about"]["@id"] = "./"
-            rocrate_metadata_object["description"] = "RO-Crate Metadata File Descriptor (this file)"
+            object["about"]["@id"] = "./"
+            object["description"] = "RO-Crate Metadata File Descriptor (Fairdata Dataset Package)"
             # Even though the dataset package is itself a Dataset, we emphasize that the main entity being
             # provided is the published dataset content located in the dataset/ subdirectory
-            rocrate_metadata_object["mainEntity"] = { "@id": "dataset/" }
+            object["mainEntity"] = { "@id": "dataset/" }
             # The following are defined for "#dataset_package_resources" of which this file is a part,
             # so we remove the redundant attribution statements which will otherwise be inherited
-            rocrate_metadata_object["creator"] = None
-            rocrate_metadata_object["copyrightHolder"] = None
-            rocrate_metadata_object["publisher"] = None
+            object["creator"] = None
+            object["copyrightHolder"] = None
+            object["publisher"] = None
         elif object_type == "Dataset":
             detached_dataset = object
             dataset_identifier = object_id
-            detached_dataset["@id"] = "dataset/"
-            detached_dataset["sameAs"] = dataset_identifier
+            object["sameAs"] = dataset_identifier
+            object["@id"] = "dataset/"
         elif object_type == "File":
             pathname = object_id.split("#")[-1]
             package_id = f"dataset/{pathname}"
