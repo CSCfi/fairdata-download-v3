@@ -1726,11 +1726,23 @@ def convert_detached_rocrate_to_attached_rocrate(detached_rocrate: dict) -> tupl
 
     file_map = {}
 
-    #"sameAs": "https://schema.org/sameAs"
-
     attached_rocrate["@context"].append({
+        # The Schema.org 'isBasedOn' property is used to indicate that the attached dataset RO-Crate is
+        # derived from the published dataset, which is more conservatively represented by the detached
+        # dataset RO-Crate.  The attached dataset RO-Crate is a perfect superset of the detached dataset
+        # RO-Crate, containing all metadata and files defined in the detached dataset RO-Crate plus a
+        # number of essential package-related files. Both attached and detached dataset RO-Crate constitute
+        # compatible and faithful representations of the same published dataset.
         "isBasedOn": "https://schema.org/isBasedOn",
-        "sameAs": "http://www.w3.org/2002/07/owl#sameAs"
+        # The Schema.org 'sameAs' property is used to relate the 'dataset/' part of the attached dataset
+        # RO-Crate to the published dataset and to relate each file within the dataset package to its canonical
+        # identity as defined in the detached dataset RO-Crate. The more formal and powerful OWL 'sameAs'
+        # property (http://www.w3.org/2002/07/owl#sameAs) is not used, as the resources in question can be
+        # deemed to be distinct instances or representations and do not share the denotational equality that
+        # the RDF model theory would entail if OWL sameAs were used. We therefore use Schema.org 'sameAs' to
+        # assert that the resources in question are "the same for all practical purposes" without making the
+        # stronger claim of denotational equality.
+        "sameAs": "https://schema.org/sameAs"
     })
 
     graph = attached_rocrate["@graph"]
