@@ -160,6 +160,32 @@ def one_year_from_today():
     return future_date.strftime('%Y-%m-%dT00:00:00Z')
 
 
+def extract_preview_link_headers(soup: BeautifulSoup):
+
+    link_headers = []
+
+    for link_tag in soup.find_all("link"):
+
+        rel = link_tag.get("rel")
+        href = link_tag.get("href")
+        media_type = link_tag.get("type")
+
+        if not rel or not href or href == "ro-crate-metadata.json":
+            continue
+
+        # Format multiple 'rel' values cleanly if present as a list
+        rel_str = " ".join(rel) if isinstance(rel, list) else rel
+
+        # Format RFC 8288 / RFC 5988 HTTP Link header
+        link_entry = f'<{href}>; rel="{rel_str}"'
+        if media_type:
+            link_entry += f'; type="{media_type}"'
+
+        link_headers.append(link_entry)
+
+    return link_headers
+
+
 # === Robot / .well-known / ResourceSync endpoints ===
 
 
@@ -317,9 +343,23 @@ async def api_get_preview(
             new_p.append("This Fairdata dataset is accessible via the ")
             new_p.append(new_a)
             target_div.append(new_p)
+
+        # Remove local ro-crate-metadata.json signposts from HTML DOM when serving over HTTP
+        for link_tag in soup.find_all("link", href="ro-crate-metadata.json"):
+            link_tag.decompose()
+
+        headers = {
+            "Content-Type": "text/html; charset=utf-8",
+        }
+
+        # Join extracted links as a comma-separated list per RFC 8288
+        link_headers = extract_preview_link_headers(soup)
+        if link_headers:
+            headers["Link"] = ", ".join(link_headers)
+
         return Response(
             content=str(soup),
-            media_type="text/html"
+            headers=headers
         )
     except FileNotFoundError:
         raise HTTPException(status_code=404, detail="Preview HTML file not found")
@@ -358,39 +398,19 @@ async def api_head_preview(
 
         soup = BeautifulSoup(html_content, "html.parser")
 
-        # Extract all FAIR Signposting <link> elements from <head>
-        link_headers = []
-        for link_tag in soup.find_all("link"):
-            rel = link_tag.get("rel")
-            href = link_tag.get("href")
-            media_type = link_tag.get("type")
-
-            if not rel or not href:
-                continue
-
-            # Format multiple 'rel' values cleanly if present as a list
-            rel_str = " ".join(rel) if isinstance(rel, list) else rel
-
-            # Format RFC 8288 / RFC 5988 HTTP Link header
-            link_entry = f'<{href}>; rel="{rel_str}"'
-            if media_type:
-                link_entry += f'; type="{media_type}"'
-
-            link_headers.append(link_entry)
-
         headers = {
             "Content-Type": "text/html; charset=utf-8",
         }
 
         # Join extracted links as a comma-separated list per RFC 8288
+        link_headers = extract_preview_link_headers(soup)
         if link_headers:
             headers["Link"] = ", ".join(link_headers)
 
         # HEAD responses MUST NOT return a body
         return Response(
             status_code=200,
-            headers=headers,
-            media_type="text/html"
+            headers=headers
         )
 
     except FileNotFoundError:
