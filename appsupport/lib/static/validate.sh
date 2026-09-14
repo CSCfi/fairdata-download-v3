@@ -21,7 +21,7 @@
 #
 # Reports only problems:
 # - MISSING: files listed in the manifest but not found in the package content
-# - FAIL:    size or checksum mismatch between manifest and file on disk
+# - FAIL:    checksum mismatch between manifest and file on disk
 # - EXTRA:   files present in the dataset package space but not in the manifest
 #
 # This script is intended to be highly portable and compatible with most flavors
@@ -167,7 +167,7 @@ fi
 # but we do not want to impose any requirements to install any non-native utilities, so we
 # achieve the needed end result using standard Posix commands.
 
-file_details=$(grep -E '^ {12}"(@id|@type|contentSize|sha256)"' "$MANIFEST_FILE" | \
+file_details=$(grep -E '^ {12}"(@id|@type|sha256)"' "$MANIFEST_FILE" | \
                tr '\n' ' ' | \
                sed 's/ "@id"/\n"@id"/g' | \
                grep '"@type": "File"')
@@ -181,7 +181,6 @@ while IFS=" " read -r line; do
         sed -e 's/@#@#@ESCAPED_QUOTE_IN_VALUE_STRING#@#@#/\\"/g')
 
     file=$(decode_ro_crate_file_id "$id")
-    size=$(echo "$line" | sed -e 's/^.*"contentSize": \([0-9][0-9]*\).*$/\1/')
     hash=$(echo "$line" | sed -e 's/^.*"sha256": "//' | sed -e 's/".*$//')
 
     if [ "$USE_ASSOC_ARRAYS" -eq 1 ]; then
@@ -207,17 +206,6 @@ while IFS=" " read -r line; do
         echo "MISSING: $file"
         ((MISSING++))
         continue
-    fi
-
-    # Compare size
-
-    actual_size=$(wc -c < "$file" | awk '{print $1}')
-
-    if [ "$actual_size" != "$size" ]; then
-        echo
-        echo "INVALID SIZE: $file (Manifest: $size bytes, Actual: $actual_size bytes)"
-        ((INVALID++))
-        continue # skip checksum comparison
     fi
 
     # Compare checksum
