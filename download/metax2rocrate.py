@@ -260,6 +260,10 @@ def convert_metax_to_detached_rocrate(metax_dataset: dict, metax_dataset_files: 
     rocrate_dataset = {
         "@id": dataset_identifier,
         "@type": "Dataset",
+        # The identifier property value isn't redundant with the @id value as it has different semantics
+        # and purpose from the graph node @id, so both are required in order to satisfy all use cases and
+        # it also provides consistent interpretation by JSON only (non-JSON-LD) agents.
+        "identifier": dataset_identifier,
         "hasPart": []
     }
 
