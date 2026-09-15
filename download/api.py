@@ -28,6 +28,7 @@ import json
 import base64
 import logging
 import anyio
+import email
 from datetime import datetime, timedelta, timezone
 from wsgiref.handlers import format_date_time
 from fastapi import FastAPI, Request, Response, HTTPException, status, Depends, Path, Query
@@ -291,8 +292,9 @@ async def api_available(dataset_id: DatasetId = Path(
     return PlainTextResponse("Dataset share exists and is available for access", status_code=200)
 
 
-@app.get(
+@app.api_route(
     "/api/preview/{dataset_id}",
+    methods=["GET", "HEAD"],
     tags=["Public"],
     responses={
         200: {"description": "OK"},
@@ -317,14 +319,20 @@ async def api_get_preview(
     if not os.path.exists(checksum_pathname):
         raise HTTPException(status_code=404, detail="Dataset share not found or not ready")
 
-    # Before serving the dataset preview, replace the content of the dataset package documentation section, which
-    # is only relevant for the locally accessed dataset package and not for previews viewed online, with a link to
-    # the dataset Data view in Etsin, providing a means to access the dataset content via Etsin.
-
     try:
+
         with open(preview_pathname, "r", encoding="utf-8") as f:
             html_content = f.read()
         soup = BeautifulSoup(html_content, "html.parser")
+
+        # Remove local ro-crate-metadata.json signposts from HTML DOM when serving over HTTP
+        for link_tag in soup.find_all("link", href="ro-crate-metadata.json"):
+            link_tag.decompose()
+
+        # Replace the content of the dataset package documentation section, which
+        # is only relevant for the locally accessed dataset package and not for previews viewed online, with a link to
+        # the dataset Data view in Etsin, providing a means to access the dataset content via Etsin.
+
         target_div = soup.find("div", {"id": "dataset_package_documentation"})
         if target_div:
             target_div.clear()
@@ -344,12 +352,11 @@ async def api_get_preview(
             new_p.append(new_a)
             target_div.append(new_p)
 
-        # Remove local ro-crate-metadata.json signposts from HTML DOM when serving over HTTP
-        for link_tag in soup.find_all("link", href="ro-crate-metadata.json"):
-            link_tag.decompose()
+        content_bytes = soup.encode("utf-8")
 
         headers = {
             "Content-Type": "text/html; charset=utf-8",
+            "Content-Length": str(len(content_bytes))
         }
 
         # Join extracted links as a comma-separated list per RFC 8288
@@ -357,10 +364,11 @@ async def api_get_preview(
         if link_headers:
             headers["Link"] = ", ".join(link_headers)
 
-        return Response(
-            content=str(soup),
-            headers=headers
-        )
+        if request.method == "HEAD":
+            return Response(status_code=200, headers=headers)
+
+        return Response(content=content_bytes, headers=headers)
+
     except FileNotFoundError:
         raise HTTPException(status_code=404, detail="Preview HTML file not found")
     except Exception as e:
@@ -368,60 +376,9 @@ async def api_get_preview(
         raise HTTPException(status_code=500, detail=f"Internal server error: {e}")
 
 
-@app.head(
-    "/api/preview/{dataset_id}",
-    tags=["Public"],
-    responses={
-        200: {"description": "OK with FAIR Signposting Link headers"},
-        404: {"description": "Not Found"},
-        500: {"description": "Server Error"},
-    },
-    summary="Retrieve HTTP headers and FAIR Signposting metadata for a specific dataset preview",
-)
-async def api_head_preview(
-    request: Request,
-    dataset_id: DatasetId = Path(
-        description="Dataset id",
-        example=DATASET_ID_EXAMPLE
-    )
-):
-    dataset_share_root = f"{get_required_env_var('DOWNLOAD_CACHE_DIR')}/dataset-shares/{dataset_id}"
-    checksum_pathname = f"{dataset_share_root}/ro-crate-metadata.json.sha256"
-    preview_pathname = f"{dataset_share_root}/ro-crate-preview.html"
-
-    if not os.path.exists(checksum_pathname):
-        raise HTTPException(status_code=404, detail="Dataset share not found or not ready")
-
-    try:
-        with open(preview_pathname, "r", encoding="utf-8") as f:
-            html_content = f.read()
-
-        soup = BeautifulSoup(html_content, "html.parser")
-
-        headers = {
-            "Content-Type": "text/html; charset=utf-8",
-        }
-
-        # Join extracted links as a comma-separated list per RFC 8288
-        link_headers = extract_preview_link_headers(soup)
-        if link_headers:
-            headers["Link"] = ", ".join(link_headers)
-
-        # HEAD responses MUST NOT return a body
-        return Response(
-            status_code=200,
-            headers=headers
-        )
-
-    except FileNotFoundError:
-        raise HTTPException(status_code=404, detail="Preview HTML file not found")
-    except Exception as e:
-        logger.error(f"Unexpected error extracting headers for {dataset_id}: {e}")
-        raise HTTPException(status_code=500, detail=f"Internal server error: {e}")
-
-
-@app.get(
+@app.api_route(
     "/api/metadata/{dataset_id}",
+    methods=["GET", "HEAD"],
     tags=["Public"],
     responses={
         200: {"description": "OK"},
@@ -443,9 +400,9 @@ async def api_get_metadata(
     )
 ):
     dataset_share_root = f"{get_required_env_var('DOWNLOAD_CACHE_DIR')}/dataset-shares/{dataset_id}"
-    checksum_pathname = f"{dataset_share_root}/ro-crate-metadata.json.sha256"
+    sentinel_file = f"{dataset_share_root}/ro-crate-metadata.json.sha256"
 
-    if not os.path.exists(checksum_pathname):
+    if not os.path.exists(sentinel_file):
         raise HTTPException(status_code=404, detail="Dataset share not found or not ready")
 
     if package == "true":
@@ -457,68 +414,45 @@ async def api_get_metadata(
         raise HTTPException(status_code=404, detail="Dataset share not found or not ready")
 
     try:
+        checksum_pathname = f"{metadata_pathname}.sha256"
         with open(checksum_pathname, "r", encoding="utf-8") as f:
             checksum = f.read().strip()
         etag = f'"{checksum}"'
         if request.headers.get("if-none-match") == etag:
             return Response(status_code=304)
-        # 1. Use content type application/json for maximum compatibility
-        # 2. Add a Link header to inform FDO agents it's JSON-LD
+
+        file_stats = os.stat(metadata_pathname)
+        filename = os.path.basename(metadata_pathname)
+        encoded_filename = urllib.parse.quote(filename)
+
+        # 1. Use content type application/json for maximum compatibility, even though JSON-LD
+        # 2. Add Link headers to inform FDO agents it's JSON-LD and provide checksum
+        headers = {
+            "Content-Type": "application/json",
+            "Content-Length": str(file_stats.st_size),
+            "Content-Disposition": f'attachment; filename="{filename}"; filename*=UTF-8\'\'{encoded_filename}',
+            "Last-Modified": email.utils.formatdate(timeval=file_stats.st_mtime, usegmt=True),
+            "Digest": f"sha-256=:{hex_to_base64_digest(checksum)}:",
+            "ETag": etag,
+            "Link": (
+                '<http://www.w3.org/ns/json-ld#Context>; rel="http://www.w3.org/ns/json-ld#context", '
+                f'<{request.url}>; rel="item"; hash="sha-256:{checksum}"'
+            )
+        }
+
+        if request.method == "HEAD":
+            return Response(status_code=200, headers=headers)
+
         return FileResponse(
             path=metadata_pathname,
-            media_type="application/json",
-            headers={
-                "Digest": f"sha-256={hex_to_base64_digest(checksum)}",
-                "ETag": etag,
-                "Link": '<http://www.w3.org/ns/json-ld#Context>; rel="http://www.w3.org/ns/json-ld#context"',
-            }
+            headers=headers
         )
+
     except json.JSONDecodeError:
         logger.error(f"Corrupted metadata file for dataset {dataset_id}")
         raise HTTPException(status_code=500, detail="Metadata file is not valid JSON")
     except Exception as e:
         logger.error(f"Unexpected error serving metadata for {dataset_id}: {e}")
-        raise HTTPException(status_code=500, detail="Internal server error")
-
-
-@app.head(
-    "/api/metadata/{dataset_id}",
-    tags=["Public"],
-    responses={
-        200: {"description": "OK"},
-        404: {"description": "Not Found"},
-        500: {"description": "Server Error"},
-        503: {"description": "Service Unavailable"}
-    },
-    summary="Retrieve info about the metadata for a specific dataset, including FAIR Signposting relations",
-)
-async def api_get_metadata_status(
-    dataset_id: DatasetId = Path(
-         description="Dataset id",
-         example=DATASET_ID_EXAMPLE
-     )
-):
-    metadata_pathname = f"{get_required_env_var('DOWNLOAD_CACHE_DIR')}/dataset-shares/{dataset_id}/ro-crate-metadata.json"
-    checksum_pathname = f"{metadata_pathname}.sha256"
-
-    if not os.path.exists(checksum_pathname):
-        raise HTTPException(status_code=404, detail="Dataset share not found or not ready")
-
-    try:
-        with open(checksum_pathname, "r", encoding="utf-8") as f:
-            checksum = f.read().strip()
-        file_stats = os.stat(metadata_pathname)
-        headers = {
-            "Content-Type": "application/json",
-            "Content-Length": str(file_stats.st_size),
-            "Last-Modified": format_date_time(file_stats.st_mtime),
-            "Digest": f"sha-256={hex_to_base64_digest(checksum)}",
-            "ETag": f'"{checksum}"',
-            "Link": '<http://www.w3.org/ns/json-ld#Context>; rel="http://www.w3.org/ns/json-ld#context"'
-        }
-        return Response(status_code=200, headers=headers)
-    except Exception as e:
-        logger.error(f"Unexpected error inspecting metadata for {dataset_id}: {e}")
         raise HTTPException(status_code=500, detail="Internal server error")
 
 
