@@ -147,7 +147,7 @@ The new version of the download service uses the existing NFS mounted volume `/m
     sudo mkdir /mnt/download-cache/temporary-share-access-webdav
 
     sudo chown -R download:apache /mnt/download-cache
-    sudo chmod -R ug+rwx,o-rwx /mnt/download-cache
+    sudo chmod -R 750 /mnt/download-cache
 
 Note: Any playbooks for the current download service which affect the group settings of `/mnt/download-cache` should be tweaked to define `apache` as the group rather than `download` so that on subsequent deployments the ownership and permissions are not reset to `download:download` but remain `download:apache`.
 
