@@ -505,7 +505,7 @@ async def api_download(
     scope: RelativePathname | None = Query(
         default=None,
         description="Scope corresponding to a relative pathname of a folder or file",
-        example=PATHNAME_EXAMPLE
+        example=RELATIVE_PATHNAME_EXAMPLE
     )
 ):
 
@@ -869,9 +869,9 @@ async def api_guidance(
          description="Dataset id",
          example=DATASET_ID_EXAMPLE
     ),
-    scope: Pathname = Query(
+    scope: RelativePathname = Query(
          description="Scope corresponding to a relative pathname of a folder or file",
-         example=PATHNAME_EXAMPLE
+         example=RELATIVE_PATHNAME_EXAMPLE
     ),
     access_id: SimpleToken = Query(
          description="Temporary dataset share access id",
