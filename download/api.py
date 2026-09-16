@@ -292,9 +292,9 @@ async def api_available(dataset_id: DatasetId = Path(
     return PlainTextResponse("Dataset share exists and is available for access", status_code=200)
 
 
-@app.api_route(
+@app.get(
     "/api/preview/{dataset_id}",
-    methods=["GET", "HEAD"],
+    operation_id="api_get_preview_get",
     tags=["Public"],
     responses={
         200: {"description": "OK"},
@@ -303,6 +303,18 @@ async def api_available(dataset_id: DatasetId = Path(
         503: {"description": "Service Unavailable"}
     },
     summary="Retrieve the preview for a specific dataset",
+)
+@app.head(
+    "/api/preview/{dataset_id}",
+    operation_id="api_get_preview_head",
+    tags=["Public"],
+    responses={
+        200: {"description": "OK"},
+        404: {"description": "Not Found"},
+        500: {"description": "Server Error"},
+        503: {"description": "Service Unavailable"}
+    },
+    summary="Retrieve the preview header for a specific dataset",
 )
 async def api_get_preview(
     request: Request,
@@ -376,9 +388,9 @@ async def api_get_preview(
         raise HTTPException(status_code=500, detail=f"Internal server error: {e}")
 
 
-@app.api_route(
+@app.get(
     "/api/metadata/{dataset_id}",
-    methods=["GET", "HEAD"],
+    operation_id="api_get_metadata_get",
     tags=["Public"],
     responses={
         200: {"description": "OK"},
@@ -387,6 +399,18 @@ async def api_get_preview(
         503: {"description": "Service Unavailable"}
     },
     summary="Retrieve the metadata for a specific dataset",
+)
+@app.head(
+    "/api/metadata/{dataset_id}",
+    operation_id="api_get_metadata_head",
+    tags=["Public"],
+    responses={
+        200: {"description": "OK"},
+        404: {"description": "Not Found"},
+        500: {"description": "Server Error"},
+        503: {"description": "Service Unavailable"}
+    },
+    summary="Retrieve the metadata header for a specific dataset",
 )
 async def api_get_metadata(
     request: Request,
