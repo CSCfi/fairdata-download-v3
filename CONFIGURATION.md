@@ -142,8 +142,9 @@ Note: The above configuration does not include the use of TLS for the read-only 
 The new version of the download service uses the existing NFS mounted volume `/mnt/download-cache` but has entirely separate subdirectories from the current download service; however, the group for the `/mnt/download-cache` directory tree will be changed to `apache` (which will not affect the current download service but is necessary for the webdav functionality of v3).
 
     sudo mkdir /mnt/download-cache/dataset-shares
-    sudo mkdir /mnt/download-cache/temporary-share-access
-    sudo mkdir /mnt/download-cache/temporary-share-auth
+    sudo mkdir /mnt/download-cache/manifests
+    sudo mkdir /mnt/download-cache/temporary-share-access-auth
+    sudo mkdir /mnt/download-cache/temporary-share-access-webdav
 
     sudo chown -R download:apache /mnt/download-cache
     sudo chmod -R ug+rwx,o-rwx /mnt/download-cache
