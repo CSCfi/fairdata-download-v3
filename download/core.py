@@ -1099,7 +1099,7 @@ def authorize_temporary_dataset_share_access(
     details = generate_temporary_dataset_share_access_details(dataset_id, scope, access_id, access_token)
 
     if scope:
-        publish_metrics_event(f"{dataset_id} / AUTHORIZE / {access_id} / {normalize_metrics_event_pathname(scope)}")
+        publish_metrics_event(f"{dataset_id} / AUTHORIZE / {normalize_metrics_event_pathname(scope)} / {access_id}")
     else:
         publish_metrics_event(f"{dataset_id} / AUTHORIZE / {access_id}")
 

@@ -17,20 +17,17 @@ temporary dataset share access token expires.
 Each time an authorize request is submitted, whether for a new share access or existing share access, an event will
 be reported, including any specified scope.
 
-    {ENVIRONMENT} / DOWNLOAD / {DATASET_ID} / AUTHORIZE / {ACCESS_ID}
-    {ENVIRONMENT} / DOWNLOAD / {DATASET_ID} / AUTHORIZE / {ACCESS_ID} / {SCOPE}
+    {ENVIRONMENT} / DOWNLOAD / {DATASET_ID} / AUTHORIZE           / {ACCESS_ID}
+    {ENVIRONMENT} / DOWNLOAD / {DATASET_ID} / AUTHORIZE / {SCOPE} / {ACCESS_ID}
 
 ## Explicit download events
 
-Explicit download events will be reported by the /download endpoint similarly to v1 except that we
-will only track download requests, not whether they succeeded or failed, as we have no control over
-what happens on the client side or why a download failed -- any service errors causing download
-failure will be logged separately. What we primarily care about now is the distribution of downloads
-to WebDAV mounts, indicating how users are preferring to obtain dataset content:
+Explicit download events will be reported by the API /download endpoint similarly to v2 but using event
+titles which are distinct from v2 event titles:
 
-    {ENVIRONMENT} / DOWNLOAD / {DATASET_ID} / COMPLETE
-    {ENVIRONMENT} / DOWNLOAD / {DATASET_ID} / PARTIAL / {SCOPE}
-    {ENVIRONMENT} / DOWNLOAD / {DATASET_ID} / FILE / {SCOPE}
+    {ENVIRONMENT} / DOWNLOAD / {DATASET_ID} / API / COMPLETE           / ( SUCCESS | FAILURE ) / {ACCESS_ID}
+    {ENVIRONMENT} / DOWNLOAD / {DATASET_ID} / API / PARTIAL  / {SCOPE} / ( SUCCESS | FAILURE ) / {ACCESS_ID}
+    {ENVIRONMENT} / DOWNLOAD / {DATASET_ID} / API / FILE     / {SCOPE} / ( SUCCESS | FAILURE ) / {ACCESS_ID}
 
 Note: public reports will no longer include such events, but they will be recorded for internal use, to
 track the frequency of zip downloads and the ratio of complete, partial, and file downloads.
@@ -49,9 +46,9 @@ the frequency of WebDAV access.
 Legacy download events will be analyzed, and ACCESS creation events per v3 will be created, though
 the correlation will be imperfect.
 
-All legacy DOWNLOAD events based on each unique authorized download token will be counted as a single ACCESS
-event with a dynamically generated simulated share access id starting with 'xxx_' generated and using the
-start timestamp for the emulated ACCESS event.
+It is anticipated that all legacy DOWNLOAD events based on each unique authorized download token will
+be counted as a single ACCESS event; though it needs to be determined whether that will overly skew
+the year-to-date and to-date totals to an unreasonable degree.
 
 ## Reporting changes
 
