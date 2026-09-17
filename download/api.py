@@ -553,16 +553,16 @@ async def api_download(
 
         filename = os.path.basename(target)
         filesize = os.path.getsize(target)
-        event_base = f"{dataset_id} / FILE / {normalize_metrics_event_pathname(scope)}"
+        event_base = f"{dataset_id} / API / FILE / {normalize_metrics_event_pathname(scope)}"
 
         async def _file_sender():
             try:
                 async with await anyio.open_file(target, mode="rb") as f:
                     async for chunk in f:
                         yield chunk
-                publish_metrics_event(f"{event_base} / SUCCESS")
+                publish_metrics_event(f"{event_base} / SUCCESS / {access_id}")
             except Exception:
-                publish_metrics_event(f"{event_base} / FAILURE")
+                publish_metrics_event(f"{event_base} / FAILURE / {access_id}")
                 raise
 
         return StreamingResponse(
@@ -605,9 +605,9 @@ async def api_download(
         filename = f"{topname}.zip"
 
         if complete_download:
-            event_base = f"{dataset_id} / COMPLETE"
+            event_base = f"{dataset_id} / API / COMPLETE"
         else:
-            event_base = f"{dataset_id} / PARTIAL / {normalize_metrics_event_pathname(scope)}"
+            event_base = f"{dataset_id} / API / PARTIAL / {normalize_metrics_event_pathname(scope)}"
 
         def _close_all():
             for fh in open_files:
@@ -620,9 +620,9 @@ async def api_download(
             try:
                 for chunk in zs:
                     yield chunk
-                publish_metrics_event(f"{event_base} / SUCCESS")
+                publish_metrics_event(f"{event_base} / SUCCESS / {access_id}")
             except Exception:
-                publish_metrics_event(f"{event_base} / FAILURE")
+                publish_metrics_event(f"{event_base} / FAILURE / {access_id}")
                 raise
             finally:
                 _close_all()
