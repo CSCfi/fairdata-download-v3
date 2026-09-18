@@ -35,6 +35,7 @@ import json
 import subprocess
 import pwd
 import grp
+import errno
 import stat
 import shutil
 import urllib3
@@ -166,14 +167,15 @@ def make_read_only(directory: str):
 
 def make_read_write(directory: str):
     """
-    Recursively restores read-write permissions ONLY for the owner to the specified directory tree
+    Recursively restores read-write permissions ONLY for the owner to the specified directory tree.
+    Silently skips chmod on files/directories owned by other users (e.g., apache).
     """
     if not os.path.exists(directory):
         raise FileNotFoundError(f"Target path '{directory}' does not exist.")
 
     if os.path.islink(directory):
-            sys.stdout.write(f"Skipping root path '{directory}' because it is a symlink.\n")
-            return
+        sys.stdout.write(f"Skipping root path '{directory}' because it is a symlink.\n")
+        return
 
     # Bitwise OR mask to explicitly add Owner Write, and strip group/other write
     owner_write_bit = stat.S_IWUSR
@@ -184,10 +186,11 @@ def make_read_write(directory: str):
         root_mode = os.stat(directory).st_mode
         os.chmod(directory, (root_mode | owner_write_bit) & strip_others_mask)
     except OSError as e:
-        msg = f"Error: Failed to unlock root directory: {directory}: {e}"
-        sys.stderr.write(f"{msg}\n")
-        logger.error(msg)
-        raise Exception(msg)
+        if e.errno != errno.EPERM:  # EPERM = 1 (Operation not permitted)
+            msg = f"Error: Failed to unlock root directory: {directory}: {e}"
+            sys.stderr.write(f"{msg}\n")
+            logger.error(msg)
+            raise Exception(msg)
 
     for root, dirs, files in os.walk(directory):
         # 2. Elevate subdirectories immediately as we encounter them
@@ -199,10 +202,11 @@ def make_read_write(directory: str):
                 current_mode = os.stat(dir_path).st_mode
                 os.chmod(dir_path, (current_mode | owner_write_bit) & strip_others_mask)
             except OSError as e:
-                msg = f"Error: Failed to restore directory permissions: {dir_path}: {e}"
-                sys.stderr.write(f"{msg}\n")
-                logger.error(msg)
-                raise Exception(msg)
+                if e.errno != errno.EPERM:
+                    msg = f"Error: Failed to restore directory permissions: {dir_path}: {e}"
+                    sys.stderr.write(f"{msg}\n")
+                    logger.error(msg)
+                    raise Exception(msg)
 
         # 3. Restore write permissions to files
         for file in files:
@@ -213,10 +217,11 @@ def make_read_write(directory: str):
                 current_mode = os.stat(file_path).st_mode
                 os.chmod(file_path, (current_mode | owner_write_bit) & strip_others_mask)
             except OSError as e:
-                msg = f"Error: Failed to restore file permissions: {file_path}: {e}"
-                sys.stderr.write(f"{msg}\n")
-                logger.error(msg)
-                raise Exception(msg)
+                if e.errno != errno.EPERM:  # Ignore EPERM on apache-owned sentinel files
+                    msg = f"Error: Failed to restore file permissions: {file_path}: {e}"
+                    sys.stderr.write(f"{msg}\n")
+                    logger.error(msg)
+                    raise Exception(msg)
 
 
 def purge_none_values(obj):
@@ -546,6 +551,9 @@ def generate_temporary_dataset_share_access(dataset_id: str, lifespan: int = Non
     except FileExistsError:
         os.remove(link_path)
         os.symlink(dataset_share_dir, link_path)
+
+    access_webdav_sessions_dir = os.path.join(access_webdav_root, ".webdav_sessions")
+    os.makedirs(access_webdav_sessions_dir, exist_ok=True)
 
     fix_permissions(access_webdav_root)
 
@@ -961,6 +969,8 @@ def revoke_temporary_dataset_share_access(access_id: str) -> None:
     if not access_id:
         raise ValueError(f"Invalid access_id value: '{access_id}'")
 
+    auth_suffixes = ["token", "dataset", "expiration"]
+
     download_cache_root = get_required_env_var("DOWNLOAD_CACHE_DIR")
     webdav_root = os.path.join(download_cache_root, "temporary-share-access-webdav", access_id)
     auth_root = os.path.join(download_cache_root, "temporary-share-access-auth")
@@ -979,7 +989,6 @@ def revoke_temporary_dataset_share_access(access_id: str) -> None:
         # Restore write permissions to allow shutil/os to remove files cleanly
         make_read_write(webdav_root)
 
-        auth_suffixes = ["token", "dataset", "expiration"]
         for suffix in auth_suffixes:
             file_path = os.path.join(auth_root, f"{access_id}.{suffix}")
             if os.path.exists(file_path):
@@ -1694,8 +1703,13 @@ def fix_permissions(pathname: str):
         # Fix directory itself
         try:
             os.chown(dirpath, uid, gid)
-            os.chmod(dirpath, stat.S_IRUSR | stat.S_IWUSR | stat.S_IXUSR |
-                               stat.S_IRGRP | stat.S_IXGRP)
+
+            # Grant group write (2770) ONLY to .webdav_sessions directories
+            if os.path.basename(dirpath) == ".webdav_sessions":
+                os.chmod(dirpath, 0o2770)
+            else:
+                os.chmod(dirpath, stat.S_IRUSR | stat.S_IWUSR | stat.S_IXUSR | stat.S_IRGRP | stat.S_IXGRP)
+
         except Exception as e:
             print(f"Warning: could not update directory {dirpath}: {e}")
 

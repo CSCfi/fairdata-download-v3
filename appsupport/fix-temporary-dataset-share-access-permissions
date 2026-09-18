@@ -47,7 +47,10 @@ source "$SCRIPT_DIR/lib/init_appsupport_script.sh"
 echo "Fixing group ownership and permissions for temporary dataset share access..."
 chmod ug+rX,g-w,o-rwx "$DOWNLOAD_CACHE_DIR/temporary-share-access-webdav"
 find "$DOWNLOAD_CACHE_DIR/temporary-share-access-webdav" -mindepth 1 -maxdepth 1 -type d -exec chown download:apache {} +
-find "$DOWNLOAD_CACHE_DIR/temporary-share-access-webdav" -mindepth 1 -maxdepth 1 -type d -exec chmod 750 {} +
+
+# Set 2770 (rwxrws---) permissions ONLY on .webdav_sessions subdirectories
+# so the apache group can create daily sentinel files while leaving shares read-only
+find "$DOWNLOAD_CACHE_DIR/temporary-share-access-webdav" -type d -name ".webdav_sessions" -exec chmod 2770 {} +
 
 echo "Fixing permissions for temporary dataset share access auth files..."
 find "$DOWNLOAD_CACHE_DIR/temporary-share-access-auth" -type f -exec chown download:apache {} +

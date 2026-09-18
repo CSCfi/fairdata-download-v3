@@ -27,6 +27,7 @@ import socket
 import subprocess
 import uuid
 import json
+import datetime
 from common.utils import *
 
 
@@ -39,9 +40,6 @@ class TestApi(unittest.TestCase):
     def setUp(self):
 
         print("(initializing)")
-
-        self.dataset_ids = []
-        self.access_ids = []
 
         self.headers = { "Authorization": f"Bearer {os.environ['TRUSTED_SERVICE_TOKEN']}" }
 
@@ -161,7 +159,6 @@ class TestApi(unittest.TestCase):
         dataset = response.json()
         dataset_id_1 = dataset.get('id')
         self.assertIsNotNone(dataset_id_1)
-        self.dataset_ids.append(dataset_id_1)
 
         print("Creating restricted dataset containing all files in scope of frozen baseline/ subfolder")
         dataset_data = DATASET_TEMPLATE_V3
@@ -183,7 +180,6 @@ class TestApi(unittest.TestCase):
         dataset = response.json()
         dataset_id_2 = dataset.get('id')
         self.assertIsNotNone(dataset_id_2)
-        self.dataset_ids.append(dataset_id_2)
 
         # --------------------------------------------------------------------------------
 
@@ -349,14 +345,14 @@ class TestApi(unittest.TestCase):
         response = requests.post(f"https://{self.host}/api/authorize", json=data, headers=self.headers)
         self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
         details = response.json()
-        download_url = details.get('download_url')
-        rclone_copy = details.get('rclone_copy')
         access_id = details.get('access_id')
         access_token = details.get('access_token')
-        self.assertIsNotNone(download_url)
-        self.assertIsNotNone(rclone_copy)
+        download_url = details.get('download_url')
+        rclone_copy = details.get('rclone_copy')
         self.assertIsNotNone(access_id)
         self.assertIsNotNone(access_token)
+        self.assertIsNotNone(download_url)
+        self.assertIsNotNone(rclone_copy)
         self.assertEqual(details.get('dataset_id'), dataset_id_1)
         self.assertIsNone(details.get('scope'))
         self.assertIsNotNone(details.get('expires'))
@@ -373,7 +369,25 @@ class TestApi(unittest.TestCase):
         self.assertIsNotNone(details.get('linux_mount_en'))
         self.assertIsNotNone(details.get('linux_mount_fi'))
         self.assertIsNotNone(details.get('linux_mount_sv'))
-        self.access_ids.append(access_id)
+        print(f"Access Id: {access_id} Token: {access_token}")
+
+        print("Revoke a specific temporary dataset share access")
+        response = requests.post(f"https://{self.host}/api/revoke/{access_id}", headers=self.headers)
+        self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
+
+        print("Re-authorize download of the complete dataset, triggering generation of a new temporary dataset share")
+        data = { "dataset_id": dataset_id_1 }
+        response = requests.post(f"https://{self.host}/api/authorize", json=data, headers=self.headers)
+        self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
+        details = response.json()
+        download_url = details.get('download_url')
+        rclone_copy = details.get('rclone_copy')
+        access_id = details.get('access_id')
+        access_token = details.get('access_token')
+        self.assertIsNotNone(download_url)
+        self.assertIsNotNone(rclone_copy)
+        self.assertIsNotNone(access_id)
+        self.assertIsNotNone(access_token)
         print(f"Access Id: {access_id} Token: {access_token}")
 
         print("Attempt to validate invalid access token")
@@ -387,7 +401,6 @@ class TestApi(unittest.TestCase):
         self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
 
         print("Download the complete dataset using rclone copy command")
-        print(f"Rclone copy command: {rclone_copy}")
         unique_id = uuid.uuid4().hex[:8]
         temp_dir = f"/tmp/rclone_copy_{unique_id}"
         cmd = f"mkdir -p {temp_dir} && cd {temp_dir} && {rclone_copy}"
@@ -395,11 +408,19 @@ class TestApi(unittest.TestCase):
             result = subprocess.run(cmd, shell=True, capture_output=True, text=True, check=True)
             # TODO: verify downloaded dataset content in /tmp
         except subprocess.CalledProcessError as e:
+            print(f"Rclone copy command: {cmd}")
             print(f"Rclone copy command failed: {e.stderr}")
             raise
         finally:
             if os.path.exists(temp_dir):
                 subprocess.run(f"rm -rf {temp_dir}", shell=True)
+
+        print("Verify WebDAV session sentinel file was created")
+        today_str = datetime.date.today().strftime('%Y-%m-%d')
+        webdav_sessions_dir = f"{os.environ['DOWNLOAD_CACHE_DIR']}/temporary-share-access-webdav/{access_id}/.webdav_sessions"
+        self.assertTrue(os.path.exists(webdav_sessions_dir), f"WebDAV session directory {webdav_sessions_dir} does not exist")
+        sentinel_file = f"{webdav_sessions_dir}/{today_str}"
+        self.assertTrue(os.path.exists(sentinel_file), f"WebDAV session sentinel file {sentinel_file} does not exist")
 
         print("Download the complete dataset using the download URL")
         print(f"Download URL: {download_url}")
@@ -449,7 +470,7 @@ class TestApi(unittest.TestCase):
         # name = dataset_id_1 + ".zip"
         # size = ???
 
-        # TODO: Authorize with invalid share token, resulting in new temporary dataset share being generated self.access_ids.append(access_id)
+        # TODO: Authorize with invalid share token
 
         # --------------------------------------------------------------------------------
 
@@ -478,12 +499,6 @@ class TestApi(unittest.TestCase):
 
         # TODO Test all permutations of POST /api/test requests and verify correct response
         # TODO Retrieve and check content of /api/guidance page
-
-        # --------------------------------------------------------------------------------
-
-        print("Revoke a specific temporary dataset share access")
-        response = requests.post(f"https://{self.host}/api/revoke/{access_id}", headers=self.headers)
-        self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
 
         # --------------------------------------------------------------------------------
         # If all tests passed, record success, in which case tearDown will be done

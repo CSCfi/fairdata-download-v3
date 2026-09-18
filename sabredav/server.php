@@ -48,15 +48,14 @@ $authBackend = new ValidateDownloadServiceToken($validationEndpoint, $trustedTok
 $authPlugin = new \Sabre\DAV\Auth\Plugin($authBackend);
 $server->addPlugin($authPlugin);
 
-// Strip all quota and locking properties from PROPFIND responses to prevent MacOS Finder
-// background probes resulting in mount delays
-$server->on('propFind', function(\Sabre\DAV\PropFind $propFind, \Sabre\DAV\INode $node) {
+$server->on('propFind', function(\Sabre\DAV\PropFind $propFind, \Sabre\DAV\INode $node) use ($publicWebdavRoot) {
 
     if (!($node instanceof \Sabre\DAV\ICollection)) {
         return;
     }
 
     // Strip all quota properties to prevent macOS Finder background probes
+
     $propFind->set('{DAV:}quota-used-bytes', null, 404);
     $propFind->set('{DAV:}quota-available-bytes', null, 404);
     $propFind->set('{DAV:}quota-assigned-bytes', null, 404);
@@ -64,24 +63,20 @@ $server->on('propFind', function(\Sabre\DAV\PropFind $propFind, \Sabre\DAV\INode
     $propFind->set('{DAV:}quota', null, 404);
 
     // Strip locking structures
+
     $propFind->set('{DAV:}supportedlock', null, 404);
     $propFind->set('{DAV:}lockdiscovery', null, 404);
 
     // Construct and publish an event to the Fairdata Web Events API derived from the provided WebDAV PROPFIND
-    // request if it corresponds to the dataset subdirectory of the share. I.e. only PROPFIND requests which
-    // exactly match the request URL pattern /webdav/{accessId}/{datasetId}[/]
-    //
-    // Note: We only record events for PROPFIND requests for the root dataset share folder indicating when
-    // a user initially accesses the share via WebDAV, either mounting or downloading, but not for all WebDAV
-    // requests, which will be too numerous for effecient metrics reporting.  These initial root folder access
-    // events will then be distilled into a single WebDAV access event per user per day for each dataset + access
-    // pair when generating the metrics reports.
-
-    $requestUrl = $_SERVER['REQUEST_URI'] ?? '';
-    $reportUrl = '';
-    $scope = '';
+    // request if it corresponds to the dataset subdirectory of a temporary dataset share, i.e. only PROPFIND
+    // requests which exactly match the request URL pattern /webdav/{accessId}/{datasetId}[/.*]
+    // Note: We maintain a sentinel file to ensure we only report WebDAV access once per day per temporary share.
 
     try {
+
+        $requestUrl = $_SERVER['REQUEST_URI'] ?? '';
+        $reportUrl = '';
+        $scope = '';
 
         if (empty($requestUrl)) {
             throw new Exception("PROPFIND request URL is empty");
@@ -101,6 +96,38 @@ $server->on('propFind', function(\Sabre\DAV\PropFind $propFind, \Sabre\DAV\INode
             $accessId   = $segments[1];
             $datasetId  = $segments[2];
     
+            // Resolve path to the dataset share root directory
+            $shareDir = $publicWebdavRoot . '/' . $accessId;
+
+            // If the dataset share directory doesn't exist, skip reporting
+            if (!is_dir($shareDir)) {
+                return;
+            }
+
+            // If the hidden .webdav_sessions directory doesn't exist, skip reporting
+            $sessionsDir = $shareDir . '/.webdav_sessions';
+            if (!is_dir($sessionsDir)) {
+                return;
+            }
+
+            // Sentinel filename format: {shareDir}/.webdav_sessions/YYYY-MM-DD
+            $today = date('Y-m-d');
+            $sentinelFile = $sessionsDir . '/' . $today;
+
+            // If today's sentinel already exists for this share, skip reporting (only report once per day)
+            if (file_exists($sentinelFile)) {
+                return;
+            }
+
+            // Create sentinel file to mark daily session logged and prevent race conditions
+            if (touch($sentinelFile) !== false) {
+                if (!chmod($sentinelFile, 0660)) {
+                    throw new Exception(sprintf("ERROR: WebDAV metrics failed to set permissions on sentinel file: %s", $sentinelFile));
+                }
+            } else {
+                throw new Exception(sprintf("ERROR: WebDAV metrics failed to touch sentinel file: %s", $sentinelFile));
+            }
+
             $scope = sprintf("%s / WEBDAV / %s", $datasetId, $accessId);
 
             error_log(sprintf("INFO: Publishing WebDAV dataset share access event: %s", $scope));
@@ -132,6 +159,7 @@ $server->on('propFind', function(\Sabre\DAV\PropFind $propFind, \Sabre\DAV\INode
                 throw new Exception($responseBody);
             }
         }
+
     } catch (Throwable $error) {
         error_log(sprintf(
             "ERROR: Failed to publish WebDAV dataset share access event: scope = %s: reportUrl = %s: %s",

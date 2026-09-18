@@ -101,3 +101,27 @@ if cookie use_download_service_v3:
 else
    do things the old way
 ```
+
+### Metrics
+
+Rather than presenting total views and total successful downloads, with the new download service, successful
+zip package downloads is not the whole picture, and dataset publishers will need to consider all of the access
+metrics, including WebDAV access.
+
+It is recommended that the current explicit presentation of total views and successful downloads be replaced
+by a "View Metrics" button/link which opens a modal that presents the following dataset-specific metrics to the
+user, based on the cached values regularly retrieved from metrics.fairdata.fi, which is the same information as
+is presented in the updated monthly reports, and the user is then free to interpret those metrics as they choose:
+
+```text
+Total Views:     {total_views}
+Details Views:   {details_views}
+Data Views:      {data_views}
+Events Views:    {events_views}
+Maps Views       {maps_views}
+Access Granted:  {access_granted}
+WebDAV Access:   {webdav_access}
+Complete Zip:    {complete_successful}
+Partial Zip:     {partial_successful}
+Individual File: {file_successful}
+```
