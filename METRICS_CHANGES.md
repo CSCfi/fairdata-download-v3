@@ -20,7 +20,7 @@ be reported, including any specified scope.
     {ENVIRONMENT} / DOWNLOAD / {DATASET_ID} / AUTHORIZE           / {ACCESS_ID}
     {ENVIRONMENT} / DOWNLOAD / {DATASET_ID} / AUTHORIZE / {SCOPE} / {ACCESS_ID}
 
-## Explicit download events
+## Explicit API download events
 
 Explicit download events will be reported by the API /download endpoint similarly to v2 but using event
 titles which are distinct from v2 event titles:
@@ -32,7 +32,7 @@ titles which are distinct from v2 event titles:
 Note: public reports will no longer include such events, but they will be recorded for internal use, to
 track the frequency of zip downloads and the ratio of complete, partial, and file downloads.
 
-## WebDAV access events
+## New WebDAV events
 
 WebDAV access will be reported for the total number of unique webdav access ids per dataset per day:
 
@@ -41,27 +41,27 @@ WebDAV access will be reported for the total number of unique webdav access ids 
 Note: public reports will not include such events, but they will be recorded for internal use, to track
 the frequency of WebDAV access.
 
-## Interpretaton and Mapping of Legacy Metrics
+## New Access Metrics
 
-Legacy download events will be analyzed, and ACCESS creation events per v3 will be created, though
-the correlation will be imperfect.
+In order to present meaningful and consistent metrics which reflect overall dataset content access, in a
+manner that is compatible with both v2 and v3 of the download service, and which can be used to order
+all datasets according to that general access traffic, three new values will be calculated for each
+dataset:
 
-It is anticipated that all legacy DOWNLOAD events based on each unique authorized download token will
-be counted as a single ACCESS event; though it needs to be determined whether that will overly skew
-the year-to-date and to-date totals to an unreasonable degree.
+    access_days  total days each month when some (any) form of dataset content access occurred
+    webdav_days  total days each month when the dataset content was accessed using WebDAV
+    api_days     total days each month when the dataset content was accessed via the API
+
+These metrics reflect how active a particular dataset has been with regard to users accessing its content,
+and the total day counts are unaffected by the ways in which different users have chosen to access the
+dataset content, nor whether accessing/download the complete dataset or only part of the dataset.
 
 ## Reporting changes
 
-Reporting will be based exclusively on ACCESS creation events which will be added as a new initial column to
-the existing views table, which will be renamed accordingly:
+Reporting will be ordered based on Access Day totals which will be added as a new initial columns to
+the existing download metrics table, which will be renamed accordingly, in addition, metrics for Zip
+downloads will only report successful downloads:
 
-    Dataset | Total Views | Details Views | Data Views | Events Views | Maps Views | Access Granted
+    Dataset | Access Days | WebDAV Days | API Days | Complete Zip |  Partial Zip | Individual File
 
-For dataset publishers, the total occurrences of access granted will be the only truly meaningful metric
-regarding consumption, indicating how many unique users (technically browsers) requested and were granted
-access to the dataset.
-
-The other metrics will be primarily for our use, to track zip download vs WebDAV access of dataset shares. An internal
-report may later be generated which details more specific events such as the following:
-
-    Dataset | Complete Downloads |  Folder Downloads | File Downloads | WebDAV Access
+The complete set of metrics will be reported in all JSON and CSV files.
