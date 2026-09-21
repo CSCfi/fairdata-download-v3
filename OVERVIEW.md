@@ -117,9 +117,9 @@ in the published dataset. In the case of restricted datasets where file metadata
 will be omitted from the detached dataset RO-Crate, and a placeholder notification will be included informing of
 the omission.
 
-* The detached dataset RO-Crate graph will contain a `File` resource object for every file included in the published dataset
-(unless omitted due to restrictions) such that the RO-Crate metadata serves as an exhaustive manifest of the published
-dataset content, whereby:
+* If a Metax file set is defined for the dataset, the detached dataset RO-Crate graph will contain a `File` resource
+object for every file included in the published dataset file set (unless omitted due to restrictions) such that the
+RO-Crate metadata serves as an exhaustive manifest of the published dataset content, whereby:
 
   * the `@id` value is be comprised of the canonical PID URI of the published dataset, with a URI fragment identifier
     (without initial forward slash) corresponding to either the relative pathname of the file as stored in some filesystem
@@ -187,7 +187,7 @@ README.html                       # Stub HTML page that redirects to ro-crate-pr
 ro-crate-preview.html             # RO-Crate Preview of the dataset
 ro-crate-metadata.json            # RO-Crate metadata, including exaustive manifest of file metadata
 ro-crate-metadata.json.sha256     # Contains the SHA-256 checksum of the ro-crate-metadata.json file
-validate.sh                       # Validation utility
+validate.sh                       # Validation utility for checking dataset package content against manifest
 ```
 
 * The attached dataset package will include a utility `validate.sh` which will check that all files in the package
