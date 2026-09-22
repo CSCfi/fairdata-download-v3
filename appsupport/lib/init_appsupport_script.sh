@@ -112,7 +112,6 @@ verify_required_value "DOWNLOAD_SETTINGS"
 verify_required_value "DOWNLOAD_CACHE_DIR"
 verify_required_value "METAX_URL"
 verify_required_value "IDA_DATA_ROOT"
-verify_required_value "IDA_URL"
 
 #--------------------------------------------------------------------------------
 
