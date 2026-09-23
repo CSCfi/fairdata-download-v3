@@ -23,6 +23,10 @@
 
 import sys
 import os
+
+# Silence stdout for all code executed inside the API context
+sys.stdout = open(os.devnull, 'w')
+
 import signal
 import json
 import base64
@@ -46,6 +50,7 @@ if sys.version_info < (3, 12):
 
 # === Ensure coverage details written on sighup, when coverage is being used ===
 
+
 try:
     import coverage
     _cov = coverage.Coverage.current()
@@ -63,15 +68,24 @@ if _cov:
 # === Setup basic logging ===
 
 
+logging.Formatter.converter = time.gmtime
+
+if os.environ.get("DEBUG", "false") == "true":
+    log_level = logging.DEBUG
+else:
+    log_level = logging.INFO
+
 logging.basicConfig(
-    level=logging.DEBUG,
-    format="download: **** [%(levelname)s] %(message)s",
+    level=log_level,
+    format="%(asctime)s download %(levelname)s %(message)s",
+    datefmt="%Y-%m-%dT%H:%M:%SZ",
 )
 
-logger = logging.getLogger("api")
+logger = logging.getLogger("download")
 
 
 # === Security (Bearer token) ===
+
 
 security = HTTPBearer()
 
@@ -544,7 +558,7 @@ async def api_download(
     else:
         target = share_package_root
 
-    logger.info(f"DOWNLOAD TARGET: {target}")
+    logger.debug(f"DOWNLOAD TARGET: {target}")
 
     if not os.path.exists(target):
         raise HTTPException(status_code=404, detail=f"Download target not found: {target}")
@@ -561,8 +575,10 @@ async def api_download(
                     async for chunk in f:
                         yield chunk
                 publish_metrics_event(f"{event_base} / SUCCESS / {access_id}")
+                logger.info(f"Download succeeded for: {dataset_id} {access_id} {scope}")
             except Exception:
                 publish_metrics_event(f"{event_base} / FAILURE / {access_id}")
+                logger.warning(f"Download failed for: {dataset_id} {access_id} {scope}")
                 raise
 
         return StreamingResponse(

@@ -21,9 +21,9 @@
 # @link https://www.csc.fi/
 #--------------------------------------------------------------------------------
 
+import sys
 import requests
 import json
-import sys
 
 SCHEME_TYPES = {
     "http://uri.suomi.fi/codelist/fairdata/agentrole":           "Role",

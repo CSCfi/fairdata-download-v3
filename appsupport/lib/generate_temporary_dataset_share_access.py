@@ -21,8 +21,32 @@
 # @link https://www.csc.fi/
 #--------------------------------------------------------------------------------
 
+import os
 import sys
 import json
+import logging
+import time
+
+# Setup logging before importing core methods
+
+logging.Formatter.converter = time.gmtime
+log_file = "/var/log/fairdata-download-v3/download.log"
+handlers = []
+
+if os.path.exists(os.path.dirname(log_file)):
+    try:
+        handlers.append(logging.FileHandler(log_file))
+    except PermissionError:
+        pass  # Fail gracefully if service not running and no log file
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s download %(levelname)s %(message)s",
+    datefmt="%Y-%m-%dT%H:%M:%SZ",
+    handlers=handlers
+)
+
+
 from download.core import get_required_env_var, generate_temporary_dataset_share_access
 
 

@@ -56,7 +56,7 @@ urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 if sys.version_info < (3, 12):
     raise ImportError("This implementation requires Python 3.12 or later.")
 
-logger = logging.getLogger("api")
+logger = logging.getLogger("download")
 
 PROJECT_USER_PREFIX = 'PSO_'
 STAGING_FOLDER_SUFFIX = '+'
@@ -109,6 +109,11 @@ def get_iso_datetime(datetime_string: str) -> str:
     dt = dt.astimezone(timezone.utc)
     # Output in strict ISO-8601 Zulu form
     return dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def get_iso_datetime_from_unixtime(unixtime: int) -> str:
+    """Converts a Unix timestamp integer to an ISO 8601 UTC Zulu string."""
+    return datetime.fromtimestamp(unixtime, tz=timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def make_read_only(directory: str):
@@ -558,6 +563,8 @@ def generate_temporary_dataset_share_access(dataset_id: str, lifespan: int = Non
     fix_permissions(access_webdav_root)
 
     publish_metrics_event(f"{dataset_id} / ACCESS / {access_id}")
+
+    logger.info(f"Generated new temporary share access: {dataset_id} {access_id} {get_iso_datetime_from_unixtime(expiration)}")
 
     return {
         "dataset_id": dataset_id,
@@ -1015,7 +1022,9 @@ def revoke_temporary_dataset_share_access(access_id: str) -> None:
         sys.stderr.write(f"{msg}\n")
         raise Exception(msg)
 
-    print(f"Temporary dataset share access {access_id} revoked.")
+    msg = f"Revoked temporary dataset share access: {access_id}"
+    print(msg)
+    logger.info(msg)
 
 
 def revoke_all_temporary_dataset_share_access(dataset_id: str | None = None) -> None:
@@ -1109,8 +1118,10 @@ def authorize_temporary_dataset_share_access(
 
     if scope:
         publish_metrics_event(f"{dataset_id} / AUTHORIZE / {normalize_metrics_event_pathname(scope)} / {access_id}")
+        logger.info(f"Authorized temporary share access: {dataset_id} {access_id} {scope}")
     else:
         publish_metrics_event(f"{dataset_id} / AUTHORIZE / {access_id}")
+        logger.info(f"Authorized temporary share access: {dataset_id} {access_id}")
 
     return (details)
 
@@ -1941,7 +1952,9 @@ def generate_manifests():
     # 5. Build traditional sitemap.xml
     build_traditional_sitemap_xml(resources, os.path.join(manifests_dir, "sitemap.xml"))
 
-    print(f"Processed {len(resources)} datasets. Done.")
+    count = len(resources)
+    print(f"Processed {count} datasets. Done.")
+    logger.info(f"Generated manifests for {count} datasets")
 
 
 def generate_dataset_share(dataset_id: str, force: bool = False):
@@ -2125,6 +2138,10 @@ def generate_dataset_share(dataset_id: str, force: bool = False):
     make_read_only(dataset_share_root)
 
     sys.stdout.write(f"Dataset share: {dataset_share_root}\n")
+    msg = f"Generated dataset share: {dataset_id}"
+    if force:
+        msg = f"{msg} (forced)"
+    logger.info(msg)
 
 
 def flush_dataset_share(dataset_id: str) -> None:
@@ -2167,7 +2184,9 @@ def flush_dataset_share(dataset_id: str) -> None:
             shutil.rmtree(share_root)
         except Exception as e:
             raise Exception(f"Failed to flush dataset share for {dataset_id}: {e}\n")
-        
+
+    logger.info(f"Flushed dataset share: {dataset_id}")
+
 
 def flush_all_dataset_shares() -> None:
     """
@@ -2237,17 +2256,17 @@ def publish_metrics_event(title):
     """
     Publish the specified event title to metrics.fairdata.fi
     """
-    timestamp = new_timestamp()
-    logger.info(f"Publishing metrics event: {timestamp} {title}")
     try:
+        timestamp = new_timestamp()
         api = get_required_env_var("FDWE_API")
         token = get_required_env_var("FDWE_TOKEN")
         environment = os.getenv("ENVIRONMENT", "DEV")
         scope = urllib.parse.quote(title)
-        timestamp = urllib.parse.quote(timestamp)
-        url = f"{api}/report?token={token}&environment={environment}&service=DOWNLOAD&scope={scope}&timestamp={timestamp}"
+        timestamp_parameter = urllib.parse.quote(timestamp)
+        url = f"{api}/report?token={token}&environment={environment}&service=DOWNLOAD&scope={scope}&timestamp={timestamp_parameter}"
         response = requests.post(url, verify=False)
         if response.status_code != 200:
             raise Exception(response.text)
+        logger.debug(f"Published metrics event: {timestamp} {title}")
     except BaseException as error:
-        logger.error(f"Failed to publish metrics event: {str(error)}")
+        logger.error(f"Failed to publish metrics event: {timestamp} {title}: {str(error)}")

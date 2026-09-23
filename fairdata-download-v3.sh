@@ -64,7 +64,7 @@ if [[ "$ENVIRONMENT" == "DEV" || "$ENVIRONMENT" == "TEST" || "$ENVIRONMENT" == "
         --threads 1 \
         --worker-class uvicorn.workers.UvicornWorker \
         --bind unix:/run/fairdata-download-v3/fairdata-download-v3.sock \
-        --access-logfile - \
+        --access-logfile /dev/null \
         --error-logfile - \
         --timeout 300
 
@@ -75,7 +75,7 @@ else
         --threads 1 \
         --worker-class uvicorn.workers.UvicornWorker \
         --bind unix:/run/fairdata-download-v3/fairdata-download-v3.sock \
-        --access-logfile - \
+        --access-logfile /dev/null \
         --error-logfile - \
         --timeout 300
 
