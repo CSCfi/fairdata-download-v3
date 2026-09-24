@@ -362,7 +362,7 @@ async def api_get_preview(
         target_div = soup.find("div", {"id": "dataset_package_documentation"})
         if target_div:
             target_div.clear()
-            simulate_production = os.environ.get('SIMULATE_PRODUCTION')
+            simulate_production = os.environ.get('SIMULATE_PRODUCTION', "false") == "true"
             if simulate_production:
                 domain = "fairdata.fi"
             else:

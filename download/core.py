@@ -89,28 +89,6 @@ def get_lang_string(obj: dict) -> str | None:
     return get_first_key_value(obj, [ "en", "fi", "sv", "und" ])
 
 
-def get_iso_datetime(datetime_string: str) -> str:
-    """Returns ISO 8601 UTC Zulu datetime based on specified datatime string
-       Naive datetimes are interpreted as UTC."""
-    # First try built-in datetime ISO parser
-    try:
-        dt = datetime.fromisoformat(datetime_string)
-    except ValueError:
-        # Fallback to dateutil if datetime parse fails
-        try:
-            from dateutil.parser import isoparse
-            dt = isoparse(datetime_string)
-        except Exception as exc:
-            raise ValueError(f"Failed to parse datetime string: {datetime_string}") from exc
-    # If naive timezone, assume UTC
-    if dt.tzinfo is None:
-        dt = dt.replace(tzinfo=timezone.utc)
-    # Convert to UTC
-    dt = dt.astimezone(timezone.utc)
-    # Output in strict ISO-8601 Zulu form
-    return dt.strftime("%Y-%m-%dT%H:%M:%SZ")
-
-
 def get_iso_datetime_from_unixtime(unixtime: int) -> str:
     """Converts a Unix timestamp integer to an ISO 8601 UTC Zulu string."""
     return datetime.fromtimestamp(unixtime, tz=timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -321,7 +299,7 @@ def decode_signed_token(token_secret: str, token: str) -> dict:
     return payload
 
 
-def fetch_metax_dataset(dataset_id: str, datacite: bool = False) -> dict:
+def fetch_metax_dataset(dataset_id: str) -> dict:
     """
     Fetches dataset metadata from Metax or local test files.
     """
@@ -330,16 +308,10 @@ def fetch_metax_dataset(dataset_id: str, datacite: bool = False) -> dict:
 
     # Non-production mock handling
     if environment != "PRODUCTION" and dataset_id == test_dataset_id:
-        if datacite:
-            test_file = os.getenv("TEST_DATASET_DATACITE")
-            if test_file and os.path.exists(test_file):
-                with open(test_file, "r") as f:
-                    return json.load(f)
-        else:
-            test_file = os.getenv("TEST_DATASET_JSON")
-            if test_file and os.path.exists(test_file):
-                with open(test_file, "r") as f:
-                    return json.load(f)
+        test_file = os.getenv("TEST_DATASET_JSON")
+        if test_file and os.path.exists(test_file):
+            with open(test_file, "r") as f:
+                return json.load(f)
 
     metax_url = get_required_env_var("METAX_URL").rstrip("/")
     metax_pass = os.getenv("METAX_PASS")
@@ -347,34 +319,16 @@ def fetch_metax_dataset(dataset_id: str, datacite: bool = False) -> dict:
     if metax_pass:
         headers["Authorization"] = f"Token {metax_pass}"
 
-    if datacite:
-        # First try format datacite, else fall back to fairdata-datacite
-        url1 = f"{metax_url}/datasets/{dataset_id}/metadata-download?format=datacite"
-        url2 = f"{metax_url}/datasets/{dataset_id}/metadata-download?format=fairdata-datacite"
+    url = f"{metax_url}/datasets/{dataset_id}"
+    response = requests.get(url, headers=headers)
 
-        response = requests.get(url1, headers=headers)
+    if response.status_code == 404:
+        raise Exception("The specified dataset does not exist")
 
-        if response.status_code == 404:
-            response = requests.get(url2, headers=headers)
+    if not response.ok:
+        raise Exception("Failed to retrieve dataset details from Metax")
 
-        if response.status_code == 404:
-            raise Exception("The specified dataset does not exist")
-
-        if not response.ok:
-            raise Exception("Failed to retrieve dataset details from Metax")
-
-        return response.json()
-    else:
-        url = f"{metax_url}/datasets/{dataset_id}"
-        response = requests.get(url, headers=headers)
-
-        if response.status_code == 404:
-            raise Exception("The specified dataset does not exist")
-
-        if not response.ok:
-            raise Exception("Failed to retrieve dataset details from Metax")
-
-        return response.json()
+    return response.json()
 
 
 def fetch_metax_dataset_files(dataset_id: str) -> list[dict]:

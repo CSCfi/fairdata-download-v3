@@ -22,8 +22,6 @@
 #--------------------------------------------------------------------------------
 
 # TODO:
-# Ensure all timestamps in Metax metadata are represented in ISO 8601 UTC Zulu format
-# Add JSON-LD descriptions for all Fairdata reference values
 # Review all Metax v3 fields and values to ensure nothing is being missed
 
 import sys
@@ -82,18 +80,6 @@ def generate_local_graph_id() -> str:
     return f"#{id}"
 
 
-def get_pref_label(pref_label_obj: dict) -> str | None:
-    if not pref_label_obj:
-        return None
-    if isinstance(pref_label_obj, dict):
-        if "en" in pref_label_obj:
-            return pref_label_obj["en"]
-        for v in pref_label_obj.values():
-            if isinstance(v, str) and v:
-                return v
-    return None
-
-
 def get_first_key_value(obj: dict, keys: list) -> str | None:
     """Return the value of the first key which exists in the dict, else None"""
     if not obj:
@@ -106,28 +92,6 @@ def get_lang_string(obj: dict) -> str | None:
     if not obj:
         return None
     return get_first_key_value(obj, [ "en", "fi", "sv", "und" ])
-
-
-def get_iso_datetime(datetime_string: str) -> str:
-    """Returns ISO 8601 UTC Zulu datetime based on specified datetime string
-       Naive datetimes are interpreted as UTC."""
-    # First try built-in datetime ISO parser
-    try:
-        dt = datetime.fromisoformat(datetime_string)
-    except ValueError:
-        # Fallback to dateutil if datetime parse fails
-        try:
-            from dateutil.parser import isoparse
-            dt = isoparse(datetime_string)
-        except Exception as exc:
-            raise ValueError(f"Failed to parse datetime string: {datetime_string}") from exc
-    # If naive timezone, assume UTC
-    if dt.tzinfo is None:
-        dt = dt.replace(tzinfo=timezone.utc)
-    # Convert to UTC
-    dt = dt.astimezone(timezone.utc)
-    # Output in strict ISO-8601 Zulu form
-    return dt.strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def convert_bytes_to_human_friendly_string(n_bytes: int) -> str:
@@ -153,21 +117,6 @@ def convert_bytes_to_human_friendly_string(n_bytes: int) -> str:
                 return f"{value:.1f}{suffix}"
 
     return f"{n_bytes}B"  # smaller than 1K
-
-
-def purge_none_values(obj: dict | list):
-    """Recursively remove (in place) all fields with value None, and all None values in lists"""
-    if isinstance(obj, dict):
-        for key in list(obj.keys()):
-            value = obj[key]
-            if value is None:
-                del obj[key]
-            else:
-                purge_none_values(value)
-    elif isinstance(obj, list):
-        # Process each item in place
-        for i, value in enumerate(obj):
-            purge_none_values(value)
 
 
 def purge_empty_values(obj: dict | list, exempt_fields: list[str] | None = None):
@@ -304,7 +253,7 @@ def convert_metax_to_detached_rocrate(metax_dataset: dict, metax_dataset_files: 
     # Access Rights
     access_rights = metax_dataset.get("access_rights", {})
     access_type = access_rights.get("access_type", {})
-    access_rights_label = get_pref_label(access_type.get("pref_label"))
+    access_rights_label = get_lang_string(access_type.get("pref_label"))
     access_rights_url = access_type.get("url")
     if access_rights_url:
         rocrate_dataset["conditionsOfAccess"] = { "@id": access_rights_url }
@@ -332,15 +281,6 @@ def convert_metax_to_detached_rocrate(metax_dataset: dict, metax_dataset_files: 
             value_description["@id"] = id
             rocrate_graph.append(value_description)
             added_to_graph[id] = True
-    if len(licenses) == 0:
-        id = "http://uri.suomi.fi/codelist/fairdata/license/code/notspecified"
-        licenses.append({ "@id": id })
-        if not added_to_graph.get(id): 
-            value_description = FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS.get(id)
-            if value_description:
-                value_description["@id"] = id
-                rocrate_graph.append(value_description)
-                added_to_graph[id] = True
     rocrate_dataset["license"] = licenses[0] if licenses and len(licenses) == 1 else (licenses or None)
 
     # Add license descriptions for licenses used for dataset package resources explicitly, separately from dataset content

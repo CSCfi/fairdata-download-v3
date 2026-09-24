@@ -485,6 +485,7 @@ class TestApi(unittest.TestCase):
         response = requests.post(f"https://{self.host}/api/test", data=data)
         self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
         # TODO: spot check particular content is contained in response
+        # TODO: test all permutations of POST /api/test requests and verify correct response
 
         print("Retrieve and verify the full guidance details")
         guidance_url = "".join([
@@ -497,9 +498,6 @@ class TestApi(unittest.TestCase):
         response = requests.get(f"https://{self.host}{guidance_url}")
         self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
         # TODO: spot check particular content is contained in response
-
-        # TODO Test all permutations of POST /api/test requests and verify correct response
-        # TODO Retrieve and check content of /api/guidance page
 
         # --------------------------------------------------------------------------------
         # If all tests passed, record success, in which case tearDown will be done

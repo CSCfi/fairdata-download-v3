@@ -190,7 +190,7 @@ DATASET_TEMPLATE = {
                 "email": "info@csc.fi",
                 "homepage": {"url": "https://www.csc.fi", "title": {"en": "CSC homepage"}},
                 "parent": {
-                    "pref_label": {"en": "Ministry of Education and Culture"},
+                    "pref_label": {"fi": "Opetus- ja kulttuuriministeriö"},
                     "external_identifier": "https://example.org/organizations/okm"
                 }
             }
@@ -198,7 +198,7 @@ DATASET_TEMPLATE = {
         {
             "roles": ["contributor", "curator", "rights_holder"],
             "person": {"name": "Test User B"},
-            "organization": {"pref_label": {"en": "Test Organization B"}}
+            "organization": {"pref_label": {"fi": "Test Organization B"}}
         }
     ],
     "projects": [
@@ -266,7 +266,5 @@ RESTRICTED_ACCESS_RIGHTS = {
 DATASET_TITLES = [
     { "en": "Test Dataset 1", "fi": "Testiaineisto 1", "sv": "Testdataset 1" },
     { "en": "Test Dataset 2", "fi": "Testiaineisto 2", "sv": "Testdataset 2" },
-    { "en": "Test Dataset 3", "fi": "Testiaineisto 3", "sv": "Testdataset 3" },
-    { "en": "Test Dataset 4", "fi": "Testiaineisto 4", "sv": "Testdataset 4" },
-    { "en": "Test Dataset 5", "fi": "Testiaineisto 5", "sv": "Testdataset 5" }
+    { "en": "Test Dataset 3", "fi": "Testiaineisto 3", "sv": "Testdataset 3" }
 ]

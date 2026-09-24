@@ -30,7 +30,7 @@ ROOT=$(dirname "$SCRIPT_DIR")
 USAGE="
 Fetch the details of the specified dataset from Metax. Output is encoded as JSON.
 
-Usage: $SCRIPT DATASET_ID [--datacite]
+Usage: $SCRIPT DATASET_ID
        $SCRIPT -h
 
 DATASET_ID  the ID of the dataset
@@ -44,54 +44,21 @@ source "$SCRIPT_DIR/lib/init_appsupport_script.sh"
 DATASET_ID="$1"
 verify_required_value "DATASET_ID"
 
-DATACITE=$(echo "$*" | grep -- '--datacite')
-
 #--------------------------------------------------------------------------------
 
-
-if [ "$DATACITE" ]; then
-
-    if [ "$ENVIRONMENT" != "PRODUCTION" ]; then
-        if [ "$DATASET_ID" = "$TEST_DATASET_ID" ]; then
-            cat "$TEST_DATASET_DATACITE"
-            exit 0
-        fi
+if [ "$ENVIRONMENT" != "PRODUCTION" ]; then
+    if [ "$DATASET_ID" = "$TEST_DATASET_ID" ]; then
+        cat "$TEST_DATASET_JSON" | jq --indent 4
+        exit 0
     fi
-
-    # First try datacite with DOI, else try datacite without DOI
-
-    $CURL_GET -H "$METAX_AUTH_HEADER" "${METAX_URL}/datasets/${DATASET_ID}/metadata-download?format=datacite" 2>$ERR >$OUT
-
-    if [ -s $ERR ]; then
-
-        $CURL_GET -H "$METAX_AUTH_HEADER" "${METAX_URL}/datasets/${DATASET_ID}/metadata-download?format=fairdata-datacite" 2>$ERR >$OUT
-
-        if [ -s $ERR ]; then
-            MSG=$(cat $ERR | tr '\n' ' ')
-            echo "Failed to retrieve dataset details from Metax" >&2
-            exit 1
-        fi
-    fi
-
-    cat $OUT
-
-else
-
-    if [ "$ENVIRONMENT" != "PRODUCTION" ]; then
-        if [ "$DATASET_ID" = "$TEST_DATASET_ID" ]; then
-            cat "$TEST_DATASET_JSON" | jq --indent 4
-            exit 0
-        fi
-    fi
-
-    $CURL_GET -H "$METAX_AUTH_HEADER" "${METAX_URL}/datasets/${DATASET_ID}" 2>$ERR >$OUT
-
-    if [ -s $ERR ]; then
-        MSG=$(cat $ERR | tr '\n' ' ')
-        echo "Failed to retrieve dataset details from Metax" >&2
-        exit 1
-    fi
-
-    cat $OUT | jq --indent 4
 fi
 
+$CURL_GET -H "$METAX_AUTH_HEADER" "${METAX_URL}/datasets/${DATASET_ID}" 2>$ERR >$OUT
+
+if [ -s $ERR ]; then
+    MSG=$(cat $ERR | tr '\n' ' ')
+    echo "Failed to retrieve dataset details from Metax" >&2
+    exit 1
+fi
+
+cat $OUT | jq --indent 4
