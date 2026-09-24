@@ -29,6 +29,7 @@ import uuid
 import json
 import datetime
 from common.utils import *
+from common.templates import *
 
 
 class TestApi(unittest.TestCase):
@@ -141,7 +142,7 @@ class TestApi(unittest.TestCase):
         self.assertEqual(len(files), 12)
 
         print("Creating open dataset containing all files in scope of frozen folder")
-        dataset_data = DATASET_TEMPLATE_V3
+        dataset_data = DATASET_TEMPLATE
         dataset_data['metadata_owner']['user'] = self.ida_user
         dataset_data['title'] = DATASET_TITLES[0]
         dataset_data['fileset'] = {
@@ -161,7 +162,7 @@ class TestApi(unittest.TestCase):
         self.assertIsNotNone(dataset_id_1)
 
         print("Creating restricted dataset containing all files in scope of frozen baseline/ subfolder")
-        dataset_data = DATASET_TEMPLATE_V3
+        dataset_data = DATASET_TEMPLATE
         dataset_data['metadata_owner']['user'] = self.ida_user
         dataset_data['title'] = DATASET_TITLES[1]
         dataset_data['access_rights'] = RESTRICTED_ACCESS_RIGHTS
