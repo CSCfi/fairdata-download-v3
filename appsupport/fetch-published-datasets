@@ -63,7 +63,9 @@ if [ -s "$ERR" ]; then
 fi
 
 if [ "$TESTING" = "true" ]; then
-    cat "$OUT" | jq '.results' --indent 4
+    cat "$OUT" | jq  --indent 4 '.results'
 else
-    cat "$OUT" | jq --indent 4
+    # Sort datasets from least files to most files, so when using the listing to generate dataset shares
+    # we generate the maximum number of datasets as quickly as possible so they are available for access
+    cat "$OUT" | jq --indent 4 'sort_by(.fileset.total_files_count)'
 fi
