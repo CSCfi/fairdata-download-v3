@@ -16,8 +16,6 @@
 # @license GNU Affero General Public License, version 3
 # @link https://www.csc.fi/
 # ----------------------------------------------------------------------------------
-# flatten-for-ingestion.sh
-#
 # Flattens a Fairdata Download Service attached dataset package, in place,
 # into a simplified, traditional single-root attached RO-Crate containing only
 # the originally published dataset content. This is for ingestion into
