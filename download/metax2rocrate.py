@@ -329,13 +329,15 @@ def convert_metax_to_detached_rocrate(metax_dataset: dict, metax_dataset_files: 
                     if not added_to_graph.get(orgid):
                         org_description["@id"] = orgid
                         rocrate_graph.append(org_description)
+                        added_to_graph[orgid] = True
                 else:
-                    rocrate_graph.append({
-                        "@id": orgid,
-                        "@type": "Organization",
-                        "name": get_lang_string(org.get("pref_label"))
-                    })
-                added_to_graph[orgid] = True
+                    if not added_to_graph.get(orgid):
+                        rocrate_graph.append({
+                            "@id": orgid,
+                            "@type": "Organization",
+                            "name": get_lang_string(org.get("pref_label"))
+                        })
+                        added_to_graph[orgid] = True
             roles = actor["roles"]
             if "creator" in roles:
                 creators.append({ "@id": id })
