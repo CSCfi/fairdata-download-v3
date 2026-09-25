@@ -208,9 +208,11 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
         "relatedLink": [
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/CC0-1.0"
         ],
-        "describedby": "https://spdx.org/licenses/CC0-1.0.jsonld",
+        "describedby": {
+            "@id": "https://spdx.org/licenses/CC0-1.0.jsonld"
+        },
         "url": "https://creativecommons.org/publicdomain/zero/1.0/",
-        "sameAs": "https://creativecommons.org/publicdomain/zero/1.0"
+        "identifier": "https://creativecommons.org/publicdomain/zero/1.0"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-4.0": {
         "@type": "CreativeWork",
@@ -218,9 +220,11 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
         "relatedLink": [
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/CC-BY-4.0"
         ],
-        "describedby": "https://spdx.org/licenses/CC-BY-4.0.jsonld",
+        "describedby": {
+            "@id": "https://spdx.org/licenses/CC-BY-4.0.jsonld"
+        },
         "url": "https://creativecommons.org/licenses/by/4.0/",
-        "sameAs": "https://creativecommons.org/licenses/by/4.0"
+        "identifier": "https://creativecommons.org/licenses/by/4.0"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-SA-4.0": {
         "@type": "CreativeWork",
@@ -228,9 +232,11 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
         "relatedLink": [
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/CC-BY-SA-4.0"
         ],
-        "describedby": "https://spdx.org/licenses/CC-BY-SA-4.0.jsonld",
+        "describedby": {
+            "@id": "https://spdx.org/licenses/CC-BY-SA-4.0.jsonld"
+        },
         "url": "https://creativecommons.org/licenses/by-sa/4.0/",
-        "sameAs": "https://creativecommons.org/licenses/by-sa/4.0"
+        "identifier": "https://creativecommons.org/licenses/by-sa/4.0"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-NC-4.0": {
         "@type": "CreativeWork",
@@ -238,9 +244,11 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
         "relatedLink": [
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/CC-BY-NC-4.0"
         ],
-        "describedby": "https://spdx.org/licenses/CC-BY-NC-4.0.jsonld",
+        "describedby": {
+            "@id": "https://spdx.org/licenses/CC-BY-NC-4.0.jsonld"
+        },
         "url": "https://creativecommons.org/licenses/by-nc/4.0/",
-        "sameAs": "https://creativecommons.org/licenses/by-nc/4.0"
+        "identifier": "https://creativecommons.org/licenses/by-nc/4.0"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/ODC-PDDL-1.0": {
         "@type": "CreativeWork",
@@ -248,9 +256,11 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
         "relatedLink": [
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/ODC-PDDL-1.0"
         ],
-        "describedby": "https://spdx.org/licenses/PDDL-1.0.jsonld",
+        "describedby": {
+            "@id": "https://spdx.org/licenses/PDDL-1.0.jsonld"
+        },
         "url": "https://opendatacommons.org/licenses/pddl/1-0/",
-        "sameAs": "https://opendatacommons.org/licenses/pddl/1-0"
+        "identifier": "https://opendatacommons.org/licenses/pddl/1-0"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/ODbL-1.0": {
         "@type": "CreativeWork",
@@ -258,9 +268,11 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
         "relatedLink": [
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/ODbL-1.0"
         ],
-        "describedby": "https://spdx.org/licenses/ODbL-1.0.jsonld",
+        "describedby": {
+            "@id": "https://spdx.org/licenses/ODbL-1.0.jsonld"
+        },
         "url": "https://opendatacommons.org/licenses/odbl/1-0/",
-        "sameAs": "https://opendatacommons.org/licenses/odbl/1-0"
+        "identifier": "https://opendatacommons.org/licenses/odbl/1-0"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/ODC-BY-1.0": {
         "@type": "CreativeWork",
@@ -268,9 +280,11 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
         "relatedLink": [
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/ODC-BY-1.0"
         ],
-        "describedby": "https://spdx.org/licenses/ODC-BY-1.0.jsonld",
+        "describedby": {
+            "@id": "https://spdx.org/licenses/ODC-BY-1.0.jsonld"
+        },
         "url": "https://opendatacommons.org/licenses/by/1-0/",
-        "sameAs": "https://opendatacommons.org/licenses/by/1-0"
+        "identifier": "https://opendatacommons.org/licenses/by/1-0"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/GFDL-1.3-no-cover-texts-no-invariant-sections": {
         "@type": "CreativeWork",
@@ -278,9 +292,11 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
         "relatedLink": [
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/GFDL-1.3-no-cover-texts-no-invariant-sections"
         ],
-        "describedby": "https://spdx.org/licenses/GFDL-1.3-no-cover-texts-no-invariant-sections.jsonld",
+        "describedby": {
+            "@id": "https://spdx.org/licenses/GFDL-1.3-no-cover-texts-no-invariant-sections.jsonld"
+        },
         "url": "https://www.gnu.org/licenses/fdl-1.3.html",
-        "sameAs": "https://www.gnu.org/licenses/fdl-1.3.html"
+        "identifier": "https://www.gnu.org/licenses/fdl-1.3.html"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-3.0": {
         "@type": "CreativeWork",
@@ -288,9 +304,11 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
         "relatedLink": [
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/CC-BY-3.0"
         ],
-        "describedby": "https://spdx.org/licenses/CC-BY-3.0.jsonld",
+        "describedby": {
+            "@id": "https://spdx.org/licenses/CC-BY-3.0.jsonld"
+        },
         "url": "https://creativecommons.org/licenses/by/3.0/",
-        "sameAs": "https://creativecommons.org/licenses/by/3.0"
+        "identifier": "https://creativecommons.org/licenses/by/3.0"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-SA-3.0": {
         "@type": "CreativeWork",
@@ -298,9 +316,11 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
         "relatedLink": [
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/CC-BY-SA-3.0"
         ],
-        "describedby": "https://spdx.org/licenses/CC-BY-SA-3.0.jsonld",
+        "describedby": {
+            "@id": "https://spdx.org/licenses/CC-BY-SA-3.0.jsonld"
+        },
         "url": "https://creativecommons.org/licenses/by-sa/3.0/",
-        "sameAs": "https://creativecommons.org/licenses/by-sa/3.0"
+        "identifier": "https://creativecommons.org/licenses/by-sa/3.0"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-NC-3.0": {
         "@type": "CreativeWork",
@@ -308,9 +328,11 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
         "relatedLink": [
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/CC-BY-NC-3.0"
         ],
-        "describedby": "https://spdx.org/licenses/CC-BY-NC-3.0.jsonld",
+        "describedby": {
+            "@id": "https://spdx.org/licenses/CC-BY-NC-3.0.jsonld"
+        },
         "url": "https://creativecommons.org/licenses/by-nc/3.0/",
-        "sameAs": "https://creativecommons.org/licenses/by-nc/3.0"
+        "identifier": "https://creativecommons.org/licenses/by-nc/3.0"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-2.0": {
         "@type": "CreativeWork",
@@ -318,9 +340,11 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
         "relatedLink": [
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/CC-BY-2.0"
         ],
-        "describedby": "https://spdx.org/licenses/CC-BY-2.0.jsonld",
+        "describedby": {
+            "@id": "https://spdx.org/licenses/CC-BY-2.0.jsonld"
+        },
         "url": "https://creativecommons.org/licenses/by/2.0/",
-        "sameAs": "https://creativecommons.org/licenses/by/2.0"
+        "identifier": "https://creativecommons.org/licenses/by/2.0"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-SA-2.0": {
         "@type": "CreativeWork",
@@ -328,9 +352,11 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
         "relatedLink": [
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/CC-BY-SA-2.0"
         ],
-        "describedby": "https://spdx.org/licenses/CC-BY-SA-2.0.jsonld",
+        "describedby": {
+            "@id": "https://spdx.org/licenses/CC-BY-SA-2.0.jsonld"
+        },
         "url": "https://creativecommons.org/licenses/by-sa/2.0/",
-        "sameAs": "https://creativecommons.org/licenses/by-sa/2.0"
+        "identifier": "https://creativecommons.org/licenses/by-sa/2.0"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-NC-2.0": {
         "@type": "CreativeWork",
@@ -338,9 +364,11 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
         "relatedLink": [
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/CC-BY-NC-2.0"
         ],
-        "describedby": "https://spdx.org/licenses/CC-BY-NC-2.0.jsonld",
+        "describedby": {
+            "@id": "https://spdx.org/licenses/CC-BY-NC-2.0.jsonld"
+        },
         "url": "https://creativecommons.org/licenses/by-nc/2.0/",
-        "sameAs": "https://creativecommons.org/licenses/by-nc/2.0"
+        "identifier": "https://creativecommons.org/licenses/by-nc/2.0"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-1.0": {
         "@type": "CreativeWork",
@@ -348,9 +376,11 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
         "relatedLink": [
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/CC-BY-1.0"
         ],
-        "describedby": "https://spdx.org/licenses/CC-BY-1.0.jsonld",
+        "describedby": {
+            "@id": "https://spdx.org/licenses/CC-BY-1.0.jsonld"
+        },
         "url": "https://creativecommons.org/licenses/by/1.0/",
-        "sameAs": "https://creativecommons.org/licenses/by/1.0"
+        "identifier": "https://creativecommons.org/licenses/by/1.0"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-SA-1.0": {
         "@type": "CreativeWork",
@@ -358,9 +388,11 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
         "relatedLink": [
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/CC-BY-SA-1.0"
         ],
-        "describedby": "https://spdx.org/licenses/CC-BY-SA-1.0.jsonld",
+        "describedby": {
+            "@id": "https://spdx.org/licenses/CC-BY-SA-1.0.jsonld"
+        },
         "url": "https://creativecommons.org/licenses/by-sa/1.0/",
-        "sameAs": "https://creativecommons.org/licenses/by-sa/1.0"
+        "identifier": "https://creativecommons.org/licenses/by-sa/1.0"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-NC-1.0": {
         "@type": "CreativeWork",
@@ -368,9 +400,11 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
         "relatedLink": [
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/CC-BY-NC-1.0"
         ],
-        "describedby": "https://spdx.org/licenses/CC-BY-NC-1.0.jsonld",
+        "describedby": {
+            "@id": "https://spdx.org/licenses/CC-BY-NC-1.0.jsonld"
+        },
         "url": "https://creativecommons.org/licenses/by-nc/1.0/",
-        "sameAs": "https://creativecommons.org/licenses/by-nc/1.0"
+        "identifier": "https://creativecommons.org/licenses/by-nc/1.0"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/other": {
         "@type": "CreativeWork",
@@ -427,9 +461,11 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
         "relatedLink": [
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/Apache-2.0"
         ],
-        "describedby": "https://spdx.org/licenses/Apache-2.0.jsonld",
+        "describedby": {
+            "@id": "https://spdx.org/licenses/Apache-2.0.jsonld"
+        },
         "url": "https://www.apache.org/licenses/LICENSE-2.0",
-        "sameAs": "https://www.apache.org/licenses/LICENSE-2.0"
+        "identifier": "https://www.apache.org/licenses/LICENSE-2.0"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/ClarinPUB-1.0": {
         "@type": "CreativeWork",
@@ -438,7 +474,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/ClarinPUB-1.0"
         ],
         "url": "https://www.clarin.eu/content/clarin-pub-license-v10",
-        "sameAs": "https://www.clarin.eu/content/clarin-pub-license-v10"
+        "identifier": "https://www.clarin.eu/content/clarin-pub-license-v10"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/ClarinACA-1.0": {
         "@type": "CreativeWork",
@@ -447,7 +483,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/ClarinACA-1.0"
         ],
         "url": "https://www.clarin.eu/content/clarin-aca-license-v10",
-        "sameAs": "https://www.clarin.eu/content/clarin-aca-license-v10"
+        "identifier": "https://www.clarin.eu/content/clarin-aca-license-v10"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/ClarinACA%2BNC-1.0": {
         "@type": "CreativeWork",
@@ -456,7 +492,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/ClarinACA%2BNC-1.0"
         ],
         "url": "https://www.clarin.eu/content/clarin-aca-license-v10",
-        "sameAs": "https://www.clarin.eu/content/clarin-aca-license-v10"
+        "identifier": "https://www.clarin.eu/content/clarin-aca-license-v10"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/ClarinRES-1.0": {
         "@type": "CreativeWork",
@@ -465,7 +501,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/ClarinRES-1.0"
         ],
         "url": "https://www.clarin.eu/content/clarin-res-license-v10",
-        "sameAs": "https://www.clarin.eu/content/clarin-res-license-v10"
+        "identifier": "https://www.clarin.eu/content/clarin-res-license-v10"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-ND-3.0": {
         "@type": "CreativeWork",
@@ -473,9 +509,11 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
         "relatedLink": [
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/CC-BY-ND-3.0"
         ],
-        "describedby": "https://spdx.org/licenses/CC-BY-ND-3.0.jsonld",
+        "describedby": {
+            "@id": "https://spdx.org/licenses/CC-BY-ND-3.0.jsonld"
+        },
         "url": "https://creativecommons.org/licenses/by-nd/3.0/",
-        "sameAs": "https://creativecommons.org/licenses/by-nd/3.0"
+        "identifier": "https://creativecommons.org/licenses/by-nd/3.0"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-ND-4.0": {
         "@type": "CreativeWork",
@@ -483,9 +521,11 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
         "relatedLink": [
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/CC-BY-ND-4.0"
         ],
-        "describedby": "https://spdx.org/licenses/CC-BY-ND-4.0.jsonld",
+        "describedby": {
+            "@id": "https://spdx.org/licenses/CC-BY-ND-4.0.jsonld"
+        },
         "url": "https://creativecommons.org/licenses/by-nd/4.0/",
-        "sameAs": "https://creativecommons.org/licenses/by-nd/4.0"
+        "identifier": "https://creativecommons.org/licenses/by-nd/4.0"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-NC-SA-3.0": {
         "@type": "CreativeWork",
@@ -493,9 +533,11 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
         "relatedLink": [
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/CC-BY-NC-SA-3.0"
         ],
-        "describedby": "https://spdx.org/licenses/CC-BY-NC-SA-3.0.jsonld",
+        "describedby": {
+            "@id": "https://spdx.org/licenses/CC-BY-NC-SA-3.0.jsonld"
+        },
         "url": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
-        "sameAs": "https://creativecommons.org/licenses/by-nc-sa/3.0"
+        "identifier": "https://creativecommons.org/licenses/by-nc-sa/3.0"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-NC-SA-4.0": {
         "@type": "CreativeWork",
@@ -503,9 +545,11 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
         "relatedLink": [
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/CC-BY-NC-SA-4.0"
         ],
-        "describedby": "https://spdx.org/licenses/CC-BY-NC-SA-4.0.jsonld",
+        "describedby": {
+            "@id": "https://spdx.org/licenses/CC-BY-NC-SA-4.0.jsonld"
+        },
         "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-        "sameAs": "https://creativecommons.org/licenses/by-nc-sa/4.0"
+        "identifier": "https://creativecommons.org/licenses/by-nc-sa/4.0"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-NC-ND-3.0": {
         "@type": "CreativeWork",
@@ -513,9 +557,11 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
         "relatedLink": [
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/CC-BY-NC-ND-3.0"
         ],
-        "describedby": "https://spdx.org/licenses/CC-BY-NC-ND-3.0.jsonld",
+        "describedby": {
+            "@id": "https://spdx.org/licenses/CC-BY-NC-ND-3.0.jsonld"
+        },
         "url": "https://creativecommons.org/licenses/by-nc-nd/3.0/",
-        "sameAs": "https://creativecommons.org/licenses/by-nc-nd/3.0"
+        "identifier": "https://creativecommons.org/licenses/by-nc-nd/3.0"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-NC-ND-4.0": {
         "@type": "CreativeWork",
@@ -523,9 +569,11 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
         "relatedLink": [
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/CC-BY-NC-ND-4.0"
         ],
-        "describedby": "https://spdx.org/licenses/CC-BY-NC-ND-4.0.jsonld",
+        "describedby": {
+            "@id": "https://spdx.org/licenses/CC-BY-NC-ND-4.0.jsonld"
+        },
         "url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
-        "sameAs": "https://creativecommons.org/licenses/by-nc-nd/4.0"
+        "identifier": "https://creativecommons.org/licenses/by-nc-nd/4.0"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/undernegotiation": {
         "@type": "CreativeWork",
@@ -540,9 +588,11 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
         "relatedLink": [
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/MIT"
         ],
-        "describedby": "https://spdx.org/licenses/MIT.jsonld",
+        "describedby": {
+            "@id": "https://spdx.org/licenses/MIT.jsonld"
+        },
         "url": "https://opensource.org/license/mit/",
-        "sameAs": "https://opensource.org/license/mit"
+        "identifier": "https://opensource.org/license/mit"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/MIT-0": {
         "@type": "CreativeWork",
@@ -550,9 +600,11 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
         "relatedLink": [
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/license/codes/MIT-0"
         ],
-        "describedby": "https://spdx.org/licenses/MIT-0.jsonld",
+        "describedby": {
+            "@id": "https://spdx.org/licenses/MIT-0.jsonld"
+        },
         "url": "https://opensource.org/license/mit-0/",
-        "sameAs": "https://opensource.org/license/mit-0"
+        "identifier": "https://opensource.org/license/mit-0"
     },
     "http://uri.suomi.fi/codelist/fairdata/preservation_event/code/com": {
         "@type": "Event",
@@ -1660,7 +1712,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10076"
         ],
         "url": "https://www.aalto.fi/en",
-        "sameAs": "https://ror.org/020hwjq30"
+        "identifier": "https://ror.org/020hwjq30"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10076-A800": {
         "@type": "Organization",
@@ -1669,7 +1721,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10076-A800"
         ],
         "url": "https://www.aalto.fi/en",
-        "sameAs": "https://ror.org/020hwjq30"
+        "identifier": "https://ror.org/020hwjq30"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10076-A801": {
         "@type": "Organization",
@@ -1678,7 +1730,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10076-A801"
         ],
         "url": "https://www.aalto.fi/en",
-        "sameAs": "https://ror.org/020hwjq30"
+        "identifier": "https://ror.org/020hwjq30"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10076-A802": {
         "@type": "Organization",
@@ -1687,7 +1739,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10076-A802"
         ],
         "url": "https://www.aalto.fi/en",
-        "sameAs": "https://ror.org/020hwjq30"
+        "identifier": "https://ror.org/020hwjq30"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10076-A803": {
         "@type": "Organization",
@@ -1696,7 +1748,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10076-A803"
         ],
         "url": "https://www.aalto.fi/en",
-        "sameAs": "https://ror.org/020hwjq30"
+        "identifier": "https://ror.org/020hwjq30"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10076-A805": {
         "@type": "Organization",
@@ -1705,7 +1757,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10076-A805"
         ],
         "url": "https://www.aalto.fi/en",
-        "sameAs": "https://ror.org/020hwjq30"
+        "identifier": "https://ror.org/020hwjq30"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10076-A850": {
         "@type": "Organization",
@@ -1714,7 +1766,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10076-A850"
         ],
         "url": "https://www.aalto.fi/en",
-        "sameAs": "https://ror.org/020hwjq30"
+        "identifier": "https://ror.org/020hwjq30"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10076-A899": {
         "@type": "Organization",
@@ -1723,7 +1775,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10076-A899"
         ],
         "url": "https://www.aalto.fi/en",
-        "sameAs": "https://ror.org/020hwjq30"
+        "identifier": "https://ror.org/020hwjq30"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10076-E700": {
         "@type": "Organization",
@@ -1732,7 +1784,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10076-E700"
         ],
         "url": "https://www.aalto.fi/en",
-        "sameAs": "https://ror.org/020hwjq30"
+        "identifier": "https://ror.org/020hwjq30"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10076-E701": {
         "@type": "Organization",
@@ -1741,7 +1793,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10076-E701"
         ],
         "url": "https://www.aalto.fi/en",
-        "sameAs": "https://ror.org/020hwjq30"
+        "identifier": "https://ror.org/020hwjq30"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10076-E702": {
         "@type": "Organization",
@@ -1750,7 +1802,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10076-E702"
         ],
         "url": "https://www.aalto.fi/en",
-        "sameAs": "https://ror.org/020hwjq30"
+        "identifier": "https://ror.org/020hwjq30"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10076-E703": {
         "@type": "Organization",
@@ -1759,7 +1811,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10076-E703"
         ],
         "url": "https://www.aalto.fi/en",
-        "sameAs": "https://ror.org/020hwjq30"
+        "identifier": "https://ror.org/020hwjq30"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10076-E704": {
         "@type": "Organization",
@@ -1768,7 +1820,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10076-E704"
         ],
         "url": "https://www.aalto.fi/en",
-        "sameAs": "https://ror.org/020hwjq30"
+        "identifier": "https://ror.org/020hwjq30"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10076-E706": {
         "@type": "Organization",
@@ -1777,7 +1829,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10076-E706"
         ],
         "url": "https://www.aalto.fi/en",
-        "sameAs": "https://ror.org/020hwjq30"
+        "identifier": "https://ror.org/020hwjq30"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10076-E707": {
         "@type": "Organization",
@@ -1786,7 +1838,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10076-E707"
         ],
         "url": "https://www.aalto.fi/en",
-        "sameAs": "https://ror.org/020hwjq30"
+        "identifier": "https://ror.org/020hwjq30"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10076-E710": {
         "@type": "Organization",
@@ -1795,7 +1847,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10076-E710"
         ],
         "url": "https://www.aalto.fi/en",
-        "sameAs": "https://ror.org/020hwjq30"
+        "identifier": "https://ror.org/020hwjq30"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10076-E720": {
         "@type": "Organization",
@@ -1804,7 +1856,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10076-E720"
         ],
         "url": "https://www.aalto.fi/en",
-        "sameAs": "https://ror.org/020hwjq30"
+        "identifier": "https://ror.org/020hwjq30"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10076-E790": {
         "@type": "Organization",
@@ -1813,7 +1865,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10076-E790"
         ],
         "url": "https://www.aalto.fi/en",
-        "sameAs": "https://ror.org/020hwjq30"
+        "identifier": "https://ror.org/020hwjq30"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10076-T100": {
         "@type": "Organization",
@@ -1822,7 +1874,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10076-T100"
         ],
         "url": "https://www.aalto.fi/en",
-        "sameAs": "https://ror.org/020hwjq30"
+        "identifier": "https://ror.org/020hwjq30"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10076-T101": {
         "@type": "Organization",
@@ -1831,7 +1883,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10076-T101"
         ],
         "url": "https://www.aalto.fi/en",
-        "sameAs": "https://ror.org/020hwjq30"
+        "identifier": "https://ror.org/020hwjq30"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10076-T102": {
         "@type": "Organization",
@@ -1840,7 +1892,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10076-T102"
         ],
         "url": "https://www.aalto.fi/en",
-        "sameAs": "https://ror.org/020hwjq30"
+        "identifier": "https://ror.org/020hwjq30"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10076-T103": {
         "@type": "Organization",
@@ -1849,7 +1901,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10076-T103"
         ],
         "url": "https://www.aalto.fi/en",
-        "sameAs": "https://ror.org/020hwjq30"
+        "identifier": "https://ror.org/020hwjq30"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10076-T104": {
         "@type": "Organization",
@@ -1858,7 +1910,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10076-T104"
         ],
         "url": "https://www.aalto.fi/en",
-        "sameAs": "https://ror.org/020hwjq30"
+        "identifier": "https://ror.org/020hwjq30"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10076-T105": {
         "@type": "Organization",
@@ -1867,7 +1919,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10076-T105"
         ],
         "url": "https://www.aalto.fi/en",
-        "sameAs": "https://ror.org/020hwjq30"
+        "identifier": "https://ror.org/020hwjq30"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10076-T106": {
         "@type": "Organization",
@@ -1876,7 +1928,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10076-T106"
         ],
         "url": "https://www.aalto.fi/en",
-        "sameAs": "https://ror.org/020hwjq30"
+        "identifier": "https://ror.org/020hwjq30"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10076-T107": {
         "@type": "Organization",
@@ -1885,7 +1937,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10076-T107"
         ],
         "url": "https://www.aalto.fi/en",
-        "sameAs": "https://ror.org/020hwjq30"
+        "identifier": "https://ror.org/020hwjq30"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10076-T199": {
         "@type": "Organization",
@@ -1894,7 +1946,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10076-T199"
         ],
         "url": "https://www.aalto.fi/en",
-        "sameAs": "https://ror.org/020hwjq30"
+        "identifier": "https://ror.org/020hwjq30"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10076-T200": {
         "@type": "Organization",
@@ -1903,7 +1955,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10076-T200"
         ],
         "url": "https://www.aalto.fi/en",
-        "sameAs": "https://ror.org/020hwjq30"
+        "identifier": "https://ror.org/020hwjq30"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10076-T201": {
         "@type": "Organization",
@@ -1912,7 +1964,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10076-T201"
         ],
         "url": "https://www.aalto.fi/en",
-        "sameAs": "https://ror.org/020hwjq30"
+        "identifier": "https://ror.org/020hwjq30"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10076-T210": {
         "@type": "Organization",
@@ -1921,7 +1973,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10076-T210"
         ],
         "url": "https://www.aalto.fi/en",
-        "sameAs": "https://ror.org/020hwjq30"
+        "identifier": "https://ror.org/020hwjq30"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10076-T211": {
         "@type": "Organization",
@@ -1930,7 +1982,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10076-T211"
         ],
         "url": "https://www.aalto.fi/en",
-        "sameAs": "https://ror.org/020hwjq30"
+        "identifier": "https://ror.org/020hwjq30"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10076-T212": {
         "@type": "Organization",
@@ -1939,7 +1991,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10076-T212"
         ],
         "url": "https://www.aalto.fi/en",
-        "sameAs": "https://ror.org/020hwjq30"
+        "identifier": "https://ror.org/020hwjq30"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10076-T213": {
         "@type": "Organization",
@@ -1948,7 +2000,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10076-T213"
         ],
         "url": "https://www.aalto.fi/en",
-        "sameAs": "https://ror.org/020hwjq30"
+        "identifier": "https://ror.org/020hwjq30"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10076-T214": {
         "@type": "Organization",
@@ -1957,7 +2009,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10076-T214"
         ],
         "url": "https://www.aalto.fi/en",
-        "sameAs": "https://ror.org/020hwjq30"
+        "identifier": "https://ror.org/020hwjq30"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10076-T300": {
         "@type": "Organization",
@@ -1966,7 +2018,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10076-T300"
         ],
         "url": "https://www.aalto.fi/en",
-        "sameAs": "https://ror.org/020hwjq30"
+        "identifier": "https://ror.org/020hwjq30"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10076-T302": {
         "@type": "Organization",
@@ -1975,7 +2027,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10076-T302"
         ],
         "url": "https://www.aalto.fi/en",
-        "sameAs": "https://ror.org/020hwjq30"
+        "identifier": "https://ror.org/020hwjq30"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10076-T304": {
         "@type": "Organization",
@@ -1984,7 +2036,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10076-T304"
         ],
         "url": "https://www.aalto.fi/en",
-        "sameAs": "https://ror.org/020hwjq30"
+        "identifier": "https://ror.org/020hwjq30"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10076-T307": {
         "@type": "Organization",
@@ -1993,7 +2045,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10076-T307"
         ],
         "url": "https://www.aalto.fi/en",
-        "sameAs": "https://ror.org/020hwjq30"
+        "identifier": "https://ror.org/020hwjq30"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10076-T310": {
         "@type": "Organization",
@@ -2002,7 +2054,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10076-T310"
         ],
         "url": "https://www.aalto.fi/en",
-        "sameAs": "https://ror.org/020hwjq30"
+        "identifier": "https://ror.org/020hwjq30"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10076-T313": {
         "@type": "Organization",
@@ -2011,7 +2063,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10076-T313"
         ],
         "url": "https://www.aalto.fi/en",
-        "sameAs": "https://ror.org/020hwjq30"
+        "identifier": "https://ror.org/020hwjq30"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10076-T314": {
         "@type": "Organization",
@@ -2020,7 +2072,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10076-T314"
         ],
         "url": "https://www.aalto.fi/en",
-        "sameAs": "https://ror.org/020hwjq30"
+        "identifier": "https://ror.org/020hwjq30"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10076-T320": {
         "@type": "Organization",
@@ -2029,7 +2081,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10076-T320"
         ],
         "url": "https://www.aalto.fi/en",
-        "sameAs": "https://ror.org/020hwjq30"
+        "identifier": "https://ror.org/020hwjq30"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10076-T400": {
         "@type": "Organization",
@@ -2038,7 +2090,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10076-T400"
         ],
         "url": "https://www.aalto.fi/en",
-        "sameAs": "https://ror.org/020hwjq30"
+        "identifier": "https://ror.org/020hwjq30"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10076-T403": {
         "@type": "Organization",
@@ -2047,7 +2099,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10076-T403"
         ],
         "url": "https://www.aalto.fi/en",
-        "sameAs": "https://ror.org/020hwjq30"
+        "identifier": "https://ror.org/020hwjq30"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10076-T404": {
         "@type": "Organization",
@@ -2056,7 +2108,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10076-T404"
         ],
         "url": "https://www.aalto.fi/en",
-        "sameAs": "https://ror.org/020hwjq30"
+        "identifier": "https://ror.org/020hwjq30"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10076-T405": {
         "@type": "Organization",
@@ -2065,7 +2117,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10076-T405"
         ],
         "url": "https://www.aalto.fi/en",
-        "sameAs": "https://ror.org/020hwjq30"
+        "identifier": "https://ror.org/020hwjq30"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10076-T407": {
         "@type": "Organization",
@@ -2074,7 +2126,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10076-T407"
         ],
         "url": "https://www.aalto.fi/en",
-        "sameAs": "https://ror.org/020hwjq30"
+        "identifier": "https://ror.org/020hwjq30"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10076-T408": {
         "@type": "Organization",
@@ -2083,7 +2135,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10076-T408"
         ],
         "url": "https://www.aalto.fi/en",
-        "sameAs": "https://ror.org/020hwjq30"
+        "identifier": "https://ror.org/020hwjq30"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10076-T409": {
         "@type": "Organization",
@@ -2092,7 +2144,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10076-T409"
         ],
         "url": "https://www.aalto.fi/en",
-        "sameAs": "https://ror.org/020hwjq30"
+        "identifier": "https://ror.org/020hwjq30"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10076-T410": {
         "@type": "Organization",
@@ -2101,7 +2153,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10076-T410"
         ],
         "url": "https://www.aalto.fi/en",
-        "sameAs": "https://ror.org/020hwjq30"
+        "identifier": "https://ror.org/020hwjq30"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10076-T411": {
         "@type": "Organization",
@@ -2110,7 +2162,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10076-T411"
         ],
         "url": "https://www.aalto.fi/en",
-        "sameAs": "https://ror.org/020hwjq30"
+        "identifier": "https://ror.org/020hwjq30"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10076-T499": {
         "@type": "Organization",
@@ -2119,7 +2171,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10076-T499"
         ],
         "url": "https://www.aalto.fi/en",
-        "sameAs": "https://ror.org/020hwjq30"
+        "identifier": "https://ror.org/020hwjq30"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10076-U100": {
         "@type": "Organization",
@@ -2128,7 +2180,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10076-U100"
         ],
         "url": "https://www.aalto.fi/en",
-        "sameAs": "https://ror.org/020hwjq30"
+        "identifier": "https://ror.org/020hwjq30"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10076-U900": {
         "@type": "Organization",
@@ -2137,7 +2189,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10076-U900"
         ],
         "url": "https://www.aalto.fi/en",
-        "sameAs": "https://ror.org/020hwjq30"
+        "identifier": "https://ror.org/020hwjq30"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10076-U901": {
         "@type": "Organization",
@@ -2146,7 +2198,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10076-U901"
         ],
         "url": "https://www.aalto.fi/en",
-        "sameAs": "https://ror.org/020hwjq30"
+        "identifier": "https://ror.org/020hwjq30"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10076-U902": {
         "@type": "Organization",
@@ -2155,7 +2207,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10076-U902"
         ],
         "url": "https://www.aalto.fi/en",
-        "sameAs": "https://ror.org/020hwjq30"
+        "identifier": "https://ror.org/020hwjq30"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10076-U905": {
         "@type": "Organization",
@@ -2164,7 +2216,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10076-U905"
         ],
         "url": "https://www.aalto.fi/en",
-        "sameAs": "https://ror.org/020hwjq30"
+        "identifier": "https://ror.org/020hwjq30"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10076-U906": {
         "@type": "Organization",
@@ -2173,7 +2225,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10076-U906"
         ],
         "url": "https://www.aalto.fi/en",
-        "sameAs": "https://ror.org/020hwjq30"
+        "identifier": "https://ror.org/020hwjq30"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10076-U908": {
         "@type": "Organization",
@@ -2182,7 +2234,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10076-U908"
         ],
         "url": "https://www.aalto.fi/en",
-        "sameAs": "https://ror.org/020hwjq30"
+        "identifier": "https://ror.org/020hwjq30"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10076-U909": {
         "@type": "Organization",
@@ -2191,7 +2243,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10076-U909"
         ],
         "url": "https://www.aalto.fi/en",
-        "sameAs": "https://ror.org/020hwjq30"
+        "identifier": "https://ror.org/020hwjq30"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10076-U912": {
         "@type": "Organization",
@@ -2200,7 +2252,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10076-U912"
         ],
         "url": "https://www.aalto.fi/en",
-        "sameAs": "https://ror.org/020hwjq30"
+        "identifier": "https://ror.org/020hwjq30"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10076-U915": {
         "@type": "Organization",
@@ -2209,7 +2261,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10076-U915"
         ],
         "url": "https://www.aalto.fi/en",
-        "sameAs": "https://ror.org/020hwjq30"
+        "identifier": "https://ror.org/020hwjq30"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10076-U917": {
         "@type": "Organization",
@@ -2218,7 +2270,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10076-U917"
         ],
         "url": "https://www.aalto.fi/en",
-        "sameAs": "https://ror.org/020hwjq30"
+        "identifier": "https://ror.org/020hwjq30"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10076-U918": {
         "@type": "Organization",
@@ -2227,7 +2279,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10076-U918"
         ],
         "url": "https://www.aalto.fi/en",
-        "sameAs": "https://ror.org/020hwjq30"
+        "identifier": "https://ror.org/020hwjq30"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10076-U920": {
         "@type": "Organization",
@@ -2236,7 +2288,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10076-U920"
         ],
         "url": "https://www.aalto.fi/en",
-        "sameAs": "https://ror.org/020hwjq30"
+        "identifier": "https://ror.org/020hwjq30"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/02536": {
         "@type": "Organization",
@@ -2707,7 +2759,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01901"
         ],
         "url": "https://www.helsinki.fi/en",
-        "sameAs": "https://ror.org/040af2s02"
+        "identifier": "https://ror.org/040af2s02"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01901-H01": {
         "@type": "Organization",
@@ -2716,7 +2768,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01901-H01"
         ],
         "url": "https://www.helsinki.fi/en",
-        "sameAs": "https://ror.org/040af2s02"
+        "identifier": "https://ror.org/040af2s02"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01901-H10": {
         "@type": "Organization",
@@ -2725,7 +2777,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01901-H10"
         ],
         "url": "https://www.helsinki.fi/en",
-        "sameAs": "https://ror.org/040af2s02"
+        "identifier": "https://ror.org/040af2s02"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01901-H20": {
         "@type": "Organization",
@@ -2734,7 +2786,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01901-H20"
         ],
         "url": "https://www.helsinki.fi/en",
-        "sameAs": "https://ror.org/040af2s02"
+        "identifier": "https://ror.org/040af2s02"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01901-H30": {
         "@type": "Organization",
@@ -2743,7 +2795,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01901-H30"
         ],
         "url": "https://www.helsinki.fi/en",
-        "sameAs": "https://ror.org/040af2s02"
+        "identifier": "https://ror.org/040af2s02"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01901-H40": {
         "@type": "Organization",
@@ -2752,7 +2804,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01901-H40"
         ],
         "url": "https://www.helsinki.fi/en",
-        "sameAs": "https://ror.org/040af2s02"
+        "identifier": "https://ror.org/040af2s02"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01901-H50": {
         "@type": "Organization",
@@ -2761,7 +2813,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01901-H50"
         ],
         "url": "https://www.helsinki.fi/en",
-        "sameAs": "https://ror.org/040af2s02"
+        "identifier": "https://ror.org/040af2s02"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01901-H55": {
         "@type": "Organization",
@@ -2770,7 +2822,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01901-H55"
         ],
         "url": "https://www.helsinki.fi/en",
-        "sameAs": "https://ror.org/040af2s02"
+        "identifier": "https://ror.org/040af2s02"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01901-H57": {
         "@type": "Organization",
@@ -2779,7 +2831,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01901-H57"
         ],
         "url": "https://www.helsinki.fi/en",
-        "sameAs": "https://ror.org/040af2s02"
+        "identifier": "https://ror.org/040af2s02"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01901-H60": {
         "@type": "Organization",
@@ -2788,7 +2840,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01901-H60"
         ],
         "url": "https://www.helsinki.fi/en",
-        "sameAs": "https://ror.org/040af2s02"
+        "identifier": "https://ror.org/040af2s02"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01901-H70": {
         "@type": "Organization",
@@ -2797,7 +2849,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01901-H70"
         ],
         "url": "https://www.helsinki.fi/en",
-        "sameAs": "https://ror.org/040af2s02"
+        "identifier": "https://ror.org/040af2s02"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01901-H74": {
         "@type": "Organization",
@@ -2806,7 +2858,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01901-H74"
         ],
         "url": "https://www.helsinki.fi/en",
-        "sameAs": "https://ror.org/040af2s02"
+        "identifier": "https://ror.org/040af2s02"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01901-H80": {
         "@type": "Organization",
@@ -2815,7 +2867,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01901-H80"
         ],
         "url": "https://www.helsinki.fi/en",
-        "sameAs": "https://ror.org/040af2s02"
+        "identifier": "https://ror.org/040af2s02"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01901-H90": {
         "@type": "Organization",
@@ -2824,7 +2876,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01901-H90"
         ],
         "url": "https://www.helsinki.fi/en",
-        "sameAs": "https://ror.org/040af2s02"
+        "identifier": "https://ror.org/040af2s02"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01901-H903": {
         "@type": "Organization",
@@ -2833,7 +2885,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01901-H903"
         ],
         "url": "https://www.helsinki.fi/en",
-        "sameAs": "https://ror.org/040af2s02"
+        "identifier": "https://ror.org/040af2s02"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01901-H906": {
         "@type": "Organization",
@@ -2842,7 +2894,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01901-H906"
         ],
         "url": "https://www.helsinki.fi/en",
-        "sameAs": "https://ror.org/040af2s02"
+        "identifier": "https://ror.org/040af2s02"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01901-H907": {
         "@type": "Organization",
@@ -2851,7 +2903,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01901-H907"
         ],
         "url": "https://www.helsinki.fi/en",
-        "sameAs": "https://ror.org/040af2s02"
+        "identifier": "https://ror.org/040af2s02"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01901-H909": {
         "@type": "Organization",
@@ -2860,7 +2912,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01901-H909"
         ],
         "url": "https://www.helsinki.fi/en",
-        "sameAs": "https://ror.org/040af2s02"
+        "identifier": "https://ror.org/040af2s02"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01901-H916": {
         "@type": "Organization",
@@ -2869,7 +2921,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01901-H916"
         ],
         "url": "https://www.helsinki.fi/en",
-        "sameAs": "https://ror.org/040af2s02"
+        "identifier": "https://ror.org/040af2s02"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01901-H918": {
         "@type": "Organization",
@@ -2878,7 +2930,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01901-H918"
         ],
         "url": "https://www.helsinki.fi/en",
-        "sameAs": "https://ror.org/040af2s02"
+        "identifier": "https://ror.org/040af2s02"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01901-H919": {
         "@type": "Organization",
@@ -2887,7 +2939,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01901-H919"
         ],
         "url": "https://www.helsinki.fi/en",
-        "sameAs": "https://ror.org/040af2s02"
+        "identifier": "https://ror.org/040af2s02"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01901-H92": {
         "@type": "Organization",
@@ -2896,7 +2948,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01901-H92"
         ],
         "url": "https://www.helsinki.fi/en",
-        "sameAs": "https://ror.org/040af2s02"
+        "identifier": "https://ror.org/040af2s02"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01901-H930": {
         "@type": "Organization",
@@ -2905,7 +2957,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01901-H930"
         ],
         "url": "https://www.helsinki.fi/en",
-        "sameAs": "https://ror.org/040af2s02"
+        "identifier": "https://ror.org/040af2s02"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01901-H945": {
         "@type": "Organization",
@@ -2914,7 +2966,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01901-H945"
         ],
         "url": "https://www.helsinki.fi/en",
-        "sameAs": "https://ror.org/040af2s02"
+        "identifier": "https://ror.org/040af2s02"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01901-H955": {
         "@type": "Organization",
@@ -2923,7 +2975,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01901-H955"
         ],
         "url": "https://www.helsinki.fi/en",
-        "sameAs": "https://ror.org/040af2s02"
+        "identifier": "https://ror.org/040af2s02"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01901-H960": {
         "@type": "Organization",
@@ -2932,7 +2984,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01901-H960"
         ],
         "url": "https://www.helsinki.fi/en",
-        "sameAs": "https://ror.org/040af2s02"
+        "identifier": "https://ror.org/040af2s02"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01901-H97": {
         "@type": "Organization",
@@ -2941,7 +2993,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01901-H97"
         ],
         "url": "https://www.helsinki.fi/en",
-        "sameAs": "https://ror.org/040af2s02"
+        "identifier": "https://ror.org/040af2s02"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01901-H978": {
         "@type": "Organization",
@@ -2950,7 +3002,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01901-H978"
         ],
         "url": "https://www.helsinki.fi/en",
-        "sameAs": "https://ror.org/040af2s02"
+        "identifier": "https://ror.org/040af2s02"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01901-H981": {
         "@type": "Organization",
@@ -2959,7 +3011,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01901-H981"
         ],
         "url": "https://www.helsinki.fi/en",
-        "sameAs": "https://ror.org/040af2s02"
+        "identifier": "https://ror.org/040af2s02"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01901-H985": {
         "@type": "Organization",
@@ -2968,7 +3020,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01901-H985"
         ],
         "url": "https://www.helsinki.fi/en",
-        "sameAs": "https://ror.org/040af2s02"
+        "identifier": "https://ror.org/040af2s02"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/02631": {
         "@type": "Organization",
@@ -3460,7 +3512,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01906"
         ],
         "url": "https://www.jyu.fi/en",
-        "sameAs": "https://ror.org/05n3dz165"
+        "identifier": "https://ror.org/05n3dz165"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01906-20019100": {
         "@type": "Organization",
@@ -3469,7 +3521,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01906-20019100"
         ],
         "url": "https://www.jyu.fi/en",
-        "sameAs": "https://ror.org/05n3dz165"
+        "identifier": "https://ror.org/05n3dz165"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01906-219110": {
         "@type": "Organization",
@@ -3478,7 +3530,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01906-219110"
         ],
         "url": "https://www.jyu.fi/en",
-        "sameAs": "https://ror.org/05n3dz165"
+        "identifier": "https://ror.org/05n3dz165"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01906-219200": {
         "@type": "Organization",
@@ -3487,7 +3539,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01906-219200"
         ],
         "url": "https://www.jyu.fi/en",
-        "sameAs": "https://ror.org/05n3dz165"
+        "identifier": "https://ror.org/05n3dz165"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01906-219120": {
         "@type": "Organization",
@@ -3496,7 +3548,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01906-219120"
         ],
         "url": "https://www.jyu.fi/en",
-        "sameAs": "https://ror.org/05n3dz165"
+        "identifier": "https://ror.org/05n3dz165"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01906-20019140": {
         "@type": "Organization",
@@ -3505,7 +3557,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01906-20019140"
         ],
         "url": "https://www.jyu.fi/en",
-        "sameAs": "https://ror.org/05n3dz165"
+        "identifier": "https://ror.org/05n3dz165"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01906-219230": {
         "@type": "Organization",
@@ -3514,7 +3566,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01906-219230"
         ],
         "url": "https://www.jyu.fi/en",
-        "sameAs": "https://ror.org/05n3dz165"
+        "identifier": "https://ror.org/05n3dz165"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01906-219220": {
         "@type": "Organization",
@@ -3523,7 +3575,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01906-219220"
         ],
         "url": "https://www.jyu.fi/en",
-        "sameAs": "https://ror.org/05n3dz165"
+        "identifier": "https://ror.org/05n3dz165"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01906-219700": {
         "@type": "Organization",
@@ -3532,7 +3584,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01906-219700"
         ],
         "url": "https://www.jyu.fi/en",
-        "sameAs": "https://ror.org/05n3dz165"
+        "identifier": "https://ror.org/05n3dz165"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01906-219500": {
         "@type": "Organization",
@@ -3541,7 +3593,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01906-219500"
         ],
         "url": "https://www.jyu.fi/en",
-        "sameAs": "https://ror.org/05n3dz165"
+        "identifier": "https://ror.org/05n3dz165"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01906-213000": {
         "@type": "Organization",
@@ -3550,7 +3602,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01906-213000"
         ],
         "url": "https://www.jyu.fi/en",
-        "sameAs": "https://ror.org/05n3dz165"
+        "identifier": "https://ror.org/05n3dz165"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01906-213050": {
         "@type": "Organization",
@@ -3559,7 +3611,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01906-213050"
         ],
         "url": "https://www.jyu.fi/en",
-        "sameAs": "https://ror.org/05n3dz165"
+        "identifier": "https://ror.org/05n3dz165"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01906-213040": {
         "@type": "Organization",
@@ -3568,7 +3620,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01906-213040"
         ],
         "url": "https://www.jyu.fi/en",
-        "sameAs": "https://ror.org/05n3dz165"
+        "identifier": "https://ror.org/05n3dz165"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01906-213010": {
         "@type": "Organization",
@@ -3577,7 +3629,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01906-213010"
         ],
         "url": "https://www.jyu.fi/en",
-        "sameAs": "https://ror.org/05n3dz165"
+        "identifier": "https://ror.org/05n3dz165"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01906-213060": {
         "@type": "Organization",
@@ -3586,7 +3638,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01906-213060"
         ],
         "url": "https://www.jyu.fi/en",
-        "sameAs": "https://ror.org/05n3dz165"
+        "identifier": "https://ror.org/05n3dz165"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01906-213030": {
         "@type": "Organization",
@@ -3595,7 +3647,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01906-213030"
         ],
         "url": "https://www.jyu.fi/en",
-        "sameAs": "https://ror.org/05n3dz165"
+        "identifier": "https://ror.org/05n3dz165"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01906-213020": {
         "@type": "Organization",
@@ -3604,7 +3656,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01906-213020"
         ],
         "url": "https://www.jyu.fi/en",
-        "sameAs": "https://ror.org/05n3dz165"
+        "identifier": "https://ror.org/05n3dz165"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01906-217000": {
         "@type": "Organization",
@@ -3613,7 +3665,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01906-217000"
         ],
         "url": "https://www.jyu.fi/en",
-        "sameAs": "https://ror.org/05n3dz165"
+        "identifier": "https://ror.org/05n3dz165"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01906-217010": {
         "@type": "Organization",
@@ -3622,7 +3674,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01906-217010"
         ],
         "url": "https://www.jyu.fi/en",
-        "sameAs": "https://ror.org/05n3dz165"
+        "identifier": "https://ror.org/05n3dz165"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01906-217020": {
         "@type": "Organization",
@@ -3631,7 +3683,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01906-217020"
         ],
         "url": "https://www.jyu.fi/en",
-        "sameAs": "https://ror.org/05n3dz165"
+        "identifier": "https://ror.org/05n3dz165"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01906-216000": {
         "@type": "Organization",
@@ -3640,7 +3692,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01906-216000"
         ],
         "url": "https://www.jyu.fi/en",
-        "sameAs": "https://ror.org/05n3dz165"
+        "identifier": "https://ror.org/05n3dz165"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01906-216010": {
         "@type": "Organization",
@@ -3649,7 +3701,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01906-216010"
         ],
         "url": "https://www.jyu.fi/en",
-        "sameAs": "https://ror.org/05n3dz165"
+        "identifier": "https://ror.org/05n3dz165"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01906-211000": {
         "@type": "Organization",
@@ -3658,7 +3710,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01906-211000"
         ],
         "url": "https://www.jyu.fi/en",
-        "sameAs": "https://ror.org/05n3dz165"
+        "identifier": "https://ror.org/05n3dz165"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01906-211010": {
         "@type": "Organization",
@@ -3667,7 +3719,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01906-211010"
         ],
         "url": "https://www.jyu.fi/en",
-        "sameAs": "https://ror.org/05n3dz165"
+        "identifier": "https://ror.org/05n3dz165"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01906-211020": {
         "@type": "Organization",
@@ -3676,7 +3728,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01906-211020"
         ],
         "url": "https://www.jyu.fi/en",
-        "sameAs": "https://ror.org/05n3dz165"
+        "identifier": "https://ror.org/05n3dz165"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01906-215000": {
         "@type": "Organization",
@@ -3685,7 +3737,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01906-215000"
         ],
         "url": "https://www.jyu.fi/en",
-        "sameAs": "https://ror.org/05n3dz165"
+        "identifier": "https://ror.org/05n3dz165"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01906-215020": {
         "@type": "Organization",
@@ -3694,7 +3746,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01906-215020"
         ],
         "url": "https://www.jyu.fi/en",
-        "sameAs": "https://ror.org/05n3dz165"
+        "identifier": "https://ror.org/05n3dz165"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01906-215030": {
         "@type": "Organization",
@@ -3703,7 +3755,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01906-215030"
         ],
         "url": "https://www.jyu.fi/en",
-        "sameAs": "https://ror.org/05n3dz165"
+        "identifier": "https://ror.org/05n3dz165"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01906-215010": {
         "@type": "Organization",
@@ -3712,7 +3764,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01906-215010"
         ],
         "url": "https://www.jyu.fi/en",
-        "sameAs": "https://ror.org/05n3dz165"
+        "identifier": "https://ror.org/05n3dz165"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01906-214000": {
         "@type": "Organization",
@@ -3721,7 +3773,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01906-214000"
         ],
         "url": "https://www.jyu.fi/en",
-        "sameAs": "https://ror.org/05n3dz165"
+        "identifier": "https://ror.org/05n3dz165"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01906-214020": {
         "@type": "Organization",
@@ -3730,7 +3782,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01906-214020"
         ],
         "url": "https://www.jyu.fi/en",
-        "sameAs": "https://ror.org/05n3dz165"
+        "identifier": "https://ror.org/05n3dz165"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01906-214030": {
         "@type": "Organization",
@@ -3739,7 +3791,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01906-214030"
         ],
         "url": "https://www.jyu.fi/en",
-        "sameAs": "https://ror.org/05n3dz165"
+        "identifier": "https://ror.org/05n3dz165"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01906-214010": {
         "@type": "Organization",
@@ -3748,7 +3800,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01906-214010"
         ],
         "url": "https://www.jyu.fi/en",
-        "sameAs": "https://ror.org/05n3dz165"
+        "identifier": "https://ror.org/05n3dz165"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01906-214040": {
         "@type": "Organization",
@@ -3757,7 +3809,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01906-214040"
         ],
         "url": "https://www.jyu.fi/en",
-        "sameAs": "https://ror.org/05n3dz165"
+        "identifier": "https://ror.org/05n3dz165"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01906-210100": {
         "@type": "Organization",
@@ -3766,7 +3818,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01906-210100"
         ],
         "url": "https://www.jyu.fi/en",
-        "sameAs": "https://ror.org/05n3dz165"
+        "identifier": "https://ror.org/05n3dz165"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01906-212000": {
         "@type": "Organization",
@@ -3775,7 +3827,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01906-212000"
         ],
         "url": "https://www.jyu.fi/en",
-        "sameAs": "https://ror.org/05n3dz165"
+        "identifier": "https://ror.org/05n3dz165"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01906-212020": {
         "@type": "Organization",
@@ -3784,7 +3836,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01906-212020"
         ],
         "url": "https://www.jyu.fi/en",
-        "sameAs": "https://ror.org/05n3dz165"
+        "identifier": "https://ror.org/05n3dz165"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01906-212010": {
         "@type": "Organization",
@@ -3793,7 +3845,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01906-212010"
         ],
         "url": "https://www.jyu.fi/en",
-        "sameAs": "https://ror.org/05n3dz165"
+        "identifier": "https://ror.org/05n3dz165"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10118": {
         "@type": "Organization",
@@ -4481,7 +4533,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-221200": {
         "@type": "Organization",
@@ -4490,7 +4542,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-221200"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-222000": {
         "@type": "Organization",
@@ -4499,7 +4551,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-222000"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-225000": {
         "@type": "Organization",
@@ -4508,7 +4560,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-225000"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-2250600": {
         "@type": "Organization",
@@ -4517,7 +4569,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-2250600"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-226100": {
         "@type": "Organization",
@@ -4526,7 +4578,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-226100"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-200263000": {
         "@type": "Organization",
@@ -4535,7 +4587,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-200263000"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-200263050": {
         "@type": "Organization",
@@ -4544,7 +4596,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-200263050"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-2263200": {
         "@type": "Organization",
@@ -4553,7 +4605,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-2263200"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-2263400": {
         "@type": "Organization",
@@ -4562,7 +4614,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-2263400"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-226350": {
         "@type": "Organization",
@@ -4571,7 +4623,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-226350"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-226400": {
         "@type": "Organization",
@@ -4580,7 +4632,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-226400"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-2293300": {
         "@type": "Organization",
@@ -4589,7 +4641,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-2293300"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-229800": {
         "@type": "Organization",
@@ -4598,7 +4650,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-229800"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-221000": {
         "@type": "Organization",
@@ -4607,7 +4659,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-221000"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-223000": {
         "@type": "Organization",
@@ -4616,7 +4668,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-223000"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-2210000": {
         "@type": "Organization",
@@ -4625,7 +4677,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-2210000"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-2211100": {
         "@type": "Organization",
@@ -4634,7 +4686,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-2211100"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-2211200": {
         "@type": "Organization",
@@ -4643,7 +4695,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-2211200"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-2212000": {
         "@type": "Organization",
@@ -4652,7 +4704,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-2212000"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-2212100": {
         "@type": "Organization",
@@ -4661,7 +4713,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-2212100"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-2220000": {
         "@type": "Organization",
@@ -4670,7 +4722,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-2220000"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-2220100": {
         "@type": "Organization",
@@ -4679,7 +4731,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-2220100"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-2230000": {
         "@type": "Organization",
@@ -4688,7 +4740,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-2230000"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-2230100": {
         "@type": "Organization",
@@ -4697,7 +4749,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-2230100"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-2230110": {
         "@type": "Organization",
@@ -4706,7 +4758,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-2230110"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-2230120": {
         "@type": "Organization",
@@ -4715,7 +4767,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-2230120"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-224000": {
         "@type": "Organization",
@@ -4724,7 +4776,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-224000"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-2240000": {
         "@type": "Organization",
@@ -4733,7 +4785,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-2240000"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-2240100": {
         "@type": "Organization",
@@ -4742,7 +4794,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-2240100"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-224100": {
         "@type": "Organization",
@@ -4751,7 +4803,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-224100"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-2241100": {
         "@type": "Organization",
@@ -4760,7 +4812,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-2241100"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-224500": {
         "@type": "Organization",
@@ -4769,7 +4821,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-224500"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-2245000": {
         "@type": "Organization",
@@ -4778,7 +4830,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-2245000"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-2245100": {
         "@type": "Organization",
@@ -4787,7 +4839,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-2245100"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-2245200": {
         "@type": "Organization",
@@ -4796,7 +4848,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-2245200"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-2250000": {
         "@type": "Organization",
@@ -4805,7 +4857,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-2250000"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-2250100": {
         "@type": "Organization",
@@ -4814,7 +4866,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-2250100"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-2250200": {
         "@type": "Organization",
@@ -4823,7 +4875,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-2250200"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-2250300": {
         "@type": "Organization",
@@ -4832,7 +4884,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-2250300"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-200250400": {
         "@type": "Organization",
@@ -4841,7 +4893,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-200250400"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-2250500": {
         "@type": "Organization",
@@ -4850,7 +4902,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-2250500"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-2261100": {
         "@type": "Organization",
@@ -4859,7 +4911,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-2261100"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-226200": {
         "@type": "Organization",
@@ -4868,7 +4920,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-226200"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-2262100": {
         "@type": "Organization",
@@ -4877,7 +4929,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-2262100"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-20026300": {
         "@type": "Organization",
@@ -4886,7 +4938,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-20026300"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-200263100": {
         "@type": "Organization",
@@ -4895,7 +4947,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-200263100"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-2263500": {
         "@type": "Organization",
@@ -4904,7 +4956,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-2263500"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-2264000": {
         "@type": "Organization",
@@ -4913,7 +4965,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-2264000"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-2264100": {
         "@type": "Organization",
@@ -4922,7 +4974,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-2264100"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-2264200": {
         "@type": "Organization",
@@ -4931,7 +4983,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-2264200"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-2264300": {
         "@type": "Organization",
@@ -4940,7 +4992,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-2264300"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-229000": {
         "@type": "Organization",
@@ -4949,7 +5001,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-229000"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-2290100": {
         "@type": "Organization",
@@ -4958,7 +5010,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-2290100"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-2290200": {
         "@type": "Organization",
@@ -4967,7 +5019,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-2290200"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-2290300": {
         "@type": "Organization",
@@ -4976,7 +5028,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-2290300"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-2290310": {
         "@type": "Organization",
@@ -4985,7 +5037,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-2290310"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-2290500": {
         "@type": "Organization",
@@ -4994,7 +5046,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-2290500"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-2290600": {
         "@type": "Organization",
@@ -5003,7 +5055,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-2290600"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-2290700": {
         "@type": "Organization",
@@ -5012,7 +5064,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-2290700"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-2290800": {
         "@type": "Organization",
@@ -5021,7 +5073,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-2290800"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-2291100": {
         "@type": "Organization",
@@ -5030,7 +5082,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-2291100"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-2291200": {
         "@type": "Organization",
@@ -5039,7 +5091,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-2291200"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-2291300": {
         "@type": "Organization",
@@ -5048,7 +5100,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-2291300"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-2291400": {
         "@type": "Organization",
@@ -5057,7 +5109,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-2291400"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-2291500": {
         "@type": "Organization",
@@ -5066,7 +5118,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-2291500"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-2291600": {
         "@type": "Organization",
@@ -5075,7 +5127,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-2291600"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-2291700": {
         "@type": "Organization",
@@ -5084,7 +5136,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-2291700"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-2291800": {
         "@type": "Organization",
@@ -5093,7 +5145,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-2291800"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-2292100": {
         "@type": "Organization",
@@ -5102,7 +5154,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-2292100"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-2292200": {
         "@type": "Organization",
@@ -5111,7 +5163,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-2292200"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-2293100": {
         "@type": "Organization",
@@ -5120,7 +5172,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-2293100"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-2294100": {
         "@type": "Organization",
@@ -5129,7 +5181,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-2294100"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-2295100": {
         "@type": "Organization",
@@ -5138,7 +5190,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-2295100"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-2296100": {
         "@type": "Organization",
@@ -5147,7 +5199,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-2296100"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-2297100": {
         "@type": "Organization",
@@ -5156,7 +5208,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-2297100"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-2297500": {
         "@type": "Organization",
@@ -5165,7 +5217,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-2297500"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-2298400": {
         "@type": "Organization",
@@ -5174,7 +5226,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-2298400"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-2298801": {
         "@type": "Organization",
@@ -5183,7 +5235,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-2298801"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-2298802": {
         "@type": "Organization",
@@ -5192,7 +5244,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-2298802"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-2298803": {
         "@type": "Organization",
@@ -5201,7 +5253,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-2298803"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-2298804": {
         "@type": "Organization",
@@ -5210,7 +5262,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-2298804"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-2299010": {
         "@type": "Organization",
@@ -5219,7 +5271,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-2299010"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-2299020": {
         "@type": "Organization",
@@ -5228,7 +5280,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-2299020"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-2299030": {
         "@type": "Organization",
@@ -5237,7 +5289,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-2299030"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-2299040": {
         "@type": "Organization",
@@ -5246,7 +5298,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-2299040"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-2299050": {
         "@type": "Organization",
@@ -5255,7 +5307,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-2299050"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918-2299100": {
         "@type": "Organization",
@@ -5264,7 +5316,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01918-2299100"
         ],
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761"
+        "identifier": "https://ror.org/03tf0c761"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914": {
         "@type": "Organization",
@@ -5273,7 +5325,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23A100A": {
         "@type": "Organization",
@@ -5282,7 +5334,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23A100A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23A110A": {
         "@type": "Organization",
@@ -5291,7 +5343,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23A110A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23A120A": {
         "@type": "Organization",
@@ -5300,7 +5352,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23A120A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23A130A": {
         "@type": "Organization",
@@ -5309,7 +5361,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23A130A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23A200A": {
         "@type": "Organization",
@@ -5318,7 +5370,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23A200A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23A210A": {
         "@type": "Organization",
@@ -5327,7 +5379,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23A210A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23A220A": {
         "@type": "Organization",
@@ -5336,7 +5388,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23A220A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23A230A": {
         "@type": "Organization",
@@ -5345,7 +5397,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23A230A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23A240A": {
         "@type": "Organization",
@@ -5354,7 +5406,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23A240A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23A250A": {
         "@type": "Organization",
@@ -5363,7 +5415,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23A250A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23A300A": {
         "@type": "Organization",
@@ -5372,7 +5424,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23A300A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23A310A": {
         "@type": "Organization",
@@ -5381,7 +5433,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23A310A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23A320A": {
         "@type": "Organization",
@@ -5390,7 +5442,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23A320A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23A330A": {
         "@type": "Organization",
@@ -5399,7 +5451,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23A330A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23A340A": {
         "@type": "Organization",
@@ -5408,7 +5460,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23A340A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23A350A": {
         "@type": "Organization",
@@ -5417,7 +5469,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23A350A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23A360E": {
         "@type": "Organization",
@@ -5426,7 +5478,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23A360E"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23A365A": {
         "@type": "Organization",
@@ -5435,7 +5487,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23A365A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23A370A": {
         "@type": "Organization",
@@ -5444,7 +5496,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23A370A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23A380A": {
         "@type": "Organization",
@@ -5453,7 +5505,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23A380A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23A390A": {
         "@type": "Organization",
@@ -5462,7 +5514,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23A390A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23A410A": {
         "@type": "Organization",
@@ -5471,7 +5523,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23A410A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23A500A": {
         "@type": "Organization",
@@ -5480,7 +5532,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23A500A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B100A": {
         "@type": "Organization",
@@ -5489,7 +5541,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B100A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B101A": {
         "@type": "Organization",
@@ -5498,7 +5550,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B101A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B102A": {
         "@type": "Organization",
@@ -5507,7 +5559,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B102A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B110A": {
         "@type": "Organization",
@@ -5516,7 +5568,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B110A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B111A": {
         "@type": "Organization",
@@ -5525,7 +5577,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B111A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B120A": {
         "@type": "Organization",
@@ -5534,7 +5586,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B120A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B130A": {
         "@type": "Organization",
@@ -5543,7 +5595,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B130A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B131A": {
         "@type": "Organization",
@@ -5552,7 +5604,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B131A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B132A": {
         "@type": "Organization",
@@ -5561,7 +5613,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B132A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B133A": {
         "@type": "Organization",
@@ -5570,7 +5622,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B133A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B134A": {
         "@type": "Organization",
@@ -5579,7 +5631,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B134A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B135A": {
         "@type": "Organization",
@@ -5588,7 +5640,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B135A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B140A": {
         "@type": "Organization",
@@ -5597,7 +5649,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B140A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B141A": {
         "@type": "Organization",
@@ -5606,7 +5658,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B141A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B150A": {
         "@type": "Organization",
@@ -5615,7 +5667,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B150A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B170A": {
         "@type": "Organization",
@@ -5624,7 +5676,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B170A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B200A": {
         "@type": "Organization",
@@ -5633,7 +5685,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B200A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B201A": {
         "@type": "Organization",
@@ -5642,7 +5694,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B201A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B210A": {
         "@type": "Organization",
@@ -5651,7 +5703,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B210A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B211A": {
         "@type": "Organization",
@@ -5660,7 +5712,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B211A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B212A": {
         "@type": "Organization",
@@ -5669,7 +5721,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B212A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B213A": {
         "@type": "Organization",
@@ -5678,7 +5730,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B213A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B214A": {
         "@type": "Organization",
@@ -5687,7 +5739,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B214A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B215A": {
         "@type": "Organization",
@@ -5696,7 +5748,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B215A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B216A": {
         "@type": "Organization",
@@ -5705,7 +5757,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B216A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B217A": {
         "@type": "Organization",
@@ -5714,7 +5766,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B217A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B220G": {
         "@type": "Organization",
@@ -5723,7 +5775,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B220G"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B221J": {
         "@type": "Organization",
@@ -5732,7 +5784,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B221J"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B230A": {
         "@type": "Organization",
@@ -5741,7 +5793,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B230A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B231A": {
         "@type": "Organization",
@@ -5750,7 +5802,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B231A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B232A": {
         "@type": "Organization",
@@ -5759,7 +5811,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B232A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B233A": {
         "@type": "Organization",
@@ -5768,7 +5820,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B233A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B234A": {
         "@type": "Organization",
@@ -5777,7 +5829,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B234A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B235A": {
         "@type": "Organization",
@@ -5786,7 +5838,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B235A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B236A": {
         "@type": "Organization",
@@ -5795,7 +5847,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B236A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B237A": {
         "@type": "Organization",
@@ -5804,7 +5856,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B237A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B240A": {
         "@type": "Organization",
@@ -5813,7 +5865,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B240A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B241E": {
         "@type": "Organization",
@@ -5822,7 +5874,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B241E"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B241G": {
         "@type": "Organization",
@@ -5831,7 +5883,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B241G"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B250A": {
         "@type": "Organization",
@@ -5840,7 +5892,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B250A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B250G": {
         "@type": "Organization",
@@ -5849,7 +5901,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B250G"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B251A": {
         "@type": "Organization",
@@ -5858,7 +5910,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B251A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B252N": {
         "@type": "Organization",
@@ -5867,7 +5919,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B252N"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B253A": {
         "@type": "Organization",
@@ -5876,7 +5928,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B253A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B254A": {
         "@type": "Organization",
@@ -5885,7 +5937,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B254A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B255A": {
         "@type": "Organization",
@@ -5894,7 +5946,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B255A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B256A": {
         "@type": "Organization",
@@ -5903,7 +5955,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B256A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B257C": {
         "@type": "Organization",
@@ -5912,7 +5964,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B257C"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B258A": {
         "@type": "Organization",
@@ -5921,7 +5973,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B258A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B259A": {
         "@type": "Organization",
@@ -5930,7 +5982,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B259A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B260G": {
         "@type": "Organization",
@@ -5939,7 +5991,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B260G"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B290A": {
         "@type": "Organization",
@@ -5948,7 +6000,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B290A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B2AAA": {
         "@type": "Organization",
@@ -5957,7 +6009,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B2AAA"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B2ABA": {
         "@type": "Organization",
@@ -5966,7 +6018,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B2ABA"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B2ACA": {
         "@type": "Organization",
@@ -5975,7 +6027,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B2ACA"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B2ADA": {
         "@type": "Organization",
@@ -5984,7 +6036,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B2ADA"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B2AEA": {
         "@type": "Organization",
@@ -5993,7 +6045,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B2AEA"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B2AFA": {
         "@type": "Organization",
@@ -6002,7 +6054,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B2AFA"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B300A": {
         "@type": "Organization",
@@ -6011,7 +6063,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B300A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B301A": {
         "@type": "Organization",
@@ -6020,7 +6072,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B301A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B302A": {
         "@type": "Organization",
@@ -6029,7 +6081,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B302A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B303A": {
         "@type": "Organization",
@@ -6038,7 +6090,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B303A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B304A": {
         "@type": "Organization",
@@ -6047,7 +6099,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B304A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B305A": {
         "@type": "Organization",
@@ -6056,7 +6108,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B305A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B306A": {
         "@type": "Organization",
@@ -6065,7 +6117,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B306A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B308A": {
         "@type": "Organization",
@@ -6074,7 +6126,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B308A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B309A": {
         "@type": "Organization",
@@ -6083,7 +6135,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B309A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B310A": {
         "@type": "Organization",
@@ -6092,7 +6144,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B310A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B311A": {
         "@type": "Organization",
@@ -6101,7 +6153,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B311A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B312A": {
         "@type": "Organization",
@@ -6110,7 +6162,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B312A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B320A": {
         "@type": "Organization",
@@ -6119,7 +6171,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B320A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B321A": {
         "@type": "Organization",
@@ -6128,7 +6180,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B321A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B322A": {
         "@type": "Organization",
@@ -6137,7 +6189,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B322A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B323A": {
         "@type": "Organization",
@@ -6146,7 +6198,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B323A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B324A": {
         "@type": "Organization",
@@ -6155,7 +6207,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B324A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B325A": {
         "@type": "Organization",
@@ -6164,7 +6216,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B325A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B326A": {
         "@type": "Organization",
@@ -6173,7 +6225,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B326A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B330A": {
         "@type": "Organization",
@@ -6182,7 +6234,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B330A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B331A": {
         "@type": "Organization",
@@ -6191,7 +6243,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B331A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B340H": {
         "@type": "Organization",
@@ -6200,7 +6252,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B340H"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B351A": {
         "@type": "Organization",
@@ -6209,7 +6261,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B351A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B352A": {
         "@type": "Organization",
@@ -6218,7 +6270,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B352A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B353A": {
         "@type": "Organization",
@@ -6227,7 +6279,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B353A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B354A": {
         "@type": "Organization",
@@ -6236,7 +6288,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B354A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B361A": {
         "@type": "Organization",
@@ -6245,7 +6297,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B361A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B362A": {
         "@type": "Organization",
@@ -6254,7 +6306,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B362A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B363A": {
         "@type": "Organization",
@@ -6263,7 +6315,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B363A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B364A": {
         "@type": "Organization",
@@ -6272,7 +6324,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B364A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B365A": {
         "@type": "Organization",
@@ -6281,7 +6333,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B365A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B371G": {
         "@type": "Organization",
@@ -6290,7 +6342,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B371G"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B380A": {
         "@type": "Organization",
@@ -6299,7 +6351,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B380A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B381A": {
         "@type": "Organization",
@@ -6308,7 +6360,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B381A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B382A": {
         "@type": "Organization",
@@ -6317,7 +6369,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B382A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B383H": {
         "@type": "Organization",
@@ -6326,7 +6378,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B383H"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B385A": {
         "@type": "Organization",
@@ -6335,7 +6387,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B385A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B386A": {
         "@type": "Organization",
@@ -6344,7 +6396,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B386A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B387D": {
         "@type": "Organization",
@@ -6353,7 +6405,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B387D"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B388A": {
         "@type": "Organization",
@@ -6362,7 +6414,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B388A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B390A": {
         "@type": "Organization",
@@ -6371,7 +6423,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B390A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B391J": {
         "@type": "Organization",
@@ -6380,7 +6432,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B391J"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B3AAA": {
         "@type": "Organization",
@@ -6389,7 +6441,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B3AAA"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B3ABA": {
         "@type": "Organization",
@@ -6398,7 +6450,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B3ABA"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B3ACA": {
         "@type": "Organization",
@@ -6407,7 +6459,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B3ACA"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B3ADA": {
         "@type": "Organization",
@@ -6416,7 +6468,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B3ADA"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B3AEA": {
         "@type": "Organization",
@@ -6425,7 +6477,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B3AEA"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B3AFA": {
         "@type": "Organization",
@@ -6434,7 +6486,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B3AFA"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B400A": {
         "@type": "Organization",
@@ -6443,7 +6495,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B400A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B410A": {
         "@type": "Organization",
@@ -6452,7 +6504,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B410A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B411N": {
         "@type": "Organization",
@@ -6461,7 +6513,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B411N"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B412A": {
         "@type": "Organization",
@@ -6470,7 +6522,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B412A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B413G": {
         "@type": "Organization",
@@ -6479,7 +6531,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B413G"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B420A": {
         "@type": "Organization",
@@ -6488,7 +6540,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B420A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B430A": {
         "@type": "Organization",
@@ -6497,7 +6549,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B430A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B440A": {
         "@type": "Organization",
@@ -6506,7 +6558,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B440A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B450C": {
         "@type": "Organization",
@@ -6515,7 +6567,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B450C"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B460A": {
         "@type": "Organization",
@@ -6524,7 +6576,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B460A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B470A": {
         "@type": "Organization",
@@ -6533,7 +6585,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B470A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B500A": {
         "@type": "Organization",
@@ -6542,7 +6594,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B500A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B505A": {
         "@type": "Organization",
@@ -6551,7 +6603,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B505A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B510A": {
         "@type": "Organization",
@@ -6560,7 +6612,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B510A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B511G": {
         "@type": "Organization",
@@ -6569,7 +6621,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B511G"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B515A": {
         "@type": "Organization",
@@ -6578,7 +6630,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B515A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B520A": {
         "@type": "Organization",
@@ -6587,7 +6639,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B520A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B525A": {
         "@type": "Organization",
@@ -6596,7 +6648,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B525A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B530A": {
         "@type": "Organization",
@@ -6605,7 +6657,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B530A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B531D": {
         "@type": "Organization",
@@ -6614,7 +6666,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B531D"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B600A": {
         "@type": "Organization",
@@ -6623,7 +6675,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B600A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B610A": {
         "@type": "Organization",
@@ -6632,7 +6684,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B610A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23B620J": {
         "@type": "Organization",
@@ -6641,7 +6693,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23B620J"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23C100A": {
         "@type": "Organization",
@@ -6650,7 +6702,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23C100A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23C110A": {
         "@type": "Organization",
@@ -6659,7 +6711,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23C110A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23C120A": {
         "@type": "Organization",
@@ -6668,7 +6720,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23C120A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23C200A": {
         "@type": "Organization",
@@ -6677,7 +6729,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23C200A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23C210A": {
         "@type": "Organization",
@@ -6686,7 +6738,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23C210A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23C211A": {
         "@type": "Organization",
@@ -6695,7 +6747,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23C211A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23C212A": {
         "@type": "Organization",
@@ -6704,7 +6756,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23C212A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23C220A": {
         "@type": "Organization",
@@ -6713,7 +6765,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23C220A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23C221A": {
         "@type": "Organization",
@@ -6722,7 +6774,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23C221A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23C230A": {
         "@type": "Organization",
@@ -6731,7 +6783,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23C230A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23C231A": {
         "@type": "Organization",
@@ -6740,7 +6792,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23C231A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23C232A": {
         "@type": "Organization",
@@ -6749,7 +6801,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23C232A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23C233A": {
         "@type": "Organization",
@@ -6758,7 +6810,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23C233A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23C234A": {
         "@type": "Organization",
@@ -6767,7 +6819,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23C234A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23C235A": {
         "@type": "Organization",
@@ -6776,7 +6828,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23C235A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23C236A": {
         "@type": "Organization",
@@ -6785,7 +6837,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23C236A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23C240A": {
         "@type": "Organization",
@@ -6794,7 +6846,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23C240A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23C241M": {
         "@type": "Organization",
@@ -6803,7 +6855,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23C241M"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23C250E": {
         "@type": "Organization",
@@ -6812,7 +6864,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23C250E"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23C260D": {
         "@type": "Organization",
@@ -6821,7 +6873,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23C260D"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23C261D": {
         "@type": "Organization",
@@ -6830,7 +6882,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23C261D"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23C262D": {
         "@type": "Organization",
@@ -6839,7 +6891,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23C262D"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23C270A": {
         "@type": "Organization",
@@ -6848,7 +6900,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23C270A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23C271A": {
         "@type": "Organization",
@@ -6857,7 +6909,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23C271A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23C272A": {
         "@type": "Organization",
@@ -6866,7 +6918,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23C272A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23C281A": {
         "@type": "Organization",
@@ -6875,7 +6927,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23C281A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23C283A": {
         "@type": "Organization",
@@ -6884,7 +6936,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23C283A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23C300A": {
         "@type": "Organization",
@@ -6893,7 +6945,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23C300A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23C310A": {
         "@type": "Organization",
@@ -6902,7 +6954,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23C310A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23C320A": {
         "@type": "Organization",
@@ -6911,7 +6963,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23C320A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23C321D": {
         "@type": "Organization",
@@ -6920,7 +6972,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23C321D"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23C330A": {
         "@type": "Organization",
@@ -6929,7 +6981,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23C330A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23C340A": {
         "@type": "Organization",
@@ -6938,7 +6990,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23C340A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23C400A": {
         "@type": "Organization",
@@ -6947,7 +6999,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23C400A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23C500A": {
         "@type": "Organization",
@@ -6956,7 +7008,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23C500A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23C600D": {
         "@type": "Organization",
@@ -6965,7 +7017,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23C600D"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23C700E": {
         "@type": "Organization",
@@ -6974,7 +7026,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23C700E"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23C800A": {
         "@type": "Organization",
@@ -6983,7 +7035,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23C800A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23E100A": {
         "@type": "Organization",
@@ -6992,7 +7044,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23E100A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23E101A": {
         "@type": "Organization",
@@ -7001,7 +7053,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23E101A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23E102A": {
         "@type": "Organization",
@@ -7010,7 +7062,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23E102A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23E103A": {
         "@type": "Organization",
@@ -7019,7 +7071,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23E103A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23E110A": {
         "@type": "Organization",
@@ -7028,7 +7080,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23E110A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23E120A": {
         "@type": "Organization",
@@ -7037,7 +7089,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23E120A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23E121G": {
         "@type": "Organization",
@@ -7046,7 +7098,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23E121G"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23E130A": {
         "@type": "Organization",
@@ -7055,7 +7107,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23E130A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23E140A": {
         "@type": "Organization",
@@ -7064,7 +7116,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23E140A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23E150E": {
         "@type": "Organization",
@@ -7073,7 +7125,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23E150E"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23E151E": {
         "@type": "Organization",
@@ -7082,7 +7134,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23E151E"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23E152E": {
         "@type": "Organization",
@@ -7091,7 +7143,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23E152E"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23E153E": {
         "@type": "Organization",
@@ -7100,7 +7152,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23E153E"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23E160D": {
         "@type": "Organization",
@@ -7109,7 +7161,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23E160D"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23E161D": {
         "@type": "Organization",
@@ -7118,7 +7170,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23E161D"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23E162D": {
         "@type": "Organization",
@@ -7127,7 +7179,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23E162D"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23E163D": {
         "@type": "Organization",
@@ -7136,7 +7188,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23E163D"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23E170A": {
         "@type": "Organization",
@@ -7145,7 +7197,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23E170A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23E180A": {
         "@type": "Organization",
@@ -7154,7 +7206,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23E180A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23E181A": {
         "@type": "Organization",
@@ -7163,7 +7215,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23E181A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23E182A": {
         "@type": "Organization",
@@ -7172,7 +7224,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23E182A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23E183A": {
         "@type": "Organization",
@@ -7181,7 +7233,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23E183A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23E184A": {
         "@type": "Organization",
@@ -7190,7 +7242,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23E184A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23E185A": {
         "@type": "Organization",
@@ -7199,7 +7251,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23E185A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23E1AAA": {
         "@type": "Organization",
@@ -7208,7 +7260,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23E1AAA"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23E1ABA": {
         "@type": "Organization",
@@ -7217,7 +7269,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23E1ABA"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23E1ACA": {
         "@type": "Organization",
@@ -7226,7 +7278,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23E1ACA"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23E1ADA": {
         "@type": "Organization",
@@ -7235,7 +7287,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23E1ADA"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23E1AEA": {
         "@type": "Organization",
@@ -7244,7 +7296,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23E1AEA"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23E1AFA": {
         "@type": "Organization",
@@ -7253,7 +7305,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23E1AFA"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23F100A": {
         "@type": "Organization",
@@ -7262,7 +7314,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23F100A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23F101A": {
         "@type": "Organization",
@@ -7271,7 +7323,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23F101A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23F110A": {
         "@type": "Organization",
@@ -7280,7 +7332,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23F110A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23F120A": {
         "@type": "Organization",
@@ -7289,7 +7341,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23F120A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23F130A": {
         "@type": "Organization",
@@ -7298,7 +7350,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23F130A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23F140A": {
         "@type": "Organization",
@@ -7307,7 +7359,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23F140A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23F150A": {
         "@type": "Organization",
@@ -7316,7 +7368,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23F150A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23F200A": {
         "@type": "Organization",
@@ -7325,7 +7377,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23F200A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23F201A": {
         "@type": "Organization",
@@ -7334,7 +7386,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23F201A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23F210A": {
         "@type": "Organization",
@@ -7343,7 +7395,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23F210A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23F220A": {
         "@type": "Organization",
@@ -7352,7 +7404,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23F220A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23F230A": {
         "@type": "Organization",
@@ -7361,7 +7413,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23F230A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23F300A": {
         "@type": "Organization",
@@ -7370,7 +7422,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23F300A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23F400A": {
         "@type": "Organization",
@@ -7379,7 +7431,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23F400A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23G300A": {
         "@type": "Organization",
@@ -7388,7 +7440,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23G300A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23J100A": {
         "@type": "Organization",
@@ -7397,7 +7449,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23J100A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23J110A": {
         "@type": "Organization",
@@ -7406,7 +7458,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23J110A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23J120A": {
         "@type": "Organization",
@@ -7415,7 +7467,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23J120A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23J130A": {
         "@type": "Organization",
@@ -7424,7 +7476,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23J130A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23J200A": {
         "@type": "Organization",
@@ -7433,7 +7485,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23J200A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23J210A": {
         "@type": "Organization",
@@ -7442,7 +7494,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23J210A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23J300A": {
         "@type": "Organization",
@@ -7451,7 +7503,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23J300A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23J310A": {
         "@type": "Organization",
@@ -7460,7 +7512,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23J310A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23J400A": {
         "@type": "Organization",
@@ -7469,7 +7521,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23J400A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23J410A": {
         "@type": "Organization",
@@ -7478,7 +7530,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23J410A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23J500A": {
         "@type": "Organization",
@@ -7487,7 +7539,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23J500A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23J501A": {
         "@type": "Organization",
@@ -7496,7 +7548,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23J501A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23J502A": {
         "@type": "Organization",
@@ -7505,7 +7557,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23J502A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23J503A": {
         "@type": "Organization",
@@ -7514,7 +7566,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23J503A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23J504A": {
         "@type": "Organization",
@@ -7523,7 +7575,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23J504A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23J505A": {
         "@type": "Organization",
@@ -7532,7 +7584,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23J505A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23J506A": {
         "@type": "Organization",
@@ -7541,7 +7593,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23J506A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23K100A": {
         "@type": "Organization",
@@ -7550,7 +7602,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23K100A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23K110A": {
         "@type": "Organization",
@@ -7559,7 +7611,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23K110A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23K120A": {
         "@type": "Organization",
@@ -7568,7 +7620,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23K120A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23K200A": {
         "@type": "Organization",
@@ -7577,7 +7629,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23K200A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23K210A": {
         "@type": "Organization",
@@ -7586,7 +7638,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23K210A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23K220A": {
         "@type": "Organization",
@@ -7595,7 +7647,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23K220A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23K300A": {
         "@type": "Organization",
@@ -7604,7 +7656,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23K300A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23K301A": {
         "@type": "Organization",
@@ -7613,7 +7665,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23K301A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23K302A": {
         "@type": "Organization",
@@ -7622,7 +7674,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23K302A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23K310A": {
         "@type": "Organization",
@@ -7631,7 +7683,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23K310A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23K320A": {
         "@type": "Organization",
@@ -7640,7 +7692,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23K320A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23K330A": {
         "@type": "Organization",
@@ -7649,7 +7701,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23K330A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23K340A": {
         "@type": "Organization",
@@ -7658,7 +7710,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23K340A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23K400A": {
         "@type": "Organization",
@@ -7667,7 +7719,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23K400A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23K410A": {
         "@type": "Organization",
@@ -7676,7 +7728,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23K410A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23K420A": {
         "@type": "Organization",
@@ -7685,7 +7737,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23K420A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23K430A": {
         "@type": "Organization",
@@ -7694,7 +7746,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23K430A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23K440A": {
         "@type": "Organization",
@@ -7703,7 +7755,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23K440A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23K450A": {
         "@type": "Organization",
@@ -7712,7 +7764,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23K450A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23K460A": {
         "@type": "Organization",
@@ -7721,7 +7773,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23K460A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23K461A": {
         "@type": "Organization",
@@ -7730,7 +7782,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23K461A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23K462A": {
         "@type": "Organization",
@@ -7739,7 +7791,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23K462A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23K470A": {
         "@type": "Organization",
@@ -7748,7 +7800,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23K470A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23K471A": {
         "@type": "Organization",
@@ -7757,7 +7809,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23K471A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23K472A": {
         "@type": "Organization",
@@ -7766,7 +7818,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23K472A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23K473A": {
         "@type": "Organization",
@@ -7775,7 +7827,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23K473A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23K480A": {
         "@type": "Organization",
@@ -7784,7 +7836,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23K480A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23K490A": {
         "@type": "Organization",
@@ -7793,7 +7845,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23K490A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23K500A": {
         "@type": "Organization",
@@ -7802,7 +7854,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23K500A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23K600A": {
         "@type": "Organization",
@@ -7811,7 +7863,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23K600A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23K610A": {
         "@type": "Organization",
@@ -7820,7 +7872,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23K610A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23K620A": {
         "@type": "Organization",
@@ -7829,7 +7881,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23K620A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23K630A": {
         "@type": "Organization",
@@ -7838,7 +7890,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23K630A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23K640A": {
         "@type": "Organization",
@@ -7847,7 +7899,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23K640A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23K680A": {
         "@type": "Organization",
@@ -7856,7 +7908,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23K680A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23K690A": {
         "@type": "Organization",
@@ -7865,7 +7917,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23K690A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23K700A": {
         "@type": "Organization",
@@ -7874,7 +7926,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23K700A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23K800A": {
         "@type": "Organization",
@@ -7883,7 +7935,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23K800A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23K810A": {
         "@type": "Organization",
@@ -7892,7 +7944,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23K810A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23K820A": {
         "@type": "Organization",
@@ -7901,7 +7953,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23K820A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23K830A": {
         "@type": "Organization",
@@ -7910,7 +7962,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23K830A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23K840A": {
         "@type": "Organization",
@@ -7919,7 +7971,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23K840A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23K850A": {
         "@type": "Organization",
@@ -7928,7 +7980,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23K850A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23K860A": {
         "@type": "Organization",
@@ -7937,7 +7989,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23K860A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23K870A": {
         "@type": "Organization",
@@ -7946,7 +7998,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23K870A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23K900A": {
         "@type": "Organization",
@@ -7955,7 +8007,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23K900A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23KA00A": {
         "@type": "Organization",
@@ -7964,7 +8016,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23KA00A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23KB10A": {
         "@type": "Organization",
@@ -7973,7 +8025,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23KB10A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23KB11A": {
         "@type": "Organization",
@@ -7982,7 +8034,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23KB11A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23KB20A": {
         "@type": "Organization",
@@ -7991,7 +8043,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23KB20A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23KB21A": {
         "@type": "Organization",
@@ -8000,7 +8052,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23KB21A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23KB22A": {
         "@type": "Organization",
@@ -8009,7 +8061,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23KB22A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23KB23A": {
         "@type": "Organization",
@@ -8018,7 +8070,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23KB23A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23KB40A": {
         "@type": "Organization",
@@ -8027,7 +8079,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23KB40A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23KB50A": {
         "@type": "Organization",
@@ -8036,7 +8088,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23KB50A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23KB51A": {
         "@type": "Organization",
@@ -8045,7 +8097,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23KB51A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23KB52A": {
         "@type": "Organization",
@@ -8054,7 +8106,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23KB52A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23KB53A": {
         "@type": "Organization",
@@ -8063,7 +8115,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23KB53A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23KB54A": {
         "@type": "Organization",
@@ -8072,7 +8124,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23KB54A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23KC10A": {
         "@type": "Organization",
@@ -8081,7 +8133,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23KC10A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23KC11A": {
         "@type": "Organization",
@@ -8090,7 +8142,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23KC11A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23KC20A": {
         "@type": "Organization",
@@ -8099,7 +8151,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23KC20A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23KC30A": {
         "@type": "Organization",
@@ -8108,7 +8160,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23KC30A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23KC40A": {
         "@type": "Organization",
@@ -8117,7 +8169,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23KC40A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914-23KC50A": {
         "@type": "Organization",
@@ -8126,7 +8178,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01914-23KC50A"
         ],
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68"
+        "identifier": "https://ror.org/0208vgz68"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/02629": {
         "@type": "Organization",
@@ -8765,7 +8817,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-24000": {
         "@type": "Organization",
@@ -8774,7 +8826,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-24000"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240000": {
         "@type": "Organization",
@@ -8783,7 +8835,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240000"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2400000": {
         "@type": "Organization",
@@ -8792,7 +8844,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2400000"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2400001": {
         "@type": "Organization",
@@ -8801,7 +8853,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2400001"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240030": {
         "@type": "Organization",
@@ -8810,7 +8862,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240030"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2400300": {
         "@type": "Organization",
@@ -8819,7 +8871,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2400300"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240031": {
         "@type": "Organization",
@@ -8828,7 +8880,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240031"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2400310": {
         "@type": "Organization",
@@ -8837,7 +8889,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2400310"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240032": {
         "@type": "Organization",
@@ -8846,7 +8898,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240032"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2400320": {
         "@type": "Organization",
@@ -8855,7 +8907,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2400320"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240033": {
         "@type": "Organization",
@@ -8864,7 +8916,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240033"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2400330": {
         "@type": "Organization",
@@ -8873,7 +8925,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2400330"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240034": {
         "@type": "Organization",
@@ -8882,7 +8934,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240034"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2400340": {
         "@type": "Organization",
@@ -8891,7 +8943,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2400340"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2400341": {
         "@type": "Organization",
@@ -8900,7 +8952,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2400341"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240035": {
         "@type": "Organization",
@@ -8909,7 +8961,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240035"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2400350": {
         "@type": "Organization",
@@ -8918,7 +8970,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2400350"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240036": {
         "@type": "Organization",
@@ -8927,7 +8979,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240036"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2400360": {
         "@type": "Organization",
@@ -8936,7 +8988,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2400360"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240037": {
         "@type": "Organization",
@@ -8945,7 +8997,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240037"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2400370": {
         "@type": "Organization",
@@ -8954,7 +9006,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2400370"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240038": {
         "@type": "Organization",
@@ -8963,7 +9015,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240038"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2400380": {
         "@type": "Organization",
@@ -8972,7 +9024,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2400380"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240039": {
         "@type": "Organization",
@@ -8981,7 +9033,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240039"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2400390": {
         "@type": "Organization",
@@ -8990,7 +9042,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2400390"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240041": {
         "@type": "Organization",
@@ -8999,7 +9051,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240041"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2400410": {
         "@type": "Organization",
@@ -9008,7 +9060,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2400410"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240020": {
         "@type": "Organization",
@@ -9017,7 +9069,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240020"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2400200": {
         "@type": "Organization",
@@ -9026,7 +9078,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2400200"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-24010": {
         "@type": "Organization",
@@ -9035,7 +9087,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-24010"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-24011": {
         "@type": "Organization",
@@ -9044,7 +9096,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-24011"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240100": {
         "@type": "Organization",
@@ -9053,7 +9105,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240100"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2401000": {
         "@type": "Organization",
@@ -9062,7 +9114,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2401000"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2401001": {
         "@type": "Organization",
@@ -9071,7 +9123,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2401001"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240103": {
         "@type": "Organization",
@@ -9080,7 +9132,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240103"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2401030": {
         "@type": "Organization",
@@ -9089,7 +9141,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2401030"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240104": {
         "@type": "Organization",
@@ -9098,7 +9150,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240104"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2401040": {
         "@type": "Organization",
@@ -9107,7 +9159,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2401040"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240105": {
         "@type": "Organization",
@@ -9116,7 +9168,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240105"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2401050": {
         "@type": "Organization",
@@ -9125,7 +9177,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2401050"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-24015": {
         "@type": "Organization",
@@ -9134,7 +9186,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-24015"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240150": {
         "@type": "Organization",
@@ -9143,7 +9195,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240150"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2401500": {
         "@type": "Organization",
@@ -9152,7 +9204,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2401500"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240151": {
         "@type": "Organization",
@@ -9161,7 +9213,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240151"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2401510": {
         "@type": "Organization",
@@ -9170,7 +9222,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2401510"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240152": {
         "@type": "Organization",
@@ -9179,7 +9231,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240152"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2401520": {
         "@type": "Organization",
@@ -9188,7 +9240,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2401520"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240153": {
         "@type": "Organization",
@@ -9197,7 +9249,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240153"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2401530": {
         "@type": "Organization",
@@ -9206,7 +9258,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2401530"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240155": {
         "@type": "Organization",
@@ -9215,7 +9267,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240155"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2401550": {
         "@type": "Organization",
@@ -9224,7 +9276,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2401550"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-24020": {
         "@type": "Organization",
@@ -9233,7 +9285,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-24020"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240200": {
         "@type": "Organization",
@@ -9242,7 +9294,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240200"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2402000": {
         "@type": "Organization",
@@ -9251,7 +9303,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2402000"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240211": {
         "@type": "Organization",
@@ -9260,7 +9312,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240211"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2402110": {
         "@type": "Organization",
@@ -9269,7 +9321,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2402110"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240206": {
         "@type": "Organization",
@@ -9278,7 +9330,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240206"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2402060": {
         "@type": "Organization",
@@ -9287,7 +9339,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2402060"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240213": {
         "@type": "Organization",
@@ -9296,7 +9348,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240213"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2402130": {
         "@type": "Organization",
@@ -9305,7 +9357,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2402130"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240214": {
         "@type": "Organization",
@@ -9314,7 +9366,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240214"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2402140": {
         "@type": "Organization",
@@ -9323,7 +9375,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2402140"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240215": {
         "@type": "Organization",
@@ -9332,7 +9384,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240215"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2402150": {
         "@type": "Organization",
@@ -9341,7 +9393,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2402150"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240216": {
         "@type": "Organization",
@@ -9350,7 +9402,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240216"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2402160": {
         "@type": "Organization",
@@ -9359,7 +9411,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2402160"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240217": {
         "@type": "Organization",
@@ -9368,7 +9420,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240217"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2402170": {
         "@type": "Organization",
@@ -9377,7 +9429,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2402170"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240207": {
         "@type": "Organization",
@@ -9386,7 +9438,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240207"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2402070": {
         "@type": "Organization",
@@ -9395,7 +9447,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2402070"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240218": {
         "@type": "Organization",
@@ -9404,7 +9456,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240218"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2402180": {
         "@type": "Organization",
@@ -9413,7 +9465,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2402180"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240219": {
         "@type": "Organization",
@@ -9422,7 +9474,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240219"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2402190": {
         "@type": "Organization",
@@ -9431,7 +9483,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2402190"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240220": {
         "@type": "Organization",
@@ -9440,7 +9492,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240220"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2402200": {
         "@type": "Organization",
@@ -9449,7 +9501,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2402200"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240221": {
         "@type": "Organization",
@@ -9458,7 +9510,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240221"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2402210": {
         "@type": "Organization",
@@ -9467,7 +9519,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2402210"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240222": {
         "@type": "Organization",
@@ -9476,7 +9528,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240222"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2402220": {
         "@type": "Organization",
@@ -9485,7 +9537,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2402220"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240223": {
         "@type": "Organization",
@@ -9494,7 +9546,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240223"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2402230": {
         "@type": "Organization",
@@ -9503,7 +9555,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2402230"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240224": {
         "@type": "Organization",
@@ -9512,7 +9564,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240224"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2402240": {
         "@type": "Organization",
@@ -9521,7 +9573,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2402240"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240225": {
         "@type": "Organization",
@@ -9530,7 +9582,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240225"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2402250": {
         "@type": "Organization",
@@ -9539,7 +9591,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2402250"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240230": {
         "@type": "Organization",
@@ -9548,7 +9600,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240230"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2402300": {
         "@type": "Organization",
@@ -9557,7 +9609,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2402300"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240231": {
         "@type": "Organization",
@@ -9566,7 +9618,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240231"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2402310": {
         "@type": "Organization",
@@ -9575,7 +9627,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2402310"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240232": {
         "@type": "Organization",
@@ -9584,7 +9636,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240232"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2402320": {
         "@type": "Organization",
@@ -9593,7 +9645,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2402320"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240233": {
         "@type": "Organization",
@@ -9602,7 +9654,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240233"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2402330": {
         "@type": "Organization",
@@ -9611,7 +9663,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2402330"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240234": {
         "@type": "Organization",
@@ -9620,7 +9672,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240234"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2402340": {
         "@type": "Organization",
@@ -9629,7 +9681,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2402340"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2402341": {
         "@type": "Organization",
@@ -9638,7 +9690,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2402341"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-24025": {
         "@type": "Organization",
@@ -9647,7 +9699,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-24025"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240250": {
         "@type": "Organization",
@@ -9656,7 +9708,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240250"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2402500": {
         "@type": "Organization",
@@ -9665,7 +9717,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2402500"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2402501": {
         "@type": "Organization",
@@ -9674,7 +9726,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2402501"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240251": {
         "@type": "Organization",
@@ -9683,7 +9735,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240251"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2402510": {
         "@type": "Organization",
@@ -9692,7 +9744,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2402510"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-24030": {
         "@type": "Organization",
@@ -9701,7 +9753,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-24030"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240300": {
         "@type": "Organization",
@@ -9710,7 +9762,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240300"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2403000": {
         "@type": "Organization",
@@ -9719,7 +9771,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2403000"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2403002": {
         "@type": "Organization",
@@ -9728,7 +9780,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2403002"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2403003": {
         "@type": "Organization",
@@ -9737,7 +9789,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2403003"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2403004": {
         "@type": "Organization",
@@ -9746,7 +9798,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2403004"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240305": {
         "@type": "Organization",
@@ -9755,7 +9807,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240305"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2403050": {
         "@type": "Organization",
@@ -9764,7 +9816,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2403050"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240309": {
         "@type": "Organization",
@@ -9773,7 +9825,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240309"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2403090": {
         "@type": "Organization",
@@ -9782,7 +9834,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2403090"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240331": {
         "@type": "Organization",
@@ -9791,7 +9843,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240331"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2403310": {
         "@type": "Organization",
@@ -9800,7 +9852,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2403310"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240332": {
         "@type": "Organization",
@@ -9809,7 +9861,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240332"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2403320": {
         "@type": "Organization",
@@ -9818,7 +9870,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2403320"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240333": {
         "@type": "Organization",
@@ -9827,7 +9879,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240333"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2403330": {
         "@type": "Organization",
@@ -9836,7 +9888,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2403330"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240334": {
         "@type": "Organization",
@@ -9845,7 +9897,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240334"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2403340": {
         "@type": "Organization",
@@ -9854,7 +9906,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2403340"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240335": {
         "@type": "Organization",
@@ -9863,7 +9915,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240335"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2403350": {
         "@type": "Organization",
@@ -9872,7 +9924,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2403350"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240336": {
         "@type": "Organization",
@@ -9881,7 +9933,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240336"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2403360": {
         "@type": "Organization",
@@ -9890,7 +9942,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2403360"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240337": {
         "@type": "Organization",
@@ -9899,7 +9951,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240337"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2403370": {
         "@type": "Organization",
@@ -9908,7 +9960,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2403370"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240338": {
         "@type": "Organization",
@@ -9917,7 +9969,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240338"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2403380": {
         "@type": "Organization",
@@ -9926,7 +9978,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2403380"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240339": {
         "@type": "Organization",
@@ -9935,7 +9987,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240339"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2403390": {
         "@type": "Organization",
@@ -9944,7 +9996,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2403390"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240340": {
         "@type": "Organization",
@@ -9953,7 +10005,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240340"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2403400": {
         "@type": "Organization",
@@ -9962,7 +10014,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2403400"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240341": {
         "@type": "Organization",
@@ -9971,7 +10023,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240341"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2403410": {
         "@type": "Organization",
@@ -9980,7 +10032,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2403410"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240342": {
         "@type": "Organization",
@@ -9989,7 +10041,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240342"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2403420": {
         "@type": "Organization",
@@ -9998,7 +10050,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2403420"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240343": {
         "@type": "Organization",
@@ -10007,7 +10059,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240343"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2403430": {
         "@type": "Organization",
@@ -10016,7 +10068,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2403430"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-24040": {
         "@type": "Organization",
@@ -10025,7 +10077,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-24040"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240400": {
         "@type": "Organization",
@@ -10034,7 +10086,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240400"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2404000": {
         "@type": "Organization",
@@ -10043,7 +10095,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2404000"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240402": {
         "@type": "Organization",
@@ -10052,7 +10104,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240402"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2404020": {
         "@type": "Organization",
@@ -10061,7 +10113,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2404020"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240403": {
         "@type": "Organization",
@@ -10070,7 +10122,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240403"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2404030": {
         "@type": "Organization",
@@ -10079,7 +10131,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2404030"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240404": {
         "@type": "Organization",
@@ -10088,7 +10140,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240404"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2404040": {
         "@type": "Organization",
@@ -10097,7 +10149,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2404040"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240405": {
         "@type": "Organization",
@@ -10106,7 +10158,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240405"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2404050": {
         "@type": "Organization",
@@ -10115,7 +10167,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2404050"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240406": {
         "@type": "Organization",
@@ -10124,7 +10176,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240406"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2404060": {
         "@type": "Organization",
@@ -10133,7 +10185,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2404060"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240407": {
         "@type": "Organization",
@@ -10142,7 +10194,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240407"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2404070": {
         "@type": "Organization",
@@ -10151,7 +10203,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2404070"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240408": {
         "@type": "Organization",
@@ -10160,7 +10212,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240408"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2404080": {
         "@type": "Organization",
@@ -10169,7 +10221,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2404080"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-24050": {
         "@type": "Organization",
@@ -10178,7 +10230,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-24050"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240500": {
         "@type": "Organization",
@@ -10187,7 +10239,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240500"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2405000": {
         "@type": "Organization",
@@ -10196,7 +10248,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2405000"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240541": {
         "@type": "Organization",
@@ -10205,7 +10257,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240541"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2405410": {
         "@type": "Organization",
@@ -10214,7 +10266,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2405410"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240542": {
         "@type": "Organization",
@@ -10223,7 +10275,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240542"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2405420": {
         "@type": "Organization",
@@ -10232,7 +10284,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2405420"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240543": {
         "@type": "Organization",
@@ -10241,7 +10293,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240543"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2405430": {
         "@type": "Organization",
@@ -10250,7 +10302,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2405430"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240544": {
         "@type": "Organization",
@@ -10259,7 +10311,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240544"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2405440": {
         "@type": "Organization",
@@ -10268,7 +10320,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2405440"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240545": {
         "@type": "Organization",
@@ -10277,7 +10329,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240545"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2405450": {
         "@type": "Organization",
@@ -10286,7 +10338,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2405450"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240546": {
         "@type": "Organization",
@@ -10295,7 +10347,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240546"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2405460": {
         "@type": "Organization",
@@ -10304,7 +10356,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2405460"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240547": {
         "@type": "Organization",
@@ -10313,7 +10365,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240547"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2405470": {
         "@type": "Organization",
@@ -10322,7 +10374,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2405470"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240548": {
         "@type": "Organization",
@@ -10331,7 +10383,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240548"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2405480": {
         "@type": "Organization",
@@ -10340,7 +10392,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2405480"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240538": {
         "@type": "Organization",
@@ -10349,7 +10401,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240538"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2405380": {
         "@type": "Organization",
@@ -10358,7 +10410,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2405380"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240550": {
         "@type": "Organization",
@@ -10367,7 +10419,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240550"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2405500": {
         "@type": "Organization",
@@ -10376,7 +10428,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2405500"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2405610": {
         "@type": "Organization",
@@ -10385,7 +10437,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2405610"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240532": {
         "@type": "Organization",
@@ -10394,7 +10446,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240532"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2405320": {
         "@type": "Organization",
@@ -10403,7 +10455,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2405320"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240533": {
         "@type": "Organization",
@@ -10412,7 +10464,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240533"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2405330": {
         "@type": "Organization",
@@ -10421,7 +10473,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2405330"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240534": {
         "@type": "Organization",
@@ -10430,7 +10482,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240534"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2405340": {
         "@type": "Organization",
@@ -10439,7 +10491,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2405340"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240536": {
         "@type": "Organization",
@@ -10448,7 +10500,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240536"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2405360": {
         "@type": "Organization",
@@ -10457,7 +10509,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2405360"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240552": {
         "@type": "Organization",
@@ -10466,7 +10518,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240552"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2405520": {
         "@type": "Organization",
@@ -10475,7 +10527,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2405520"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240554": {
         "@type": "Organization",
@@ -10484,7 +10536,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240554"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2405540": {
         "@type": "Organization",
@@ -10493,7 +10545,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2405540"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240555": {
         "@type": "Organization",
@@ -10502,7 +10554,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240555"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2405550": {
         "@type": "Organization",
@@ -10511,7 +10563,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2405550"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240557": {
         "@type": "Organization",
@@ -10520,7 +10572,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240557"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2405570": {
         "@type": "Organization",
@@ -10529,7 +10581,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2405570"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240558": {
         "@type": "Organization",
@@ -10538,7 +10590,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240558"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2405580": {
         "@type": "Organization",
@@ -10547,7 +10599,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2405580"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240559": {
         "@type": "Organization",
@@ -10556,7 +10608,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240559"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2405590": {
         "@type": "Organization",
@@ -10565,7 +10617,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2405590"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240560": {
         "@type": "Organization",
@@ -10574,7 +10626,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240560"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2405600": {
         "@type": "Organization",
@@ -10583,7 +10635,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2405600"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240570": {
         "@type": "Organization",
@@ -10592,7 +10644,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240570"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2405700": {
         "@type": "Organization",
@@ -10601,7 +10653,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2405700"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240579": {
         "@type": "Organization",
@@ -10610,7 +10662,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240579"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2405790": {
         "@type": "Organization",
@@ -10619,7 +10671,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2405790"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-24031": {
         "@type": "Organization",
@@ -10628,7 +10680,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-24031"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240201": {
         "@type": "Organization",
@@ -10637,7 +10689,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240201"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2402010": {
         "@type": "Organization",
@@ -10646,7 +10698,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2402010"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240260": {
         "@type": "Organization",
@@ -10655,7 +10707,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240260"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2402600": {
         "@type": "Organization",
@@ -10664,7 +10716,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2402600"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240261": {
         "@type": "Organization",
@@ -10673,7 +10725,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240261"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2402610": {
         "@type": "Organization",
@@ -10682,7 +10734,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2402610"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240262": {
         "@type": "Organization",
@@ -10691,7 +10743,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240262"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2402620": {
         "@type": "Organization",
@@ -10700,7 +10752,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2402620"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240263": {
         "@type": "Organization",
@@ -10709,7 +10761,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240263"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240002630": {
         "@type": "Organization",
@@ -10718,7 +10770,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240002630"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240264": {
         "@type": "Organization",
@@ -10727,7 +10779,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240264"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2402640": {
         "@type": "Organization",
@@ -10736,7 +10788,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2402640"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240265": {
         "@type": "Organization",
@@ -10745,7 +10797,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240265"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2402650": {
         "@type": "Organization",
@@ -10754,7 +10806,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2402650"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240266": {
         "@type": "Organization",
@@ -10763,7 +10815,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240266"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2402660": {
         "@type": "Organization",
@@ -10772,7 +10824,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2402660"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240267": {
         "@type": "Organization",
@@ -10781,7 +10833,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240267"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2402670": {
         "@type": "Organization",
@@ -10790,7 +10842,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2402670"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240268": {
         "@type": "Organization",
@@ -10799,7 +10851,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240268"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2402680": {
         "@type": "Organization",
@@ -10808,7 +10860,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2402680"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240269": {
         "@type": "Organization",
@@ -10817,7 +10869,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240269"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2402690": {
         "@type": "Organization",
@@ -10826,7 +10878,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2402690"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240270": {
         "@type": "Organization",
@@ -10835,7 +10887,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240270"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2402700": {
         "@type": "Organization",
@@ -10844,7 +10896,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2402700"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240271": {
         "@type": "Organization",
@@ -10853,7 +10905,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240271"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2402710": {
         "@type": "Organization",
@@ -10862,7 +10914,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2402710"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240272": {
         "@type": "Organization",
@@ -10871,7 +10923,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240272"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2402720": {
         "@type": "Organization",
@@ -10880,7 +10932,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2402720"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240273": {
         "@type": "Organization",
@@ -10889,7 +10941,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240273"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2402730": {
         "@type": "Organization",
@@ -10898,7 +10950,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2402730"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240274": {
         "@type": "Organization",
@@ -10907,7 +10959,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240274"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2402740": {
         "@type": "Organization",
@@ -10916,7 +10968,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2402740"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240275": {
         "@type": "Organization",
@@ -10925,7 +10977,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240275"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2402750": {
         "@type": "Organization",
@@ -10934,7 +10986,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2402750"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-24051": {
         "@type": "Organization",
@@ -10943,7 +10995,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-24051"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240510": {
         "@type": "Organization",
@@ -10952,7 +11004,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240510"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2405100": {
         "@type": "Organization",
@@ -10961,7 +11013,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2405100"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-24062": {
         "@type": "Organization",
@@ -10970,7 +11022,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-24062"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240593": {
         "@type": "Organization",
@@ -10979,7 +11031,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240593"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2405930": {
         "@type": "Organization",
@@ -10988,7 +11040,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2405930"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2405932": {
         "@type": "Organization",
@@ -10997,7 +11049,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2405932"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2405933": {
         "@type": "Organization",
@@ -11006,7 +11058,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2405933"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2405941": {
         "@type": "Organization",
@@ -11015,7 +11067,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2405941"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2405942": {
         "@type": "Organization",
@@ -11024,7 +11076,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2405942"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240594": {
         "@type": "Organization",
@@ -11033,7 +11085,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240594"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2405940": {
         "@type": "Organization",
@@ -11042,7 +11094,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2405940"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2405943": {
         "@type": "Organization",
@@ -11051,7 +11103,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2405943"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240595": {
         "@type": "Organization",
@@ -11060,7 +11112,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240595"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2405950": {
         "@type": "Organization",
@@ -11069,7 +11121,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2405950"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2405951": {
         "@type": "Organization",
@@ -11078,7 +11130,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2405951"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2405952": {
         "@type": "Organization",
@@ -11087,7 +11139,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2405952"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2405953": {
         "@type": "Organization",
@@ -11096,7 +11148,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2405953"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240589": {
         "@type": "Organization",
@@ -11105,7 +11157,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240589"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2405890": {
         "@type": "Organization",
@@ -11114,7 +11166,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2405890"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240208": {
         "@type": "Organization",
@@ -11123,7 +11175,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240208"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2402080": {
         "@type": "Organization",
@@ -11132,7 +11184,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2402080"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240596": {
         "@type": "Organization",
@@ -11141,7 +11193,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240596"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2405960": {
         "@type": "Organization",
@@ -11150,7 +11202,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2405960"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240597": {
         "@type": "Organization",
@@ -11159,7 +11211,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240597"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2405970": {
         "@type": "Organization",
@@ -11168,7 +11220,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2405970"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240582": {
         "@type": "Organization",
@@ -11177,7 +11229,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240582"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2405820": {
         "@type": "Organization",
@@ -11186,7 +11238,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2405820"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240583": {
         "@type": "Organization",
@@ -11195,7 +11247,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240583"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2405830": {
         "@type": "Organization",
@@ -11204,7 +11256,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2405830"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240586": {
         "@type": "Organization",
@@ -11213,7 +11265,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240586"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2405860": {
         "@type": "Organization",
@@ -11222,7 +11274,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2405860"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240584": {
         "@type": "Organization",
@@ -11231,7 +11283,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240584"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2405840": {
         "@type": "Organization",
@@ -11240,7 +11292,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2405840"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240585": {
         "@type": "Organization",
@@ -11249,7 +11301,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240585"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2405850": {
         "@type": "Organization",
@@ -11258,7 +11310,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2405850"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240599": {
         "@type": "Organization",
@@ -11267,7 +11319,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240599"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2405990": {
         "@type": "Organization",
@@ -11276,7 +11328,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2405990"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240611": {
         "@type": "Organization",
@@ -11285,7 +11337,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240611"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2406110": {
         "@type": "Organization",
@@ -11294,7 +11346,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2406110"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240587": {
         "@type": "Organization",
@@ -11303,7 +11355,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240587"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2405870": {
         "@type": "Organization",
@@ -11312,7 +11364,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2405870"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240612": {
         "@type": "Organization",
@@ -11321,7 +11373,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240612"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2406120": {
         "@type": "Organization",
@@ -11330,7 +11382,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2406120"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2420": {
         "@type": "Organization",
@@ -11339,7 +11391,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2420"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-24064": {
         "@type": "Organization",
@@ -11348,7 +11400,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-24064"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240640": {
         "@type": "Organization",
@@ -11357,7 +11409,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240640"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2406400": {
         "@type": "Organization",
@@ -11366,7 +11418,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2406400"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-24066": {
         "@type": "Organization",
@@ -11375,7 +11427,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-24066"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240681": {
         "@type": "Organization",
@@ -11384,7 +11436,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240681"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2406810": {
         "@type": "Organization",
@@ -11393,7 +11445,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2406810"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-24068": {
         "@type": "Organization",
@@ -11402,7 +11454,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-24068"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240680": {
         "@type": "Organization",
@@ -11411,7 +11463,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240680"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2406800": {
         "@type": "Organization",
@@ -11420,7 +11472,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2406800"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-24077": {
         "@type": "Organization",
@@ -11429,7 +11481,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-24077"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240770": {
         "@type": "Organization",
@@ -11438,7 +11490,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240770"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2407700": {
         "@type": "Organization",
@@ -11447,7 +11499,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2407700"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2407701": {
         "@type": "Organization",
@@ -11456,7 +11508,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2407701"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2407702": {
         "@type": "Organization",
@@ -11465,7 +11517,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2407702"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2430": {
         "@type": "Organization",
@@ -11474,7 +11526,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2430"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-24073": {
         "@type": "Organization",
@@ -11483,7 +11535,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-24073"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240730": {
         "@type": "Organization",
@@ -11492,7 +11544,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240730"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2407300": {
         "@type": "Organization",
@@ -11501,7 +11553,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2407300"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240731": {
         "@type": "Organization",
@@ -11510,7 +11562,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240731"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2407310": {
         "@type": "Organization",
@@ -11519,7 +11571,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2407310"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240732": {
         "@type": "Organization",
@@ -11528,7 +11580,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240732"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2407320": {
         "@type": "Organization",
@@ -11537,7 +11589,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2407320"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240733": {
         "@type": "Organization",
@@ -11546,7 +11598,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240733"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2407330": {
         "@type": "Organization",
@@ -11555,7 +11607,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2407330"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240734": {
         "@type": "Organization",
@@ -11564,7 +11616,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240734"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2407340": {
         "@type": "Organization",
@@ -11573,7 +11625,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2407340"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240736": {
         "@type": "Organization",
@@ -11582,7 +11634,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240736"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2407360": {
         "@type": "Organization",
@@ -11591,7 +11643,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2407360"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-24076": {
         "@type": "Organization",
@@ -11600,7 +11652,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-24076"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240760": {
         "@type": "Organization",
@@ -11609,7 +11661,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240760"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2407600": {
         "@type": "Organization",
@@ -11618,7 +11670,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2407600"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240762": {
         "@type": "Organization",
@@ -11627,7 +11679,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240762"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2407620": {
         "@type": "Organization",
@@ -11636,7 +11688,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2407620"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-24080": {
         "@type": "Organization",
@@ -11645,7 +11697,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-24080"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240800": {
         "@type": "Organization",
@@ -11654,7 +11706,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240800"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2408000": {
         "@type": "Organization",
@@ -11663,7 +11715,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2408000"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240806": {
         "@type": "Organization",
@@ -11672,7 +11724,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240806"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2408060": {
         "@type": "Organization",
@@ -11681,7 +11733,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2408060"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2408061": {
         "@type": "Organization",
@@ -11690,7 +11742,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2408061"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2408062": {
         "@type": "Organization",
@@ -11699,7 +11751,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2408062"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2408063": {
         "@type": "Organization",
@@ -11708,7 +11760,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2408063"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240807": {
         "@type": "Organization",
@@ -11717,7 +11769,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240807"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2408071": {
         "@type": "Organization",
@@ -11726,7 +11778,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2408071"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2440": {
         "@type": "Organization",
@@ -11735,7 +11787,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2440"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-24065": {
         "@type": "Organization",
@@ -11744,7 +11796,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-24065"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240650": {
         "@type": "Organization",
@@ -11753,7 +11805,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240650"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2406500": {
         "@type": "Organization",
@@ -11762,7 +11814,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2406500"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-24081": {
         "@type": "Organization",
@@ -11771,7 +11823,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-24081"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240810": {
         "@type": "Organization",
@@ -11780,7 +11832,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240810"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2408100": {
         "@type": "Organization",
@@ -11789,7 +11841,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2408100"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2408101": {
         "@type": "Organization",
@@ -11798,7 +11850,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2408101"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2408102": {
         "@type": "Organization",
@@ -11807,7 +11859,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2408102"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2408103": {
         "@type": "Organization",
@@ -11816,7 +11868,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2408103"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2408104": {
         "@type": "Organization",
@@ -11825,7 +11877,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2408104"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2408150": {
         "@type": "Organization",
@@ -11834,7 +11886,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2408150"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-24086": {
         "@type": "Organization",
@@ -11843,7 +11895,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-24086"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240820": {
         "@type": "Organization",
@@ -11852,7 +11904,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240820"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2408200": {
         "@type": "Organization",
@@ -11861,7 +11913,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2408200"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240840": {
         "@type": "Organization",
@@ -11870,7 +11922,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240840"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2408400": {
         "@type": "Organization",
@@ -11879,7 +11931,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2408400"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2408406": {
         "@type": "Organization",
@@ -11888,7 +11940,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2408406"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2445": {
         "@type": "Organization",
@@ -11897,7 +11949,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2445"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-24067": {
         "@type": "Organization",
@@ -11906,7 +11958,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-24067"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240670": {
         "@type": "Organization",
@@ -11915,7 +11967,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240670"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2406700": {
         "@type": "Organization",
@@ -11924,7 +11976,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2406700"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-24079": {
         "@type": "Organization",
@@ -11933,7 +11985,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-24079"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240790": {
         "@type": "Organization",
@@ -11942,7 +11994,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240790"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2407900": {
         "@type": "Organization",
@@ -11951,7 +12003,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2407900"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-24083": {
         "@type": "Organization",
@@ -11960,7 +12012,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-24083"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240830": {
         "@type": "Organization",
@@ -11969,7 +12021,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240830"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2408300": {
         "@type": "Organization",
@@ -11978,7 +12030,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2408300"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-24085": {
         "@type": "Organization",
@@ -11987,7 +12039,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-24085"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240771": {
         "@type": "Organization",
@@ -11996,7 +12048,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240771"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2407710": {
         "@type": "Organization",
@@ -12005,7 +12057,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2407710"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-24088": {
         "@type": "Organization",
@@ -12014,7 +12066,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-24088"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240778": {
         "@type": "Organization",
@@ -12023,7 +12075,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240778"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2407780": {
         "@type": "Organization",
@@ -12032,7 +12084,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2407780"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-24089": {
         "@type": "Organization",
@@ -12041,7 +12093,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-24089"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240212": {
         "@type": "Organization",
@@ -12050,7 +12102,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240212"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2402120": {
         "@type": "Organization",
@@ -12059,7 +12111,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2402120"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2450": {
         "@type": "Organization",
@@ -12068,7 +12120,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2450"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-24091": {
         "@type": "Organization",
@@ -12077,7 +12129,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-24091"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240910": {
         "@type": "Organization",
@@ -12086,7 +12138,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240910"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2409100": {
         "@type": "Organization",
@@ -12095,7 +12147,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2409100"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240911": {
         "@type": "Organization",
@@ -12104,7 +12156,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240911"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2409110": {
         "@type": "Organization",
@@ -12113,7 +12165,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2409110"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2409115": {
         "@type": "Organization",
@@ -12122,7 +12174,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2409115"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2409125": {
         "@type": "Organization",
@@ -12131,7 +12183,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2409125"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2409130": {
         "@type": "Organization",
@@ -12140,7 +12192,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2409130"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2409135": {
         "@type": "Organization",
@@ -12149,7 +12201,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2409135"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2409140": {
         "@type": "Organization",
@@ -12158,7 +12210,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2409140"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2409150": {
         "@type": "Organization",
@@ -12167,7 +12219,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2409150"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2409155": {
         "@type": "Organization",
@@ -12176,7 +12228,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2409155"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2409160": {
         "@type": "Organization",
@@ -12185,7 +12237,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2409160"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240917": {
         "@type": "Organization",
@@ -12194,7 +12246,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240917"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2409170": {
         "@type": "Organization",
@@ -12203,7 +12255,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2409170"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240918": {
         "@type": "Organization",
@@ -12212,7 +12264,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240918"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2409180": {
         "@type": "Organization",
@@ -12221,7 +12273,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2409180"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2409181": {
         "@type": "Organization",
@@ -12230,7 +12282,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2409181"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2409182": {
         "@type": "Organization",
@@ -12239,7 +12291,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2409182"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240901": {
         "@type": "Organization",
@@ -12248,7 +12300,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240901"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2409010": {
         "@type": "Organization",
@@ -12257,7 +12309,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2409010"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2460": {
         "@type": "Organization",
@@ -12266,7 +12318,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2460"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-24092": {
         "@type": "Organization",
@@ -12275,7 +12327,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-24092"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240920": {
         "@type": "Organization",
@@ -12284,7 +12336,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240920"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2409200": {
         "@type": "Organization",
@@ -12293,7 +12345,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2409200"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240900": {
         "@type": "Organization",
@@ -12302,7 +12354,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240900"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2409000": {
         "@type": "Organization",
@@ -12311,7 +12363,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2409000"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240921": {
         "@type": "Organization",
@@ -12320,7 +12372,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240921"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2409210": {
         "@type": "Organization",
@@ -12329,7 +12381,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2409210"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240922": {
         "@type": "Organization",
@@ -12338,7 +12390,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240922"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2409220": {
         "@type": "Organization",
@@ -12347,7 +12399,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2409220"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240923": {
         "@type": "Organization",
@@ -12356,7 +12408,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240923"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2409230": {
         "@type": "Organization",
@@ -12365,7 +12417,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2409230"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2409232": {
         "@type": "Organization",
@@ -12374,7 +12426,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2409232"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2409236": {
         "@type": "Organization",
@@ -12383,7 +12435,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2409236"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2409237": {
         "@type": "Organization",
@@ -12392,7 +12444,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2409237"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2409238": {
         "@type": "Organization",
@@ -12401,7 +12453,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2409238"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2409239": {
         "@type": "Organization",
@@ -12410,7 +12462,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2409239"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240924": {
         "@type": "Organization",
@@ -12419,7 +12471,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240924"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2409240": {
         "@type": "Organization",
@@ -12428,7 +12480,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2409240"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240925": {
         "@type": "Organization",
@@ -12437,7 +12489,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240925"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2409250": {
         "@type": "Organization",
@@ -12446,7 +12498,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2409250"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2409251": {
         "@type": "Organization",
@@ -12455,7 +12507,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2409251"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240927": {
         "@type": "Organization",
@@ -12464,7 +12516,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240927"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2409270": {
         "@type": "Organization",
@@ -12473,7 +12525,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2409270"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240928": {
         "@type": "Organization",
@@ -12482,7 +12534,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240928"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2409280": {
         "@type": "Organization",
@@ -12491,7 +12543,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2409280"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240930": {
         "@type": "Organization",
@@ -12500,7 +12552,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240930"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2409300": {
         "@type": "Organization",
@@ -12509,7 +12561,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2409300"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2409305": {
         "@type": "Organization",
@@ -12518,7 +12570,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2409305"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2409360": {
         "@type": "Organization",
@@ -12527,7 +12579,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2409360"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2409380": {
         "@type": "Organization",
@@ -12536,7 +12588,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2409380"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2409385": {
         "@type": "Organization",
@@ -12545,7 +12597,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2409385"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2409390": {
         "@type": "Organization",
@@ -12554,7 +12606,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2409390"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240941": {
         "@type": "Organization",
@@ -12563,7 +12615,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240941"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2409471": {
         "@type": "Organization",
@@ -12572,7 +12624,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2409471"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240942": {
         "@type": "Organization",
@@ -12581,7 +12633,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240942"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2409412": {
         "@type": "Organization",
@@ -12590,7 +12642,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2409412"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2409422": {
         "@type": "Organization",
@@ -12599,7 +12651,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2409422"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2409432": {
         "@type": "Organization",
@@ -12608,7 +12660,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2409432"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2409442": {
         "@type": "Organization",
@@ -12617,7 +12669,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2409442"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240943": {
         "@type": "Organization",
@@ -12626,7 +12678,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240943"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2409433": {
         "@type": "Organization",
@@ -12635,7 +12687,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2409433"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2409473": {
         "@type": "Organization",
@@ -12644,7 +12696,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2409473"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240948": {
         "@type": "Organization",
@@ -12653,7 +12705,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240948"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2409480": {
         "@type": "Organization",
@@ -12662,7 +12714,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2409480"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240949": {
         "@type": "Organization",
@@ -12671,7 +12723,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240949"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2409245": {
         "@type": "Organization",
@@ -12680,7 +12732,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2409245"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240720": {
         "@type": "Organization",
@@ -12689,7 +12741,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240720"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2407200": {
         "@type": "Organization",
@@ -12698,7 +12750,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2407200"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240775": {
         "@type": "Organization",
@@ -12707,7 +12759,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240775"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-2407750": {
         "@type": "Organization",
@@ -12716,7 +12768,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-2407750"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240531": {
         "@type": "Organization",
@@ -12725,7 +12777,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240531"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240773": {
         "@type": "Organization",
@@ -12734,7 +12786,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240773"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904-240700": {
         "@type": "Organization",
@@ -12743,7 +12795,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01904-240700"
         ],
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83"
+        "identifier": "https://ror.org/03yj89h83"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/02557": {
         "@type": "Organization",
@@ -13060,7 +13112,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-1": {
         "@type": "Organization",
@@ -13069,7 +13121,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-1"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-2": {
         "@type": "Organization",
@@ -13078,7 +13130,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-2"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-3": {
         "@type": "Organization",
@@ -13087,7 +13139,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-3"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-4": {
         "@type": "Organization",
@@ -13096,7 +13148,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-4"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-5": {
         "@type": "Organization",
@@ -13105,7 +13157,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-5"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-6": {
         "@type": "Organization",
@@ -13114,7 +13166,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-6"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-7": {
         "@type": "Organization",
@@ -13123,7 +13175,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-7"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-8": {
         "@type": "Organization",
@@ -13132,7 +13184,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-8"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-9": {
         "@type": "Organization",
@@ -13141,7 +13193,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-9"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-10": {
         "@type": "Organization",
@@ -13150,7 +13202,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-10"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-11": {
         "@type": "Organization",
@@ -13159,7 +13211,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-11"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-19": {
         "@type": "Organization",
@@ -13168,7 +13220,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-19"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-20": {
         "@type": "Organization",
@@ -13177,7 +13229,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-20"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-3211": {
         "@type": "Organization",
@@ -13186,7 +13238,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-3211"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-3212": {
         "@type": "Organization",
@@ -13195,7 +13247,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-3212"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-3311": {
         "@type": "Organization",
@@ -13204,7 +13256,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-3311"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-3331": {
         "@type": "Organization",
@@ -13213,7 +13265,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-3331"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-3411": {
         "@type": "Organization",
@@ -13222,7 +13274,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-3411"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-3412": {
         "@type": "Organization",
@@ -13231,7 +13283,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-3412"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-4111": {
         "@type": "Organization",
@@ -13240,7 +13292,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-4111"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-4112": {
         "@type": "Organization",
@@ -13249,7 +13301,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-4112"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-4121": {
         "@type": "Organization",
@@ -13258,7 +13310,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-4121"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-4122": {
         "@type": "Organization",
@@ -13267,7 +13319,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-4122"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-4211": {
         "@type": "Organization",
@@ -13276,7 +13328,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-4211"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-4212": {
         "@type": "Organization",
@@ -13285,7 +13337,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-4212"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-4221": {
         "@type": "Organization",
@@ -13294,7 +13346,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-4221"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-4222": {
         "@type": "Organization",
@@ -13303,7 +13355,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-4222"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-4231": {
         "@type": "Organization",
@@ -13312,7 +13364,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-4231"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-4232": {
         "@type": "Organization",
@@ -13321,7 +13373,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-4232"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-4311": {
         "@type": "Organization",
@@ -13330,7 +13382,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-4311"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-4312": {
         "@type": "Organization",
@@ -13339,7 +13391,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-4312"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-4321": {
         "@type": "Organization",
@@ -13348,7 +13400,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-4321"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-4322": {
         "@type": "Organization",
@@ -13357,7 +13409,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-4322"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-4411": {
         "@type": "Organization",
@@ -13366,7 +13418,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-4411"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-4412": {
         "@type": "Organization",
@@ -13375,7 +13427,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-4412"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-4421": {
         "@type": "Organization",
@@ -13384,7 +13436,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-4421"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-4511": {
         "@type": "Organization",
@@ -13393,7 +13445,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-4511"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-4512": {
         "@type": "Organization",
@@ -13402,7 +13454,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-4512"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-4705": {
         "@type": "Organization",
@@ -13411,7 +13463,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-4705"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-4711": {
         "@type": "Organization",
@@ -13420,7 +13472,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-4711"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-4712": {
         "@type": "Organization",
@@ -13429,7 +13481,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-4712"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-4721": {
         "@type": "Organization",
@@ -13438,7 +13490,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-4721"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-4722": {
         "@type": "Organization",
@@ -13447,7 +13499,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-4722"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-4731": {
         "@type": "Organization",
@@ -13456,7 +13508,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-4731"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-4732": {
         "@type": "Organization",
@@ -13465,7 +13517,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-4732"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-4741": {
         "@type": "Organization",
@@ -13474,7 +13526,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-4741"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-4742": {
         "@type": "Organization",
@@ -13483,7 +13535,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-4742"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-4751": {
         "@type": "Organization",
@@ -13492,7 +13544,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-4751"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-4761": {
         "@type": "Organization",
@@ -13501,7 +13553,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-4761"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-4771": {
         "@type": "Organization",
@@ -13510,7 +13562,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-4771"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-7311": {
         "@type": "Organization",
@@ -13519,7 +13571,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-7311"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-7312": {
         "@type": "Organization",
@@ -13528,7 +13580,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-7312"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-7411": {
         "@type": "Organization",
@@ -13537,7 +13589,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-7411"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-7421": {
         "@type": "Organization",
@@ -13546,7 +13598,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-7421"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-7422": {
         "@type": "Organization",
@@ -13555,7 +13607,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-7422"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-7431": {
         "@type": "Organization",
@@ -13564,7 +13616,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-7431"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-7432": {
         "@type": "Organization",
@@ -13573,7 +13625,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-7432"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-7451": {
         "@type": "Organization",
@@ -13582,7 +13634,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-7451"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-7452": {
         "@type": "Organization",
@@ -13591,7 +13643,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-7452"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-7453": {
         "@type": "Organization",
@@ -13600,7 +13652,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-7453"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-7455": {
         "@type": "Organization",
@@ -13609,7 +13661,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-7455"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-7456": {
         "@type": "Organization",
@@ -13618,7 +13670,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-7456"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-7458": {
         "@type": "Organization",
@@ -13627,7 +13679,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-7458"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-7459": {
         "@type": "Organization",
@@ -13636,7 +13688,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-7459"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-7461": {
         "@type": "Organization",
@@ -13645,7 +13697,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-7461"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-7472": {
         "@type": "Organization",
@@ -13654,7 +13706,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-7472"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-7491": {
         "@type": "Organization",
@@ -13663,7 +13715,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-7491"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-7492": {
         "@type": "Organization",
@@ -13672,7 +13724,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-7492"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-7511": {
         "@type": "Organization",
@@ -13681,7 +13733,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-7511"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-7721": {
         "@type": "Organization",
@@ -13690,7 +13742,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-7721"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-8316": {
         "@type": "Organization",
@@ -13699,7 +13751,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-8316"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-8317": {
         "@type": "Organization",
@@ -13708,7 +13760,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-8317"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-8331": {
         "@type": "Organization",
@@ -13717,7 +13769,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-8331"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-8351": {
         "@type": "Organization",
@@ -13726,7 +13778,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-8351"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-8411": {
         "@type": "Organization",
@@ -13735,7 +13787,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-8411"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-8412": {
         "@type": "Organization",
@@ -13744,7 +13796,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-8412"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-8421": {
         "@type": "Organization",
@@ -13753,7 +13805,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-8421"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-8422": {
         "@type": "Organization",
@@ -13762,7 +13814,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-8422"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-8423": {
         "@type": "Organization",
@@ -13771,7 +13823,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-8423"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-8431": {
         "@type": "Organization",
@@ -13780,7 +13832,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-8431"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-8432": {
         "@type": "Organization",
@@ -13789,7 +13841,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-8432"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-8441": {
         "@type": "Organization",
@@ -13798,7 +13850,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-8441"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-8442": {
         "@type": "Organization",
@@ -13807,7 +13859,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-8442"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-8451": {
         "@type": "Organization",
@@ -13816,7 +13868,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-8451"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-8471": {
         "@type": "Organization",
@@ -13825,7 +13877,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-8471"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-8511": {
         "@type": "Organization",
@@ -13834,7 +13886,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-8511"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-8521": {
         "@type": "Organization",
@@ -13843,7 +13895,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-8521"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-8531": {
         "@type": "Organization",
@@ -13852,7 +13904,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-8531"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-8535": {
         "@type": "Organization",
@@ -13861,7 +13913,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-8535"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-8565": {
         "@type": "Organization",
@@ -13870,7 +13922,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-8565"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-8742": {
         "@type": "Organization",
@@ -13879,7 +13931,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-8742"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-8743": {
         "@type": "Organization",
@@ -13888,7 +13940,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-8743"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-7321": {
         "@type": "Organization",
@@ -13897,7 +13949,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-7321"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910-8745": {
         "@type": "Organization",
@@ -13906,7 +13958,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01910-8745"
         ],
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225"
+        "identifier": "https://ror.org/03769b225"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103": {
         "@type": "Organization",
@@ -13915,7 +13967,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-1260": {
         "@type": "Organization",
@@ -13924,7 +13976,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-1260"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-1270": {
         "@type": "Organization",
@@ -13933,7 +13985,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-1270"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-1380": {
         "@type": "Organization",
@@ -13942,7 +13994,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-1380"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-1590": {
         "@type": "Organization",
@@ -13951,7 +14003,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-1590"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-2201": {
         "@type": "Organization",
@@ -13960,7 +14012,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-2201"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-2231": {
         "@type": "Organization",
@@ -13969,7 +14021,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-2231"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-2822": {
         "@type": "Organization",
@@ -13978,7 +14030,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-2822"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-2832": {
         "@type": "Organization",
@@ -13987,7 +14039,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-2832"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-31160": {
         "@type": "Organization",
@@ -13996,7 +14048,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-31160"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-37410": {
         "@type": "Organization",
@@ -14005,7 +14057,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-37410"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-3750": {
         "@type": "Organization",
@@ -14014,7 +14066,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-3750"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-3801": {
         "@type": "Organization",
@@ -14023,7 +14075,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-3801"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-3830": {
         "@type": "Organization",
@@ -14032,7 +14084,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-3830"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-7100": {
         "@type": "Organization",
@@ -14041,7 +14093,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-7100"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-7400": {
         "@type": "Organization",
@@ -14050,7 +14102,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-7400"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-8420": {
         "@type": "Organization",
@@ -14059,7 +14111,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-8420"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-1100": {
         "@type": "Organization",
@@ -14068,7 +14120,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-1100"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-1130": {
         "@type": "Organization",
@@ -14077,7 +14129,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-1130"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-1210": {
         "@type": "Organization",
@@ -14086,7 +14138,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-1210"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-1220": {
         "@type": "Organization",
@@ -14095,7 +14147,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-1220"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-1250": {
         "@type": "Organization",
@@ -14104,7 +14156,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-1250"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-1300": {
         "@type": "Organization",
@@ -14113,7 +14165,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-1300"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-1310": {
         "@type": "Organization",
@@ -14122,7 +14174,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-1310"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-1320": {
         "@type": "Organization",
@@ -14131,7 +14183,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-1320"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-1330": {
         "@type": "Organization",
@@ -14140,7 +14192,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-1330"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-1340": {
         "@type": "Organization",
@@ -14149,7 +14201,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-1340"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-1360": {
         "@type": "Organization",
@@ -14158,7 +14210,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-1360"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-1390": {
         "@type": "Organization",
@@ -14167,7 +14219,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-1390"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-1410": {
         "@type": "Organization",
@@ -14176,7 +14228,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-1410"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-1430": {
         "@type": "Organization",
@@ -14185,7 +14237,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-1430"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-1500": {
         "@type": "Organization",
@@ -14194,7 +14246,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-1500"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-1510": {
         "@type": "Organization",
@@ -14203,7 +14255,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-1510"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-2101": {
         "@type": "Organization",
@@ -14212,7 +14264,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-2101"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-2200": {
         "@type": "Organization",
@@ -14221,7 +14273,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-2200"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-2202": {
         "@type": "Organization",
@@ -14230,7 +14282,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-2202"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-2203": {
         "@type": "Organization",
@@ -14239,7 +14291,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-2203"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-2210": {
         "@type": "Organization",
@@ -14248,7 +14300,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-2210"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-2220": {
         "@type": "Organization",
@@ -14257,7 +14309,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-2220"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-2232": {
         "@type": "Organization",
@@ -14266,7 +14318,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-2232"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-2233": {
         "@type": "Organization",
@@ -14275,7 +14327,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-2233"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-2241": {
         "@type": "Organization",
@@ -14284,7 +14336,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-2241"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-2242": {
         "@type": "Organization",
@@ -14293,7 +14345,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-2242"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-2251": {
         "@type": "Organization",
@@ -14302,7 +14354,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-2251"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-2252": {
         "@type": "Organization",
@@ -14311,7 +14363,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-2252"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-2260": {
         "@type": "Organization",
@@ -14320,7 +14372,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-2260"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-2270": {
         "@type": "Organization",
@@ -14329,7 +14381,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-2270"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-2811": {
         "@type": "Organization",
@@ -14338,7 +14390,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-2811"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-2812": {
         "@type": "Organization",
@@ -14347,7 +14399,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-2812"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-2821": {
         "@type": "Organization",
@@ -14356,7 +14408,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-2821"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-2823": {
         "@type": "Organization",
@@ -14365,7 +14417,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-2823"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-2830": {
         "@type": "Organization",
@@ -14374,7 +14426,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-2830"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-2831": {
         "@type": "Organization",
@@ -14383,7 +14435,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-2831"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-2833": {
         "@type": "Organization",
@@ -14392,7 +14444,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-2833"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-2834": {
         "@type": "Organization",
@@ -14401,7 +14453,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-2834"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-3111": {
         "@type": "Organization",
@@ -14410,7 +14462,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-3111"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-31120": {
         "@type": "Organization",
@@ -14419,7 +14471,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-31120"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-31130": {
         "@type": "Organization",
@@ -14428,7 +14480,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-31130"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-31165": {
         "@type": "Organization",
@@ -14437,7 +14489,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-31165"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-31190": {
         "@type": "Organization",
@@ -14446,7 +14498,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-31190"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-31270": {
         "@type": "Organization",
@@ -14455,7 +14507,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-31270"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-32140": {
         "@type": "Organization",
@@ -14464,7 +14516,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-32140"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-32150": {
         "@type": "Organization",
@@ -14473,7 +14525,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-32150"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-32170": {
         "@type": "Organization",
@@ -14482,7 +14534,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-32170"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-32180": {
         "@type": "Organization",
@@ -14491,7 +14543,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-32180"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-32210": {
         "@type": "Organization",
@@ -14500,7 +14552,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-32210"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-3222": {
         "@type": "Organization",
@@ -14509,7 +14561,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-3222"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-32230": {
         "@type": "Organization",
@@ -14518,7 +14570,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-32230"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-32240": {
         "@type": "Organization",
@@ -14527,7 +14579,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-32240"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-32250": {
         "@type": "Organization",
@@ -14536,7 +14588,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-32250"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-32260": {
         "@type": "Organization",
@@ -14545,7 +14597,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-32260"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-32270": {
         "@type": "Organization",
@@ -14554,7 +14606,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-32270"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-3251": {
         "@type": "Organization",
@@ -14563,7 +14615,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-3251"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-3252": {
         "@type": "Organization",
@@ -14572,7 +14624,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-3252"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-3400": {
         "@type": "Organization",
@@ -14581,7 +14633,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-3400"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-3600": {
         "@type": "Organization",
@@ -14590,7 +14642,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-3600"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-3705": {
         "@type": "Organization",
@@ -14599,7 +14651,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-3705"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-3710": {
         "@type": "Organization",
@@ -14608,7 +14660,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-3710"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-3730": {
         "@type": "Organization",
@@ -14617,7 +14669,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-3730"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-3740": {
         "@type": "Organization",
@@ -14626,7 +14678,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-3740"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-3780": {
         "@type": "Organization",
@@ -14635,7 +14687,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-3780"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-37810": {
         "@type": "Organization",
@@ -14644,7 +14696,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-37810"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-37820": {
         "@type": "Organization",
@@ -14653,7 +14705,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-37820"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-37830": {
         "@type": "Organization",
@@ -14662,7 +14714,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-37830"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-3800": {
         "@type": "Organization",
@@ -14671,7 +14723,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-3800"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-3802": {
         "@type": "Organization",
@@ -14680,7 +14732,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-3802"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-3811": {
         "@type": "Organization",
@@ -14689,7 +14741,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-3811"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-3814": {
         "@type": "Organization",
@@ -14698,7 +14750,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-3814"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-3817": {
         "@type": "Organization",
@@ -14707,7 +14759,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-3817"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-3825": {
         "@type": "Organization",
@@ -14716,7 +14768,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-3825"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-7000": {
         "@type": "Organization",
@@ -14725,7 +14777,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-7000"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-7110": {
         "@type": "Organization",
@@ -14734,7 +14786,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-7110"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-7200": {
         "@type": "Organization",
@@ -14743,7 +14795,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-7200"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-7300": {
         "@type": "Organization",
@@ -14752,7 +14804,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-7300"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-7310": {
         "@type": "Organization",
@@ -14761,7 +14813,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-7310"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-7330": {
         "@type": "Organization",
@@ -14770,7 +14822,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-7330"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-7600": {
         "@type": "Organization",
@@ -14779,7 +14831,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-7600"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-7610": {
         "@type": "Organization",
@@ -14788,7 +14840,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-7610"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-7690": {
         "@type": "Organization",
@@ -14797,7 +14849,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-7690"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-7800": {
         "@type": "Organization",
@@ -14806,7 +14858,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-7800"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-8000": {
         "@type": "Organization",
@@ -14815,7 +14867,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-8000"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-8200": {
         "@type": "Organization",
@@ -14824,7 +14876,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-8200"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-8210": {
         "@type": "Organization",
@@ -14833,7 +14885,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-8210"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-8300": {
         "@type": "Organization",
@@ -14842,7 +14894,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-8300"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-8400": {
         "@type": "Organization",
@@ -14851,7 +14903,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-8400"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103-8410": {
         "@type": "Organization",
@@ -14860,7 +14912,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10103-8410"
         ],
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62"
+        "identifier": "https://ror.org/05anqtc62"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/02630": {
         "@type": "Organization",
@@ -15716,7 +15768,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01905"
         ],
         "url": "https://www.uef.fi/en",
-        "sameAs": "https://ror.org/00cyydd11"
+        "identifier": "https://ror.org/00cyydd11"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01905-2501": {
         "@type": "Organization",
@@ -15725,7 +15777,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01905-2501"
         ],
         "url": "https://www.uef.fi/en",
-        "sameAs": "https://ror.org/00cyydd11"
+        "identifier": "https://ror.org/00cyydd11"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01905-2502": {
         "@type": "Organization",
@@ -15734,7 +15786,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01905-2502"
         ],
         "url": "https://www.uef.fi/en",
-        "sameAs": "https://ror.org/00cyydd11"
+        "identifier": "https://ror.org/00cyydd11"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01905-2503": {
         "@type": "Organization",
@@ -15743,7 +15795,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01905-2503"
         ],
         "url": "https://www.uef.fi/en",
-        "sameAs": "https://ror.org/00cyydd11"
+        "identifier": "https://ror.org/00cyydd11"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01905-02504": {
         "@type": "Organization",
@@ -15752,7 +15804,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01905-02504"
         ],
         "url": "https://www.uef.fi/en",
-        "sameAs": "https://ror.org/00cyydd11"
+        "identifier": "https://ror.org/00cyydd11"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01905-2505": {
         "@type": "Organization",
@@ -15761,7 +15813,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01905-2505"
         ],
         "url": "https://www.uef.fi/en",
-        "sameAs": "https://ror.org/00cyydd11"
+        "identifier": "https://ror.org/00cyydd11"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01905-2506": {
         "@type": "Organization",
@@ -15770,7 +15822,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01905-2506"
         ],
         "url": "https://www.uef.fi/en",
-        "sameAs": "https://ror.org/00cyydd11"
+        "identifier": "https://ror.org/00cyydd11"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01905-02507": {
         "@type": "Organization",
@@ -15779,7 +15831,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01905-02507"
         ],
         "url": "https://www.uef.fi/en",
-        "sameAs": "https://ror.org/00cyydd11"
+        "identifier": "https://ror.org/00cyydd11"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01905-2508": {
         "@type": "Organization",
@@ -15788,7 +15840,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01905-2508"
         ],
         "url": "https://www.uef.fi/en",
-        "sameAs": "https://ror.org/00cyydd11"
+        "identifier": "https://ror.org/00cyydd11"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01905-02509": {
         "@type": "Organization",
@@ -15797,7 +15849,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01905-02509"
         ],
         "url": "https://www.uef.fi/en",
-        "sameAs": "https://ror.org/00cyydd11"
+        "identifier": "https://ror.org/00cyydd11"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01905-2580": {
         "@type": "Organization",
@@ -15806,7 +15858,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01905-2580"
         ],
         "url": "https://www.uef.fi/en",
-        "sameAs": "https://ror.org/00cyydd11"
+        "identifier": "https://ror.org/00cyydd11"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01905-2571": {
         "@type": "Organization",
@@ -15815,7 +15867,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01905-2571"
         ],
         "url": "https://www.uef.fi/en",
-        "sameAs": "https://ror.org/00cyydd11"
+        "identifier": "https://ror.org/00cyydd11"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01905-2572": {
         "@type": "Organization",
@@ -15824,7 +15876,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01905-2572"
         ],
         "url": "https://www.uef.fi/en",
-        "sameAs": "https://ror.org/00cyydd11"
+        "identifier": "https://ror.org/00cyydd11"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01905-2573": {
         "@type": "Organization",
@@ -15833,7 +15885,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01905-2573"
         ],
         "url": "https://www.uef.fi/en",
-        "sameAs": "https://ror.org/00cyydd11"
+        "identifier": "https://ror.org/00cyydd11"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01905-2592": {
         "@type": "Organization",
@@ -15842,7 +15894,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01905-2592"
         ],
         "url": "https://www.uef.fi/en",
-        "sameAs": "https://ror.org/00cyydd11"
+        "identifier": "https://ror.org/00cyydd11"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/02509": {
         "@type": "Organization",
@@ -19050,7 +19102,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2801000": {
         "@type": "Organization",
@@ -19059,7 +19111,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2801000"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2801010": {
         "@type": "Organization",
@@ -19068,7 +19120,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2801010"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2801100": {
         "@type": "Organization",
@@ -19077,7 +19129,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2801100"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2801110": {
         "@type": "Organization",
@@ -19086,7 +19138,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2801110"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2801111": {
         "@type": "Organization",
@@ -19095,7 +19147,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2801111"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2801120": {
         "@type": "Organization",
@@ -19104,7 +19156,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2801120"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2801130": {
         "@type": "Organization",
@@ -19113,7 +19165,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2801130"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2801140": {
         "@type": "Organization",
@@ -19122,7 +19174,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2801140"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2801141": {
         "@type": "Organization",
@@ -19131,7 +19183,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2801141"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2801142": {
         "@type": "Organization",
@@ -19140,7 +19192,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2801142"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2801143": {
         "@type": "Organization",
@@ -19149,7 +19201,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2801143"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2801144": {
         "@type": "Organization",
@@ -19158,7 +19210,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2801144"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2801145": {
         "@type": "Organization",
@@ -19167,7 +19219,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2801145"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2801150": {
         "@type": "Organization",
@@ -19176,7 +19228,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2801150"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2802000": {
         "@type": "Organization",
@@ -19185,7 +19237,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2802000"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2802010": {
         "@type": "Organization",
@@ -19194,7 +19246,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2802010"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2802100": {
         "@type": "Organization",
@@ -19203,7 +19255,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2802100"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2802110": {
         "@type": "Organization",
@@ -19212,7 +19264,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2802110"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2802120": {
         "@type": "Organization",
@@ -19221,7 +19273,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2802120"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2802130": {
         "@type": "Organization",
@@ -19230,7 +19282,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2802130"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2802140": {
         "@type": "Organization",
@@ -19239,7 +19291,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2802140"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2802150": {
         "@type": "Organization",
@@ -19248,7 +19300,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2802150"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2802200": {
         "@type": "Organization",
@@ -19257,7 +19309,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2802200"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2802210": {
         "@type": "Organization",
@@ -19266,7 +19318,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2802210"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2802220": {
         "@type": "Organization",
@@ -19275,7 +19327,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2802220"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2803000": {
         "@type": "Organization",
@@ -19284,7 +19336,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2803000"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2803010": {
         "@type": "Organization",
@@ -19293,7 +19345,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2803010"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2803100": {
         "@type": "Organization",
@@ -19302,7 +19354,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2803100"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2803110": {
         "@type": "Organization",
@@ -19311,7 +19363,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2803110"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2803111": {
         "@type": "Organization",
@@ -19320,7 +19372,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2803111"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2803112": {
         "@type": "Organization",
@@ -19329,7 +19381,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2803112"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2803113": {
         "@type": "Organization",
@@ -19338,7 +19390,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2803113"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2803120": {
         "@type": "Organization",
@@ -19347,7 +19399,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2803120"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2803121": {
         "@type": "Organization",
@@ -19356,7 +19408,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2803121"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2803122": {
         "@type": "Organization",
@@ -19365,7 +19417,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2803122"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2803123": {
         "@type": "Organization",
@@ -19374,7 +19426,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2803123"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2803140": {
         "@type": "Organization",
@@ -19383,7 +19435,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2803140"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2803141": {
         "@type": "Organization",
@@ -19392,7 +19444,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2803141"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2803142": {
         "@type": "Organization",
@@ -19401,7 +19453,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2803142"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2803143": {
         "@type": "Organization",
@@ -19410,7 +19462,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2803143"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2803150": {
         "@type": "Organization",
@@ -19419,7 +19471,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2803150"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2804000": {
         "@type": "Organization",
@@ -19428,7 +19480,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2804000"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2804010": {
         "@type": "Organization",
@@ -19437,7 +19489,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2804010"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2804050": {
         "@type": "Organization",
@@ -19446,7 +19498,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2804050"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2804100": {
         "@type": "Organization",
@@ -19455,7 +19507,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2804100"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2804110": {
         "@type": "Organization",
@@ -19464,7 +19516,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2804110"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2804111": {
         "@type": "Organization",
@@ -19473,7 +19525,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2804111"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2804120": {
         "@type": "Organization",
@@ -19482,7 +19534,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2804120"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2804121": {
         "@type": "Organization",
@@ -19491,7 +19543,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2804121"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2804130": {
         "@type": "Organization",
@@ -19500,7 +19552,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2804130"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2804140": {
         "@type": "Organization",
@@ -19509,7 +19561,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2804140"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2804141": {
         "@type": "Organization",
@@ -19518,7 +19570,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2804141"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2804142": {
         "@type": "Organization",
@@ -19527,7 +19579,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2804142"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2804150": {
         "@type": "Organization",
@@ -19536,7 +19588,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2804150"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2804160": {
         "@type": "Organization",
@@ -19545,7 +19597,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2804160"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2804200": {
         "@type": "Organization",
@@ -19554,7 +19606,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2804200"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2804300": {
         "@type": "Organization",
@@ -19563,7 +19615,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2804300"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2804310": {
         "@type": "Organization",
@@ -19572,7 +19624,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2804310"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2804311": {
         "@type": "Organization",
@@ -19581,7 +19633,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2804311"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2804312": {
         "@type": "Organization",
@@ -19590,7 +19642,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2804312"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2804313": {
         "@type": "Organization",
@@ -19599,7 +19651,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2804313"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2804340": {
         "@type": "Organization",
@@ -19608,7 +19660,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2804340"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2804341": {
         "@type": "Organization",
@@ -19617,7 +19669,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2804341"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2804342": {
         "@type": "Organization",
@@ -19626,7 +19678,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2804342"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2804343": {
         "@type": "Organization",
@@ -19635,7 +19687,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2804343"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2804350": {
         "@type": "Organization",
@@ -19644,7 +19696,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2804350"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2804360": {
         "@type": "Organization",
@@ -19653,7 +19705,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2804360"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2804400": {
         "@type": "Organization",
@@ -19662,7 +19714,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2804400"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2804410": {
         "@type": "Organization",
@@ -19671,7 +19723,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2804410"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2804500": {
         "@type": "Organization",
@@ -19680,7 +19732,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2804500"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2804510": {
         "@type": "Organization",
@@ -19689,7 +19741,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2804510"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2804540": {
         "@type": "Organization",
@@ -19698,7 +19750,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2804540"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2804541": {
         "@type": "Organization",
@@ -19707,7 +19759,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2804541"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2804550": {
         "@type": "Organization",
@@ -19716,7 +19768,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2804550"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2804560": {
         "@type": "Organization",
@@ -19725,7 +19777,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2804560"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2804600": {
         "@type": "Organization",
@@ -19734,7 +19786,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2804600"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2804610": {
         "@type": "Organization",
@@ -19743,7 +19795,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2804610"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2805000": {
         "@type": "Organization",
@@ -19752,7 +19804,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2805000"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2805010": {
         "@type": "Organization",
@@ -19761,7 +19813,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2805010"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2806000": {
         "@type": "Organization",
@@ -19770,7 +19822,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2806000"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2806010": {
         "@type": "Organization",
@@ -19779,7 +19831,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2806010"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2806020": {
         "@type": "Organization",
@@ -19788,7 +19840,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2806020"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2806030": {
         "@type": "Organization",
@@ -19797,7 +19849,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2806030"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2806100": {
         "@type": "Organization",
@@ -19806,7 +19858,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2806100"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2806101": {
         "@type": "Organization",
@@ -19815,7 +19867,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2806101"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2806102": {
         "@type": "Organization",
@@ -19824,7 +19876,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2806102"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2806103": {
         "@type": "Organization",
@@ -19833,7 +19885,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2806103"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2806104": {
         "@type": "Organization",
@@ -19842,7 +19894,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2806104"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2806110": {
         "@type": "Organization",
@@ -19851,7 +19903,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2806110"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2806111": {
         "@type": "Organization",
@@ -19860,7 +19912,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2806111"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2806120": {
         "@type": "Organization",
@@ -19869,7 +19921,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2806120"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2806121": {
         "@type": "Organization",
@@ -19878,7 +19930,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2806121"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2806122": {
         "@type": "Organization",
@@ -19887,7 +19939,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2806122"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2806123": {
         "@type": "Organization",
@@ -19896,7 +19948,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2806123"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2806124": {
         "@type": "Organization",
@@ -19905,7 +19957,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2806124"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2806125": {
         "@type": "Organization",
@@ -19914,7 +19966,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2806125"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2806130": {
         "@type": "Organization",
@@ -19923,7 +19975,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2806130"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2806131": {
         "@type": "Organization",
@@ -19932,7 +19984,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2806131"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2806132": {
         "@type": "Organization",
@@ -19941,7 +19993,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2806132"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2806133": {
         "@type": "Organization",
@@ -19950,7 +20002,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2806133"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2806134": {
         "@type": "Organization",
@@ -19959,7 +20011,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2806134"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2806140": {
         "@type": "Organization",
@@ -19968,7 +20020,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2806140"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2806150": {
         "@type": "Organization",
@@ -19977,7 +20029,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2806150"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2806151": {
         "@type": "Organization",
@@ -19986,7 +20038,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2806151"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2806152": {
         "@type": "Organization",
@@ -19995,7 +20047,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2806152"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2806160": {
         "@type": "Organization",
@@ -20004,7 +20056,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2806160"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-1": {
         "@type": "Organization",
@@ -20013,7 +20065,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-1"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-2": {
         "@type": "Organization",
@@ -20022,7 +20074,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-2"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-3": {
         "@type": "Organization",
@@ -20031,7 +20083,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-3"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-4": {
         "@type": "Organization",
@@ -20040,7 +20092,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-4"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-5": {
         "@type": "Organization",
@@ -20049,7 +20101,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-5"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-6": {
         "@type": "Organization",
@@ -20058,7 +20110,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-6"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-7": {
         "@type": "Organization",
@@ -20067,7 +20119,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-7"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-8": {
         "@type": "Organization",
@@ -20076,7 +20128,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-8"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-9": {
         "@type": "Organization",
@@ -20085,7 +20137,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-9"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-10": {
         "@type": "Organization",
@@ -20094,7 +20146,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-10"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-11": {
         "@type": "Organization",
@@ -20103,7 +20155,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-11"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-12": {
         "@type": "Organization",
@@ -20112,7 +20164,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-12"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-13": {
         "@type": "Organization",
@@ -20121,7 +20173,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-13"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-14": {
         "@type": "Organization",
@@ -20130,7 +20182,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-14"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-15": {
         "@type": "Organization",
@@ -20139,7 +20191,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-15"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-16": {
         "@type": "Organization",
@@ -20148,7 +20200,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-16"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-17": {
         "@type": "Organization",
@@ -20157,7 +20209,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-17"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-18": {
         "@type": "Organization",
@@ -20166,7 +20218,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-18"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-19": {
         "@type": "Organization",
@@ -20175,7 +20227,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-19"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-20": {
         "@type": "Organization",
@@ -20184,7 +20236,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-20"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-21": {
         "@type": "Organization",
@@ -20193,7 +20245,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-21"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-22": {
         "@type": "Organization",
@@ -20202,7 +20254,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-22"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-23": {
         "@type": "Organization",
@@ -20211,7 +20263,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-23"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-24": {
         "@type": "Organization",
@@ -20220,7 +20272,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-24"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-25": {
         "@type": "Organization",
@@ -20229,7 +20281,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-25"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-26": {
         "@type": "Organization",
@@ -20238,7 +20290,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-26"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-27": {
         "@type": "Organization",
@@ -20247,7 +20299,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-27"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-28": {
         "@type": "Organization",
@@ -20256,7 +20308,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-28"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-29": {
         "@type": "Organization",
@@ -20265,7 +20317,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-29"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-30": {
         "@type": "Organization",
@@ -20274,7 +20326,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-30"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-31": {
         "@type": "Organization",
@@ -20283,7 +20335,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-31"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-32": {
         "@type": "Organization",
@@ -20292,7 +20344,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-32"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-33": {
         "@type": "Organization",
@@ -20301,7 +20353,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-33"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-34": {
         "@type": "Organization",
@@ -20310,7 +20362,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-34"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-35": {
         "@type": "Organization",
@@ -20319,7 +20371,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-35"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-36": {
         "@type": "Organization",
@@ -20328,7 +20380,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-36"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-37": {
         "@type": "Organization",
@@ -20337,7 +20389,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-37"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-38": {
         "@type": "Organization",
@@ -20346,7 +20398,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-38"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-39": {
         "@type": "Organization",
@@ -20355,7 +20407,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-39"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-40": {
         "@type": "Organization",
@@ -20364,7 +20416,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-40"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-41": {
         "@type": "Organization",
@@ -20373,7 +20425,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-41"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-42": {
         "@type": "Organization",
@@ -20382,7 +20434,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-42"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-43": {
         "@type": "Organization",
@@ -20391,7 +20443,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-43"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-44": {
         "@type": "Organization",
@@ -20400,7 +20452,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-44"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-45": {
         "@type": "Organization",
@@ -20409,7 +20461,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-45"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-46": {
         "@type": "Organization",
@@ -20418,7 +20470,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-46"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-47": {
         "@type": "Organization",
@@ -20427,7 +20479,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-47"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-48": {
         "@type": "Organization",
@@ -20436,7 +20488,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-48"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-49": {
         "@type": "Organization",
@@ -20445,7 +20497,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-49"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-50": {
         "@type": "Organization",
@@ -20454,7 +20506,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-50"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-51": {
         "@type": "Organization",
@@ -20463,7 +20515,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-51"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-52": {
         "@type": "Organization",
@@ -20472,7 +20524,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-52"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-53": {
         "@type": "Organization",
@@ -20481,7 +20533,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-53"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-54": {
         "@type": "Organization",
@@ -20490,7 +20542,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-54"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-55": {
         "@type": "Organization",
@@ -20499,7 +20551,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-55"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-56": {
         "@type": "Organization",
@@ -20508,7 +20560,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-56"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-57": {
         "@type": "Organization",
@@ -20517,7 +20569,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-57"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-58": {
         "@type": "Organization",
@@ -20526,7 +20578,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-58"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-59": {
         "@type": "Organization",
@@ -20535,7 +20587,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-59"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-60": {
         "@type": "Organization",
@@ -20544,7 +20596,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-60"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-61": {
         "@type": "Organization",
@@ -20553,7 +20605,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-61"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-62": {
         "@type": "Organization",
@@ -20562,7 +20614,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-62"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-63": {
         "@type": "Organization",
@@ -20571,7 +20623,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-63"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-64": {
         "@type": "Organization",
@@ -20580,7 +20632,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-64"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-65": {
         "@type": "Organization",
@@ -20589,7 +20641,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-65"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-66": {
         "@type": "Organization",
@@ -20598,7 +20650,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-66"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-67": {
         "@type": "Organization",
@@ -20607,7 +20659,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-67"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-68": {
         "@type": "Organization",
@@ -20616,7 +20668,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-68"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-69": {
         "@type": "Organization",
@@ -20625,7 +20677,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-69"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-70": {
         "@type": "Organization",
@@ -20634,7 +20686,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-70"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-71": {
         "@type": "Organization",
@@ -20643,7 +20695,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-71"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-72": {
         "@type": "Organization",
@@ -20652,7 +20704,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-72"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-73": {
         "@type": "Organization",
@@ -20661,7 +20713,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-73"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-74": {
         "@type": "Organization",
@@ -20670,7 +20722,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-74"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-75": {
         "@type": "Organization",
@@ -20679,7 +20731,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-75"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-76": {
         "@type": "Organization",
@@ -20688,7 +20740,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-76"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-77": {
         "@type": "Organization",
@@ -20697,7 +20749,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-77"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-78": {
         "@type": "Organization",
@@ -20706,7 +20758,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-78"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-79": {
         "@type": "Organization",
@@ -20715,7 +20767,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-79"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-80": {
         "@type": "Organization",
@@ -20724,7 +20776,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-80"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-81": {
         "@type": "Organization",
@@ -20733,7 +20785,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-81"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-82": {
         "@type": "Organization",
@@ -20742,7 +20794,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-82"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-83": {
         "@type": "Organization",
@@ -20751,7 +20803,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-83"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-84": {
         "@type": "Organization",
@@ -20760,7 +20812,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-84"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-85": {
         "@type": "Organization",
@@ -20769,7 +20821,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-85"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-86": {
         "@type": "Organization",
@@ -20778,7 +20830,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-86"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-87": {
         "@type": "Organization",
@@ -20787,7 +20839,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-87"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-88": {
         "@type": "Organization",
@@ -20796,7 +20848,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-88"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-89": {
         "@type": "Organization",
@@ -20805,7 +20857,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-89"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-90": {
         "@type": "Organization",
@@ -20814,7 +20866,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-90"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-91": {
         "@type": "Organization",
@@ -20823,7 +20875,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-91"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-92": {
         "@type": "Organization",
@@ -20832,7 +20884,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-92"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-93": {
         "@type": "Organization",
@@ -20841,7 +20893,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-93"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-94": {
         "@type": "Organization",
@@ -20850,7 +20902,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-94"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-95": {
         "@type": "Organization",
@@ -20859,7 +20911,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-95"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-96": {
         "@type": "Organization",
@@ -20868,7 +20920,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-96"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-97": {
         "@type": "Organization",
@@ -20877,7 +20929,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-97"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-98": {
         "@type": "Organization",
@@ -20886,7 +20938,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-98"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-99": {
         "@type": "Organization",
@@ -20895,7 +20947,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-99"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-100": {
         "@type": "Organization",
@@ -20904,7 +20956,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-100"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-101": {
         "@type": "Organization",
@@ -20913,7 +20965,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-101"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-102": {
         "@type": "Organization",
@@ -20922,7 +20974,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-102"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-103": {
         "@type": "Organization",
@@ -20931,7 +20983,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-103"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-104": {
         "@type": "Organization",
@@ -20940,7 +20992,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-104"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-105": {
         "@type": "Organization",
@@ -20949,7 +21001,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-105"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-106": {
         "@type": "Organization",
@@ -20958,7 +21010,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-106"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-107": {
         "@type": "Organization",
@@ -20967,7 +21019,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-107"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-108": {
         "@type": "Organization",
@@ -20976,7 +21028,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-108"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-109": {
         "@type": "Organization",
@@ -20985,7 +21037,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-109"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-110": {
         "@type": "Organization",
@@ -20994,7 +21046,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-110"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-111": {
         "@type": "Organization",
@@ -21003,7 +21055,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-111"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-112": {
         "@type": "Organization",
@@ -21012,7 +21064,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-112"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-113": {
         "@type": "Organization",
@@ -21021,7 +21073,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-113"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-114": {
         "@type": "Organization",
@@ -21030,7 +21082,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-114"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-115": {
         "@type": "Organization",
@@ -21039,7 +21091,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-115"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-116": {
         "@type": "Organization",
@@ -21048,7 +21100,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-116"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-117": {
         "@type": "Organization",
@@ -21057,7 +21109,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-117"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-118": {
         "@type": "Organization",
@@ -21066,7 +21118,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-118"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-119": {
         "@type": "Organization",
@@ -21075,7 +21127,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-119"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-120": {
         "@type": "Organization",
@@ -21084,7 +21136,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-120"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-121": {
         "@type": "Organization",
@@ -21093,7 +21145,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-121"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-122": {
         "@type": "Organization",
@@ -21102,7 +21154,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-122"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-123": {
         "@type": "Organization",
@@ -21111,7 +21163,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-123"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-124": {
         "@type": "Organization",
@@ -21120,7 +21172,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-124"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-125": {
         "@type": "Organization",
@@ -21129,7 +21181,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-125"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-126": {
         "@type": "Organization",
@@ -21138,7 +21190,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-126"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-127": {
         "@type": "Organization",
@@ -21147,7 +21199,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-127"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-128": {
         "@type": "Organization",
@@ -21156,7 +21208,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-128"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-129": {
         "@type": "Organization",
@@ -21165,7 +21217,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-129"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-130": {
         "@type": "Organization",
@@ -21174,7 +21226,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-130"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-131": {
         "@type": "Organization",
@@ -21183,7 +21235,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-131"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-132": {
         "@type": "Organization",
@@ -21192,7 +21244,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-132"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-133": {
         "@type": "Organization",
@@ -21201,7 +21253,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-133"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-134": {
         "@type": "Organization",
@@ -21210,7 +21262,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-134"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-135": {
         "@type": "Organization",
@@ -21219,7 +21271,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-135"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-136": {
         "@type": "Organization",
@@ -21228,7 +21280,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-136"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-137": {
         "@type": "Organization",
@@ -21237,7 +21289,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-137"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-138": {
         "@type": "Organization",
@@ -21246,7 +21298,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-138"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-139": {
         "@type": "Organization",
@@ -21255,7 +21307,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-139"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-140": {
         "@type": "Organization",
@@ -21264,7 +21316,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-140"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-141": {
         "@type": "Organization",
@@ -21273,7 +21325,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-141"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-142": {
         "@type": "Organization",
@@ -21282,7 +21334,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-142"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-143": {
         "@type": "Organization",
@@ -21291,7 +21343,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-143"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-144": {
         "@type": "Organization",
@@ -21300,7 +21352,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-144"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-145": {
         "@type": "Organization",
@@ -21309,7 +21361,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-145"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-146": {
         "@type": "Organization",
@@ -21318,7 +21370,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-146"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903-147": {
         "@type": "Organization",
@@ -21327,7 +21379,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/01903-147"
         ],
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25"
+        "identifier": "https://ror.org/05vghhr25"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/5040011": {
         "@type": "Organization",
@@ -21623,7 +21675,8 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/09206320"
         ],
         "email": "servicedesk@csc.fi",
-        "url": "https://www.csc.fi"
+        "url": "https://www.csc.fi",
+        "identifier": "https://ror.org/04m8m1253"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/430001": {
         "@type": "Organization",
@@ -21646,7 +21699,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10122"
         ],
         "url": "https://www.tuni.fi/en",
-        "sameAs": "https://ror.org/033003e23"
+        "identifier": "https://ror.org/033003e23"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10122-8150": {
         "@type": "Organization",
@@ -21655,7 +21708,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10122-8150"
         ],
         "url": "https://www.tuni.fi/en",
-        "sameAs": "https://ror.org/033003e23"
+        "identifier": "https://ror.org/033003e23"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10122-8220": {
         "@type": "Organization",
@@ -21664,7 +21717,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10122-8220"
         ],
         "url": "https://www.tuni.fi/en",
-        "sameAs": "https://ror.org/033003e23"
+        "identifier": "https://ror.org/033003e23"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10122-8210": {
         "@type": "Organization",
@@ -21673,7 +21726,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10122-8210"
         ],
         "url": "https://www.tuni.fi/en",
-        "sameAs": "https://ror.org/033003e23"
+        "identifier": "https://ror.org/033003e23"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10122-1010": {
         "@type": "Organization",
@@ -21682,7 +21735,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10122-1010"
         ],
         "url": "https://www.tuni.fi/en",
-        "sameAs": "https://ror.org/033003e23"
+        "identifier": "https://ror.org/033003e23"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10122-6160": {
         "@type": "Organization",
@@ -21691,7 +21744,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10122-6160"
         ],
         "url": "https://www.tuni.fi/en",
-        "sameAs": "https://ror.org/033003e23"
+        "identifier": "https://ror.org/033003e23"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10122-6150": {
         "@type": "Organization",
@@ -21700,7 +21753,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10122-6150"
         ],
         "url": "https://www.tuni.fi/en",
-        "sameAs": "https://ror.org/033003e23"
+        "identifier": "https://ror.org/033003e23"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10122-5160": {
         "@type": "Organization",
@@ -21709,7 +21762,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10122-5160"
         ],
         "url": "https://www.tuni.fi/en",
-        "sameAs": "https://ror.org/033003e23"
+        "identifier": "https://ror.org/033003e23"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10122-2120": {
         "@type": "Organization",
@@ -21718,7 +21771,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10122-2120"
         ],
         "url": "https://www.tuni.fi/en",
-        "sameAs": "https://ror.org/033003e23"
+        "identifier": "https://ror.org/033003e23"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10122-1020": {
         "@type": "Organization",
@@ -21727,7 +21780,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10122-1020"
         ],
         "url": "https://www.tuni.fi/en",
-        "sameAs": "https://ror.org/033003e23"
+        "identifier": "https://ror.org/033003e23"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10122-8140": {
         "@type": "Organization",
@@ -21736,7 +21789,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10122-8140"
         ],
         "url": "https://www.tuni.fi/en",
-        "sameAs": "https://ror.org/033003e23"
+        "identifier": "https://ror.org/033003e23"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10122-1030": {
         "@type": "Organization",
@@ -21745,7 +21798,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10122-1030"
         ],
         "url": "https://www.tuni.fi/en",
-        "sameAs": "https://ror.org/033003e23"
+        "identifier": "https://ror.org/033003e23"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10122-2010": {
         "@type": "Organization",
@@ -21754,7 +21807,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10122-2010"
         ],
         "url": "https://www.tuni.fi/en",
-        "sameAs": "https://ror.org/033003e23"
+        "identifier": "https://ror.org/033003e23"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10122-5140": {
         "@type": "Organization",
@@ -21763,7 +21816,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10122-5140"
         ],
         "url": "https://www.tuni.fi/en",
-        "sameAs": "https://ror.org/033003e23"
+        "identifier": "https://ror.org/033003e23"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10122-5030": {
         "@type": "Organization",
@@ -21772,7 +21825,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10122-5030"
         ],
         "url": "https://www.tuni.fi/en",
-        "sameAs": "https://ror.org/033003e23"
+        "identifier": "https://ror.org/033003e23"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10122-6140": {
         "@type": "Organization",
@@ -21781,7 +21834,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10122-6140"
         ],
         "url": "https://www.tuni.fi/en",
-        "sameAs": "https://ror.org/033003e23"
+        "identifier": "https://ror.org/033003e23"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10122-5020": {
         "@type": "Organization",
@@ -21790,7 +21843,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10122-5020"
         ],
         "url": "https://www.tuni.fi/en",
-        "sameAs": "https://ror.org/033003e23"
+        "identifier": "https://ror.org/033003e23"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10122-5120": {
         "@type": "Organization",
@@ -21799,7 +21852,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10122-5120"
         ],
         "url": "https://www.tuni.fi/en",
-        "sameAs": "https://ror.org/033003e23"
+        "identifier": "https://ror.org/033003e23"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10122-6020": {
         "@type": "Organization",
@@ -21808,7 +21861,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10122-6020"
         ],
         "url": "https://www.tuni.fi/en",
-        "sameAs": "https://ror.org/033003e23"
+        "identifier": "https://ror.org/033003e23"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10122-6120": {
         "@type": "Organization",
@@ -21817,7 +21870,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10122-6120"
         ],
         "url": "https://www.tuni.fi/en",
-        "sameAs": "https://ror.org/033003e23"
+        "identifier": "https://ror.org/033003e23"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10122-1040": {
         "@type": "Organization",
@@ -21826,7 +21879,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10122-1040"
         ],
         "url": "https://www.tuni.fi/en",
-        "sameAs": "https://ror.org/033003e23"
+        "identifier": "https://ror.org/033003e23"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10122-8010": {
         "@type": "Organization",
@@ -21835,7 +21888,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10122-8010"
         ],
         "url": "https://www.tuni.fi/en",
-        "sameAs": "https://ror.org/033003e23"
+        "identifier": "https://ror.org/033003e23"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10122-1050": {
         "@type": "Organization",
@@ -21844,7 +21897,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10122-1050"
         ],
         "url": "https://www.tuni.fi/en",
-        "sameAs": "https://ror.org/033003e23"
+        "identifier": "https://ror.org/033003e23"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10122-8020": {
         "@type": "Organization",
@@ -21853,7 +21906,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10122-8020"
         ],
         "url": "https://www.tuni.fi/en",
-        "sameAs": "https://ror.org/033003e23"
+        "identifier": "https://ror.org/033003e23"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10122-8120": {
         "@type": "Organization",
@@ -21862,7 +21915,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10122-8120"
         ],
         "url": "https://www.tuni.fi/en",
-        "sameAs": "https://ror.org/033003e23"
+        "identifier": "https://ror.org/033003e23"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10122-1060": {
         "@type": "Organization",
@@ -21871,7 +21924,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10122-1060"
         ],
         "url": "https://www.tuni.fi/en",
-        "sameAs": "https://ror.org/033003e23"
+        "identifier": "https://ror.org/033003e23"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10122-6030": {
         "@type": "Organization",
@@ -21880,7 +21933,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10122-6030"
         ],
         "url": "https://www.tuni.fi/en",
-        "sameAs": "https://ror.org/033003e23"
+        "identifier": "https://ror.org/033003e23"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10122-6130": {
         "@type": "Organization",
@@ -21889,7 +21942,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10122-6130"
         ],
         "url": "https://www.tuni.fi/en",
-        "sameAs": "https://ror.org/033003e23"
+        "identifier": "https://ror.org/033003e23"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10122-5010": {
         "@type": "Organization",
@@ -21898,7 +21951,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10122-5010"
         ],
         "url": "https://www.tuni.fi/en",
-        "sameAs": "https://ror.org/033003e23"
+        "identifier": "https://ror.org/033003e23"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10122-8130": {
         "@type": "Organization",
@@ -21907,7 +21960,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10122-8130"
         ],
         "url": "https://www.tuni.fi/en",
-        "sameAs": "https://ror.org/033003e23"
+        "identifier": "https://ror.org/033003e23"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10122-8110": {
         "@type": "Organization",
@@ -21916,7 +21969,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10122-8110"
         ],
         "url": "https://www.tuni.fi/en",
-        "sameAs": "https://ror.org/033003e23"
+        "identifier": "https://ror.org/033003e23"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10122-4010": {
         "@type": "Organization",
@@ -21925,7 +21978,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10122-4010"
         ],
         "url": "https://www.tuni.fi/en",
-        "sameAs": "https://ror.org/033003e23"
+        "identifier": "https://ror.org/033003e23"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10122-6190": {
         "@type": "Organization",
@@ -21934,7 +21987,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10122-6190"
         ],
         "url": "https://www.tuni.fi/en",
-        "sameAs": "https://ror.org/033003e23"
+        "identifier": "https://ror.org/033003e23"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10122-6180": {
         "@type": "Organization",
@@ -21943,7 +21996,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10122-6180"
         ],
         "url": "https://www.tuni.fi/en",
-        "sameAs": "https://ror.org/033003e23"
+        "identifier": "https://ror.org/033003e23"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10122-6010": {
         "@type": "Organization",
@@ -21952,7 +22005,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10122-6010"
         ],
         "url": "https://www.tuni.fi/en",
-        "sameAs": "https://ror.org/033003e23"
+        "identifier": "https://ror.org/033003e23"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10122-6110": {
         "@type": "Organization",
@@ -21961,7 +22014,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10122-6110"
         ],
         "url": "https://www.tuni.fi/en",
-        "sameAs": "https://ror.org/033003e23"
+        "identifier": "https://ror.org/033003e23"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10122-5150": {
         "@type": "Organization",
@@ -21970,7 +22023,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10122-5150"
         ],
         "url": "https://www.tuni.fi/en",
-        "sameAs": "https://ror.org/033003e23"
+        "identifier": "https://ror.org/033003e23"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10122-8230": {
         "@type": "Organization",
@@ -21979,7 +22032,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10122-8230"
         ],
         "url": "https://www.tuni.fi/en",
-        "sameAs": "https://ror.org/033003e23"
+        "identifier": "https://ror.org/033003e23"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10122-8030": {
         "@type": "Organization",
@@ -21988,7 +22041,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10122-8030"
         ],
         "url": "https://www.tuni.fi/en",
-        "sameAs": "https://ror.org/033003e23"
+        "identifier": "https://ror.org/033003e23"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10122-1070": {
         "@type": "Organization",
@@ -21997,7 +22050,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10122-1070"
         ],
         "url": "https://www.tuni.fi/en",
-        "sameAs": "https://ror.org/033003e23"
+        "identifier": "https://ror.org/033003e23"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10122-3010": {
         "@type": "Organization",
@@ -22006,7 +22059,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10122-3010"
         ],
         "url": "https://www.tuni.fi/en",
-        "sameAs": "https://ror.org/033003e23"
+        "identifier": "https://ror.org/033003e23"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10122-6170": {
         "@type": "Organization",
@@ -22015,7 +22068,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10122-6170"
         ],
         "url": "https://www.tuni.fi/en",
-        "sameAs": "https://ror.org/033003e23"
+        "identifier": "https://ror.org/033003e23"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10122-2110": {
         "@type": "Organization",
@@ -22024,7 +22077,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10122-2110"
         ],
         "url": "https://www.tuni.fi/en",
-        "sameAs": "https://ror.org/033003e23"
+        "identifier": "https://ror.org/033003e23"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10122-1120": {
         "@type": "Organization",
@@ -22033,7 +22086,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10122-1120"
         ],
         "url": "https://www.tuni.fi/en",
-        "sameAs": "https://ror.org/033003e23"
+        "identifier": "https://ror.org/033003e23"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10122-1110": {
         "@type": "Organization",
@@ -22042,7 +22095,7 @@ FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {
             "https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/codeschemes/organization/codes/10122-1110"
         ],
         "url": "https://www.tuni.fi/en",
-        "sameAs": "https://ror.org/033003e23"
+        "identifier": "https://ror.org/033003e23"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/4940015": {
         "@type": "Organization",

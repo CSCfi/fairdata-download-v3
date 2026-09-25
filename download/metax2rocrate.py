@@ -218,10 +218,10 @@ def convert_metax_to_detached_rocrate(metax_dataset: dict, metax_dataset_files: 
             "description": "RO-Crate Metadata File Descriptor (Detached Dataset)",
             "conformsTo": { "@id": "https://w3id.org/ro/crate/1.2" },
             "about": { "@id": dataset_identifier },
-            "creator": { "@id": "http://uri.suomi.fi/codelist/fairdata/organization/code/09206320" },
-            "copyrightHolder": { "@id": "http://uri.suomi.fi/codelist/fairdata/organization/code/09206320" },
-            "publisher": { "@id": "http://uri.suomi.fi/codelist/fairdata/organization/code/09206320" },
-            "license": { "@id": "http://uri.suomi.fi/codelist/fairdata/license/code/CC0-1.0" },
+            "creator": { "@id": "https://ror.org/04m8m1253" },         # CSC
+            "copyrightHolder": { "@id": "https://ror.org/04m8m1253" }, # CSC
+            "publisher": { "@id": "https://ror.org/04m8m1253" },       # CSC
+            "license": { "@id": "https://creativecommons.org/publicdomain/zero/1.0" },
             "dateCreated": datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
         },
         rocrate_dataset
@@ -263,16 +263,20 @@ def convert_metax_to_detached_rocrate(metax_dataset: dict, metax_dataset_files: 
     licenses = []
     for license in metax_dataset.get("access_rights", {}).get("license", []):
         id = generate_rocrate_id(get_first_key_value(license, [ "custom_url", "url", "id" ]))
-        # License (mapped to SPDX URL where possible, else as defined in Metax metadata)
+        value_description = FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS.get(id)
+        if value_description:
+            identifier = value_description.get("identifier")
+            if identifier:
+                value_description["sameAs"] = { "@id": id }
+                id = identifier
+        else:
+            value_description = {
+                "@type": "CreativeWork",
+                "description": get_lang_string(license.get("description")),
+                "name": get_lang_string(license.get("pref_label"))
+            }
         licenses.append({ "@id": id })
         if not added_to_graph.get(id): 
-            value_description = FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS.get(id)
-            if not value_description:
-                value_description = {
-                    "@type": "CreativeWork",
-                    "description": get_lang_string(license.get("description")),
-                    "name": get_lang_string(license.get("pref_label"))
-                }
             value_description["@id"] = id
             rocrate_graph.append(value_description)
             added_to_graph[id] = True
@@ -281,20 +285,17 @@ def convert_metax_to_detached_rocrate(metax_dataset: dict, metax_dataset_files: 
     # Add license descriptions for licenses used for dataset package resources explicitly, separately from dataset content
     for id in [ "http://uri.suomi.fi/codelist/fairdata/license/code/CC0-1.0",
                 "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-4.0" ]:
-        if not added_to_graph.get(id): 
-            value_description = FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS.get(id)
-            if value_description:
+        value_description = FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS.get(id)
+        if value_description:
+            identifier = value_description.get("identifier")
+            if identifier:
+                value_description["sameAs"] = { "@id": id }
+                id = identifier
+            if not added_to_graph.get(id): 
                 value_description["@id"] = id
                 rocrate_graph.append(value_description)
                 added_to_graph[id] = True
-        if not added_to_graph.get("https://www.gnu.org/licenses/agpl-3.0.html"):
-            rocrate_graph.append({
-                "@id": "https://www.gnu.org/licenses/agpl-3.0.html",
-                "@type": "CreativeWork",
-                "describedby": "https://spdx.org/licenses/AGPL-3.0-only.jsonld",
-                "url": "https://www.gnu.org/licenses/agpl-3.0.html"
-            })
-            added_to_graph["https://www.gnu.org/licenses/agpl-3.0.html"] = True
+
 
     # Published
     rocrate_dataset["datePublished"] = metax_dataset.get("issued")
@@ -315,6 +316,26 @@ def convert_metax_to_detached_rocrate(metax_dataset: dict, metax_dataset_files: 
                 affiliation = { "@id": orgid }
             else:
                 affiliation = None
+            # Check if suomi.fi organization URI, and if so, get description from FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS
+            if affiliation:
+                org_description = FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS.get(orgid)
+                if org_description:
+                    # Use ROR identifier if defined and equate to Metax suomi.fi URI
+                    identifier = org_description.get("identifier")
+                    if identifier:
+                        org_description["sameAs"] = { "@id": orgid }
+                        orgid = identifier
+                        affiliation = { "@id": orgid }
+                    if not added_to_graph.get(orgid):
+                        org_description["@id"] = orgid
+                        rocrate_graph.append(org_description)
+                else:
+                    rocrate_graph.append({
+                        "@id": orgid,
+                        "@type": "Organization",
+                        "name": get_lang_string(org.get("pref_label"))
+                    })
+                added_to_graph[orgid] = True
             roles = actor["roles"]
             if "creator" in roles:
                 creators.append({ "@id": id })
@@ -334,19 +355,6 @@ def convert_metax_to_detached_rocrate(metax_dataset: dict, metax_dataset_files: 
                     "affiliation": affiliation
                 })
                 added_to_graph[id] = True
-            # Check if suomi.fi organization URI, and if so, get description from FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS
-            if affiliation and not added_to_graph.get(orgid):
-                org_description = FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS.get(orgid)
-                if org_description:
-                    org_description["@id"] = orgid
-                    rocrate_graph.append(org_description)
-                else:
-                    rocrate_graph.append({
-                        "@id": orgid,
-                        "@type": "Organization",
-                        "name": get_lang_string(org.get("pref_label"))
-                    })
-                added_to_graph[orgid] = True
     rocrate_dataset["creator"] = creators[0] if creators and len(creators) == 1 else (creators or None)
     rocrate_dataset["contributor"] = contributors[0] if contributors and len(contributors) == 1 else (contributors or None)
     rocrate_dataset["publisher"] = publishers[0] if publishers and len(publishers) == 1 else (publishers or None)
@@ -448,12 +456,14 @@ def convert_metax_to_detached_rocrate(metax_dataset: dict, metax_dataset_files: 
     # metadata_owner
 
     # Add CSC organization details if not already in graph
-    orgid = "http://uri.suomi.fi/codelist/fairdata/organization/code/09206320"
-    if not added_to_graph.get(orgid):
+    ror = "https://ror.org/04m8m1253"
+    if not added_to_graph.get(ror):
+        orgid = "http://uri.suomi.fi/codelist/fairdata/organization/code/09206320"
         org_description = FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS.get(orgid)
-        org_description["@id"] = orgid
+        org_description["@id"] = ror
+        org_description["sameAs"] = { "@id": orgid }
         rocrate_graph.append(org_description)
-        added_to_graph[orgid] = True
+        added_to_graph[ror] = True
 
     # Add files in metax_dataset_files to hasPart and graph
     for file in metax_dataset_files:

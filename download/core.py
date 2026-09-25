@@ -1211,7 +1211,7 @@ def add_dataset_package_resources(content_directory: str, rocrate: dict, rocrate
             if relative_pathname in [ "validate.sh" ]:
                 ro_file["license"] = { "@id": "https://www.gnu.org/licenses/agpl-3.0.html" }
             elif relative_pathname in [ "ro-crate-preview.html", "README.html" ]:
-                ro_file["license"] = { "@id": "http://uri.suomi.fi/codelist/fairdata/license/code/CC0-1.0" }
+                ro_file["license"] = { "@id": "https://creativecommons.org/publicdomain/zero/1.0" }
             rocrate["@graph"].append(ro_file)
             supporting_resources["hasPart"].append({ "@id": id })
 
@@ -1221,7 +1221,7 @@ def add_dataset_package_resources(content_directory: str, rocrate: dict, rocrate
         "name": "Checksum of ro-crate-metadata.json file",
         "encodingFormat": "text/plain",
         "description": "SHA256 checksum for verifying the integrity of the ro-crate-metadata.json file.",
-        "license": { "@id": "http://uri.suomi.fi/codelist/fairdata/license/code/CC0-1.0" }
+        "license": { "@id": "https://creativecommons.org/publicdomain/zero/1.0" }
     })
 
     supporting_resources["hasPart"].append({ "@id": "ro-crate-metadata.json" })
@@ -1753,20 +1753,19 @@ def convert_detached_rocrate_to_attached_rocrate(detached_rocrate: dict) -> tupl
         elif object_type == "Dataset":
             detached_dataset = object
             dataset_identifier = object_id
-            object["sameAs"] = dataset_identifier
+            object["sameAs"] = { "@id": dataset_identifier }
             object["@id"] = "dataset/"
         elif object_type == "File":
             pathname = object_id.split("#")[-1]
             package_id = f"dataset/{pathname}"
             object["@id"] = package_id
-            object["sameAs"] = object_id
+            object["sameAs"] = { "@id": object_id }
             file_map[object_id] = package_id
 
     for part in detached_dataset["hasPart"]:
         new_file_id = file_map.get(part["@id"])
         if new_file_id:
              part["@id"] = new_file_id
-
     
     attached_dataset = {
         "@id": "./",
@@ -1774,16 +1773,25 @@ def convert_detached_rocrate_to_attached_rocrate(detached_rocrate: dict) -> tupl
         "name": f"{detached_dataset["name"]} [Dataset Package]",
         "description": f"{detached_dataset["description"]}\n\n(Includes dataset package resources not part of the originally published dataset)",
         "datePublished": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "isBasedOn": dataset_identifier,
         "url": detached_dataset["url"],
-        "creator": { "@id": "http://uri.suomi.fi/codelist/fairdata/organization/code/09206320" },
-        "copyrightHolder": { "@id": "http://uri.suomi.fi/codelist/fairdata/organization/code/09206320" },
-        "publisher": { "@id": "http://uri.suomi.fi/codelist/fairdata/organization/code/09206320" },
-        "license": { "@id": "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-4.0" },
+        "isBasedOn": { "@id": dataset_identifier },
+        "creator": { "@id": "https://ror.org/04m8m1253" }, # CSC
+        "copyrightHolder": { "@id": "https://ror.org/04m8m1253" },
+        "publisher": { "@id": "https://ror.org/04m8m1253" },
+        "license": { "@id": "https://creativecommons.org/licenses/by/4.0" },
         "hasPart": [{ "@id": "dataset/" }]
     }
 
     graph.append(attached_dataset)
+
+    graph.append({
+        "@id": "https://www.gnu.org/licenses/agpl-3.0.html",
+        "@type": "CreativeWork",
+        "name": "GNU Affero General Public License v3.0 or later",
+        "describedby": { "@id": "https://spdx.org/licenses/AGPL-3.0-or-later.jsonld" },
+        "identifier": "https://www.gnu.org/licenses/agpl-3.0.html",
+        "url": "https://www.gnu.org/licenses/agpl-3.0.html"
+    })
 
     purge_empty_values(attached_rocrate)
 

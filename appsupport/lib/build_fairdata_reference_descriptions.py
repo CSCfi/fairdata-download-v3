@@ -36,230 +36,231 @@ SCHEME_TYPES = {
 
 ADDITIONAL_DETAILS = {
     "http://uri.suomi.fi/codelist/fairdata/license/code/CC0-1.0": {
-        "describedby": "https://spdx.org/licenses/CC0-1.0.jsonld",
+        "describedby": { "@id": "https://spdx.org/licenses/CC0-1.0.jsonld" },
         "url": "https://creativecommons.org/publicdomain/zero/1.0/",
-        "sameAs": "https://creativecommons.org/publicdomain/zero/1.0"
+        "identifier": "https://creativecommons.org/publicdomain/zero/1.0"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-4.0": {
-        "describedby": "https://spdx.org/licenses/CC-BY-4.0.jsonld",
+        "describedby": { "@id": "https://spdx.org/licenses/CC-BY-4.0.jsonld" },
         "url": "https://creativecommons.org/licenses/by/4.0/",
-        "sameAs": "https://creativecommons.org/licenses/by/4.0"
+        "identifier": "https://creativecommons.org/licenses/by/4.0"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-SA-4.0": {
-        "describedby": "https://spdx.org/licenses/CC-BY-SA-4.0.jsonld",
+        "describedby": { "@id": "https://spdx.org/licenses/CC-BY-SA-4.0.jsonld" },
         "url": "https://creativecommons.org/licenses/by-sa/4.0/",
-        "sameAs": "https://creativecommons.org/licenses/by-sa/4.0"
+        "identifier": "https://creativecommons.org/licenses/by-sa/4.0"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-NC-4.0": {
-        "describedby": "https://spdx.org/licenses/CC-BY-NC-4.0.jsonld",
+        "describedby": { "@id": "https://spdx.org/licenses/CC-BY-NC-4.0.jsonld" },
         "url": "https://creativecommons.org/licenses/by-nc/4.0/",
-        "sameAs": "https://creativecommons.org/licenses/by-nc/4.0"
+        "identifier": "https://creativecommons.org/licenses/by-nc/4.0"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/ODC-PDDL-1.0": {
-        "describedby": "https://spdx.org/licenses/PDDL-1.0.jsonld",
+        "describedby": { "@id": "https://spdx.org/licenses/PDDL-1.0.jsonld" },
         "url": "https://opendatacommons.org/licenses/pddl/1-0/",
-        "sameAs": "https://opendatacommons.org/licenses/pddl/1-0"
+        "identifier": "https://opendatacommons.org/licenses/pddl/1-0"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/ODbL-1.0": {
-        "describedby": "https://spdx.org/licenses/ODbL-1.0.jsonld",
+        "describedby": { "@id": "https://spdx.org/licenses/ODbL-1.0.jsonld" },
         "url": "https://opendatacommons.org/licenses/odbl/1-0/",
-        "sameAs": "https://opendatacommons.org/licenses/odbl/1-0"
+        "identifier": "https://opendatacommons.org/licenses/odbl/1-0"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/ODC-BY-1.0": {
-        "describedby": "https://spdx.org/licenses/ODC-BY-1.0.jsonld",
+        "describedby": { "@id": "https://spdx.org/licenses/ODC-BY-1.0.jsonld" },
         "url": "https://opendatacommons.org/licenses/by/1-0/",
-        "sameAs": "https://opendatacommons.org/licenses/by/1-0"
+        "identifier": "https://opendatacommons.org/licenses/by/1-0"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/GFDL-1.3-no-cover-texts-no-invariant-sections": {
-        "describedby": "https://spdx.org/licenses/GFDL-1.3-no-cover-texts-no-invariant-sections.jsonld",
+        "describedby": { "@id": "https://spdx.org/licenses/GFDL-1.3-no-cover-texts-no-invariant-sections.jsonld" },
         "url": "https://www.gnu.org/licenses/fdl-1.3.html",
-        "sameAs": "https://www.gnu.org/licenses/fdl-1.3.html"
+        "identifier": "https://www.gnu.org/licenses/fdl-1.3.html"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-3.0": {
-        "describedby": "https://spdx.org/licenses/CC-BY-3.0.jsonld",
+        "describedby": { "@id": "https://spdx.org/licenses/CC-BY-3.0.jsonld" },
         "url": "https://creativecommons.org/licenses/by/3.0/",
-        "sameAs": "https://creativecommons.org/licenses/by/3.0"
+        "identifier": "https://creativecommons.org/licenses/by/3.0"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-SA-3.0": {
-        "describedby": "https://spdx.org/licenses/CC-BY-SA-3.0.jsonld",
+        "describedby": { "@id": "https://spdx.org/licenses/CC-BY-SA-3.0.jsonld" },
         "url": "https://creativecommons.org/licenses/by-sa/3.0/",
-        "sameAs": "https://creativecommons.org/licenses/by-sa/3.0"
+        "identifier": "https://creativecommons.org/licenses/by-sa/3.0"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-NC-3.0": {
-        "describedby": "https://spdx.org/licenses/CC-BY-NC-3.0.jsonld",
+        "describedby": { "@id": "https://spdx.org/licenses/CC-BY-NC-3.0.jsonld" },
         "url": "https://creativecommons.org/licenses/by-nc/3.0/",
-        "sameAs": "https://creativecommons.org/licenses/by-nc/3.0"
+        "identifier": "https://creativecommons.org/licenses/by-nc/3.0"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-2.0": {
-        "describedby": "https://spdx.org/licenses/CC-BY-2.0.jsonld",
+        "describedby": { "@id": "https://spdx.org/licenses/CC-BY-2.0.jsonld" },
         "url": "https://creativecommons.org/licenses/by/2.0/",
-        "sameAs": "https://creativecommons.org/licenses/by/2.0"
+        "identifier": "https://creativecommons.org/licenses/by/2.0"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-SA-2.0": {
-        "describedby": "https://spdx.org/licenses/CC-BY-SA-2.0.jsonld",
+        "describedby": { "@id": "https://spdx.org/licenses/CC-BY-SA-2.0.jsonld" },
         "url": "https://creativecommons.org/licenses/by-sa/2.0/",
-        "sameAs": "https://creativecommons.org/licenses/by-sa/2.0"
+        "identifier": "https://creativecommons.org/licenses/by-sa/2.0"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-NC-2.0": {
-        "describedby": "https://spdx.org/licenses/CC-BY-NC-2.0.jsonld",
+        "describedby": { "@id": "https://spdx.org/licenses/CC-BY-NC-2.0.jsonld" },
         "url": "https://creativecommons.org/licenses/by-nc/2.0/",
-        "sameAs": "https://creativecommons.org/licenses/by-nc/2.0"
+        "identifier": "https://creativecommons.org/licenses/by-nc/2.0"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-1.0": {
-        "describedby": "https://spdx.org/licenses/CC-BY-1.0.jsonld",
+        "describedby": { "@id": "https://spdx.org/licenses/CC-BY-1.0.jsonld" },
         "url": "https://creativecommons.org/licenses/by/1.0/",
-        "sameAs": "https://creativecommons.org/licenses/by/1.0"
+        "identifier": "https://creativecommons.org/licenses/by/1.0"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-SA-1.0": {
-        "describedby": "https://spdx.org/licenses/CC-BY-SA-1.0.jsonld",
+        "describedby": { "@id": "https://spdx.org/licenses/CC-BY-SA-1.0.jsonld" },
         "url": "https://creativecommons.org/licenses/by-sa/1.0/",
-        "sameAs": "https://creativecommons.org/licenses/by-sa/1.0"
+        "identifier": "https://creativecommons.org/licenses/by-sa/1.0"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-NC-1.0": {
-        "describedby": "https://spdx.org/licenses/CC-BY-NC-1.0.jsonld",
+        "describedby": { "@id": "https://spdx.org/licenses/CC-BY-NC-1.0.jsonld" },
         "url": "https://creativecommons.org/licenses/by-nc/1.0/",
-        "sameAs": "https://creativecommons.org/licenses/by-nc/1.0"
+        "identifier": "https://creativecommons.org/licenses/by-nc/1.0"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/Apache-2.0": {
-        "describedby": "https://spdx.org/licenses/Apache-2.0.jsonld",
+        "describedby": { "@id": "https://spdx.org/licenses/Apache-2.0.jsonld" },
         "url": "https://www.apache.org/licenses/LICENSE-2.0",
-        "sameAs": "https://www.apache.org/licenses/LICENSE-2.0"
+        "identifier": "https://www.apache.org/licenses/LICENSE-2.0"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/ClarinPUB-1.0": {
         "url": "https://www.clarin.eu/content/clarin-pub-license-v10",
-        "sameAs": "https://www.clarin.eu/content/clarin-pub-license-v10"
+        "identifier": "https://www.clarin.eu/content/clarin-pub-license-v10"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/ClarinACA-1.0": {
         "url": "https://www.clarin.eu/content/clarin-aca-license-v10",
-        "sameAs": "https://www.clarin.eu/content/clarin-aca-license-v10"
+        "identifier": "https://www.clarin.eu/content/clarin-aca-license-v10"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/ClarinACA%2BNC-1.0": {
         "url": "https://www.clarin.eu/content/clarin-aca-license-v10",
-        "sameAs": "https://www.clarin.eu/content/clarin-aca-license-v10"
+        "identifier": "https://www.clarin.eu/content/clarin-aca-license-v10"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/ClarinRES-1.0": {
         "url": "https://www.clarin.eu/content/clarin-res-license-v10",
-        "sameAs": "https://www.clarin.eu/content/clarin-res-license-v10"
+        "identifier": "https://www.clarin.eu/content/clarin-res-license-v10"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-ND-3.0": {
-        "describedby": "https://spdx.org/licenses/CC-BY-ND-3.0.jsonld",
+        "describedby": { "@id": "https://spdx.org/licenses/CC-BY-ND-3.0.jsonld" },
         "url": "https://creativecommons.org/licenses/by-nd/3.0/",
-        "sameAs": "https://creativecommons.org/licenses/by-nd/3.0"
+        "identifier": "https://creativecommons.org/licenses/by-nd/3.0"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-ND-4.0": {
-        "describedby": "https://spdx.org/licenses/CC-BY-ND-4.0.jsonld",
+        "describedby": { "@id": "https://spdx.org/licenses/CC-BY-ND-4.0.jsonld" },
         "url": "https://creativecommons.org/licenses/by-nd/4.0/",
-        "sameAs": "https://creativecommons.org/licenses/by-nd/4.0"
+        "identifier": "https://creativecommons.org/licenses/by-nd/4.0"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-NC-SA-3.0": {
-        "describedby": "https://spdx.org/licenses/CC-BY-NC-SA-3.0.jsonld",
+        "describedby": { "@id": "https://spdx.org/licenses/CC-BY-NC-SA-3.0.jsonld" },
         "url": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
-        "sameAs": "https://creativecommons.org/licenses/by-nc-sa/3.0"
+        "identifier": "https://creativecommons.org/licenses/by-nc-sa/3.0"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-NC-SA-4.0": {
-        "describedby": "https://spdx.org/licenses/CC-BY-NC-SA-4.0.jsonld",
+        "describedby": { "@id": "https://spdx.org/licenses/CC-BY-NC-SA-4.0.jsonld" },
         "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-        "sameAs": "https://creativecommons.org/licenses/by-nc-sa/4.0"
+        "identifier": "https://creativecommons.org/licenses/by-nc-sa/4.0"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-NC-ND-3.0": {
-        "describedby": "https://spdx.org/licenses/CC-BY-NC-ND-3.0.jsonld",
+        "describedby": { "@id": "https://spdx.org/licenses/CC-BY-NC-ND-3.0.jsonld" },
         "url": "https://creativecommons.org/licenses/by-nc-nd/3.0/",
-        "sameAs": "https://creativecommons.org/licenses/by-nc-nd/3.0"
+        "identifier": "https://creativecommons.org/licenses/by-nc-nd/3.0"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-NC-ND-4.0": {
-        "describedby": "https://spdx.org/licenses/CC-BY-NC-ND-4.0.jsonld",
+        "describedby": { "@id": "https://spdx.org/licenses/CC-BY-NC-ND-4.0.jsonld" },
         "url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
-        "sameAs": "https://creativecommons.org/licenses/by-nc-nd/4.0"
+        "identifier": "https://creativecommons.org/licenses/by-nc-nd/4.0"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/MIT": {
-        "describedby": "https://spdx.org/licenses/MIT.jsonld",
+        "describedby": { "@id": "https://spdx.org/licenses/MIT.jsonld" },
         "url": "https://opensource.org/license/mit/",
-        "sameAs": "https://opensource.org/license/mit"
+        "identifier": "https://opensource.org/license/mit"
     },
     "http://uri.suomi.fi/codelist/fairdata/license/code/MIT-0": {
-        "describedby": "https://spdx.org/licenses/MIT-0.jsonld",
+        "describedby": { "@id": "https://spdx.org/licenses/MIT-0.jsonld" },
         "url": "https://opensource.org/license/mit-0/",
-        "sameAs": "https://opensource.org/license/mit-0"
+        "identifier": "https://opensource.org/license/mit-0"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/09206320": {
         "email": "servicedesk@csc.fi", # CSC
-        "url": "https://www.csc.fi"
+        "url": "https://www.csc.fi",
+        "identifier": "https://ror.org/04m8m1253"
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01901": {
         "url": "https://www.helsinki.fi/en",
-        "sameAs": "https://ror.org/040af2s02" # University of Helsinki
+        "identifier": "https://ror.org/040af2s02" # University of Helsinki
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01904": {
         "url": "https://www.oulu.fi/en",
-        "sameAs": "https://ror.org/03yj89h83" # University of Oulu
+        "identifier": "https://ror.org/03yj89h83" # University of Oulu
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10076": {
         "url": "https://www.aalto.fi/en",
-        "sameAs": "https://ror.org/020hwjq30" # Aalto University
+        "identifier": "https://ror.org/020hwjq30" # Aalto University
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01903": {
         "url": "https://www.utu.fi/en",
-        "sameAs": "https://ror.org/05vghhr25" # University of Turku
+        "identifier": "https://ror.org/05vghhr25" # University of Turku
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10122": {
         "url": "https://www.tuni.fi/en",
-        "sameAs": "https://ror.org/033003e23" # Tampere University
+        "identifier": "https://ror.org/033003e23" # Tampere University
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01906": {
         "url": "https://www.jyu.fi/en",
-        "sameAs": "https://ror.org/05n3dz165" # University of Jyväskylä
+        "identifier": "https://ror.org/05n3dz165" # University of Jyväskylä
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01905": {
         "url": "https://www.uef.fi/en",
-        "sameAs": "https://ror.org/00cyydd11" # University of Eastern Finland
+        "identifier": "https://ror.org/00cyydd11" # University of Eastern Finland
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01907": {
         "url": "https://www.abo.fi/en",
-        "sameAs": "https://ror.org/029pk6x14" # Åbo Akademi University
+        "identifier": "https://ror.org/029pk6x14" # Åbo Akademi University
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01914": {
         "url": "https://www.lut.fi/en",
-        "sameAs": "https://ror.org/0208vgz68" # LUT University
+        "identifier": "https://ror.org/0208vgz68" # LUT University
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01910": {
         "url": "https://www.uwasa.fi/en",
-        "sameAs": "https://ror.org/03769b225" # University of Vaasa
+        "identifier": "https://ror.org/03769b225" # University of Vaasa
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01912": {
         "url": "https://www.ulapland.fi/en",
-        "sameAs": "https://ror.org/05jzt8766" # University of Lapland
+        "identifier": "https://ror.org/05jzt8766" # University of Lapland
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/02459": {
         "url": "https://www.hanken.fi/en",
-        "sameAs": "https://ror.org/026086s92" # Hanken School of Economics
+        "identifier": "https://ror.org/026086s92" # Hanken School of Economics
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/10103": {
         "url": "https://www.uniarts.fi/en",
-        "sameAs": "https://ror.org/05anqtc62" # University of the Arts Helsinki
+        "identifier": "https://ror.org/05anqtc62" # University of the Arts Helsinki
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/02446": {
         "url": "https://www.vttresearch.com/en",
-        "sameAs": "https://ror.org/04b181w54" # VTT Technical Research Centre
+        "identifier": "https://ror.org/04b181w54" # VTT Technical Research Centre
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/09252": {
         "url": "https://www.luke.fi/en",
-        "sameAs": "https://ror.org/02hb7bm88" # Natural Resources Institute Finland (Luke)
+        "identifier": "https://ror.org/02hb7bm88" # Natural Resources Institute Finland (Luke)
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01918": {
         "url": "https://thl.fi/en",
-        "sameAs": "https://ror.org/03tf0c761" # Finnish Institute for Health and Welfare (THL)
+        "identifier": "https://ror.org/03tf0c761" # Finnish Institute for Health and Welfare (THL)
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01921": {
         "url": "https://en.ilmatieteenlaitos.fi",
-        "sameAs": "https://ror.org/05hppb561" # Finnish Meteorological Institute (FMI)
+        "identifier": "https://ror.org/05hppb561" # Finnish Meteorological Institute (FMI)
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/01924": {
         "url": "https://www.gtk.fi/en",
-        "sameAs": "https://ror.org/03vjnqy43" # Geological Survey of Finland (GTK)
+        "identifier": "https://ror.org/03vjnqy43" # Geological Survey of Finland (GTK)
     },
     "http://uri.suomi.fi/codelist/fairdata/organization/code/09967": {
         "url": "https://www.syke.fi/en",
-        "sameAs": "https://ror.org/013nat269" # Finnish Environment Institute (Syke)
+        "identifier": "https://ror.org/013nat269" # Finnish Environment Institute (Syke)
     }
 }
 
