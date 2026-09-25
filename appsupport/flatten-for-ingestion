@@ -1,0 +1,316 @@
+#!/usr/bin/env bash
+# ----------------------------------------------------------------------------------
+# Copyright (C) 2026 CSC - IT Center for Science Ltd.
+#
+# This program is free software: you can redistribute it and/or modify it under the
+# terms of the GNU Affero General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+# See https://www.gnu.org/licenses/agpl-3.0.html
+#
+# This program is distributed in the hope that it will be useful, but
+# WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+# or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero General Public
+# License for more details.
+#
+# @author CSC - IT Center for Science Ltd., Espoo Finland <servicedesk@csc.fi>
+# @license GNU Affero General Public License, version 3
+# @link https://www.csc.fi/
+# ----------------------------------------------------------------------------------
+# flatten-for-ingestion.sh
+#
+# Flattens a Fairdata Download Service attached dataset package, in place,
+# into a simplified, traditional single-root attached RO-Crate containing only
+# the originally published dataset content. This is for ingestion into
+# third-party repositories/services (e.g. Zenodo) that expect a plain,
+# single-root attached RO-Crate and cannot correctly interpret the two-level
+# package/dataset RO-Crate structure produced by the Fairdata Download
+# Service, where the crate root describes the dataset *package* and the
+# originally published dataset itself is a nested "mainEntity" part of it.
+#
+# What this does:
+#
+#   - Promotes the "dataset/" part (and its RO-Crate metadata) to become the
+#     new crate root ("./"), so a naive/generic RO-Crate consumer reads the
+#     correct creator, license, name and datePublished directly off the root
+#     without needing to understand "mainEntity" indirection.
+#
+#   - Discards the package-level root Dataset entity ("./"), the
+#     "#dataset_package_resources" grouping entity, and most dataset package
+#     resource files (README.html, validate.sh, ro-crate-metadata.json.sha256),
+#     along with any contextual entities (e.g. a license) left unreferenced
+#     as a result.
+#
+#   - Retains ro-crate-preview.html, since its dataset-description content is
+#     equally valid for the detached, attached and flattened forms of the
+#     RO-Crate, but strips out its final "Dataset Package Organization" /
+#     "Dataset Package Validation" section (the
+#     <div id="dataset_package_documentation"> element), which only applies
+#     to the two-level package structure being removed. Per RO-Crate 1.2's
+#     own convention for "RO-Crate Website" files, it is entirely omitted
+#     from the metadata graph (no entity, no hasPart membership, no
+#     technical/file metadata) rather than described as a File.
+#
+#   - Leaves every other file's contentSize/sha256 values untouched (same
+#     bytes, just promoted paths), so the result stays checksum-compatible
+#     with the canonical detached dataset RO-Crate manifest.
+#
+# Run this from the root directory of a Fairdata Download Service attached
+# dataset package (the directory containing ro-crate-metadata.json and the
+# dataset/ subdirectory).
+#
+# WARNING: this transform is DESTRUCTIVE. Run it against a disposable copy of
+# the dataset package -- never against a live Fairdata Download Service share.
+#
+# Requires: bash, jq, awk, and standard POSIX file utilities (mv, rm, rmdir,
+# mktemp, basename, cat). Written to run under both GNU/Linux and macOS/BSD
+# userlands, and under bash 3.2 (macOS's default /bin/bash) as well as
+# bash 4+.
+#
+# Usage: flatten-for-ingestion.sh [-y]
+#
+#   -y   Skip the confirmation prompt
+#   -h   Show this message
+#
+#--------------------------------------------------------------------------------
+# NOTE: This script was created with the assistance of AI (claude)
+#--------------------------------------------------------------------------------
+
+set -euo pipefail
+
+SCRIPT=$(basename "$0")
+
+usage() {
+    cat <<EOF
+Usage: $SCRIPT [-y]
+
+Flattens the current directory -- a Fairdata Download Service attached
+dataset package -- in place into a simplified, single-root attached RO-Crate
+containing only the originally published dataset content, suitable for
+ingestion into third-party repositories/services that expect a plain
+attached RO-Crate (e.g. Zenodo).
+
+  -y   Skip the confirmation prompt
+  -h   Show this message
+EOF
+}
+
+SKIP_CONFIRM=0
+while getopts ":yh" opt; do
+    case "$opt" in
+        y) SKIP_CONFIRM=1 ;;
+        h) usage; exit 0 ;;
+        *) usage >&2; exit 1 ;;
+    esac
+done
+
+#--------------------------------------------------------------------------------
+# Verify all required commands/utilities are available before doing anything
+# else.
+#--------------------------------------------------------------------------------
+
+REQUIRED_COMMANDS="jq awk mv rm rmdir mktemp basename cat"
+MISSING_COMMANDS=""
+for cmd in $REQUIRED_COMMANDS; do
+    if ! command -v "$cmd" >/dev/null 2>&1; then
+        MISSING_COMMANDS="$MISSING_COMMANDS $cmd"
+    fi
+done
+if [ -n "$MISSING_COMMANDS" ]; then
+    echo "$SCRIPT: error: required utilities not found in PATH:$MISSING_COMMANDS" >&2
+    exit 1
+fi
+
+METADATA="ro-crate-metadata.json"
+
+if [ ! -f "$METADATA" ]; then
+    echo "$SCRIPT: error: $METADATA not found in $(pwd)" >&2
+    echo "Run this script from the root of a Fairdata Download Service dataset package." >&2
+    exit 1
+fi
+
+if [ ! -d "dataset" ]; then
+    echo "$SCRIPT: error: dataset/ subdirectory not found in $(pwd)" >&2
+    exit 1
+fi
+
+if ! jq -e '.["@graph"][] | select(.["@id"] == "./" and .["@type"] == "Dataset")' "$METADATA" >/dev/null 2>&1; then
+    echo "$SCRIPT: error: $METADATA does not look like an attached dataset package RO-Crate (no root \"./\" Dataset entity)" >&2
+    exit 1
+fi
+
+if [ "$SKIP_CONFIRM" -ne 1 ]; then
+    echo
+    echo "WARNING!"
+    echo 
+    echo "This script will DESTRUCTIVELY modify the CSC Fairdata dataset package in this"
+    echo "directory into a minimal attached dataset RO-Crate containing only the originally"
+    echo "published dataset content, suitable for clean ingestion into a dataset repository."
+    echo
+    echo "The files README.html, validate.sh and ro-crate-metadata.json.sha256 will be"
+    echo "permanently deleted and the remaining ro-crate-* files sanitized accordingly."
+    echo
+    echo "The ro-crate-preview.html file will be kept, with the dataset package organization"
+    echo "section stripped out, and with its file details omitted from ro-crate-metadata.json."
+    echo
+    echo "The ro-crate-metadata.json file will be updated to include only details about"
+    echo "the originally published dataset and its files."
+    echo
+    read -r -p "Continue? [y/N] " REPLY
+    case "$REPLY" in
+        [yY]|[yY][eE][sS]) ;;
+        *) echo "Aborted."; exit 1 ;;
+    esac
+fi
+
+#--------------------------------------------------------------------------------
+# Determine which dataset package resource files to remove from disk, using
+# ro-crate-metadata.json itself as the single source of truth, so this list
+# can never drift from what "#dataset_package_resources" actually lists.
+#
+# Built with a plain while/read loop rather than "mapfile"/"readarray", which
+# are bash 4+ builtins unavailable in bash 3.2 (macOS's default /bin/bash).
+#--------------------------------------------------------------------------------
+
+PACKAGE_RESOURCE_FILES=()
+while IFS= read -r line; do
+    [ -n "$line" ] && PACKAGE_RESOURCE_FILES+=("$line")
+done < <(
+    jq -r '
+        .["@graph"][]
+        | select(.["@id"] == "#dataset_package_resources")
+        | .hasPart[]["@id"]
+        | select(. != "ro-crate-metadata.json" and . != "ro-crate-preview.html")
+    ' "$METADATA"
+)
+
+#--------------------------------------------------------------------------------
+# Strip the dataset-package-structure section out of ro-crate-preview.html
+# (if present), since its dataset-description content otherwise applies
+# equally well to the flattened crate. It is kept on disk but omitted
+# entirely from the metadata graph below (per RO-Crate 1.2's own convention
+# for "RO-Crate Website" files), so no checksum/size tracking is needed here.
+# Nested <div>s (e.g. the package diagram) inside the target element are
+# handled by tracking open/close depth rather than matching the first
+# "</div>" found.
+#--------------------------------------------------------------------------------
+
+PREVIEW_HTML="ro-crate-preview.html"
+
+if [ -f "$PREVIEW_HTML" ]; then
+    TMP_PREVIEW=$(mktemp)
+    awk '
+        /<div[^>]*id="dataset_package_documentation"/ {
+            depth = 1
+            skip = 1
+            next
+        }
+        skip {
+            opens = gsub(/<div/, "<div")
+            closes = gsub(/<\/div>/, "</div>")
+            depth += opens - closes
+            if (depth <= 0) { skip = 0 }
+            next
+        }
+        { print }
+    ' "$PREVIEW_HTML" > "$TMP_PREVIEW"
+
+    if grep -q "dataset_package_documentation" "$TMP_PREVIEW"; then
+        echo "$SCRIPT: warning: could not find/remove the dataset_package_documentation element in $PREVIEW_HTML; leaving it unchanged" >&2
+        rm -f "$TMP_PREVIEW"
+    elif ! grep -q "dataset_package_documentation" "$PREVIEW_HTML"; then
+        echo "$SCRIPT: warning: no dataset_package_documentation element found in $PREVIEW_HTML; leaving it unchanged" >&2
+        rm -f "$TMP_PREVIEW"
+    else
+        mv -f "$TMP_PREVIEW" "$PREVIEW_HTML"
+    fi
+fi
+
+#--------------------------------------------------------------------------------
+# Transform the RO-Crate metadata document
+#--------------------------------------------------------------------------------
+
+TMP_METADATA=$(mktemp)
+trap 'rm -f "$TMP_METADATA"' EXIT
+
+# "${arr[@]+"${arr[@]}"}" (rather than plain "${arr[@]}") is a portable
+# idiom for safely expanding a possibly-empty array under "set -u": bash
+# versions before 4.4 treat a zero-element array as unset for this purpose,
+# which would otherwise abort the script under "set -u" if a package ever
+# has no package resource files.
+RESOURCE_IDS_JSON=$(printf '%s\n' "${PACKAGE_RESOURCE_FILES[@]+"${PACKAGE_RESOURCE_FILES[@]}"}" | jq -R . | jq -s .)
+
+jq \
+    --argjson resource_ids "$RESOURCE_IDS_JSON" \
+    '
+    def unprefix: sub("^dataset/"; "");
+
+    # Ids of entities to remove outright: the package-level root Dataset, the
+    # dataset-package-resources grouping entity, its file members (but never
+    # the RO-Crate metadata file descriptor itself, which is kept and
+    # rewritten below), and ro-crate-preview.html -- kept on disk, but
+    # omitted from the metadata graph entirely per RO-Crate 1.2 convention.
+    ( $resource_ids + ["#dataset_package_resources", "./", "ro-crate-preview.html"] ) as $remove_ids
+
+    | (.["@graph"] | map(select((.["@id"] as $id | ($remove_ids | index($id))) == null))) as $kept
+
+    # Promote dataset/ to the crate root, strip the "dataset/" prefix from
+    # promoted File @id values, and drop the now-redundant "mainEntity"
+    # pointer from the RO-Crate metadata file descriptor (root and
+    # mainEntity are now one and the same).
+    | ($kept
+        | map(
+            if .["@id"] == "dataset/" then
+                .["@id"] = "./"
+            elif .["@type"] == "File" and ((.["@id"] // "") | startswith("dataset/")) then
+                .["@id"] |= unprefix
+            elif .["@id"] == "ro-crate-metadata.json" then
+                del(.mainEntity)
+            else
+                .
+            end
+        )
+        | map(
+            if .["@id"] == "./" and .["@type"] == "Dataset" then
+                .hasPart = [ .hasPart[] | .["@id"] |= unprefix ]
+            else
+                .
+            end
+        )
+      ) as $renamed
+
+    # Prune contextual entities no longer referenced by anything (e.g. a
+    # license used only by a now-removed package resource file), while
+    # always keeping File entities, the promoted root Dataset, and the
+    # RO-Crate metadata file descriptor itself.
+    | ( [ $renamed[] | del(.["@id"]) | .. | objects | select(has("@id")) | .["@id"] ] | unique ) as $referenced
+    | ( $renamed
+        | map(select(
+            (.["@type"] == "File") or
+            (.["@id"] == "./") or
+            (.["@id"] == "ro-crate-metadata.json") or
+            ( .["@id"] as $id | ($referenced | index($id)) != null )
+          ))
+      ) as $pruned
+
+    | {"@context": .["@context"], "@graph": $pruned}
+    ' "$METADATA" > "$TMP_METADATA"
+
+mv -f "$TMP_METADATA" "$METADATA"
+trap - EXIT
+
+#--------------------------------------------------------------------------------
+# Transform the filesystem: promote dataset/ to the crate root, remove the
+# dataset package resource files.
+#--------------------------------------------------------------------------------
+
+shopt -s dotglob nullglob
+mv -f dataset/* .
+shopt -u dotglob nullglob
+rmdir dataset
+
+for f in "${PACKAGE_RESOURCE_FILES[@]+"${PACKAGE_RESOURCE_FILES[@]}"}"; do
+    rm -f "$f"
+done
+
+echo "Done"
+
