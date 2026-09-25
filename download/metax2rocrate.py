@@ -189,15 +189,10 @@ def convert_metax_to_detached_rocrate(metax_dataset: dict, metax_dataset_files: 
         "@context": [
             "https://w3id.org/ro/crate/1.2/context",
             {
-                # These Schema.org properties are valid for use in the context of the resource types
-                # defined in the RO-Crate JSON-LD, but the roc-validator does not allow any properties
-                # which are not explicitly defined in the RO-Crate context, unless we add them explicitly
-                # to the context here to keep the validator happy.
-                "relatedLink": "https://schema.org/relatedLink",
-                "sha256": "https://schema.org/sha256",
-                # We use the IANA "describedby" relation (same as used in FAIR Signposting) to map from 
-                # the suomi.fi license URLs to their JSON-LD SPDX descriptions.
-                "describedby": "http://www.w3.org/7/01/iana-registry/describedby",
+                # We use the W3C Powder property "describedby", which is the official linked data property
+                # for the IANA "describedby" relation (same as used in FAIR Signposting), to map from  the
+                # suomi.fi license URLs to their JSON-LD SPDX descriptions.
+                "describedby": "https://www.w3.org/2007/05/powder-s#describedby",
                 # The "wkt" property for defining the content location GeoShape is not included
                 # in either the RO-Crate context nor Schema.org vocabulary, so we reference the
                 # property definition in the OpenGIS ontology.
