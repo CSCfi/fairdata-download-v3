@@ -64,7 +64,7 @@
 # userlands, and under bash 3.2 (macOS's default /bin/bash) as well as
 # bash 4+.
 #
-# Usage: flatten-for-ingestion.sh [-y]
+# Usage: flatten-for-ingestion [-y]
 #
 #   -y   Skip the confirmation prompt
 #   -h   Show this message
@@ -182,6 +182,8 @@ done < <(
 )
 
 #--------------------------------------------------------------------------------
+# Transform ro-crate-preview.html
+#
 # Strip the dataset-package-structure section out of ro-crate-preview.html
 # (if present), since its dataset-description content otherwise applies
 # equally well to the flattened crate. It is kept on disk but omitted
@@ -224,7 +226,7 @@ if [ -f "$PREVIEW_HTML" ]; then
 fi
 
 #--------------------------------------------------------------------------------
-# Transform the RO-Crate metadata document
+# Transform ro-crate-metadata.json
 #--------------------------------------------------------------------------------
 
 TMP_METADATA=$(mktemp)
@@ -311,4 +313,3 @@ for f in "${PACKAGE_RESOURCE_FILES[@]+"${PACKAGE_RESOURCE_FILES[@]}"}"; do
 done
 
 echo "Done"
-

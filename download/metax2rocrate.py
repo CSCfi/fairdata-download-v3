@@ -218,7 +218,7 @@ def convert_metax_to_detached_rocrate(metax_dataset: dict, metax_dataset_files: 
             "description": "RO-Crate Metadata File Descriptor (Detached Dataset)",
             "conformsTo": { "@id": "https://w3id.org/ro/crate/1.2" },
             "about": { "@id": dataset_identifier },
-            "creator": { "@id": "https://ror.org/04m8m1253" },         # CSC
+            "author": { "@id": "https://ror.org/04m8m1253" },          # CSC
             "copyrightHolder": { "@id": "https://ror.org/04m8m1253" }, # CSC
             "publisher": { "@id": "https://ror.org/04m8m1253" },       # CSC
             "license": { "@id": "https://creativecommons.org/publicdomain/zero/1.0" },
@@ -355,7 +355,7 @@ def convert_metax_to_detached_rocrate(metax_dataset: dict, metax_dataset_files: 
                     "affiliation": affiliation
                 })
                 added_to_graph[id] = True
-    rocrate_dataset["creator"] = creators[0] if creators and len(creators) == 1 else (creators or None)
+    rocrate_dataset["author"] = creators[0] if creators and len(creators) == 1 else (creators or None)
     rocrate_dataset["contributor"] = contributors[0] if contributors and len(contributors) == 1 else (contributors or None)
     rocrate_dataset["publisher"] = publishers[0] if publishers and len(publishers) == 1 else (publishers or None)
     rocrate_dataset["editor"] = editors[0] if editors and len(editors) == 1 else (editors or None)
