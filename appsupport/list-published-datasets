@@ -54,4 +54,4 @@ if [ -s $ERR ]; then
     exit 1
 fi
 
-cat $OUT | jq -r 'if type=="array" then .[] | .id else empty end' | sort -u
+cat $OUT | jq -r 'if type=="array" then .[] | .id else empty end'
