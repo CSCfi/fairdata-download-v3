@@ -45,9 +45,9 @@ source "$SCRIPT_DIR/lib/init_appsupport_script.sh"
 PROJECT="$1"
 
 if [ "$TESTING" = "true" ]; then
-    URL="$METAX_URL/datasets?storage_services=ida&has_files=true&state=published&deprecated=false&pagination=true&limit=1"
+    URL="$METAX_URL/datasets?state=published&deprecated=false&pagination=true&limit=1"
 else
-    URL="$METAX_URL/datasets?storage_services=ida&has_files=true&state=published&deprecated=false&pagination=false"
+    URL="$METAX_URL/datasets?state=published&deprecated=false&pagination=false"
 fi
 
 if [ "$PROJECT" ]; then

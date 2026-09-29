@@ -240,12 +240,20 @@ def convert_metax_to_detached_rocrate(metax_dataset: dict, metax_dataset_files: 
     # Description
     rocrate_dataset["description"] = get_lang_string(metax_dataset.get("description"))
 
+    # Data Catalog
+    data_catalog = metax_dataset["data_catalog"]
+    rocrate_dataset["includedInDataCatalog"] = {"@id": data_catalog}
+    rocrate_graph.append({
+        "@id": data_catalog,
+        "@type": "DataCatalog"
+    })
+
     # Total size of dataset in human friendly representation
     total_files_size = int(metax_dataset.get("fileset", {}).get("total_files_size", 0))
     if total_files_size:
         rocrate_dataset["size"] = convert_bytes_to_human_friendly_string(total_files_size)
 
-    # Access Rights
+    # Access Rights and Restriction Grounds
     access_rights = metax_dataset.get("access_rights", {})
     access_type = access_rights.get("access_type", {})
     access_rights_label = get_lang_string(access_type.get("pref_label"))
@@ -253,11 +261,28 @@ def convert_metax_to_detached_rocrate(metax_dataset: dict, metax_dataset_files: 
     if access_rights_url:
         rocrate_dataset["conditionsOfAccess"] = { "@id": access_rights_url }
         if access_rights_label:
-            rocrate_graph.append({
-                "@id": access_rights_url,
-                "@type": "DefinedTerm",
-                "name": access_rights_label
-            })
+            if not added_to_graph.get(access_rights_url):
+                rocrate_graph.append({
+                    "@id": access_rights_url,
+                    "@type": "DefinedTerm",
+                    "name": access_rights_label
+                })
+                added_to_graph[access_rights_url] = True
+
+    usage_info = []
+    for grounds in access_rights.get("restriction_grounds", []):
+        grounds_url = grounds.get("url")
+        grounds_label = get_lang_string(grounds.get("pref_label"))
+        if grounds_url:
+            if not added_to_graph.get(grounds_url):
+                usage_info.append({"@id": grounds_url})
+                rocrate_graph.append({
+                    "@id": grounds_url,
+                    "@type": "CreativeWork",
+                    "description": grounds_label
+                })
+                added_to_graph[grounds_url] = True
+    rocrate_dataset["usageInfo"] = usage_info[0] if usage_info and len(usage_info) == 1 else (usage_info or None)
 
     # Licenses
     licenses = []
@@ -299,6 +324,20 @@ def convert_metax_to_detached_rocrate(metax_dataset: dict, metax_dataset_files: 
 
     # Published
     rocrate_dataset["datePublished"] = metax_dataset.get("issued")
+
+    # Language
+    languages = []
+    for language in metax_dataset.get("language", []):
+        id = generate_rocrate_id(get_first_key_value(language, [ "url", "id" ]))
+        if not added_to_graph.get(id): 
+            rocrate_graph.append({
+                "@id": id,
+                "@type": "DefinedTerm",
+                "name": get_lang_string(language.get("pref_label"))
+            })
+            added_to_graph[id] = True
+        languages.append({ "@id": id })
+    rocrate_dataset["inLanguage"] = languages[0] if languages and len(languages) == 1 else (languages or None)
 
     # Actors
     creators = []
@@ -395,7 +434,7 @@ def convert_metax_to_detached_rocrate(metax_dataset: dict, metax_dataset_files: 
             added_to_graph[id] = True
     rocrate_dataset["about"] = themes[0] if themes and len(themes) == 1 else (themes or None)
 
-    # Spatial coverage
+    # Spatial Coverage
     locations = []
     for spatial in metax_dataset.get("spatial", []):
         ref = spatial.get("reference", {})
@@ -439,7 +478,7 @@ def convert_metax_to_detached_rocrate(metax_dataset: dict, metax_dataset_files: 
             rocrate_graph.append(geo)
     rocrate_dataset["contentLocation"] = locations[0] if locations and len(locations) == 1 else (locations or None)
 
-    # Temporal coverage
+    # Temporal Coverage
     periods = []
     for temporal in metax_dataset.get("temporal", []):
         start = temporal.get("start_date")
@@ -449,13 +488,18 @@ def convert_metax_to_detached_rocrate(metax_dataset: dict, metax_dataset_files: 
     rocrate_dataset["temporalCoverage"] = periods
 
     # NOTE: The following Metax dataset properties are ignored (at least for now):
-    # data_catalog
-    # language
+    #
+    # funding
+    # provenance
+    # relation
     # infrastructure
     # other_identifiers
-    # provenance
-    # remote_resources
     # metadata_owner
+    # remote_resources
+    # bibliographic_citation
+    # created
+    # modified
+    # (all internal service-specific technical properties)
 
     # Add CSC organization details if not already in graph
     ror = "https://ror.org/04m8m1253"
@@ -467,7 +511,7 @@ def convert_metax_to_detached_rocrate(metax_dataset: dict, metax_dataset_files: 
         rocrate_graph.append(org_description)
         added_to_graph[ror] = True
 
-    # Add files in metax_dataset_files to hasPart and graph
+    # Add files, if any, in metax_dataset_files to hasPart and graph
     for file in metax_dataset_files:
         pathname = file["pathname"].lstrip("/")
         id = f"{dataset_identifier}#{url_escape_rocrate_id(pathname)}"

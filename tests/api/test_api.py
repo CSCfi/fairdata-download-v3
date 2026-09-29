@@ -25,6 +25,7 @@ import unittest
 import sys
 import socket
 import subprocess
+import copy
 import uuid
 import json
 import datetime
@@ -142,7 +143,7 @@ class TestApi(unittest.TestCase):
         self.assertEqual(len(files), 12)
 
         print("Creating open dataset containing all files in scope of frozen folder")
-        dataset_data = DATASET_TEMPLATE
+        dataset_data = copy.deepcopy(DATASET_TEMPLATE)
         dataset_data['metadata_owner']['user'] = self.ida_user
         dataset_data['title'] = DATASET_TITLES[0]
         dataset_data['fileset'] = {
@@ -162,7 +163,7 @@ class TestApi(unittest.TestCase):
         self.assertIsNotNone(dataset_id_1)
 
         print("Creating restricted dataset containing all files in scope of frozen baseline/ subfolder")
-        dataset_data = DATASET_TEMPLATE
+        dataset_data = copy.deepcopy(DATASET_TEMPLATE)
         dataset_data['metadata_owner']['user'] = self.ida_user
         dataset_data['title'] = DATASET_TITLES[1]
         dataset_data['access_rights'] = RESTRICTED_ACCESS_RIGHTS
@@ -182,6 +183,19 @@ class TestApi(unittest.TestCase):
         dataset_id_2 = dataset.get('id')
         self.assertIsNotNone(dataset_id_2)
 
+        print("Creating external dataset containing remote resources")
+        dataset_data = copy.deepcopy(DATASET_TEMPLATE)
+        dataset_data["generate_pid_on_publish"] = "URN"
+        dataset_data["data_catalog"] = "urn:nbn:fi:att:data-catalog-test"
+        dataset_data["remote_resources"] = REMOTE_RESOURCES
+        dataset_data['metadata_owner']['user'] = self.ida_user
+        dataset_data['title'] = DATASET_TITLES[2]
+        response = requests.post(f"{os.environ['METAX_URL']}/datasets", headers=self.metax_headers, json=dataset_data)
+        self.assertEqual(response.status_code, 201, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
+        dataset = response.json()
+        dataset_id_3 = dataset.get('id')
+        self.assertIsNotNone(dataset_id_3)
+
         # --------------------------------------------------------------------------------
 
         cmd_base = f"sudo -u download {os.environ['SERVICE_ROOT']}/appsupport"
@@ -195,6 +209,9 @@ class TestApi(unittest.TestCase):
         self.assertTrue(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_1}/ro-crate-preview.html"))
         self.assertTrue(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_1}/ro-crate-metadata.json"))
         self.assertTrue(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_1}/ro-crate-metadata.json.sha256"))
+        self.assertTrue(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_1}/README.html"))
+        self.assertTrue(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_1}/validate.sh"))
+        self.assertTrue(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_1}/dataset"))
 
         print(f"Verifying dataset share for open test dataset {dataset_id_1} is read-only ...")
         self.assertTrue(verify_read_only(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_1}"))
@@ -232,6 +249,9 @@ class TestApi(unittest.TestCase):
         self.assertTrue(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_2}/ro-crate-preview.html"))
         self.assertTrue(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_2}/ro-crate-metadata.json"))
         self.assertTrue(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_2}/ro-crate-metadata.json.sha256"))
+        self.assertTrue(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_2}/README.html"))
+        self.assertTrue(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_2}/validate.sh"))
+        self.assertTrue(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_2}/dataset"))
 
         print(f"Verifying dataset share for restricted test dataset {dataset_id_2} is read-only ...")
         self.assertTrue(verify_read_only(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_2}"))
@@ -241,6 +261,21 @@ class TestApi(unittest.TestCase):
 
         print(f"Verifying files are not sanitized from attached RO-Crate for restricted test dataset {dataset_id_2} ...")
         self.assertFalse(self.files_are_sanitized(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_2}/ro-crate-metadata.json"))
+
+        print(f"Generating dataset share for external test dataset {dataset_id_3} ...")
+        response = requests.post(f"https://{self.host}/api/generate/{dataset_id_3}", headers=self.headers)
+        self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
+        self.assertTrue(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_3}"))
+        self.assertTrue(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_3}-ro-crate-metadata.json"))
+        self.assertTrue(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_3}-ro-crate-metadata.json.sha256"))
+        self.assertTrue(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_3}/ro-crate-preview.html"))
+        self.assertFalse(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_3}/ro-crate-metadata.json"))
+        self.assertFalse(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_3}/ro-crate-metadata.json.sha256"))
+        self.assertFalse(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_3}/README.html"))
+        self.assertFalse(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_3}/validate.sh"))
+        self.assertFalse(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_3}/dataset"))
+
+        # --------------------------------------------------------------------------------
 
         print(f"Generating Sitemap and ResourceSync manifests for all dataset shares ...")
         cmd = f"{cmd_base}/generate-manifests"
@@ -370,7 +405,7 @@ class TestApi(unittest.TestCase):
         self.assertIsNotNone(details.get('linux_mount_en'))
         self.assertIsNotNone(details.get('linux_mount_fi'))
         self.assertIsNotNone(details.get('linux_mount_sv'))
-        print(f"Access Id: {access_id} Token: {access_token}")
+        #print(f"Access Id: {access_id} Token: {access_token}")
 
         print("Revoke a specific temporary dataset share access")
         response = requests.post(f"https://{self.host}/api/revoke/{access_id}", headers=self.headers)
@@ -389,7 +424,7 @@ class TestApi(unittest.TestCase):
         self.assertIsNotNone(rclone_copy)
         self.assertIsNotNone(access_id)
         self.assertIsNotNone(access_token)
-        print(f"Access Id: {access_id} Token: {access_token}")
+        #print(f"Access Id: {access_id} Token: {access_token}")
 
         print("Attempt to validate invalid access token")
         data = { "access_id": access_id, "access_token": "notavalidtoken" }
@@ -424,7 +459,7 @@ class TestApi(unittest.TestCase):
         self.assertTrue(os.path.exists(sentinel_file), f"WebDAV session sentinel file {sentinel_file} does not exist")
 
         print("Download the complete dataset using the download URL")
-        print(f"Download URL: {download_url}")
+        #print(f"Download URL: {download_url}")
         response = requests.get(download_url)
         self.assertEqual(response.status_code, 200)
         # TODO: verify name and size of downloaded zip file
@@ -442,7 +477,7 @@ class TestApi(unittest.TestCase):
         self.assertEqual(details.get('access_id'), access_id)
         self.assertEqual(details.get('access_token'), access_token)
         download_url = details.get('download_url')
-        print(f"Download URL: {download_url}")
+        #print(f"Download URL: {download_url}")
 
         print("Download the dataset file using the download URL")
         response = requests.get(download_url)
@@ -462,7 +497,7 @@ class TestApi(unittest.TestCase):
         self.assertEqual(details.get('access_id'), access_id)
         self.assertEqual(details.get('access_token'), access_token)
         download_url = details.get('download_url')
-        print(f"Download URL: {download_url}")
+        #print(f"Download URL: {download_url}")
 
         print("Download the folder using the download URL")
         response = requests.get(download_url)

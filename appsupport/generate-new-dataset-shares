@@ -49,7 +49,7 @@ for DATASET_ID in $DATASET_IDS; do
 
     echo "$DATASET_ID"
 
-    if [ -d "$DOWNLOAD_CACHE_DIR/dataset-shares/$DATASET_ID" ] && [ "$FORCE" = 0 ]; then
+    if [ -f "$DOWNLOAD_CACHE_DIR/dataset-shares/$DATASET_ID-ro-crate-metadata.json" ] && [ "$FORCE" = 0 ]; then
         echo "Dataset share for $DATASET_ID already exists (use --force to regenerate)"
         continue
     fi

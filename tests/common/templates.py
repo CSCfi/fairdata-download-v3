@@ -263,6 +263,32 @@ RESTRICTED_ACCESS_RIGHTS = {
     "show_file_metadata": False
 }
 
+REMOTE_RESOURCES = [
+    {
+        "title": {
+            "en": "Data in remote location",
+            "fi": "Aineisto ulkoisessa palvelussa",
+            "sv": "Material i en extern tjänst"
+        },
+        "description": {"en": "Resource resides outside of Fairdata storage"},
+        "use_category": {
+            "id": "e91e4ce8-6167-4b1e-96e3-9d506570c642",
+            "url": "http://uri.suomi.fi/codelist/fairdata/use_category/code/source",
+            "in_scheme": "http://uri.suomi.fi/codelist/fairdata/use_category",
+            "pref_label": {
+                "en": "Source material",
+                "fi": "Lähdeaineisto"
+            }
+        },
+        "file_type": {"url": "http://uri.suomi.fi/codelist/fairdata/file_type/code/binary"},
+        "access_url": "https://example.org/data",
+        "download_url": "https://example.org/data/dataset.zip",
+        "mediatype": "application/zip",
+        "byte_size": 1234567890,
+        "checksum": "md5:6f5902ac237024bdd0c176cb93063dc4"
+    }
+]
+
 DATASET_TITLES = [
     { "en": "Test Dataset 1", "fi": "Testiaineisto 1", "sv": "Testdataset 1" },
     { "en": "Test Dataset 2", "fi": "Testiaineisto 2", "sv": "Testdataset 2" },

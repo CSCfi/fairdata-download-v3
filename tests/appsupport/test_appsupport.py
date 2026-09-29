@@ -24,6 +24,7 @@
 import sys
 import socket
 import subprocess
+import copy
 import json
 import unittest
 from common.utils import *
@@ -43,7 +44,6 @@ class TestAppsupport(unittest.TestCase):
         self.assertNotEqual(os.environ.get('SIMULATE_DATASET_SHARE_FILE_LINKS'), "true")
         self.assertNotEqual(os.environ.get('SIMULATE_PRODUCTION'), "true")
 
-        self.dataset_ids = []
         self.access_ids = []
 
         self.headers = { "Authorization": f"Bearer {os.environ['TRUSTED_SERVICE_TOKEN']}" }
@@ -126,7 +126,7 @@ class TestAppsupport(unittest.TestCase):
         self.assertEqual(len(files), 12)
 
         print("Creating open dataset containing all files in scope of frozen folder")
-        dataset_data = DATASET_TEMPLATE
+        dataset_data = copy.deepcopy(DATASET_TEMPLATE)
         dataset_data['metadata_owner']['user'] = self.ida_user
         dataset_data['title'] = DATASET_TITLES[0]
         dataset_data['fileset'] = {
@@ -144,10 +144,9 @@ class TestAppsupport(unittest.TestCase):
         dataset = response.json()
         dataset_id_1 = dataset.get('id')
         self.assertIsNotNone(dataset_id_1)
-        self.dataset_ids.append(dataset_id_1)
 
         print("Creating restricted dataset containing all files in scope of frozen baseline/ subfolder")
-        dataset_data = DATASET_TEMPLATE
+        dataset_data = copy.deepcopy(DATASET_TEMPLATE)
         dataset_data['metadata_owner']['user'] = self.ida_user
         dataset_data['title'] = DATASET_TITLES[1]
         dataset_data['access_rights'] = RESTRICTED_ACCESS_RIGHTS
@@ -166,19 +165,36 @@ class TestAppsupport(unittest.TestCase):
         dataset = response.json()
         dataset_id_2 = dataset.get('id')
         self.assertIsNotNone(dataset_id_2)
-        self.dataset_ids.append(dataset_id_2)
+
+        print("Creating external dataset containing remote resources")
+        dataset_data = copy.deepcopy(DATASET_TEMPLATE)
+        dataset_data["generate_pid_on_publish"] = "URN"
+        dataset_data["data_catalog"] = "urn:nbn:fi:att:data-catalog-test"
+        dataset_data["remote_resources"] = REMOTE_RESOURCES
+        dataset_data['metadata_owner']['user'] = self.ida_user
+        dataset_data['title'] = DATASET_TITLES[2]
+        response = requests.post(f"{os.environ['METAX_URL']}/datasets", headers=self.metax_headers, json=dataset_data)
+        self.assertEqual(response.status_code, 201, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
+        dataset = response.json()
+        dataset_id_3 = dataset.get('id')
+        self.assertIsNotNone(dataset_id_3)
 
         # --------------------------------------------------------------------------------
 
         print(f"Generating dataset share for open test dataset {dataset_id_1} ...")
         cmd = f"{cmd_base}/generate-dataset-share {dataset_id_1} >/dev/null"
-        result = os.system(cmd)
-        self.assertEqual(result, 0)
+        result = subprocess.run(cmd, shell=True, capture_output=True, text=True, check=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
 
         print(f"Generating dataset share for restricted test dataset {dataset_id_2} ...")
         cmd = f"{cmd_base}/generate-dataset-share {dataset_id_2} >/dev/null"
-        result = os.system(cmd)
-        self.assertEqual(result, 0)
+        result = subprocess.run(cmd, shell=True, capture_output=True, text=True, check=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+        print(f"Generating dataset share for external test dataset {dataset_id_3} ...")
+        cmd = f"{cmd_base}/generate-dataset-share {dataset_id_3} >/dev/null"
+        result = subprocess.run(cmd, shell=True, capture_output=True, text=True, check=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
 
         # --------------------------------------------------------------------------------
 
@@ -488,6 +504,11 @@ class TestAppsupport(unittest.TestCase):
         self.assertNotIn(access_id, self.access_ids)
         self.access_ids.append(access_id)
 
+        print("Attempt to generate new temporary dataset share access for external test dataset with no dataset files")
+        cmd = f"{cmd_base}/{script} {dataset_id_3}"
+        result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
+        self.assertNotEqual(result.returncode, 0, result.stdout)
+
         # generate-temporary-dataset-share-access-details
 
         script = "generate-temporary-dataset-share-access-details"
@@ -595,7 +616,7 @@ class TestAppsupport(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertTrue(len(result.stdout.strip()) > 0)
 
-        print("List the identifiers of all published datasets for project {self.ida_project}")
+        print(f"List the identifiers of all published datasets for project {self.ida_project}")
         cmd = f"{cmd_base}/{script} {self.ida_project}"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stderr)
@@ -745,8 +766,8 @@ class TestAppsupport(unittest.TestCase):
         for dataset_id in dataset_ids:
             print(f"Generating dataset share for test dataset {dataset_id} ...")
             cmd = f"sudo -u download TEST_DATASET_ID={dataset_id} {os.environ['SERVICE_ROOT']}/appsupport/generate-dataset-share {dataset_id} --force >/dev/null"
-            result = os.system(cmd)
-            self.assertEqual(result, 0)
+            result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
 
         # generate-new-dataset-shares
 

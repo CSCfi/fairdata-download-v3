@@ -300,11 +300,16 @@ async def api_available(dataset_id: DatasetId = Path(
          description="Dataset id",
          example=DATASET_ID_EXAMPLE
      )):
-    checksum_pathname = f"{get_required_env_var('DOWNLOAD_CACHE_DIR')}/dataset-shares/{dataset_id}/ro-crate-metadata.json.sha256"
+    dataset_share_root = f"{get_required_env_var('DOWNLOAD_CACHE_DIR')}/dataset-shares/{dataset_id}"
+    # Check for detached dataset RO-Crate metadata checksum sentinel file
+    checksum_pathname = f"{dataset_share_root}-ro-crate-metadata.json.sha256"
+    if not os.path.exists(checksum_pathname):
+        raise HTTPException(status_code=404, detail="Dataset share not found or not ready")
+    # Check for attached dataset RO-Crate metadata checksum sentinel file
+    checksum_pathname = f"{dataset_share_root}/ro-crate-metadata.json.sha256"
     if not os.path.exists(checksum_pathname):
         raise HTTPException(status_code=404, detail="Dataset share not found or not ready")
     return PlainTextResponse("Dataset share exists and is available for access", status_code=200)
-
 
 @app.get(
     "/api/preview/{dataset_id}",
@@ -339,10 +344,10 @@ async def api_get_preview(
     )
 ):
     dataset_share_root = f"{get_required_env_var('DOWNLOAD_CACHE_DIR')}/dataset-shares/{dataset_id}"
-    checksum_pathname = f"{dataset_share_root}/ro-crate-metadata.json.sha256"
+    checksum_pathname = f"{dataset_share_root}-ro-crate-metadata.json.sha256"
     preview_pathname = f"{dataset_share_root}/ro-crate-preview.html"
 
-    if not os.path.exists(checksum_pathname):
+    if not os.path.exists(checksum_pathname) or not os.path.exists(preview_pathname):
         raise HTTPException(status_code=404, detail="Dataset share not found or not ready")
 
     try:
@@ -355,9 +360,9 @@ async def api_get_preview(
         for link_tag in soup.find_all("link", href="ro-crate-metadata.json"):
             link_tag.decompose()
 
-        # Replace the content of the dataset package documentation section, which
-        # is only relevant for the locally accessed dataset package and not for previews viewed online, with a link to
-        # the dataset Data view in Etsin, providing a means to access the dataset content via Etsin.
+        # Replace the content of the dataset package documentation section, which is only relevant for
+        # the locally accessed dataset package and not for previews viewed online, with a link to the
+        # dataset landing page in Etsin, providing a means to access the dataset content via Etsin.
 
         target_div = soup.find("div", {"id": "dataset_package_documentation"})
         if target_div:
@@ -370,12 +375,13 @@ async def api_get_preview(
                 fqdn_no_port = download_host.split(':', 1)[0]
                 parts = fqdn_no_port.split('.')
                 domain = '.'.join(parts[1:]) if len(parts) > 1 else fqdn_no_port
-            dataset_url = f"https://etsin.{domain}/dataset/{dataset_id}/data"
+            dataset_url = f"https://etsin.{domain}/dataset/{dataset_id}"
             new_p = soup.new_tag("p")
             new_a = soup.new_tag("a", href=dataset_url, target="_blank")
-            new_a.string = "Fairdata Etsin service."
-            new_p.append("This Fairdata dataset is accessible via the ")
+            new_a.string = "Fairdata Etsin service"
+            new_p.append("See the ")
             new_p.append(new_a)
+            new_p.append(" for more information.")
             target_div.append(new_p)
 
         content_bytes = soup.encode("utf-8")
@@ -438,21 +444,18 @@ async def api_get_metadata(
     )
 ):
     dataset_share_root = f"{get_required_env_var('DOWNLOAD_CACHE_DIR')}/dataset-shares/{dataset_id}"
-    sentinel_file = f"{dataset_share_root}/ro-crate-metadata.json.sha256"
-
-    if not os.path.exists(sentinel_file):
-        raise HTTPException(status_code=404, detail="Dataset share not found or not ready")
 
     if package == "true":
         metadata_pathname = f"{dataset_share_root}/ro-crate-metadata.json"
     else:
         metadata_pathname = f"{dataset_share_root}-ro-crate-metadata.json"
 
-    if not os.path.exists(metadata_pathname):
+    checksum_pathname = f"{metadata_pathname}.sha256"
+
+    if not os.path.exists(checksum_pathname) or not os.path.exists(metadata_pathname):
         raise HTTPException(status_code=404, detail="Dataset share not found or not ready")
 
     try:
-        checksum_pathname = f"{metadata_pathname}.sha256"
         with open(checksum_pathname, "r", encoding="utf-8") as f:
             checksum = f.read().strip()
         etag = f'"{checksum}"'
@@ -1159,7 +1162,7 @@ async def api_generate_dataset_share(
     Generates a dataset share for a specific dataset, if not already generated
     """
 
-    metadata_pathname = f"{get_required_env_var('DOWNLOAD_CACHE_DIR')}/dataset-shares/{dataset_id}/ro-crate-metadata.json"
+    metadata_pathname = f"{get_required_env_var('DOWNLOAD_CACHE_DIR')}/dataset-shares/{dataset_id}-ro-crate-metadata.json"
     checksum_pathname = f"{metadata_pathname}.sha256"
 
     if os.path.exists(checksum_pathname):
@@ -1194,12 +1197,6 @@ async def api_flush_dataset_share(
     """
     Flushes an existing dataset share, revoking all existing temporary dataset share access
     """
-
-    metadata_pathname = f"{get_required_env_var('DOWNLOAD_CACHE_DIR')}/dataset-shares/{dataset_id}/ro-crate-metadata.json"
-    checksum_pathname = f"{metadata_pathname}.sha256"
-
-    if not os.path.exists(checksum_pathname):
-        raise HTTPException(status_code=404, detail="Dataset share not found or not ready")
 
     flush_dataset_share(dataset_id)
 
