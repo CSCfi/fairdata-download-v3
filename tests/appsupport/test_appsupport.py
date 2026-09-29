@@ -42,7 +42,6 @@ class TestAppsupport(unittest.TestCase):
         print("(initializing)")
 
         self.assertNotEqual(os.environ.get('SIMULATE_DATASET_SHARE_FILE_LINKS'), "true")
-        self.assertNotEqual(os.environ.get('SIMULATE_PRODUCTION'), "true")
 
         self.access_ids = []
 

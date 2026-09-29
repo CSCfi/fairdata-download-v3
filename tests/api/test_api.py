@@ -43,6 +43,8 @@ class TestApi(unittest.TestCase):
 
         print("(initializing)")
 
+        self.assertNotEqual(os.environ.get('SIMULATE_DATASET_SHARE_FILE_LINKS'), "true")
+
         self.headers = { "Authorization": f"Bearer {os.environ['TRUSTED_SERVICE_TOKEN']}" }
 
         # keep track of success, for reference in tearDown

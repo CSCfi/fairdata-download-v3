@@ -1555,9 +1555,13 @@ def extract_template_values_from_metax_dataset(dataset: dict) -> dict:
         doi = pid[4:]
         citation_url = f"https://doi.org/{doi}"
     else:
-        fqdn_no_port = download_host.split(':', 1)[0]
-        parts = fqdn_no_port.split('.')
-        domain = '.'.join(parts[1:]) if parts and len(parts) > 1 else fqdn_no_port
+        simulate_production = os.environ.get('SIMULATE_PRODUCTION', "false") == "true"
+        if simulate_production:
+            domain = "fairdata.fi"
+        else:
+            fqdn_no_port = download_host.split(':', 1)[0]
+            parts = fqdn_no_port.split('.')
+            domain = '.'.join(parts[1:]) if parts and len(parts) > 1 else fqdn_no_port
         citation_url = f"https://etsin.{domain}/dataset/{dataset_id}"
 
     # Extend the initial 'label_' values with dataset derived values
