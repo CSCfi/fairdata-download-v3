@@ -1430,9 +1430,13 @@ def extract_template_values_from_metax_dataset(dataset: dict) -> dict:
             first = False
 
     # Extract fileset info
-    fs = dataset.get("fileset") or {}
-    total_files = fs.get("total_files_count")
-    total_size = convert_bytes_to_human_friendly_string(fs.get("total_files_size", 0))
+    fs = dataset.get("fileset")
+    if fs:
+        total_files = fs.get("total_files_count")
+        total_size = convert_bytes_to_human_friendly_string(fs.get("total_files_size", 0))
+    else:
+        total_files = None
+        total_size = None
 
     # Extract fields of science
     fields = []
