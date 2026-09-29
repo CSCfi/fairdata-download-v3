@@ -323,7 +323,7 @@ def convert_metax_to_detached_rocrate(metax_dataset: dict, metax_dataset_files: 
 
 
     # Published
-    rocrate_dataset["datePublished"] = metax_dataset.get("issued")
+    rocrate_dataset["datePublished"] = metax_dataset.get("issued") or metax_dataset.get("created")
 
     # Language
     languages = []
