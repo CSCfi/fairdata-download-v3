@@ -88,10 +88,13 @@ def get_first_key_value(obj: dict, keys: list) -> str | None:
 
 
 def get_lang_string(obj: dict) -> str | None:
-    """Returns the first language string which exists based on a prioritized list of options"""
+    """Returns the first language string which exists based on a prioritized list of options, falling back on the first defined value"""
     if not obj:
         return None
-    return get_first_key_value(obj, [ "en", "fi", "sv", "und" ])
+    lang_string = get_first_key_value(obj, ["en", "fi", "sv", "und"])
+    if not lang_string:
+        lang_string = next(iter(obj.values()), None)
+    return lang_string
 
 
 def convert_bytes_to_human_friendly_string(n_bytes: int) -> str:
@@ -235,7 +238,7 @@ def convert_metax_to_detached_rocrate(metax_dataset: dict, metax_dataset_files: 
     rocrate_dataset["url"] = dataset_url
 
     # Name
-    rocrate_dataset["name"] = get_lang_string(metax_dataset.get("title"))
+    rocrate_dataset["name"] = get_lang_string(metax_dataset.get("title")) or metax_dataset_id
 
     # Description
     rocrate_dataset["description"] = get_lang_string(metax_dataset.get("description"))
