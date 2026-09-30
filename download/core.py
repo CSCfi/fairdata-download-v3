@@ -1205,6 +1205,7 @@ def add_dataset_package_resources(content_directory: str, rocrate: dict, rocrate
             ro_file = {
                 "@id": id,
                 "@type": "File",
+                "name": relative_pathname,
                 "contentSize": size,
                 "sha256": checksum.replace("sha256:", "")
             }
@@ -1218,7 +1219,7 @@ def add_dataset_package_resources(content_directory: str, rocrate: dict, rocrate
     rocrate["@graph"].append({
         "@id": "ro-crate-metadata.json.sha256",
         "@type": "CreativeWork",
-        "name": "Checksum of ro-crate-metadata.json file",
+        "name": "ro-crate-metadata.json.sha256",
         "encodingFormat": "text/plain",
         "description": "SHA256 checksum for verifying the integrity of the ro-crate-metadata.json file.",
         "license": { "@id": "https://creativecommons.org/publicdomain/zero/1.0" }
@@ -1750,6 +1751,7 @@ def convert_detached_rocrate_to_attached_rocrate(detached_rocrate: dict) -> tupl
         if object_id == "ro-crate-metadata.json":
             object["about"]["@id"] = "./"
             object["description"] = "RO-Crate Metadata File Descriptor (Fairdata Dataset Package)"
+            object["name"] = object_id
             # Even though the dataset package is itself a Dataset, we emphasize that the main entity being
             # provided is the published dataset content located in the dataset/ subdirectory
             object["mainEntity"] = { "@id": "dataset/" }

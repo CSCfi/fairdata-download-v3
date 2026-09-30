@@ -221,6 +221,7 @@ def convert_metax_to_detached_rocrate(metax_dataset: dict, metax_dataset_files: 
             "@id": f"{metax_dataset_id}-ro-crate-metadata.json",
             "@type": "CreativeWork",
             "description": "RO-Crate Metadata File Descriptor (Detached Dataset)",
+            "name": f"{metax_dataset_id}-ro-crate-metadata.json",
             "conformsTo": { "@id": "https://w3id.org/ro/crate/1.2" },
             "about": { "@id": dataset_identifier },
             "author": { "@id": "https://ror.org/04m8m1253" },          # CSC
