@@ -1980,7 +1980,7 @@ def generate_dataset_share(dataset_id: str, force: bool = False):
     else:
         dataset_files = []
         filecount = 0
-        sys.stdout.write("The specified dataset does not have any files defined in Metax")
+        sys.stdout.write("The specified dataset does not have any files defined in Metax\n")
 
     # The detached dataset RO-Crate metadata and checksum are generated for all published datasets,
     # regardless whether they have any files explicitly defined or whether stored in IDA. This will
