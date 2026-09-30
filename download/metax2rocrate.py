@@ -258,16 +258,7 @@ def convert_metax_to_detached_rocrate(metax_dataset: dict, metax_dataset_files: 
     access_type = access_rights.get("access_type", {})
     access_rights_label = get_lang_string(access_type.get("pref_label"))
     access_rights_url = access_type.get("url")
-    if access_rights_url:
-        rocrate_dataset["conditionsOfAccess"] = { "@id": access_rights_url }
-        if access_rights_label:
-            if not added_to_graph.get(access_rights_url):
-                rocrate_graph.append({
-                    "@id": access_rights_url,
-                    "@type": "DefinedTerm",
-                    "name": access_rights_label
-                })
-                added_to_graph[access_rights_url] = True
+    rocrate_dataset["conditionsOfAccess"] = access_rights_label or access_rights_url or None
 
     usage_info = []
     for grounds in access_rights.get("restriction_grounds", []):
@@ -286,7 +277,15 @@ def convert_metax_to_detached_rocrate(metax_dataset: dict, metax_dataset_files: 
 
     # Licenses
     licenses = []
-    for license in metax_dataset.get("access_rights", {}).get("license", []):
+    for license in access_rights.get("license", [
+                {
+                    "url": "http://uri.suomi.fi/codelist/fairdata/license/code/notspecified",
+                    "in_scheme": "http://uri.suomi.fi/codelist/fairdata/license",
+                    "pref_label": {
+                        "en": "License Not Specified",
+                        "fi": "Ei määritelty"
+                    }
+                }]):
         id = generate_rocrate_id(get_first_key_value(license, [ "custom_url", "url", "id" ]))
         value_description = FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS.get(id)
         if value_description:

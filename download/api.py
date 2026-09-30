@@ -321,7 +321,7 @@ async def api_available(dataset_id: DatasetId = Path(
         500: {"description": "Server Error"},
         503: {"description": "Service Unavailable"}
     },
-    summary="Retrieve the preview for a specific dataset",
+    summary="Retrieve the detached dataset RO-Crate preview for a specific dataset",
 )
 @app.head(
     "/api/preview/{dataset_id}",
@@ -333,7 +333,7 @@ async def api_available(dataset_id: DatasetId = Path(
         500: {"description": "Server Error"},
         503: {"description": "Service Unavailable"}
     },
-    summary="Retrieve the preview header for a specific dataset",
+    summary="Retrieve the detached dataset RO-Crate preview header for a specific dataset",
 )
 async def api_get_preview(
     request: Request,
@@ -418,7 +418,7 @@ async def api_get_preview(
         500: {"description": "Server Error"},
         503: {"description": "Service Unavailable"}
     },
-    summary="Retrieve the metadata for a specific dataset",
+    summary="Retrieve the detached dataset RO-Crate metadata for a specific dataset",
 )
 @app.head(
     "/api/metadata/{dataset_id}",
@@ -430,26 +430,17 @@ async def api_get_preview(
         500: {"description": "Server Error"},
         503: {"description": "Service Unavailable"}
     },
-    summary="Retrieve the metadata header for a specific dataset",
+    summary="Retrieve the detached dataset RO-Crate metadata header for a specific dataset",
 )
 async def api_get_metadata(
     request: Request,
     dataset_id: DatasetId = Path(
          description="Dataset id",
          example=DATASET_ID_EXAMPLE
-    ),
-    package: Literal["true", "false"] = Query(
-        "false",
-        description="Specify whether the RO-Crate metadata should describe the abstract detached dataset (default) or the package dataset"
     )
 ):
     dataset_share_root = f"{get_required_env_var('DOWNLOAD_CACHE_DIR')}/dataset-shares/{dataset_id}"
-
-    if package == "true":
-        metadata_pathname = f"{dataset_share_root}/ro-crate-metadata.json"
-    else:
-        metadata_pathname = f"{dataset_share_root}-ro-crate-metadata.json"
-
+    metadata_pathname = f"{dataset_share_root}-ro-crate-metadata.json"
     checksum_pathname = f"{metadata_pathname}.sha256"
 
     if not os.path.exists(checksum_pathname) or not os.path.exists(metadata_pathname):
