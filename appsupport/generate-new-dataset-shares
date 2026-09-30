@@ -30,16 +30,49 @@ ROOT=$(dirname "$SCRIPT_DIR")
 USAGE="
 Generate dataset shares for all newly published datasets, if they do not already exist.
 
-Usage: $SCRIPT [--force]
+Usage: $SCRIPT [--force | --metadata]
        $SCRIPT -h
 
---force      flush any existing dataset share before generating the new share
--h           display this message
+--force     flush any existing dataset share before generating the new share (done automatically if share is not valid)
+--metadata  re-generate the detached and (if appropriate) attached RO-Crate metadata
+-h          display this message
 "
 
 source "$SCRIPT_DIR/lib/init_appsupport_script.sh"
 
-FORCE=$(echo "$*" | grep -c -- '--force')
+FORCE=0
+METADATA=0
+
+# Parse flags and positional arguments flexibly
+for ARG in "$@"; do
+    case "$ARG" in
+        -h)
+            echo "$USAGE"
+            exit 0
+            ;;
+        --force)
+            FORCE=1
+            ;;
+        --metadata)
+            METADATA=1
+            ;;
+        -*)
+            echo "Unknown option: $ARG" >&2
+            echo "$USAGE" >&2
+            exit 1
+            ;;
+    esac
+done
+
+if [ "$FORCE" -eq 1 ] && [ "$METADATA" -eq 1 ]; then
+    echo "Only one of --force or --metadata may be specified" >&2
+    exit 1
+fi
+
+if [ "$DEBUG" = "true" ]; then
+    echo "FORCE:    $FORCE" >&2
+    echo "METADATA: $METADATA" >&2
+fi
 
 #--------------------------------------------------------------------------------
 
@@ -48,11 +81,6 @@ DATASET_IDS="$($SCRIPT_DIR/list-published-datasets)"
 for DATASET_ID in $DATASET_IDS; do
 
     echo "$DATASET_ID"
-
-    if [ -f "$DOWNLOAD_CACHE_DIR/dataset-shares/$DATASET_ID-ro-crate-metadata.json" ] && [ "$FORCE" = 0 ]; then
-        echo "Dataset share for $DATASET_ID already exists (use --force to regenerate)"
-        continue
-    fi
 
     $SCRIPT_DIR/generate-dataset-share "$DATASET_ID" "$*" 2>"$ERR" >/dev/null
 

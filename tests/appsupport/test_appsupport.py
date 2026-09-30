@@ -446,6 +446,11 @@ class TestAppsupport(unittest.TestCase):
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stderr)
 
+        print("Force regenerate metadata of existing dataset share for dataset")
+        cmd = f"{cmd_base}/{script} {dataset_id_1} --metadata"
+        result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
         # generate-manifests
 
         script = "generate-manifests"
@@ -784,7 +789,7 @@ class TestAppsupport(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
 
         print("Force regenerate all dataset shares")
-        cmd = f"{cmd_base}/{script} -force"
+        cmd = f"{cmd_base}/{script} --force"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True, env=env_copy)
         self.assertEqual(result.returncode, 0, result.stderr)
 

@@ -30,24 +30,59 @@ ROOT=$(dirname "$SCRIPT_DIR")
 USAGE="
 Generate a dataset share for the specified dataset if it does not already exist.
 
-Usage: $SCRIPT DATASET_ID [--force]
+Usage: $SCRIPT DATASET_ID [--force | --metadata]
        $SCRIPT -h
 
 DATASET_ID  the ID of the dataset
---force     flush any existing dataset share before generating the new share
+--force     flush any existing dataset share before generating the new share (done automatically if share is not valid)
+--metadata  regenerate the detached and (if appropriate) attached RO-Crate metadata
 -h          display this message
 "
 
 source "$SCRIPT_DIR/lib/init_appsupport_script.sh"
 
-DATASET_ID="$1"
+FORCE=0
+METADATA=0
+DATASET_ID=""
+
+# Parse flags and positional arguments flexibly
+for ARG in "$@"; do
+    case "$ARG" in
+        -h)
+            echo "$USAGE"
+            exit 0
+            ;;
+        --force)
+            FORCE=1
+            ;;
+        --metadata)
+            METADATA=1
+            ;;
+        -*)
+            echo "Unknown option: $ARG" >&2
+            echo "$USAGE" >&2
+            exit 1
+            ;;
+        *)
+            if [ -z "$DATASET_ID" ]; then
+                DATASET_ID="$ARG"
+            fi
+            ;;
+    esac
+done
+
+if [ "$FORCE" -eq 1 ] && [ "$METADATA" -eq 1 ]; then
+    echo "Only one of --force or --metadata may be specified" >&2
+    exit 1
+fi
+
 verify_required_value "DATASET_ID"
 
 if [ "$DEBUG" = "true" ]; then
-    echo "DATASET_ID:            $DATASET_ID" >&2
+    echo "DATASET_ID:             $DATASET_ID" >&2
+    echo "FORCE:                  $FORCE" >&2
+    echo "METADATA:               $METADATA" >&2
 fi
-
-FORCE=$(echo "$*" | grep -c -- '--force')
 
 #--------------------------------------------------------------------------------
 
@@ -55,9 +90,9 @@ export GIT_DIR=/dev/null
 export GIT_WORK_TREE=/dev/null
 export DATASET_ID
 export FORCE
+export METADATA
 
-cd $ROOT
-source $DOWNLOAD_VENV/bin/activate
+cd "$ROOT" || exit 1
+source "$DOWNLOAD_VENV/bin/activate"
 
 run_python "$SCRIPT_DIR/lib/generate_dataset_share.py"
-

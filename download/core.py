@@ -1931,7 +1931,7 @@ def generate_manifests():
     logger.info(f"Generated manifests for {count} datasets")
 
 
-def generate_dataset_share(dataset_id: str, force: bool = False):
+def generate_dataset_share(dataset_id: str, force: bool = False, metadata: bool = False):
 
     appsupport_root = get_required_env_var("APPSUPPORT_ROOT")
     download_cache_root = get_required_env_var("DOWNLOAD_CACHE_DIR")
@@ -1950,9 +1950,45 @@ def generate_dataset_share(dataset_id: str, force: bool = False):
 
     dataset_share_root = f"{download_cache_root}/dataset-shares/{dataset_id}"
 
-    if os.path.exists(f"{dataset_share_root}-ro-crate-metadata.json"):
-        if not force:
-            raise Exception(f"Dataset share for dataset {dataset_id} already exists and generation not forced")
+    # Only allow regeneration of metadata if existing metadata files are valid
+    if (
+        metadata
+        and (
+            not os.path.exists(f"{dataset_share_root}-ro-crate-metadata.json.sha256")
+            or (
+                os.path.exists(f"{dataset_share_root}/ro-crate-metadata.json")
+                and not os.path.exists(f"{dataset_share_root}/ro-crate-metadata.json.sha256")
+            )
+        )
+    ):
+        raise Exception(f"Dataset share {dataset_id} does not exist! Metadata can only be regenerated for existing valid dataset shares")
+
+    # If the detached dataset RO-Crate metadata checksum file does not exist, the share is invalid
+    # and should be automatically force re-generated, unless we are only generating metadata
+    if (
+        not os.path.exists(f"{dataset_share_root}-ro-crate-metadata.json.sha256")
+        and not metadata
+    ):
+        force = True
+        
+    # If the attached dataset RO-Crate metadata file exists but the checksum file does not exist, the
+    # share is invalid and should be automatically force re-generated
+    if (
+        os.path.exists(f"{dataset_share_root}/ro-crate-metadata.json")
+        and not os.path.exists(f"{dataset_share_root}/ro-crate-metadata.json.sha256")
+        and not metadata
+    ):
+        force = True
+
+    # If the detached dataset RO-Crate metadata file exists and not force or metadata, stop
+    if (
+        os.path.exists(f"{dataset_share_root}-ro-crate-metadata.json.sha256")
+        and not force
+        and not metadata
+    ):
+        raise Exception(f"Dataset share for dataset {dataset_id} already exists and generation not forced")
+
+    if force:
         flush_dataset_share(dataset_id)
 
     sys.stdout.write("Verifying dataset exists and is actively published ...\n")
@@ -2036,7 +2072,16 @@ def generate_dataset_share(dataset_id: str, force: bool = False):
     create_output_file(f"{dataset_share_root}-ro-crate-metadata.json.sha256", checksum)
 
     sys.stdout.write(f"Generating preview ...\n")
-    create_file_from_template(template_values, f"{dataset_share_root}/ro-crate-preview.html", f"{appsupport_root}/lib/templates/ro-crate-preview.html")
+    preview_file = f"{dataset_share_root}/ro-crate-preview.html"
+    if metadata and os.path.exists(preview_file):
+        os.chmod(dataset_share_root, 0o770)
+        os.chmod(preview_file, 0o660)
+        os.remove(preview_file)
+    create_file_from_template(template_values, preview_file, f"{appsupport_root}/lib/templates/ro-crate-preview.html")
+    if metadata:
+        fix_permissions(preview_file)
+        os.chmod(preview_file, 0o440)
+        os.chmod(dataset_share_root, 0o550)
 
     if fileset and fileset.get("storage_service") == "ida":
 
@@ -2052,18 +2097,30 @@ def generate_dataset_share(dataset_id: str, force: bool = False):
         if filecount == 0:
             raise Exception("Failed to retrieve dataset file metadata from Metax")
         else:
-            sys.stdout.write("Mirroring dataset files stored in IDA ...\n")
-            mirror_dataset_files(dataset_id, dataset_files, frozen_area_root, dataset_share_root)
+            if not metadata:
+                sys.stdout.write("Mirroring dataset files stored in IDA ...\n")
+                mirror_dataset_files(dataset_id, dataset_files, frozen_area_root, dataset_share_root)
 
-        sys.stdout.write(f"Adding static resources ...\n")
-        shutil.copy(f"{appsupport_root}/lib/static/README.html", f"{dataset_share_root}/README.html")
-        shutil.copy(f"{appsupport_root}/lib/static/validate.sh", f"{dataset_share_root}/validate.sh")
-        make_executable(f"{dataset_share_root}/validate.sh")
+                sys.stdout.write(f"Adding static resources ...\n")
+                shutil.copy(f"{appsupport_root}/lib/static/README.html", f"{dataset_share_root}/README.html")
+                shutil.copy(f"{appsupport_root}/lib/static/validate.sh", f"{dataset_share_root}/validate.sh")
+                make_executable(f"{dataset_share_root}/validate.sh")
 
         sys.stdout.write(f"Generating attached dataset RO-Crate ...\n")
         try:
             # If generation or validation fails, the dataset share won't be available for use, as no sentinel file will be created below
             attached_rocrate, attached_dataset = convert_detached_rocrate_to_attached_rocrate(detached_rocrate_with_files)
+            attached_metadata_file = f"{dataset_share_root}/ro-crate-metadata.json"
+            attached_metadata_file_checksum = f"{attached_metadata_file}.sha256"
+
+            if metadata:
+                os.chmod(dataset_share_root, 0o770)
+                if os.path.exists(attached_metadata_file):
+                    os.chmod(attached_metadata_file, 0o666)
+                    os.remove(attached_metadata_file)
+                if os.path.exists(attached_metadata_file_checksum):
+                    os.chmod(attached_metadata_file_checksum, 0o666)
+                    os.remove(attached_metadata_file_checksum)
 
             sys.stdout.write(f"Adding package resources to attached RO-Crate ...\n")
             add_dataset_package_resources(f"{dataset_share_root}", attached_rocrate, attached_dataset)
@@ -2079,10 +2136,7 @@ def generate_dataset_share(dataset_id: str, force: bool = False):
                     return (2, obj["@id"])
             attached_rocrate["@graph"].sort(key=rocrate_sort_key)
             attached_dataset["hasPart"].sort(key=lambda x: x["@id"])
-            create_output_file(f"{dataset_share_root}/ro-crate-metadata.json", serialize_json(attached_rocrate))
-
-            sys.stdout.write(f"Fixing package permissions ...\n")
-            fix_permissions(dataset_share_root)
+            create_output_file(attached_metadata_file, serialize_json(attached_rocrate))
 
             sys.stdout.write(f"Validating attached RO-Crate ...\n")
             settings = services.ValidationSettings(
@@ -2119,14 +2173,23 @@ def generate_dataset_share(dataset_id: str, force: bool = False):
         checksum, _ = csum_result.stdout.strip().split(maxsplit=1)
         create_output_file(f"{dataset_share_root}/ro-crate-metadata.json.sha256", checksum)
 
+        if metadata:
+            fix_permissions(attached_metadata_file)
+            fix_permissions(attached_metadata_file_checksum)
+            os.chmod(attached_metadata_file, 0o440)
+            os.chmod(attached_metadata_file_checksum, 0o440)
+            os.chmod(dataset_share_root, 0o550)
+
     else:
 
         msg = "The specified dataset does not have its files stored in IDA (no attached dataset RO-Crate generated)"
         sys.stdout.write(f"{msg}\n")
         logger.info(msg)
 
-    fix_permissions(dataset_share_root)
-    make_read_only(dataset_share_root)
+    if not metadata:
+        sys.stdout.write(f"Fixing package permissions ...\n")
+        fix_permissions(dataset_share_root)
+        make_read_only(dataset_share_root)
 
     sys.stdout.write(f"Dataset share: {dataset_share_root}\n")
     msg = f"Generated dataset share: {dataset_id}"
