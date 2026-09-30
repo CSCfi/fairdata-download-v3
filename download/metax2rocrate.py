@@ -277,18 +277,19 @@ def convert_metax_to_detached_rocrate(metax_dataset: dict, metax_dataset_files: 
 
     # Licenses
     licenses = []
-    for license in access_rights.get("license", [
-                {
-                    "url": "http://uri.suomi.fi/codelist/fairdata/license/code/notspecified",
-                    "in_scheme": "http://uri.suomi.fi/codelist/fairdata/license",
-                    "pref_label": {
-                        "en": "License Not Specified",
-                        "fi": "Ei määritelty"
-                    }
-                }]):
+    for license in access_rights.get("license") or [
+            {
+                "url": "http://uri.suomi.fi/codelist/fairdata/license/code/notspecified",
+                "in_scheme": "http://uri.suomi.fi/codelist/fairdata/license",
+                "pref_label": {
+                    "en": "License Not Specified",
+                    "fi": "Ei määritelty"
+                }
+            }]:
         id = generate_rocrate_id(get_first_key_value(license, [ "custom_url", "url", "id" ]))
         value_description = FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS.get(id)
         if value_description:
+            value_description = copy.deepcopy(value_description)
             identifier = value_description.get("identifier")
             if identifier:
                 value_description["sameAs"] = { "@id": id }
@@ -311,6 +312,7 @@ def convert_metax_to_detached_rocrate(metax_dataset: dict, metax_dataset_files: 
                 "http://uri.suomi.fi/codelist/fairdata/license/code/CC-BY-4.0" ]:
         value_description = FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS.get(id)
         if value_description:
+            value_description = copy.deepcopy(value_description)
             identifier = value_description.get("identifier")
             if identifier:
                 value_description["sameAs"] = { "@id": id }
@@ -358,6 +360,7 @@ def convert_metax_to_detached_rocrate(metax_dataset: dict, metax_dataset_files: 
             if affiliation:
                 org_description = FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS.get(orgid)
                 if org_description:
+                    org_description = copy.deepcopy(org_description)
                     # Use ROR identifier if defined and equate to Metax suomi.fi URI
                     identifier = org_description.get("identifier")
                     if identifier:
@@ -504,7 +507,7 @@ def convert_metax_to_detached_rocrate(metax_dataset: dict, metax_dataset_files: 
     ror = "https://ror.org/04m8m1253"
     if not added_to_graph.get(ror):
         orgid = "http://uri.suomi.fi/codelist/fairdata/organization/code/09206320"
-        org_description = FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS.get(orgid)
+        org_description = copy.deepcopy(FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS.get(orgid))
         org_description["@id"] = ror
         org_description["sameAs"] = { "@id": orgid }
         rocrate_graph.append(org_description)
