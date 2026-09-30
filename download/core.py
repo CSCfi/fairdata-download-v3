@@ -1964,6 +1964,14 @@ def generate_dataset_share(dataset_id: str, force: bool = False):
     download_host = get_required_env_var('DOWNLOAD_HOST')
     template_values['download_host'] = download_host
 
+    simulate_production = os.environ.get('SIMULATE_PRODUCTION', "false") == "true"
+    if simulate_production:
+        domain = "fairdata.fi"
+    else:
+        fqdn_no_port = download_host.split(':', 1)[0]
+        parts = fqdn_no_port.split('.')
+        domain = '.'.join(parts[1:]) if parts and len(parts) > 1 else fqdn_no_port
+
     generated = new_timestamp()
     template_values['generated'] = generated
 
@@ -1989,7 +1997,7 @@ def generate_dataset_share(dataset_id: str, force: bool = False):
 
     sys.stdout.write(f"Generating detached dataset RO-Crate ...\n")
     try:
-        detached_rocrate_with_files = convert_metax_to_detached_rocrate(metax_dataset, dataset_files)
+        detached_rocrate_with_files = convert_metax_to_detached_rocrate(metax_dataset, dataset_files, domain)
         if not show_file_metadata:
             detached_rocrate = sanitize_files_from_detached_rocrate(detached_rocrate_with_files)
         else:

@@ -166,20 +166,22 @@ def purge_empty_values(obj: dict | list, exempt_fields: list[str] | None = None)
     return obj
 
 
-def convert_metax_to_detached_rocrate(metax_dataset: dict, metax_dataset_files: list[dict]) -> dict:
+def convert_metax_to_detached_rocrate(metax_dataset: dict, metax_dataset_files: list[dict], domain: str = None) -> dict:
     """
     Create a detached RO-Crate metadata description from the provided Metax dataset and file metadata
 
     Args:
         metax_dataset (dict):             Metax v3 dataset metadata
         metax_dataset_files (list[dict]): Metax v3 file metadata
+        domain:                           Domain to use in Etsin URLs, defaulting to server domain
 
     Returns:
         dict: Detached RO-Crate metadata as a Python dictionary
     """
 
-    fqdn = socket.getfqdn()
-    domain = '.'.join(fqdn.split('.')[1:]) if '.' in fqdn else fqdn
+    if not domain:
+        fqdn = socket.getfqdn()
+        domain = '.'.join(fqdn.split('.')[1:]) if '.' in fqdn else fqdn
 
     # Keep track of reference descriptions added to graph as needed so there is only one copy ever added to the graph
     added_to_graph = {}
