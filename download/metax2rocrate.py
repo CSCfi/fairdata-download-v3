@@ -525,6 +525,7 @@ def convert_metax_to_detached_rocrate(metax_dataset: dict, metax_dataset_files: 
         ro_file = {
             "@id": id,
             "@type": "File",
+            "name": pathname,
             "contentSize": file["size"],
             "sha256": file["checksum"].replace("sha256:", "")
         }
