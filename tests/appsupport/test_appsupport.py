@@ -25,6 +25,7 @@ import sys
 import socket
 import subprocess
 import copy
+import shutil
 import json
 import unittest
 from common.utils import *
@@ -196,6 +197,66 @@ class TestAppsupport(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
 
         # --------------------------------------------------------------------------------
+
+        # validate-dataset-share (and automatic disabling of invalid shares)
+
+        script = "validate-dataset-share"
+
+        print(f"Verify usage guidance for script {script}")
+        cmd = f"{cmd_base}/{script} -h"
+        result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertTrue(f"Usage: {script}" in result.stdout, result.stdout)
+
+        print(f"Validate dataset share {dataset_id_1}")
+        cmd = f"{cmd_base}/{script} {dataset_id_1}"
+        result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+        print("Invalidating dataset share for test dataset")
+        dataset_share_root = f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_1}"
+        detached_metadata_file = f"{dataset_share_root}-ro-crate-metadata.json"
+        detached_metadata_file_checksum = f"{detached_metadata_file}.sha256"
+        attached_metadata_file = f"{dataset_share_root}/ro-crate-metadata.json"
+        attached_metadata_file_checksum = f"{attached_metadata_file}.sha256"
+        content_dir = f"{dataset_share_root}/dataset"
+        content_file = f"{content_dir}/testdata/test01.dat"
+        os.rename(content_file, f"{content_file}_INVALID")
+        shutil.copy2(f"{content_dir}/testdata/test02.dat", f"{content_dir}/testdata/test03.dat")
+        os.mknod(f"{content_file}_EXTRA")
+
+        print("Validating invalid dataset share and verify that it is automatically disabled")
+        cmd = f"{cmd_base}/{script} {dataset_id_1}"
+        result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
+        self.assertNotEqual(result.returncode, 0, result.stderr)
+        self.assertTrue("MISSING: dataset/testdata/test01.dat" in result.stderr)
+        self.assertTrue("UNEXPECTED: dataset/testdata/test01.dat_EXTRA" in result.stderr)
+        self.assertTrue("UNEXPECTED: dataset/testdata/test01.dat_INVALID" in result.stderr)
+        self.assertTrue("Total files validated:  15" in result.stderr)
+        self.assertTrue("Total invalid files:    1" in result.stderr)
+        self.assertTrue("Total missing files:    1" in result.stderr)
+        self.assertTrue("Total unexpected files: 2" in result.stderr)
+        self.assertTrue("Dataset package is NOT valid" in result.stderr)
+        self.assertTrue("Errors detected: 4" in result.stderr)
+        self.assertTrue(os.path.exists(f"{content_file}_INVALID"))
+        self.assertTrue(os.path.exists(f"{content_file}_EXTRA"))
+        self.assertTrue(os.path.exists(f"{dataset_share_root}-VALIDATION_ERRORS"))
+        self.assertTrue(os.path.exists(f"{detached_metadata_file_checksum}_DISABLED"))
+        self.assertTrue(os.path.exists(f"{attached_metadata_file_checksum}"))
+        self.assertFalse(os.path.exists(f"{attached_metadata_file_checksum}_DISABLED"))
+
+        print("Attempt to validate an already disabled invalid dataset share")
+        cmd = f"{cmd_base}/{script} {dataset_id_1}"
+        result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 1, result.stderr)
+        self.assertTrue("The specified dataset share has already been validated and found to contain errors" in result.stderr)
+
+        print("Repairing invalid dataset share")
+        os.rename(f"{content_file}_INVALID", content_file)
+        os.remove(f"{content_file}_EXTRA")
+        os.remove(f"{dataset_share_root}-VALIDATION_ERRORS")
+        os.rename(f"{detached_metadata_file_checksum}_DISABLED", detached_metadata_file_checksum)
+        shutil.copy2(f"{content_dir}/testdata/baseline/test03.dat", f"{content_dir}/testdata/test03.dat")
 
         # validate-all-dataset-shares (validate-dataset-share, validate.sh)
 
@@ -441,15 +502,70 @@ class TestAppsupport(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertTrue(f"Error: Failed to generate dataset share: Dataset share for dataset {dataset_id_1} already exists and generation not forced" in result.stderr, result.stderr)
 
-        print("Force regenerate existing dataset share for dataset")
+        dataset_share_root = f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_1}"
+        detached_metadata_file = f"{dataset_share_root}-ro-crate-metadata.json"
+        detached_metadata_file_checksum = f"{detached_metadata_file}.sha256"
+        attached_metadata_file = f"{dataset_share_root}/ro-crate-metadata.json"
+        attached_metadata_file_checksum = f"{attached_metadata_file}.sha256"
+        preview_file = f"{dataset_share_root}/ro-crate-preview.html"
+        validate_file = f"{dataset_share_root}/validate.sh"
+        content_dir = f"{dataset_share_root}/dataset"
+
+        print(f"Update (force regenerate) existing dataset share")
+        detached_metadata_timestamp_1 = os.path.getmtime(detached_metadata_file_checksum)
+        attached_metadata_timestamp_1 = os.path.getmtime(attached_metadata_file_checksum)
+        preview_timestamp_1 = os.path.getmtime(preview_file)
+        validate_timestamp_1 = os.path.getmtime(validate_file)
+        content_timestamp_1 = os.path.getmtime(content_dir)
         cmd = f"{cmd_base}/{script} {dataset_id_1} --force"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertTrue(os.path.exists(f"{dataset_share_root}"))
+        self.assertTrue(os.path.exists(f"{detached_metadata_file}"))
+        self.assertTrue(os.path.exists(f"{detached_metadata_file_checksum}"))
+        self.assertTrue(os.path.exists(f"{attached_metadata_file}"))
+        self.assertTrue(os.path.exists(f"{attached_metadata_file_checksum}"))
+        self.assertTrue(os.path.exists(f"{preview_file}"))
+        self.assertTrue(os.path.exists(f"{validate_file}"))
+        self.assertTrue(os.path.exists(f"{content_dir}"))
+        attached_metadata_timestamp_2 = os.path.getmtime(attached_metadata_file_checksum)
+        detached_metadata_timestamp_2 = os.path.getmtime(detached_metadata_file_checksum)
+        preview_timestamp_2 = os.path.getmtime(preview_file)
+        validate_timestamp_2 = os.path.getmtime(validate_file)
+        content_timestamp_2 = os.path.getmtime(content_dir)
+        self.assertNotEqual(detached_metadata_timestamp_1, detached_metadata_timestamp_2)
+        self.assertNotEqual(attached_metadata_timestamp_1, attached_metadata_timestamp_2)
+        self.assertNotEqual(preview_timestamp_1, preview_timestamp_2)
+        self.assertNotEqual(validate_timestamp_1, validate_timestamp_2)
+        self.assertNotEqual(content_timestamp_1, content_timestamp_2)
 
-        print("Force regenerate metadata of existing dataset share for dataset")
+        print(f"Update (force regenerate) metadata for existing dataset share")
+        detached_metadata_timestamp_1 = os.path.getmtime(detached_metadata_file_checksum)
+        attached_metadata_timestamp_1 = os.path.getmtime(attached_metadata_file_checksum)
+        preview_timestamp_1 = os.path.getmtime(preview_file)
+        validate_timestamp_1 = os.path.getmtime(validate_file)
+        content_timestamp_1 = os.path.getmtime(content_dir)
         cmd = f"{cmd_base}/{script} {dataset_id_1} --metadata"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertTrue(os.path.exists(f"{dataset_share_root}"))
+        self.assertTrue(os.path.exists(f"{detached_metadata_file}"))
+        self.assertTrue(os.path.exists(f"{detached_metadata_file_checksum}"))
+        self.assertTrue(os.path.exists(f"{attached_metadata_file}"))
+        self.assertTrue(os.path.exists(f"{attached_metadata_file_checksum}"))
+        self.assertTrue(os.path.exists(f"{preview_file}"))
+        self.assertTrue(os.path.exists(f"{validate_file}"))
+        self.assertTrue(os.path.exists(f"{content_dir}"))
+        attached_metadata_timestamp_2 = os.path.getmtime(attached_metadata_file_checksum)
+        detached_metadata_timestamp_2 = os.path.getmtime(detached_metadata_file_checksum)
+        preview_timestamp_2 = os.path.getmtime(preview_file)
+        validate_timestamp_2 = os.path.getmtime(validate_file)
+        content_timestamp_2 = os.path.getmtime(content_dir)
+        self.assertNotEqual(detached_metadata_timestamp_1, detached_metadata_timestamp_2)
+        self.assertNotEqual(attached_metadata_timestamp_1, attached_metadata_timestamp_2)
+        self.assertNotEqual(preview_timestamp_1, preview_timestamp_2)
+        self.assertEqual(validate_timestamp_1, validate_timestamp_2)
+        self.assertEqual(content_timestamp_1, content_timestamp_2)
 
         # generate-manifests
 

@@ -360,6 +360,25 @@ def fetch_metax_dataset_files(dataset_id: str) -> list[dict]:
     return response.json()
 
 
+def dataset_share_is_available(dataset_id: str) -> bool:
+
+    dataset_share_root = f"{get_required_env_var('DOWNLOAD_CACHE_DIR')}/dataset-shares/{dataset_id}"
+
+    # Check for detached dataset RO-Crate metadata checksum sentinel file
+    metadata_pathname = f"{dataset_share_root}-ro-crate-metadata.json"
+    checksum_pathname = f"{metadata_pathname}.sha256"
+    if not os.path.exists(checksum_pathname):
+        return False
+
+    # Check for attached dataset RO-Crate metadata checksum sentinel file
+    metadata_pathname = f"{dataset_share_root}/ro-crate-metadata.json"
+    checksum_pathname = f"{metadata_pathname}.sha256"
+    if os.path.exists(metadata_pathname) and not os.path.exists(checksum_pathname):
+        return False
+
+    return True
+
+
 def generate_temporary_dataset_share_access_id() -> str:
     """
     Generate a new temporary dataset share access id which is not in use for any other share.
@@ -2214,6 +2233,7 @@ def flush_dataset_share(dataset_id: str) -> None:
     metadata_json_path = f"{share_root}-ro-crate-metadata.json"
     metadata_json_checksum_path = f"{metadata_json_path}.sha256"
     metadata_json_disabled_path = f"{metadata_json_path}.sha256_DISABLED"
+    validation_errors_path = f"{share_root}-VALIDATON_ERRORS"
 
     print(f"Flushing dataset share {share_root}")
 
@@ -2234,6 +2254,12 @@ def flush_dataset_share(dataset_id: str) -> None:
             os.remove(metadata_json_disabled_path)
         except Exception as e:
             raise Exception(f"Failed to flush dataset share detached RO-Crate metadata disabled checksum file for {dataset_id}: {e}\n")
+
+    if os.path.isfile(validation_errors_path):
+        try:
+            os.remove(validation_errors_path)
+        except Exception as e:
+            raise Exception(f"Failed to flush dataset share validation errors file for {dataset_id}: {e}\n")
 
     if os.path.isdir(share_root):
         try:

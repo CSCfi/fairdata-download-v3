@@ -48,3 +48,6 @@ source $DOWNLOAD_VENV/bin/activate
 
 run_python "$SCRIPT_DIR/lib/flush_all_dataset_shares.py"
 
+# Clean up any orphaned or residue files in the dataset share root directory
+
+rm -fr $DOWNLOAD_CACHE_DIR/dataset-shares/*

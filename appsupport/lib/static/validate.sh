@@ -245,7 +245,7 @@ while IFS= read -r f; do
             ((UNEXPECTED++))
         fi
     fi
-done < <(find . -type f | sort)
+done < <(find . \( -type f -o -type l \) ! -xtype d | sort)
 
 ERRORS=$((MISSING + INVALID + UNEXPECTED))
 

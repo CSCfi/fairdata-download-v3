@@ -28,7 +28,7 @@ SCRIPT=$(basename "$SCRIPT_PATHNAME")
 ROOT=$(dirname "$SCRIPT_DIR")
 
 USAGE="
-Update (force generate) dataset shares for all published datasets which have changed since the share was last generated
+Update (force generate) metadata for dataset shares for all published datasets which have changed since the share was last generated
 
 Usage: $SCRIPT
        $SCRIPT -h
@@ -98,9 +98,9 @@ for DATASET_ID in $DATASET_IDS; do
 
     echo "Dataset $DATASET_ID has changed, forcing regeneration ..."
 
-    if ! $SCRIPT_DIR/generate-dataset-share "$DATASET_ID" "--force" 2>"$ERR" >/dev/null || [ -s "$ERR" ]; then
+    if ! $SCRIPT_DIR/generate-dataset-share "$DATASET_ID" "--metadata" 2>"$ERR" >/dev/null || [ -s "$ERR" ]; then
         MSG=$(cat "$ERR" | tr '\n' ' ')
-        echo "Failed to regenerate dataset share for $DATASET_ID: $MSG (skipping)" >&2
+        echo "Failed to regenerate metadata and preview for dataset share $DATASET_ID: $MSG (skipping)" >&2
     fi
 
 done

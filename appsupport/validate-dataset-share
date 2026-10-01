@@ -52,20 +52,35 @@ source "$SCRIPT_DIR/lib/init_appsupport_script.sh"
 
 DATASET_SHARE="${DOWNLOAD_CACHE_DIR}/dataset-shares/${DATASET_ID}"
 
+if [ -f "${DATASET_SHARE}-VALIDATION_ERRORS" ]; then
+    echo "The specified dataset share has already been validated and found to contain errors" >&2
+    exit 1
+fi
+
 # Validate checksum of detached RO-Crate metadata if it is generated
 
-if [ -e "${DATASET_SHARE}-ro-crate-metadata.json.sha256" ]; then
-    echo "Validating detached dataset RO-Create metadata ..."
-    calc=$(sha256sum "${DATASET_SHARE}-ro-crate-metadata.json" | awk '{print $1}')
-    hash=$(awk '{print $1}' "${DATASET_SHARE}-ro-crate-metadata.json.sha256")
-    if [ "$calc" != "$hash" ]; then
-        echo "INVALID: ${DATASET_SHARE}-ro-crate-metadata.json" >>"$ERR"
+if [ ! -f "${DATASET_SHARE}-ro-crate-metadata.json.sha256" ]; then
+    echo "The specified dataset share does not exist or is not ready" >&2
+    exit 1
+fi
+
+if [ -d "${DATASET_SHARE}/dataset" ]; then
+    if [ ! -f "${DATASET_SHARE}/ro-crate-metadata.json.sha256" ]; then
+        echo "The specified dataset share does not exist or is not ready" >&2
+        exit 1
     fi
+fi
+
+echo "Validating detached dataset RO-Create metadata ..."
+calc=$(sha256sum "${DATASET_SHARE}-ro-crate-metadata.json" | awk '{print $1}')
+hash=$(awk '{print $1}' "${DATASET_SHARE}-ro-crate-metadata.json.sha256")
+if [ "$calc" != "$hash" ]; then
+    echo "INVALID: ${DATASET_SHARE}-ro-crate-metadata.json" >>"$ERR"
 fi
 
 # Validate attached dataset share if it is generated and ready
 
-if [ -e "${DATASET_SHARE}/ro-crate-metadata.json.sha256" ]; then
+if [ -f "${DATASET_SHARE}/ro-crate-metadata.json.sha256" ]; then
 
     echo "Validating attached dataset share package ..."
 
@@ -79,20 +94,18 @@ if [ -e "${DATASET_SHARE}/ro-crate-metadata.json.sha256" ]; then
 fi
 
 if [ -s "$ERR" ]; then
-    # Rename sentinel files to disable access to the share
+    # Rename detached dataset RO-Crate metadata checksum sentinel file (if present) to disable access to the share
+    # If the detached dataset RO-Crate metadata checksum sentinel file is not present, it will be disabled regardless
     if [ -f "${DATASET_SHARE}-ro-crate-metadata.json.sha256" ]; then
-        mv "${DATASET_SHARE}-ro-crate-metadata.json.sha256" "${DATASET_SHARE}-ro-crate-metadata.json.sha256_DISABLED"
-    fi
-    if [ -f "${DATASET_SHARE}/ro-crate-metadata.json.sha256" ]; then
-        mv "${DATASET_SHARE}/ro-crate-metadata.json.sha256" "${DATASET_SHARE}/ro-crate-metadata.json.sha256_DISABLED"
+        mv -f "${DATASET_SHARE}-ro-crate-metadata.json.sha256" "${DATASET_SHARE}-ro-crate-metadata.json.sha256_DISABLED"
     fi
 
-    # Save detected errors in dataset share root
-    if [ ! -d "$DATASET_SHARE" ]; then
-        mkdir -p "$DATASET_SHARE"
-    fi
-    cat "$ERR" > "${DATASET_SHARE}/VALIDATION_ERRORS"
-
+    # Save and report detected errors
+    cat "$ERR" > "${DATASET_SHARE}-VALIDATION_ERRORS"
     cat "$ERR" >&2
     echo "" >&2
+
+    exit 1
 fi
+
+echo "Dataset share is valid"

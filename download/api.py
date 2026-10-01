@@ -300,16 +300,12 @@ async def api_available(dataset_id: DatasetId = Path(
          description="Dataset id",
          example=DATASET_ID_EXAMPLE
      )):
-    dataset_share_root = f"{get_required_env_var('DOWNLOAD_CACHE_DIR')}/dataset-shares/{dataset_id}"
-    # Check for detached dataset RO-Crate metadata checksum sentinel file
-    checksum_pathname = f"{dataset_share_root}-ro-crate-metadata.json.sha256"
-    if not os.path.exists(checksum_pathname):
+
+    if not dataset_share_is_available(dataset_id):
         raise HTTPException(status_code=404, detail="Dataset share not found or not ready")
-    # Check for attached dataset RO-Crate metadata checksum sentinel file
-    checksum_pathname = f"{dataset_share_root}/ro-crate-metadata.json.sha256"
-    if not os.path.exists(checksum_pathname):
-        raise HTTPException(status_code=404, detail="Dataset share not found or not ready")
+
     return PlainTextResponse("Dataset share exists and is available for access", status_code=200)
+
 
 @app.get(
     "/api/preview/{dataset_id}",
@@ -344,10 +340,9 @@ async def api_get_preview(
     )
 ):
     dataset_share_root = f"{get_required_env_var('DOWNLOAD_CACHE_DIR')}/dataset-shares/{dataset_id}"
-    checksum_pathname = f"{dataset_share_root}-ro-crate-metadata.json.sha256"
     preview_pathname = f"{dataset_share_root}/ro-crate-preview.html"
 
-    if not os.path.exists(checksum_pathname) or not os.path.exists(preview_pathname):
+    if not dataset_share_is_available(dataset_id) or not os.path.exists(preview_pathname):
         raise HTTPException(status_code=404, detail="Dataset share not found or not ready")
 
     try:
@@ -908,6 +903,9 @@ async def api_guidance(
     )
 ) -> HTMLResponse:
 
+    if show_all and show_all.lower() != "true":
+        show_all = None
+
     try:
 
         if os.environ.get("ENVIRONMENT") == "PRODUCTION":
@@ -1183,7 +1181,7 @@ async def api_flush_dataset_share(
     dataset_id: DatasetId = Path(
          description="Dataset id",
          example=DATASET_ID_EXAMPLE
-     )
+    )
 ):
     """
     Flushes an existing dataset share, revoking all existing temporary dataset share access
@@ -1213,19 +1211,27 @@ async def api_update_dataset_share(
     dataset_id: DatasetId = Path(
          description="Dataset id",
          example=DATASET_ID_EXAMPLE
-     )
+    ),
+    metadata: BooleanString | None = Query(
+         default=None,
+         description="Update only RO-Crate metadata and preview, without regenerating the entire dataset share",
+         example="true"
+    )
 ):
     """
-    Updates an existing dataset share, revoking all existing temporary dataset share access and regenerating the dataset share
+    Updates an existing dataset share, revoking all existing temporary dataset share access and regenerating the dataset share.
+    If the `metadata` query parameter is specified as `true`, only the RO-Crate metadata and preview are regenerated, based on
+    the latest version of the Metax metadata, without regenerating the entire dataset share.
     """
 
-    metadata_pathname = f"{get_required_env_var('DOWNLOAD_CACHE_DIR')}/dataset-shares/{dataset_id}/ro-crate-metadata.json"
-    checksum_pathname = f"{metadata_pathname}.sha256"
+    force_arg = True
+    metadata_arg = False
 
-    if not os.path.exists(checksum_pathname):
-        raise HTTPException(status_code=404, detail="Dataset share not found or not ready")
+    if metadata and metadata.lower() == "true":
+        force_arg = False
+        metadata_arg = True
 
-    generate_dataset_share(dataset_id, force=True)
+    generate_dataset_share(dataset_id, force=force_arg, metadata=metadata_arg)
 
     return Response(status_code=200)
 

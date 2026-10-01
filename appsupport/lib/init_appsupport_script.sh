@@ -9,12 +9,12 @@ ID=$(id -u -n)
 if [ "$RUN_AS_ROOT" = "true" ]; then
     if [ "$ID" != "root" ]; then
         sudo -E "$0" "$@"
-        exit 0
+        exit $?
     fi
 else
     if [ "$ID" != "download" ]; then
         sudo -E -u download "$0" "$@"
-        exit 0
+        exit $?
     fi
 fi
 
