@@ -1225,7 +1225,7 @@ def add_dataset_package_resources(content_directory: str, rocrate: dict, rocrate
                 "@id": id,
                 "@type": "File",
                 "name": relative_pathname,
-                "contentSize": size,
+                "contentSize": str(size),
                 "sha256": checksum.replace("sha256:", "")
             }
             if relative_pathname in [ "validate.sh" ]:

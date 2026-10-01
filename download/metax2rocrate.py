@@ -201,7 +201,11 @@ def convert_metax_to_detached_rocrate(metax_dataset: dict, metax_dataset_files: 
                 # The "wkt" property for defining the content location GeoShape is not included
                 # in either the RO-Crate context nor Schema.org vocabulary, so we reference the
                 # property definition in the OpenGIS ontology.
-                "wkt": "http://www.opengis.net/ont/geosparql#asWKT"
+                "wkt": "http://www.opengis.net/ont/geosparql#asWKT",
+                # We use the W3C RDF Schema "seeAlso" property to link from controlled values in the
+                # http://uri.suomi.fi/codelist/fairdata/ space to their corresponding definitions in
+                # the https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/ space
+                "seeAlso": "http://www.w3.org/2000/01/rdf-schema#seeAlso"
             }
         ]
     }
@@ -254,10 +258,10 @@ def convert_metax_to_detached_rocrate(metax_dataset: dict, metax_dataset_files: 
         "@type": "DataCatalog"
     })
 
-    # Total size of dataset in human friendly representation
+    # Total size of dataset in bytes
     total_files_size = int(metax_dataset.get("fileset", {}).get("total_files_size", 0))
     if total_files_size:
-        rocrate_dataset["size"] = convert_bytes_to_human_friendly_string(total_files_size)
+        rocrate_dataset["contentSize"] = str(total_files_size)
 
     # Access Rights and Restriction Grounds
     access_rights = metax_dataset.get("access_rights", {})
@@ -339,7 +343,7 @@ def convert_metax_to_detached_rocrate(metax_dataset: dict, metax_dataset_files: 
         if not added_to_graph.get(id): 
             rocrate_graph.append({
                 "@id": id,
-                "@type": "DefinedTerm",
+                "@type": "Language",
                 "name": get_lang_string(language.get("pref_label"))
             })
             added_to_graph[id] = True
@@ -527,7 +531,7 @@ def convert_metax_to_detached_rocrate(metax_dataset: dict, metax_dataset_files: 
             "@id": id,
             "@type": "File",
             "name": pathname,
-            "contentSize": file["size"],
+            "contentSize": str(file["size"]),
             "sha256": file["checksum"].replace("sha256:", "")
         }
         rocrate_dataset["hasPart"].append({ "@id": id })

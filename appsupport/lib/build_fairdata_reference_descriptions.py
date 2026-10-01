@@ -367,7 +367,7 @@ def generate_fairdata_dictionary():
                     code_details = {
                         "@type": SCHEME_TYPES.get(scheme_uri, "PropertyValue"),
                         "name": name,
-                        "relatedLink": [code_url]
+                        "seeAlso": [code_url]
                     }
 
                     additional_details = ADDITIONAL_DETAILS.get(code_uri)
@@ -376,13 +376,13 @@ def generate_fairdata_dictionary():
                         additional_details = ADDITIONAL_DETAILS.get(broader_code_uri)
 
                     if additional_details:
-                        code_details.update({k: v for k, v in additional_details.items() if k != "relatedLink"})
-                        existing_see_also = code_details.get("relatedLink", [])
-                        new_see_also = additional_details.get("relatedLink", [])
+                        code_details.update({k: v for k, v in additional_details.items() if k != "seeAlso"})
+                        existing_see_also = code_details.get("seeAlso", [])
+                        new_see_also = additional_details.get("seeAlso", [])
                         for link in new_see_also:
                             if link not in existing_see_also:
                                 existing_see_also.append(link)
-                        code_details["relatedLink"] = existing_see_also
+                        code_details["seeAlso"] = existing_see_also
 
                     fairdata_dict[code_uri] = code_details
 
