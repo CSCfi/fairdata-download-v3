@@ -261,7 +261,7 @@ def convert_metax_to_detached_rocrate(metax_dataset: dict, metax_dataset_files: 
     # Total size of dataset in bytes
     total_files_size = int(metax_dataset.get("fileset", {}).get("total_files_size", 0))
     if total_files_size:
-        rocrate_dataset["contentSize"] = str(total_files_size)
+        rocrate_dataset["size"] = str(total_files_size)
 
     # Access Rights and Restriction Grounds
     access_rights = metax_dataset.get("access_rights", {})
