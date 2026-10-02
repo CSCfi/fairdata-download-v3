@@ -578,7 +578,7 @@ def sanitize_files_from_detached_rocrate(detached_rocrate: dict) -> dict:
                 "@id": "#restricted_dataset_files",
                 "@type": "CreativeWork",
                 "name": "Restricted Dataset Files",
-                "description": "The metadata describing the files which are part of the published dataset content are not included in this detached RO-Crate, and are only available to authorized users."
+                "description": "The metadata describing the files which are part of the published dataset content are not included in this detached dataset RO-Crate, and file details and content are available only to authorized users."
             })
         elif object_type != "File":
             new_graph.append(object)
