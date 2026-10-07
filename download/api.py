@@ -561,7 +561,7 @@ async def api_download(
         async def _file_sender():
             try:
                 async with await anyio.open_file(target, mode="rb") as f:
-                    async for chunk in f:
+                    while chunk := await f.read(1024*1024):
                         yield chunk
                 publish_metrics_event(f"{event_base} / SUCCESS / {access_id}")
                 logger.info(f"Download succeeded for: {dataset_id} {access_id} {scope}")
