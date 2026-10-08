@@ -93,6 +93,14 @@ verify_required_value() {
     fi
 }
 
+verify_directory_exists() {
+    local DIRECTORY="$1"
+    if ! timeout -k 1s 3s test -d "$DIRECTORY" 2>/dev/null; then
+        echo "Error: The specified directory $DIRECTORY does not exist or the check timed out" >&2
+        exit 1
+    fi
+}
+
 run_python() {
     if [[ "$ENVIRONMENT" == "DEV" || "$ENVIRONMENT" == "TEST" || "$ENVIRONMENT" == "STAGING" ]]; then
         # In DEV/TEST/STAGING, we run coverage and we DON'T use exec so the rest of the script can finish
@@ -146,20 +154,9 @@ if [ -z "$DOWNLOAD_VENV" ]; then
     DOWNLOAD_VENV="$ROOT/venv"
 fi
 
-if [ ! -d "$DOWNLOAD_VENV" ]; then
-    echo "Could not find python virtual environment $DOWNLOAD_VENV" >&2
-    exit 1
-fi
-
-if [ ! -d "$DOWNLOAD_CACHE_DIR" ]; then
-    echo "The specified download cache directory does not exist" >&2
-    exit 1
-fi
-
-if [ ! -d "$IDA_DATA_ROOT" ]; then
-    echo "The specified IDA data root directory does not exist" >&2
-    exit 1
-fi
+verify_directory_exists "$DOWNLOAD_VENV"
+verify_directory_exists "$DOWNLOAD_CACHE_DIR"
+verify_directory_exists "$IDA_DATA_ROOT"
 
 if [ "$DEBUG" = "true" ]; then
     echo "ENVIRONMENT:           $ENVIRONMENT" >&2

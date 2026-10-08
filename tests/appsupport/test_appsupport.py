@@ -56,7 +56,7 @@ class TestAppsupport(unittest.TestCase):
 
         self.host = os.environ.get('DOWNLOAD_HOST', socket.getfqdn())
 
-        self.metax_headers = { "Authorization": f"Token {os.environ['METAX_PASS']}" }
+        self.metax_headers = { "Authorization": f"Token {os.environ['METAX_PASS_TESTING']}" }
 
         self.ida_project = os.environ['IDA_TEST_PROJECT']
         self.ida_user = os.environ['IDA_TEST_USER']
