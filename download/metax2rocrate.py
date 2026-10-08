@@ -21,10 +21,11 @@
 # @link https://www.csc.fi/
 #--------------------------------------------------------------------------------
 
-# TODO:
-# Review all Metax v3 fields and values to ensure nothing is being missed
-
 import sys
+
+if sys.version_info < (3, 9):
+    raise ImportError("This implementation requires Python 3.9 or later.")
+
 import socket
 import urllib
 import urllib.parse
@@ -36,9 +37,6 @@ from datetime import datetime, timezone
 from download.fairdata import FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS
 
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
-
-if sys.version_info < (3, 9):
-    raise ImportError("This implementation requires Python 3.9 or later.")
 
 # This list of safe characters, for use by urlib.parse.quote() and related functions, permits structural URI characters
 # and common filesystem punctuation that do not require escaping for interpretation of JSON-LD "@id" values as URIs, while

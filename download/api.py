@@ -24,6 +24,9 @@
 import sys
 import os
 
+if sys.version_info < (3, 12):
+    raise ImportError("This implementation requires Python 3.12 or later.")
+
 # Silence stdout for all code executed inside the API context
 sys.stdout = open(os.devnull, 'w')
 
@@ -44,12 +47,8 @@ from json_canonical import canonicalize
 from download.models import *
 from download.core import *
 
-if sys.version_info < (3, 12):
-    raise ImportError("This implementation requires Python 3.12 or later.")
-
 
 # === Ensure coverage details written on sighup, when coverage is being used ===
-
 
 try:
     import coverage

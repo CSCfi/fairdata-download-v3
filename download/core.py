@@ -21,8 +21,12 @@
 # @link https://www.csc.fi/
 #--------------------------------------------------------------------------------
 
-import os
 import sys
+
+if sys.version_info < (3, 12):
+    raise ImportError("This implementation requires Python 3.12 or later.")
+
+import os
 import re
 import string
 import random
@@ -53,8 +57,8 @@ from download.metax2rocrate import convert_metax_to_detached_rocrate, convert_by
 
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
-if sys.version_info < (3, 12):
-    raise ImportError("This implementation requires Python 3.12 or later.")
+sys.stdout.reconfigure(encoding='utf-8', line_buffering=True)
+sys.stderr.reconfigure(encoding='utf-8', line_buffering=True)
 
 logger = logging.getLogger("download")
 
