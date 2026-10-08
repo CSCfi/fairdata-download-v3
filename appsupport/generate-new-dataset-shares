@@ -80,6 +80,13 @@ DATASET_IDS="$($SCRIPT_DIR/list-published-datasets)"
 
 for DATASET_ID in $DATASET_IDS; do
 
+    SENTINEL_FILE="${DOWNLOAD_CACHE_DIR}/dataset-shares/${DATASET_ID}-ro-crate-metadata.json.sha256"
+
+    if [ -e "$SENTINEL_FILE" ] && [ "$FORCE" -eq 0 ] && [ "$METADATA" -eq 0 ]; then
+        echo "$DATASET_ID (dataset share exists, skipping)"
+        continue
+    fi
+
     echo "$DATASET_ID"
 
     $SCRIPT_DIR/generate-dataset-share "$DATASET_ID" "$*" 2>"$ERR" >/dev/null
