@@ -102,7 +102,7 @@ def make_read_only(directory: str):
         raise FileNotFoundError(f"Target path '{directory}' does not exist.")
 
     if os.path.islink(directory):
-            sys.stdout.write(f"Skipping root path '{directory}' because it is a symlink.\n")
+            print(f"Skipping root path '{directory}' because it is a symlink.")
             return
 
     # Mask to unset user, group, and other write bits
@@ -119,7 +119,7 @@ def make_read_only(directory: str):
                 os.chmod(file_path, current_mode & write_mask)
             except OSError as e:
                 msg = f"Error: Failed to make file read-only: {file_path}: {e}"
-                sys.stderr.write(f"{msg}\n")
+                print(msg, file=sys.stderr)
                 logger.error(msg)
                 raise Exception(msg)
 
@@ -133,7 +133,7 @@ def make_read_only(directory: str):
                 os.chmod(dir_path, current_mode & write_mask)
             except OSError as e:
                 msg = f"Error: Failed to make directory read-only: {dir_path}: {e}"
-                sys.stderr.write(f"{msg}\n")
+                print(msg, file=sys.stderr)
                 logger.error(msg)
                 raise Exception(msg)
 
@@ -143,7 +143,7 @@ def make_read_only(directory: str):
         os.chmod(directory, root_mode & write_mask)
     except OSError as e:
         msg = f"Error: Failed to lock root directory: {directory}: {e}"
-        sys.stderr.write(f"{msg}\n")
+        print(msg, file=sys.stderr)
         logger.error(msg)
         raise Exception(msg)
 
@@ -157,7 +157,7 @@ def make_read_write(directory: str):
         raise FileNotFoundError(f"Target path '{directory}' does not exist.")
 
     if os.path.islink(directory):
-        sys.stdout.write(f"Skipping root path '{directory}' because it is a symlink.\n")
+        print(f"Skipping root path '{directory}' because it is a symlink.")
         return
 
     # Bitwise OR mask to explicitly add Owner Write, and strip group/other write
@@ -171,7 +171,7 @@ def make_read_write(directory: str):
     except OSError as e:
         if e.errno != errno.EPERM:  # EPERM = 1 (Operation not permitted)
             msg = f"Error: Failed to unlock root directory: {directory}: {e}"
-            sys.stderr.write(f"{msg}\n")
+            print(msg, file=sys.stderr)
             logger.error(msg)
             raise Exception(msg)
 
@@ -187,7 +187,7 @@ def make_read_write(directory: str):
             except OSError as e:
                 if e.errno != errno.EPERM:
                     msg = f"Error: Failed to restore directory permissions: {dir_path}: {e}"
-                    sys.stderr.write(f"{msg}\n")
+                    print(msg, file=sys.stderr)
                     logger.error(msg)
                     raise Exception(msg)
 
@@ -202,7 +202,7 @@ def make_read_write(directory: str):
             except OSError as e:
                 if e.errno != errno.EPERM:  # Ignore EPERM on apache-owned sentinel files
                     msg = f"Error: Failed to restore file permissions: {file_path}: {e}"
-                    sys.stderr.write(f"{msg}\n")
+                    print(msg, file=sys.stderr)
                     logger.error(msg)
                     raise Exception(msg)
 
@@ -957,7 +957,7 @@ def revoke_temporary_dataset_share_access(access_id: str) -> None:
 
     if not os.path.isdir(webdav_root):
         msg = f"The specified temporary dataset share access {access_id} does not exist"
-        sys.stderr.write(f"{msg}\n")
+        print(msg, file=sys.stderr)
         logger.error(msg)
         raise Exception("Invalid access token")
 
@@ -978,7 +978,7 @@ def revoke_temporary_dataset_share_access(access_id: str) -> None:
         shutil.rmtree(webdav_root)
     except Exception as e:
         success = False
-        sys.stderr.write(f"Failed to remove folder for temporary dataset share access {access_id}: {e}\n")
+        print(f"Failed to remove folder for temporary dataset share access {access_id}: {e}", file=sys.stderr)
 
     # Remove the metadata/authentication tracker files
     for suffix in auth_suffixes:
@@ -988,11 +988,11 @@ def revoke_temporary_dataset_share_access(access_id: str) -> None:
                 os.remove(file_path)
         except Exception as e:
             success = False
-            sys.stderr.write(f"Failed to remove temporary share access authentication file {file_path}: {e}\n")
+            print(f"Failed to remove temporary share access authentication file {file_path}: {e}", file=sys.stderr)
 
     if not success:
         msg = f"Failed to revoke temporary dataset share access {access_id}"
-        sys.stderr.write(f"{msg}\n")
+        print(msg, file=sys.stderr)
         raise Exception(msg)
 
     msg = f"Revoked temporary dataset share access: {access_id}"
@@ -1027,11 +1027,11 @@ def revoke_all_temporary_dataset_share_access(dataset_id: str | None = None) -> 
             with open(dataset_mapping_file, "r", encoding="utf-8") as f:
                 share_dataset_id = f.read().strip()
         except Exception:
-            sys.stderr.write(f"Failed to read dataset ID for temporary share access {access_id}, skipping\n")
+            print(f"Failed to read dataset ID for temporary share access {access_id}, skipping", file=sys.stderr)
             continue
 
         if not share_dataset_id:
-            sys.stderr.write(f"Failed to read dataset ID for temporary share access {access_id}, skipping\n")
+            print(f"Failed to read dataset ID for temporary share access {access_id}, skipping", file=sys.stderr)
             continue
 
         # Evaluate filter criteria match
@@ -1046,7 +1046,7 @@ def revoke_all_temporary_dataset_share_access(dataset_id: str | None = None) -> 
             try:
                 revoke_temporary_dataset_share_access(access_id)
             except Exception as e:
-                sys.stderr.write(f"Failed to revoke temporary share access {access_id}: {e}, skipping\n")
+                print(f"Failed to revoke temporary share access {access_id}: {e}, skipping", file=sys.stderr)
                 continue
 
 
@@ -1146,10 +1146,10 @@ def mirror_dataset_files(dataset_id, dataset_files, frozen_area_root, dataset_sh
         if simulate_links or os.path.exists(source_pathname):
             os.makedirs(os.path.dirname(target_pathname), exist_ok=True)
             if simulate_links:
-                sys.stdout.write(f"Simulating mirrored file: {relative_pathname}\n")
+                print(f"Simulating mirrored file: {relative_pathname}")
                 pathlib.Path(target_pathname).touch()
             else:
-                sys.stdout.write(f"Mirroring file: {relative_pathname}\n")
+                print(f"Mirroring file: {relative_pathname}")
                 if os.path.lexists(target_pathname):
                     os.remove(target_pathname)
                 os.symlink(source_pathname, target_pathname)
@@ -2009,10 +2009,23 @@ def generate_dataset_share(dataset_id: str, force: bool = False, metadata: bool 
     ):
         raise Exception(f"Dataset share for dataset {dataset_id} already exists and generation not forced")
 
+    # Disable an existing dataset share by removing the RO-Crate metadata chcksum files (if present) so the
+    # dataset share cannot be accesed during the update, and new access must be requested to the updated share
+    if os.path.exists(dataset_share_root):
+        revoke_all_temporary_dataset_share_access(dataset_id)
+        os.chmod(dataset_share_root, 0o770)
+        for metadata_checksum_file in [
+            f"{dataset_share_root}-ro-crate-metadata.json.sha256",
+            f"{dataset_share_root}/ro-crate-metadata.json.sha256"
+        ]:
+            if os.path.exists(metadata_checksum_file):
+                os.chmod(metadata_checksum_file, 0o660)
+                os.remove(metadata_checksum_file)
+
     if force:
         flush_dataset_share(dataset_id)
 
-    sys.stdout.write("Verifying dataset exists and is actively published ...\n")
+    print("Verifying dataset exists and is actively published ...")
 
     metax_dataset = fetch_metax_dataset(dataset_id)
 
@@ -2041,18 +2054,18 @@ def generate_dataset_share(dataset_id: str, force: bool = False, metadata: bool 
     if fileset:
         dataset_files = fetch_metax_dataset_files(dataset_id)
         filecount = len(dataset_files)
-        sys.stdout.write(f"Dataset file count: {filecount}\n")
+        print(f"Dataset file count: {filecount}")
     else:
         dataset_files = []
         filecount = 0
-        sys.stdout.write("The specified dataset does not have any files defined in Metax\n")
+        print("The specified dataset does not have any files defined in Metax")
 
     # The detached dataset RO-Crate metadata and checksum are generated for all published datasets,
     # regardless whether they have any files explicitly defined or whether stored in IDA. This will
     # likely change in the future once the download service is not providing the reference implementation
     # of detached dataset RO-Crates for all Fairdata datasets, which eventually will be provided by Metax.
 
-    sys.stdout.write(f"Generating detached dataset RO-Crate ...\n")
+    print(f"Generating detached dataset RO-Crate ...")
     try:
         detached_rocrate_with_files = convert_metax_to_detached_rocrate(metax_dataset, dataset_files, domain)
         if not show_file_metadata:
@@ -2064,7 +2077,7 @@ def generate_dataset_share(dataset_id: str, force: bool = False, metadata: bool 
         logging.error(f"Failed to generate detached RO-Crate for dataset {dataset_id}: {e}")
         raise e
 
-    sys.stdout.write(f"Validating detached RO-Crate ...\n")
+    print(f"Validating detached RO-Crate ...")
     settings = services.ValidationSettings(
         rocrate_uri=f"{dataset_share_root}-ro-crate-metadata.json",
         metadata_only=True,
@@ -2076,12 +2089,12 @@ def generate_dataset_share(dataset_id: str, force: bool = False, metadata: bool 
     if result.has_issues():
         messages = ""
         for issue in result.get_issues():
-            message = f"Detected detached RO-Crate {issue.severity.name} issue with check \"{issue.check.identifier}\": {issue.message}\n"
-            messages += message
-            sys.stderr.write(message)
+            message = f"Detected detached RO-Crate {issue.severity.name} issue with check \"{issue.check.identifier}\": {issue.message}"
+            print(message, file=sys.stderr)
+            messages += f"{message}\n"
         raise Exception(f"Detached RO-Crate is invalid:\n{messages}")
 
-    sys.stdout.write(f"Generating detached dataset RO-Crate checksum ...\n")
+    print(f"Generating detached dataset RO-Crate checksum ...")
     csum_result = subprocess.run(
         ["sha256sum", f"{dataset_share_root}-ro-crate-metadata.json"],
         stdout=subprocess.PIPE,
@@ -2092,7 +2105,7 @@ def generate_dataset_share(dataset_id: str, force: bool = False, metadata: bool 
     checksum, _ = csum_result.stdout.strip().split(maxsplit=1)
     create_output_file(f"{dataset_share_root}-ro-crate-metadata.json.sha256", checksum)
 
-    sys.stdout.write(f"Generating preview ...\n")
+    print(f"Generating preview ...")
     preview_file = f"{dataset_share_root}/ro-crate-preview.html"
     if metadata and os.path.exists(preview_file):
         os.chmod(dataset_share_root, 0o770)
@@ -2111,7 +2124,7 @@ def generate_dataset_share(dataset_id: str, force: bool = False, metadata: bool 
         if not project:
             raise Exception("The specified dataset does not have a CSC project associated with it")
 
-        sys.stdout.write("Verifying project exists ...\n")
+        print("Verifying project exists ...")
 
         frozen_area_root = f"{ida_data_root}/{PROJECT_USER_PREFIX}{project}/files/{project}"
 
@@ -2119,15 +2132,15 @@ def generate_dataset_share(dataset_id: str, force: bool = False, metadata: bool 
             raise Exception("Failed to retrieve dataset file metadata from Metax")
         else:
             if not metadata:
-                sys.stdout.write("Mirroring dataset files stored in IDA ...\n")
+                print("Mirroring dataset files stored in IDA ...")
                 mirror_dataset_files(dataset_id, dataset_files, frozen_area_root, dataset_share_root)
 
-                sys.stdout.write(f"Adding static resources ...\n")
+                print(f"Adding static resources ...")
                 shutil.copy(f"{appsupport_root}/lib/static/README.html", f"{dataset_share_root}/README.html")
                 shutil.copy(f"{appsupport_root}/lib/static/validate.sh", f"{dataset_share_root}/validate.sh")
                 make_executable(f"{dataset_share_root}/validate.sh")
 
-        sys.stdout.write(f"Generating attached dataset RO-Crate ...\n")
+        print(f"Generating attached dataset RO-Crate ...")
         try:
             # If generation or validation fails, the dataset share won't be available for use, as no sentinel file will be created below
             attached_rocrate, attached_dataset = convert_detached_rocrate_to_attached_rocrate(detached_rocrate_with_files)
@@ -2143,7 +2156,7 @@ def generate_dataset_share(dataset_id: str, force: bool = False, metadata: bool 
                     os.chmod(attached_metadata_file_checksum, 0o666)
                     os.remove(attached_metadata_file_checksum)
 
-            sys.stdout.write(f"Adding package resources to attached RO-Crate ...\n")
+            print(f"Adding package resources to attached RO-Crate ...")
             add_dataset_package_resources(f"{dataset_share_root}", attached_rocrate, attached_dataset)
 
             # Produce canonical alphanumeric ordering of hasPart and graph arrays, but keeping ro-crate-metadata.json
@@ -2159,7 +2172,7 @@ def generate_dataset_share(dataset_id: str, force: bool = False, metadata: bool 
             attached_dataset["hasPart"].sort(key=lambda x: x["@id"])
             create_output_file(attached_metadata_file, serialize_json(attached_rocrate))
 
-            sys.stdout.write(f"Validating attached RO-Crate ...\n")
+            print(f"Validating attached RO-Crate ...")
             settings = services.ValidationSettings(
                 rocrate_uri=dataset_share_root,
                 profile_identifier='ro-crate-1.2',
@@ -2170,9 +2183,9 @@ def generate_dataset_share(dataset_id: str, force: bool = False, metadata: bool 
             if result.has_issues():
                 messages = ""
                 for issue in result.get_issues():
-                    message = f"Detected attached RO-Crate {issue.severity.name} issue with check \"{issue.check.identifier}\": {issue.message}\n"
-                    messages += message
-                    sys.stderr.write(message)
+                    message = f"Detected attached RO-Crate {issue.severity.name} issue with check \"{issue.check.identifier}\": {issue.message}"
+                    print(message, file=sys.stderr)
+                    messages += f"{message}\n"
                 raise Exception(f"Attached RO-Crate is invalid:\n{messages}")
 
         except Exception as e:
@@ -2181,7 +2194,7 @@ def generate_dataset_share(dataset_id: str, force: bool = False, metadata: bool 
 
         # NOTE: the 'ro-crate-metadata.json.sha256' checksum file is the very last file added to the dataset share and is used
         # as a sentinel file, indicating that the dataset share generation is complete and ready for consumption by users.
-        sys.stdout.write(f"Generating attached dataset RO-Crate checksum ...\n")
+        print(f"Generating attached dataset RO-Crate checksum ...")
 
         csum_result = subprocess.run(
             ["sha256sum", "ro-crate-metadata.json"],
@@ -2204,15 +2217,15 @@ def generate_dataset_share(dataset_id: str, force: bool = False, metadata: bool 
     else:
 
         msg = "The specified dataset does not have its files stored in IDA (no attached dataset RO-Crate generated)"
-        sys.stdout.write(f"{msg}\n")
+        print(f"{msg}")
         logger.info(msg)
 
     if not metadata:
-        sys.stdout.write(f"Fixing package permissions ...\n")
+        print(f"Fixing package permissions ...")
         fix_permissions(dataset_share_root)
         make_read_only(dataset_share_root)
 
-    sys.stdout.write(f"Dataset share: {dataset_share_root}\n")
+    print(f"Dataset share: {dataset_share_root}")
     msg = f"Generated dataset share: {dataset_id}"
     if force:
         msg = f"{msg} (forced)"
@@ -2241,36 +2254,36 @@ def flush_dataset_share(dataset_id: str) -> None:
         try:
             os.remove(metadata_json_path)
         except Exception as e:
-            raise Exception(f"Failed to flush dataset share detached RO-Crate metadata file for {dataset_id}: {e}\n")
+            raise Exception(f"Failed to flush dataset share detached RO-Crate metadata file for {dataset_id}: {e}")
 
     if os.path.isfile(metadata_json_checksum_path):
         try:
             os.remove(metadata_json_checksum_path)
         except Exception as e:
-            raise Exception(f"Failed to flush dataset share detached RO-Crate metadata checksum file for {dataset_id}: {e}\n")
+            raise Exception(f"Failed to flush dataset share detached RO-Crate metadata checksum file for {dataset_id}: {e}")
 
     if os.path.isfile(metadata_json_disabled_path):
         try:
             os.remove(metadata_json_disabled_path)
         except Exception as e:
-            raise Exception(f"Failed to flush dataset share detached RO-Crate metadata disabled checksum file for {dataset_id}: {e}\n")
+            raise Exception(f"Failed to flush dataset share detached RO-Crate metadata disabled checksum file for {dataset_id}: {e}")
 
     if os.path.isfile(validation_errors_path):
         try:
             os.remove(validation_errors_path)
         except Exception as e:
-            raise Exception(f"Failed to flush dataset share validation errors file for {dataset_id}: {e}\n")
+            raise Exception(f"Failed to flush dataset share validation errors file for {dataset_id}: {e}")
 
     if os.path.isdir(share_root):
         try:
             make_read_write(share_root)
         except Exception as e:
-            raise Exception(f"Failed to make dataset share writable for {dataset_id}: {e}\n")
+            raise Exception(f"Failed to make dataset share writable for {dataset_id}: {e}")
 
         try:
             shutil.rmtree(share_root)
         except Exception as e:
-            raise Exception(f"Failed to flush dataset share for {dataset_id}: {e}\n")
+            raise Exception(f"Failed to flush dataset share for {dataset_id}: {e}")
 
     logger.info(f"Flushed dataset share: {dataset_id}")
 
@@ -2295,7 +2308,7 @@ def flush_all_dataset_shares_OLD() -> None:
                 except Exception as e:
                     # Ignore individual flush errors and continue, but log error
                     msg = f"Error: Failed to flush dataset share {dataset_id}: {e}"
-                    sys.stderr.write(f"{msg}\n")
+                    print(msg, file=sys.stderr)
                     logger.error(msg)
 
     generate_manifests()
@@ -2329,7 +2342,7 @@ def flush_all_dataset_shares() -> None:
         except Exception as e:
             # Ignore individual flush errors and continue, but log error
             msg = f"Error: Failed to flush dataset share {dataset_id}: {e}"
-            sys.stderr.write(f"{msg}\n")
+            print(msg, file=sys.stderr)
             logger.error(msg)
 
     generate_manifests()

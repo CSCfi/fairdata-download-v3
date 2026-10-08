@@ -227,7 +227,7 @@ def verify_read_only(directory: str) -> bool:
 
     def on_walk_error(os_error: OSError):
         nonlocal walk_error_encountered
-        sys.stderr.write(f"Warning: os.walk could not access directory: {os_error.filename} ({os_error.strerror})\n")
+        print(f"Warning: os.walk could not access directory: {os_error.filename} ({os_error.strerror})", file=sys.stderr)
         walk_error_encountered = True
 
     # Traverse the subtree (followlinks=False prevents traversing into symlinked dirs)
@@ -241,10 +241,10 @@ def verify_read_only(directory: str) -> bool:
         try:
             root_mode = os.stat(root).st_mode
             if (root_mode & any_write_mask) != 0:
-                sys.stderr.write(f"Security Alert: Directory is writable! -> {root}\n")
+                print(f"Security Alert: Directory is writable! -> {root}", file=sys.stderr)
                 return False
         except OSError as e:
-            sys.stderr.write(f"Warning: Could not read permissions for directory {root}: {e}\n")
+            print(f"Warning: Could not read permissions for directory {root}: {e}", file=sys.stderr)
             return False
             
         # 2. Verify all files within this directory layer
@@ -256,10 +256,10 @@ def verify_read_only(directory: str) -> bool:
             try:
                 file_mode = os.stat(file_path).st_mode
                 if (file_mode & any_write_mask) != 0:
-                    sys.stderr.write(f"Security Alert: File is writable! -> {file_path}\n")
+                    print(f"Security Alert: File is writable! -> {file_path}", file=sys.stderr)
                     return False
             except OSError as e:
-                sys.stderr.write(f"Warning: Could not read permissions for file {file_path}: {e}\n")
+                print(f"Warning: Could not read permissions for file {file_path}: {e}", file=sys.stderr)
                 return False
 
     return True
@@ -288,10 +288,10 @@ def verify_read_onlyX(directory: str) -> bool:
     try:
         root_mode = os.stat(directory).st_mode
         if (root_mode & any_write_mask) != 0:
-            sys.stderr.write(f"Security Alert: Root directory is writable! -> {directory}\n")
+            print(f"Security Alert: Root directory is writable! -> {directory}", file=sys.stderr)
             return False
     except OSError as e:
-        sys.stderr.write(f"Error checking root directory permissions: {e}\n")
+        print(f"Error checking root directory permissions: {e}", file=sys.stderr)
         return False
 
     # Traverse the subtree (followlinks=False prevents traversing into symlinked dirs)
@@ -305,10 +305,10 @@ def verify_read_onlyX(directory: str) -> bool:
             try:
                 file_mode = os.stat(file_path).st_mode
                 if (file_mode & any_write_mask) != 0:
-                    sys.stderr.write(f"Security Alert: File is writable! -> {file_path}\n")
+                    print(f"Security Alert: File is writable! -> {file_path}", file=sys.stderr)
                     return False
             except OSError as e:
-                sys.stderr.write(f"Warning: Could not read permissions for file {file_path}: {e}\n")
+                print(f"Warning: Could not read permissions for file {file_path}: {e}", file=sys.stderr)
                 return False
 
         # Verify subdirectories, skipping symlinks
@@ -319,10 +319,10 @@ def verify_read_onlyX(directory: str) -> bool:
             try:
                 dir_mode = os.stat(dir_path).st_mode
                 if (dir_mode & any_write_mask) != 0:
-                    sys.stderr.write(f"Security Alert: Subdirectory is writable! -> {dir_path}\n")
+                    print(f"Security Alert: Subdirectory is writable! -> {dir_path}", file=sys.stderr)
                     return False
             except OSError as e:
-                sys.stderr.write(f"Warning: Could not read permissions for directory {dir_path}: {e}\n")
+                print(f"Warning: Could not read permissions for directory {dir_path}: {e}", file=sys.stderr)
                 return False
 
     return True
