@@ -1990,9 +1990,12 @@ def generate_dataset_share(dataset_id: str, force: bool = False, metadata: bool 
 
     # If the detached dataset RO-Crate metadata file exists and not force or metadata, stop
     if (
-        os.path.exists(f"{dataset_share_root}-ro-crate-metadata.json.sha256")
-        and not force
+        not force
         and not metadata
+        and (
+            os.path.exists(f"{dataset_share_root}-ro-crate-metadata.json")
+            or os.path.exists(dataset_share_root)
+        )
     ):
         raise Exception(f"Dataset share for dataset {dataset_id} already exists and generation not forced")
 
