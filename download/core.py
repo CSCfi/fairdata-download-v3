@@ -2003,7 +2003,8 @@ def generate_dataset_share(dataset_id: str, force: bool = False, metadata: bool 
     # dataset share cannot be accesed during the update, and new access must be requested to the updated share
     if (os.path.exists(f"{dataset_share_root}-ro-crate-metadata.json") or os.path.exists(dataset_share_root)):
         revoke_all_temporary_dataset_share_access(dataset_id)
-        os.chmod(dataset_share_root, 0o770)
+        if os.path.exists(dataset_share_root):
+            os.chmod(dataset_share_root, 0o770)
         for metadata_checksum_file in [
             f"{dataset_share_root}-ro-crate-metadata.json.sha256",
             f"{dataset_share_root}/ro-crate-metadata.json.sha256"
