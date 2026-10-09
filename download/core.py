@@ -525,9 +525,9 @@ def generate_temporary_dataset_share_access(dataset_id: str, lifespan: int = Non
 
     access_webdav_root = os.path.join(download_cache_root, "temporary-share-access-webdav", access_id)
     os.makedirs(access_webdav_root, exist_ok=True)
-    
+
     link_path = os.path.join(access_webdav_root, dataset_id)
-    
+
     try:
         os.symlink(dataset_share_dir, link_path)
     except FileExistsError:
@@ -1020,7 +1020,7 @@ def revoke_all_temporary_dataset_share_access(dataset_id: str | None = None) -> 
     # Loop through directories found inside temporary-share-access-webdav
     for access_id in os.listdir(access_webdav_root):
         share_path = os.path.join(access_webdav_root, access_id)
-        
+
         # Ensure it's a directory item, ignoring hidden or loose sidecar artifacts if any
         if not os.path.isdir(share_path):
             continue
@@ -1799,7 +1799,7 @@ def convert_detached_rocrate_to_attached_rocrate(detached_rocrate: dict) -> tupl
         new_file_id = file_map.get(part["@id"])
         if new_file_id:
              part["@id"] = new_file_id
-    
+
     attached_dataset = {
         "@id": "./",
         "@type": "Dataset",
@@ -1834,7 +1834,7 @@ def convert_detached_rocrate_to_attached_rocrate(detached_rocrate: dict) -> tupl
 def build_resourcesync_xml(resources, capability, output_path, is_change=False):
 
     root = ET.Element("urlset")
-    
+
     # ResourceSync Capability Metadata
     rs_md = ET.SubElement(root, "{http://www.openarchives.org/rs/terms/}md")
     rs_md.set("capability", capability)
@@ -1842,19 +1842,19 @@ def build_resourcesync_xml(resources, capability, output_path, is_change=False):
 
     for res in resources:
         url_node = ET.SubElement(root, "url")
-        
+
         loc = ET.SubElement(url_node, "loc")
         loc.text = res["loc"]
-        
+
         lastmod = ET.SubElement(url_node, "lastmod")
         lastmod.text = res["lastmod"]
-        
+
         # Link to the RO-Crate JSON directly
         rs_ln = ET.SubElement(url_node, "{http://www.openarchives.org/rs/terms/}ln")
         rs_ln.set("rel", "describedby")
         rs_ln.set("href", res["metadata"])
         rs_ln.set("type", "application/ld+json")
-        
+
         if is_change:
             # For a brute force crawl, we assume these are 'created' or 'updated'
             res_md = ET.SubElement(url_node, "{http://www.openarchives.org/rs/terms/}md")
@@ -1868,17 +1868,17 @@ def build_resourcesync_xml(resources, capability, output_path, is_change=False):
 def build_traditional_sitemap_xml(resources, output_path):
 
     root = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
-    
+
     for res in resources:
         url_node = ET.SubElement(root, "url")
-        
+
         # General bots only care about the human-readable Landing Page
         loc = ET.SubElement(url_node, "loc")
         loc.text = res["loc"]
-        
+
         lastmod = ET.SubElement(url_node, "lastmod")
         lastmod.text = res["lastmod"]
-        
+
         # Tell how often these metadata pages change
         changefreq = ET.SubElement(url_node, "changefreq")
         changefreq.text = "monthly"
@@ -1909,7 +1909,7 @@ def generate_manifests():
     # Configuration for EOSC-ready endpoints
     PREVIEW_BASE = f"https://{download_host}/api/preview/"
     METADATA_BASE = f"https://{download_host}/api/metadata/"
-    
+
     # Namespaces
     rs_ns = "http://www.openarchives.org/rs/terms/"
     sitemap_ns = "http://www.sitemaps.org/schemas/sitemap/0.9"
@@ -1944,7 +1944,7 @@ def generate_manifests():
 
     # 3. Build resourcelist.xml
     build_resourcesync_xml(resources, "resourcelist", os.path.join(manifests_dir, "resourcelist.xml"))
-    
+
     # 4. Build changelist.xml (Using 'created' as default for brute force)
     build_resourcesync_xml(resources, "changelist", os.path.join(manifests_dir, "changelist.xml"), is_change=True)
 
@@ -1988,23 +1988,6 @@ def generate_dataset_share(dataset_id: str, force: bool = False, metadata: bool 
     ):
         raise Exception(f"Dataset share {dataset_id} does not exist! Metadata can only be regenerated for existing valid dataset shares")
 
-    # If the detached dataset RO-Crate metadata checksum file does not exist, the share is invalid
-    # and should be automatically force re-generated, unless we are only generating metadata
-    if (
-        not os.path.exists(f"{dataset_share_root}-ro-crate-metadata.json.sha256")
-        and not metadata
-    ):
-        force = True
-        
-    # If the attached dataset RO-Crate metadata file exists but the checksum file does not exist, the
-    # share is invalid and should be automatically force re-generated
-    if (
-        os.path.exists(f"{dataset_share_root}/ro-crate-metadata.json")
-        and not os.path.exists(f"{dataset_share_root}/ro-crate-metadata.json.sha256")
-        and not metadata
-    ):
-        force = True
-
     # If the detached dataset RO-Crate metadata file exists and not force or metadata, stop
     if (
         os.path.exists(f"{dataset_share_root}-ro-crate-metadata.json.sha256")
@@ -2026,8 +2009,8 @@ def generate_dataset_share(dataset_id: str, force: bool = False, metadata: bool 
                 os.chmod(metadata_checksum_file, 0o660)
                 os.remove(metadata_checksum_file)
 
-    if force:
-        flush_dataset_share(dataset_id)
+        if force:
+            flush_dataset_share(dataset_id)
 
     print("Verifying dataset exists and is actively published ...")
 
@@ -2316,7 +2299,7 @@ def flush_all_dataset_shares_OLD() -> None:
                     logger.error(msg)
 
     generate_manifests()
-    
+
 
 def flush_all_dataset_shares() -> None:
     """Flush all dataset shares and temporary dataset share access from the cache entirely"""
