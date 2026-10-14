@@ -30,18 +30,18 @@ ROOT=$(dirname "$SCRIPT_DIR")
 USAGE="
 Generate dataset shares for all newly published datasets, if they do not already exist.
 
-Usage: $SCRIPT [--force | --metadata]
+Usage: $SCRIPT [--force | --update]
        $SCRIPT -h
 
---force     flush any existing dataset share before generating the new share (done automatically if share is not valid)
---metadata  re-generate the detached and (if appropriate) attached RO-Crate metadata
--h          display this message
+--force   flush any existing dataset share before generating the new share (done automatically if share is not valid)
+--update  update any existing dataset share metadata and preview, and if cumulative, add all new files
+-h        display this message
 "
 
 source "$SCRIPT_DIR/lib/init_appsupport_script.sh"
 
 FORCE=0
-METADATA=0
+UPDATE=0
 
 # Parse flags and positional arguments flexibly
 for ARG in "$@"; do
@@ -53,8 +53,8 @@ for ARG in "$@"; do
         --force)
             FORCE=1
             ;;
-        --metadata)
-            METADATA=1
+        --update)
+            UPDATE=1
             ;;
         -*)
             echo "Unknown option: $ARG" >&2
@@ -64,14 +64,14 @@ for ARG in "$@"; do
     esac
 done
 
-if [ "$FORCE" -eq 1 ] && [ "$METADATA" -eq 1 ]; then
-    echo "Only one of --force or --metadata may be specified" >&2
+if [ "$FORCE" -eq 1 ] && [ "$UPDATE" -eq 1 ]; then
+    echo "Only one of --force or --update may be specified" >&2
     exit 1
 fi
 
 if [ "$DEBUG" = "true" ]; then
-    echo "FORCE:    $FORCE" >&2
-    echo "METADATA: $METADATA" >&2
+    echo "FORCE:  $FORCE" >&2
+    echo "UPDATE: $UPDATE" >&2
 fi
 
 #--------------------------------------------------------------------------------
@@ -82,7 +82,7 @@ for DATASET_ID in $DATASET_IDS; do
 
     SENTINEL_FILE="${DOWNLOAD_CACHE_DIR}/dataset-shares/${DATASET_ID}-ro-crate-metadata.json.sha256"
 
-    if [ -e "$SENTINEL_FILE" ] && [ "$FORCE" -eq 0 ] && [ "$METADATA" -eq 0 ]; then
+    if [ -e "$SENTINEL_FILE" ] && [ "$FORCE" -eq 0 ] && [ "$UPDATE" -eq 0 ]; then
         echo "$DATASET_ID (dataset share exists, skipping)"
         continue
     fi

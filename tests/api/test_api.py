@@ -203,139 +203,19 @@ class TestApi(unittest.TestCase):
         cmd_base = f"sudo -u download {os.environ['SERVICE_ROOT']}/appsupport"
 
         print(f"Generating dataset share for open test dataset {dataset_id_1} ...")
-        response = requests.post(f"https://{self.host}/api/generate/{dataset_id_1}", headers=self.headers)
-        self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
-        self.assertTrue(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_1}"))
-        self.assertTrue(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_1}-ro-crate-metadata.json"))
-        self.assertTrue(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_1}-ro-crate-metadata.json.sha256"))
-        self.assertTrue(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_1}/ro-crate-preview.html"))
-        self.assertTrue(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_1}/ro-crate-metadata.json"))
-        self.assertTrue(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_1}/ro-crate-metadata.json.sha256"))
-        self.assertTrue(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_1}/README.html"))
-        self.assertTrue(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_1}/validate.sh"))
-        self.assertTrue(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_1}/dataset"))
-
-        print(f"Verifying dataset share for open test dataset {dataset_id_1} is read-only ...")
-        self.assertTrue(verify_read_only(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_1}"))
-
-        print(f"Verifying files are not sanitized from detached RO-Crate for open test dataset {dataset_id_1} ...")
-        self.assertFalse(self.files_are_sanitized(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_1}-ro-crate-metadata.json"))
-
-        print(f"Verifying files are not sanitized from attached RO-Crate for open test dataset {dataset_id_1} ...")
-        self.assertFalse(self.files_are_sanitized(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_1}/ro-crate-metadata.json"))
-
-        dataset_share_root = f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_1}"
-        detached_metadata_file = f"{dataset_share_root}-ro-crate-metadata.json"
-        detached_metadata_file_checksum = f"{detached_metadata_file}.sha256"
-        attached_metadata_file = f"{dataset_share_root}/ro-crate-metadata.json"
-        attached_metadata_file_checksum = f"{attached_metadata_file}.sha256"
-        preview_file = f"{dataset_share_root}/ro-crate-preview.html"
-        validate_file = f"{dataset_share_root}/validate.sh"
-        content_dir = f"{dataset_share_root}/dataset"
-
-        print(f"Update (force regenerate) dataset share for open test dataset {dataset_id_1}")
-        detached_metadata_timestamp_1 = os.path.getmtime(detached_metadata_file_checksum)
-        attached_metadata_timestamp_1 = os.path.getmtime(attached_metadata_file_checksum)
-        preview_timestamp_1 = os.path.getmtime(preview_file)
-        validate_timestamp_1 = os.path.getmtime(validate_file)
-        content_timestamp_1 = os.path.getmtime(content_dir)
-        response = requests.post(f"https://{self.host}/api/update/{dataset_id_1}", headers=self.headers)
-        self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
-        self.assertTrue(os.path.exists(f"{dataset_share_root}"))
-        self.assertTrue(os.path.exists(f"{detached_metadata_file}"))
-        self.assertTrue(os.path.exists(f"{detached_metadata_file_checksum}"))
-        self.assertTrue(os.path.exists(f"{attached_metadata_file}"))
-        self.assertTrue(os.path.exists(f"{attached_metadata_file_checksum}"))
-        self.assertTrue(os.path.exists(f"{preview_file}"))
-        self.assertTrue(os.path.exists(f"{validate_file}"))
-        self.assertTrue(os.path.exists(f"{content_dir}"))
-        attached_metadata_timestamp_2 = os.path.getmtime(attached_metadata_file_checksum)
-        detached_metadata_timestamp_2 = os.path.getmtime(detached_metadata_file_checksum)
-        preview_timestamp_2 = os.path.getmtime(preview_file)
-        validate_timestamp_2 = os.path.getmtime(validate_file)
-        content_timestamp_2 = os.path.getmtime(content_dir)
-        self.assertNotEqual(detached_metadata_timestamp_1, detached_metadata_timestamp_2)
-        self.assertNotEqual(attached_metadata_timestamp_1, attached_metadata_timestamp_2)
-        self.assertNotEqual(preview_timestamp_1, preview_timestamp_2)
-        self.assertNotEqual(validate_timestamp_1, validate_timestamp_2)
-        self.assertNotEqual(content_timestamp_1, content_timestamp_2)
-
-        print(f"Update (force regenerate) metadata for dataset share for open test dataset {dataset_id_1}")
-        detached_metadata_timestamp_1 = os.path.getmtime(detached_metadata_file_checksum)
-        attached_metadata_timestamp_1 = os.path.getmtime(attached_metadata_file_checksum)
-        preview_timestamp_1 = os.path.getmtime(preview_file)
-        validate_timestamp_1 = os.path.getmtime(validate_file)
-        content_timestamp_1 = os.path.getmtime(content_dir)
-        response = requests.post(f"https://{self.host}/api/update/{dataset_id_1}?metadata=true", headers=self.headers)
-        self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
-        self.assertTrue(os.path.exists(f"{dataset_share_root}"))
-        self.assertTrue(os.path.exists(f"{detached_metadata_file}"))
-        self.assertTrue(os.path.exists(f"{detached_metadata_file_checksum}"))
-        self.assertTrue(os.path.exists(f"{attached_metadata_file}"))
-        self.assertTrue(os.path.exists(f"{attached_metadata_file_checksum}"))
-        self.assertTrue(os.path.exists(f"{preview_file}"))
-        self.assertTrue(os.path.exists(f"{validate_file}"))
-        self.assertTrue(os.path.exists(f"{content_dir}"))
-        attached_metadata_timestamp_2 = os.path.getmtime(attached_metadata_file_checksum)
-        detached_metadata_timestamp_2 = os.path.getmtime(detached_metadata_file_checksum)
-        preview_timestamp_2 = os.path.getmtime(preview_file)
-        validate_timestamp_2 = os.path.getmtime(validate_file)
-        content_timestamp_2 = os.path.getmtime(content_dir)
-        self.assertNotEqual(detached_metadata_timestamp_1, detached_metadata_timestamp_2)
-        self.assertNotEqual(attached_metadata_timestamp_1, attached_metadata_timestamp_2)
-        self.assertNotEqual(preview_timestamp_1, preview_timestamp_2)
-        self.assertEqual(validate_timestamp_1, validate_timestamp_2)
-        self.assertEqual(content_timestamp_1, content_timestamp_2)
-
-        print(f"Flush dataset share for open test dataset {dataset_id_1}")
-        response = requests.post(f"https://{self.host}/api/flush/{dataset_id_1}", headers=self.headers)
-        self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
-        self.assertFalse(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_1}"))
-
-        print(f"Regenerating dataset share for open test dataset {dataset_id_1} ...")
-        response = requests.post(f"https://{self.host}/api/generate/{dataset_id_1}", headers=self.headers)
-        self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
-        self.assertTrue(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_1}"))
-
-        print(f"Verifying dataset share for open test dataset {dataset_id_1} is read-only ...")
-        self.assertTrue(verify_read_only(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_1}"))
+        cmd = f"{cmd_base}/generate-dataset-share {dataset_id_1} >/dev/null"
+        result = subprocess.run(cmd, shell=True, capture_output=True, text=True, check=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
 
         print(f"Generating dataset share for restricted test dataset {dataset_id_2} ...")
-        response = requests.post(f"https://{self.host}/api/generate/{dataset_id_2}", headers=self.headers)
-        self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
-        self.assertTrue(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_2}"))
-        self.assertTrue(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_2}-ro-crate-metadata.json"))
-        self.assertTrue(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_2}-ro-crate-metadata.json.sha256"))
-        self.assertTrue(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_2}/ro-crate-preview.html"))
-        self.assertTrue(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_2}/ro-crate-metadata.json"))
-        self.assertTrue(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_2}/ro-crate-metadata.json.sha256"))
-        self.assertTrue(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_2}/README.html"))
-        self.assertTrue(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_2}/validate.sh"))
-        self.assertTrue(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_2}/dataset"))
-
-        print(f"Verifying dataset share for restricted test dataset {dataset_id_2} is read-only ...")
-        self.assertTrue(verify_read_only(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_2}"))
-
-        print(f"Verifying files are sanitized from detached RO-Crate for restricted test dataset {dataset_id_2} ...")
-        self.assertTrue(self.files_are_sanitized(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_2}-ro-crate-metadata.json"))
-
-        print(f"Verifying files are not sanitized from attached RO-Crate for restricted test dataset {dataset_id_2} ...")
-        self.assertFalse(self.files_are_sanitized(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_2}/ro-crate-metadata.json"))
+        cmd = f"{cmd_base}/generate-dataset-share {dataset_id_2} >/dev/null"
+        result = subprocess.run(cmd, shell=True, capture_output=True, text=True, check=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
 
         print(f"Generating dataset share for external test dataset {dataset_id_3} ...")
-        response = requests.post(f"https://{self.host}/api/generate/{dataset_id_3}", headers=self.headers)
-        self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
-        self.assertTrue(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_3}"))
-        self.assertTrue(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_3}-ro-crate-metadata.json"))
-        self.assertTrue(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_3}-ro-crate-metadata.json.sha256"))
-        self.assertTrue(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_3}/ro-crate-preview.html"))
-        self.assertFalse(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_3}/ro-crate-metadata.json"))
-        self.assertFalse(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_3}/ro-crate-metadata.json.sha256"))
-        self.assertFalse(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_3}/README.html"))
-        self.assertFalse(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_3}/validate.sh"))
-        self.assertFalse(os.path.exists(f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_3}/dataset"))
-
-        # --------------------------------------------------------------------------------
+        cmd = f"{cmd_base}/generate-dataset-share {dataset_id_3} >/dev/null"
+        result = subprocess.run(cmd, shell=True, capture_output=True, text=True, check=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
 
         print(f"Generating Sitemap and ResourceSync manifests for all dataset shares ...")
         cmd = f"{cmd_base}/generate-manifests"

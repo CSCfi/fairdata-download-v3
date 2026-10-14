@@ -120,6 +120,45 @@ def convert_bytes_to_human_friendly_string(n_bytes: int) -> str:
     return f"{n_bytes}B"  # smaller than 1K
 
 
+def normalize_timestamp(timestamp: str = None) -> str | None:
+    """
+    Normalizes a date/datetime string:
+    - Date-only input (e.g. "YYYY-MM-DD") returns "YYYY-MM-DD"
+    - Datetime input returns "YYYY-MM-DDThh:mm:ssZ"
+    Returns None if the input is empty or None
+    """
+    if not timestamp or not isinstance(timestamp, str) or not timestamp.strip():
+        return None
+
+    timestamp = timestamp.strip()
+    ts_to_parse = timestamp.replace("Z", "+00:00")
+
+    has_time = False
+
+    try:
+        dt = datetime.fromisoformat(ts_to_parse)
+        # Python 3.11+ parses date-only strings with fromisoformat.
+        # Check if a time component was explicitly included in the input.
+        if "T" in timestamp or " " in timestamp:
+            has_time = True
+    except ValueError:
+        # Fallback for Python < 3.11 or alternate formats
+        try:
+            dt = datetime.strptime(timestamp, "%Y-%m-%d")
+            has_time = False
+        except ValueError:
+            raise ValueError(f"Unrecognized or invalid datetime format: '{timestamp}'")
+
+    # If time component exists, convert to UTC if timezone info is present
+    if has_time:
+        if dt.tzinfo is not None:
+            dt = dt.astimezone(timezone.utc)
+        return dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+    # Date-only output
+    return dt.strftime("%Y-%m-%d")
+
+
 def purge_empty_values(obj: dict | list, exempt_fields: list[str] | None = None):
     """
     Recursively removes None values, empty lists, and empty dictionaries.
@@ -218,19 +257,20 @@ def convert_metax_to_detached_rocrate(metax_dataset: dict, metax_dataset_files: 
         "hasPart": []
     }
 
+    timestamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
     rocrate_graph = [
         {
             "@id": f"{metax_dataset_id}-ro-crate-metadata.json",
             "@type": "CreativeWork",
             "description": "RO-Crate Metadata File Descriptor (Detached Dataset)",
+            "dateCreated": timestamp,
             "name": f"{metax_dataset_id}-ro-crate-metadata.json",
             "conformsTo": { "@id": "https://w3id.org/ro/crate/1.2" },
             "about": { "@id": dataset_identifier },
             "author": { "@id": "https://ror.org/04m8m1253" },          # CSC
             "copyrightHolder": { "@id": "https://ror.org/04m8m1253" }, # CSC
-            "publisher": { "@id": "https://ror.org/04m8m1253" },       # CSC
-            "license": { "@id": "https://creativecommons.org/publicdomain/zero/1.0" },
-            "dateCreated": datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+            "license": { "@id": "https://creativecommons.org/publicdomain/zero/1.0" }
         },
         rocrate_dataset
     ]
@@ -330,9 +370,38 @@ def convert_metax_to_detached_rocrate(metax_dataset: dict, metax_dataset_files: 
                 rocrate_graph.append(value_description)
                 added_to_graph[id] = True
 
-
     # Published
-    rocrate_dataset["datePublished"] = metax_dataset.get("issued") or metax_dataset.get("created")
+    published = normalize_timestamp(metax_dataset.get("issued"))
+    if published:
+        rocrate_dataset["datePublished"] = published[:10]
+
+    # Created (earliest defined relevant timestamp)
+    keys = [
+        "created",
+        "record_created"
+    ]
+    normalized_dates = [
+        normalized
+        for key in keys
+        if (normalized := normalize_timestamp(metax_dataset.get(key))) is not None
+    ]
+    rocrate_dataset["dateCreated"] = min(normalized_dates) if normalized_dates else None
+
+    # Modified (latest defined relevant timestamp)
+    keys = [
+        "last_cumulative_addition",
+        "record_modified",
+        "modified",
+        "issued",
+        "created",
+        "record_created"
+    ]
+    normalized_dates = [
+        normalized
+        for key in keys
+        if (normalized := normalize_timestamp(metax_dataset.get(key))) is not None
+    ]
+    rocrate_dataset["dateModified"] = max(normalized_dates) if normalized_dates else None
 
     # Language
     languages = []

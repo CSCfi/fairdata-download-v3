@@ -98,6 +98,17 @@ def get_iso_datetime_from_unixtime(unixtime: int) -> str:
     return datetime.fromtimestamp(unixtime, tz=timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+def get_service_domain(download_host) -> str:
+    simulate_production = os.environ.get('SIMULATE_PRODUCTION', "false") == "true"
+    if simulate_production:
+        domain = "fairdata.fi"
+    else:
+        fqdn_no_port = download_host.split(':', 1)[0]
+        parts = fqdn_no_port.split('.')
+        domain = '.'.join(parts[1:]) if parts and len(parts) > 1 else fqdn_no_port
+    return domain
+
+
 def make_read_only(directory: str):
     """
     Recursively removes write permissions for everyone (owner, group, others) from the specified directory tree
@@ -1147,6 +1158,9 @@ def mirror_dataset_files(dataset_id, dataset_files, frozen_area_root, dataset_sh
             raise Exception("Error: Dataset file does not have a relative pathname")
         source_pathname = os.path.join(frozen_area_root, relative_pathname)
         target_pathname = os.path.join(dataset_content_root, relative_pathname)
+        # Skip files that already have links (when adding new files for cumulative datasets)
+        if os.path.exists(target_pathname):
+            continue
         if simulate_links or os.path.exists(source_pathname):
             os.makedirs(os.path.dirname(target_pathname), exist_ok=True)
             if simulate_links:
@@ -1154,8 +1168,6 @@ def mirror_dataset_files(dataset_id, dataset_files, frozen_area_root, dataset_sh
                 pathlib.Path(target_pathname).touch()
             else:
                 print(f"Mirroring file: {relative_pathname}")
-                if os.path.lexists(target_pathname):
-                    os.remove(target_pathname)
                 os.symlink(source_pathname, target_pathname)
         else:
             raise Exception(f"Source file {source_pathname} does not exist")
@@ -1579,13 +1591,7 @@ def extract_template_values_from_metax_dataset(dataset: dict) -> dict:
         doi = pid[4:]
         citation_url = f"https://doi.org/{doi}"
     else:
-        simulate_production = os.environ.get('SIMULATE_PRODUCTION', "false") == "true"
-        if simulate_production:
-            domain = "fairdata.fi"
-        else:
-            fqdn_no_port = download_host.split(':', 1)[0]
-            parts = fqdn_no_port.split('.')
-            domain = '.'.join(parts[1:]) if parts and len(parts) > 1 else fqdn_no_port
+        domain = get_service_domain(download_host)
         citation_url = f"https://etsin.{domain}/dataset/{dataset_id}"
 
     # Extend the initial 'label_' values with dataset derived values
@@ -1756,6 +1762,8 @@ def convert_detached_rocrate_to_attached_rocrate(detached_rocrate: dict) -> tupl
     # assert that the resources in question are "the same for all practical purposes" without making the
     # stronger claim of denotational equality.
 
+    timestamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
     attached_rocrate = copy.deepcopy(detached_rocrate)
 
     file_map = {}
@@ -1774,6 +1782,7 @@ def convert_detached_rocrate_to_attached_rocrate(detached_rocrate: dict) -> tupl
         if object_id == "ro-crate-metadata.json":
             object["about"]["@id"] = "./"
             object["description"] = "RO-Crate Metadata File Descriptor (Fairdata Dataset Package)"
+            object["dateCreated"] = timestamp
             object["name"] = object_id
             # Even though the dataset package is itself a Dataset, we emphasize that the main entity being
             # provided is the published dataset content located in the dataset/ subdirectory
@@ -1805,12 +1814,13 @@ def convert_detached_rocrate_to_attached_rocrate(detached_rocrate: dict) -> tupl
         "@type": "Dataset",
         "name": f"{detached_dataset["name"]} [Dataset Package]",
         "description": f"{detached_dataset["description"]}\n\n(Includes dataset package resources not part of the originally published dataset)",
-        "datePublished": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "dateCreated": timestamp,
+        "datePublished": timestamp[:10],
         "url": detached_dataset["url"],
         "isBasedOn": { "@id": dataset_identifier },
-        "creator": { "@id": "https://ror.org/04m8m1253" }, # CSC
-        "copyrightHolder": { "@id": "https://ror.org/04m8m1253" },
-        "publisher": { "@id": "https://ror.org/04m8m1253" },
+        "creator": { "@id": "https://ror.org/04m8m1253" },         # CSC
+        "copyrightHolder": { "@id": "https://ror.org/04m8m1253" }, # CSC
+        "publisher": { "@id": "https://ror.org/04m8m1253" },       # CSC
         "license": { "@id": "https://creativecommons.org/licenses/by/4.0" },
         "hasPart": [{ "@id": "dataset/" }]
     }
@@ -1956,7 +1966,7 @@ def generate_manifests():
     logger.info(f"Generated manifests for {count} datasets")
 
 
-def generate_dataset_share(dataset_id: str, force: bool = False, metadata: bool = False):
+def generate_dataset_share(dataset_id: str, force: bool = False, update: bool = False):
 
     appsupport_root = get_required_env_var("APPSUPPORT_ROOT")
     download_cache_root = get_required_env_var("DOWNLOAD_CACHE_DIR")
@@ -1975,9 +1985,9 @@ def generate_dataset_share(dataset_id: str, force: bool = False, metadata: bool 
 
     dataset_share_root = f"{download_cache_root}/dataset-shares/{dataset_id}"
 
-    # Only allow regeneration of metadata if existing metadata files are valid
+    # Only allow update if share exists and is ready (metadata files exist and are valid)
     if (
-        metadata
+        update
         and (
             not os.path.exists(f"{dataset_share_root}-ro-crate-metadata.json.sha256")
             or (
@@ -1986,21 +1996,23 @@ def generate_dataset_share(dataset_id: str, force: bool = False, metadata: bool 
             )
         )
     ):
-        raise Exception(f"Dataset share {dataset_id} does not exist! Metadata can only be regenerated for existing valid dataset shares")
+        raise Exception(f"Dataset share {dataset_id} does not exist or is not ready")
 
-    # If the detached dataset RO-Crate metadata file exists and not force or metadata, stop
+    # If the dataset share exists and not force or update, stop
     if (
         not force
-        and not metadata
+        and not update
         and (
             os.path.exists(f"{dataset_share_root}-ro-crate-metadata.json")
             or os.path.exists(dataset_share_root)
         )
     ):
-        raise Exception(f"Dataset share for dataset {dataset_id} already exists and generation not forced")
+        raise Exception(f"Dataset share for dataset {dataset_id} already exists")
 
-    # Disable an existing dataset share by removing the RO-Crate metadata chcksum files (if present) so the
-    # dataset share cannot be accesed during the update, and new access must be requested to the updated share
+    # Disable any existing dataset share by removing the RO-Crate metadata chcksum files (if present) so the
+    # dataset share cannot be accesed during the regeneration or update, and new access must be requested to
+    # the regenerated or updated dataset share once again ready
+
     if (os.path.exists(f"{dataset_share_root}-ro-crate-metadata.json") or os.path.exists(dataset_share_root)):
         revoke_all_temporary_dataset_share_access(dataset_id)
         if os.path.exists(dataset_share_root):
@@ -2019,22 +2031,13 @@ def generate_dataset_share(dataset_id: str, force: bool = False, metadata: bool 
     print("Verifying dataset exists and is actively published ...")
 
     metax_dataset = fetch_metax_dataset(dataset_id)
+    generated = new_timestamp()
+    download_host = get_required_env_var('DOWNLOAD_HOST')
+    domain = get_service_domain(download_host)
 
     template_values = extract_template_values_from_metax_dataset(metax_dataset)
-
-    download_host = get_required_env_var('DOWNLOAD_HOST')
-    template_values['download_host'] = download_host
-
-    simulate_production = os.environ.get('SIMULATE_PRODUCTION', "false") == "true"
-    if simulate_production:
-        domain = "fairdata.fi"
-    else:
-        fqdn_no_port = download_host.split(':', 1)[0]
-        parts = fqdn_no_port.split('.')
-        domain = '.'.join(parts[1:]) if parts and len(parts) > 1 else fqdn_no_port
-
-    generated = new_timestamp()
     template_values['generated'] = generated
+    template_values['download_host'] = download_host
 
     if metax_dataset.get("state") != "published":
         raise Exception("The specified dataset is not published")
@@ -2098,12 +2101,12 @@ def generate_dataset_share(dataset_id: str, force: bool = False, metadata: bool 
 
     print(f"Generating preview ...")
     preview_file = f"{dataset_share_root}/ro-crate-preview.html"
-    if metadata and os.path.exists(preview_file):
+    if update and os.path.exists(preview_file):
         os.chmod(dataset_share_root, 0o770)
         os.chmod(preview_file, 0o660)
         os.remove(preview_file)
     create_file_from_template(template_values, preview_file, f"{appsupport_root}/lib/templates/ro-crate-preview.html")
-    if metadata:
+    if update:
         fix_permissions(preview_file)
         os.chmod(preview_file, 0o440)
         os.chmod(dataset_share_root, 0o550)
@@ -2122,10 +2125,10 @@ def generate_dataset_share(dataset_id: str, force: bool = False, metadata: bool 
         if filecount == 0:
             raise Exception("Failed to retrieve dataset file metadata from Metax")
         else:
-            if not metadata:
-                print("Mirroring dataset files stored in IDA ...")
-                mirror_dataset_files(dataset_id, dataset_files, frozen_area_root, dataset_share_root)
+            print("Mirroring dataset files stored in IDA ...")
+            mirror_dataset_files(dataset_id, dataset_files, frozen_area_root, dataset_share_root)
 
+            if not update:
                 print(f"Adding static resources ...")
                 shutil.copy(f"{appsupport_root}/lib/static/README.html", f"{dataset_share_root}/README.html")
                 shutil.copy(f"{appsupport_root}/lib/static/validate.sh", f"{dataset_share_root}/validate.sh")
@@ -2138,7 +2141,7 @@ def generate_dataset_share(dataset_id: str, force: bool = False, metadata: bool 
             attached_metadata_file = f"{dataset_share_root}/ro-crate-metadata.json"
             attached_metadata_file_checksum = f"{attached_metadata_file}.sha256"
 
-            if metadata:
+            if update:
                 os.chmod(dataset_share_root, 0o770)
                 if os.path.exists(attached_metadata_file):
                     os.chmod(attached_metadata_file, 0o666)
@@ -2198,7 +2201,7 @@ def generate_dataset_share(dataset_id: str, force: bool = False, metadata: bool 
         checksum, _ = csum_result.stdout.strip().split(maxsplit=1)
         create_output_file(f"{dataset_share_root}/ro-crate-metadata.json.sha256", checksum)
 
-        if metadata:
+        if update:
             fix_permissions(attached_metadata_file)
             fix_permissions(attached_metadata_file_checksum)
             os.chmod(attached_metadata_file, 0o440)
@@ -2211,7 +2214,7 @@ def generate_dataset_share(dataset_id: str, force: bool = False, metadata: bool 
         print(f"{msg}")
         logger.info(msg)
 
-    if not metadata:
+    if not update:
         print(f"Fixing package permissions ...")
         fix_permissions(dataset_share_root)
         make_read_only(dataset_share_root)

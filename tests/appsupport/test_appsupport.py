@@ -500,7 +500,7 @@ class TestAppsupport(unittest.TestCase):
         cmd = f"{cmd_base}/{script} {dataset_id_1}"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
         self.assertNotEqual(result.returncode, 0)
-        self.assertTrue(f"Error: Failed to generate dataset share: Dataset share for dataset {dataset_id_1} already exists and generation not forced" in result.stderr, result.stderr)
+        self.assertTrue(f"Error: Failed to generate dataset share: Dataset share for dataset {dataset_id_1} already exists" in result.stderr, result.stderr)
 
         dataset_share_root = f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_1}"
         detached_metadata_file = f"{dataset_share_root}-ro-crate-metadata.json"
@@ -511,7 +511,7 @@ class TestAppsupport(unittest.TestCase):
         validate_file = f"{dataset_share_root}/validate.sh"
         content_dir = f"{dataset_share_root}/dataset"
 
-        print(f"Update (force regenerate) existing dataset share")
+        print(f"Force regenerate existing dataset share")
         detached_metadata_timestamp_1 = os.path.getmtime(detached_metadata_file_checksum)
         attached_metadata_timestamp_1 = os.path.getmtime(attached_metadata_file_checksum)
         preview_timestamp_1 = os.path.getmtime(preview_file)
@@ -539,13 +539,23 @@ class TestAppsupport(unittest.TestCase):
         self.assertNotEqual(validate_timestamp_1, validate_timestamp_2)
         self.assertNotEqual(content_timestamp_1, content_timestamp_2)
 
-        print(f"Update (force regenerate) metadata for existing dataset share")
+        # update-dataset-share
+
+        script = "update-dataset-share"
+
+        print(f"Verify usage guidance for script {script}")
+        cmd = f"{cmd_base}/{script} -h"
+        result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertTrue(f"Usage: {script}" in result.stdout, result.stdout)
+
+        print(f"Update existing dataset share")
         detached_metadata_timestamp_1 = os.path.getmtime(detached_metadata_file_checksum)
         attached_metadata_timestamp_1 = os.path.getmtime(attached_metadata_file_checksum)
         preview_timestamp_1 = os.path.getmtime(preview_file)
         validate_timestamp_1 = os.path.getmtime(validate_file)
         content_timestamp_1 = os.path.getmtime(content_dir)
-        cmd = f"{cmd_base}/{script} {dataset_id_1} --metadata"
+        cmd = f"{cmd_base}/{script} {dataset_id_1}"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertTrue(os.path.exists(f"{dataset_share_root}"))
@@ -566,6 +576,31 @@ class TestAppsupport(unittest.TestCase):
         self.assertNotEqual(preview_timestamp_1, preview_timestamp_2)
         self.assertEqual(validate_timestamp_1, validate_timestamp_2)
         self.assertEqual(content_timestamp_1, content_timestamp_2)
+
+        # update-dataset-shares
+
+        script = "update-dataset-shares"
+
+        print(f"Verify usage guidance for script {script}")
+        cmd = f"{cmd_base}/{script} -h"
+        result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertTrue(f"Usage: {script}" in result.stdout, result.stdout)
+
+        # TODO
+        # Update the description of an existing dataset
+        # Make on of the test datasets cumulative and add a file
+        # Run script and verify both and only those two dataset shares were updated
+
+        print(f"Update all modified dataset shares")
+        cmd = f"{cmd_base}/{script}"
+        result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+        print(f"Force update all existing dataset shares")
+        cmd = f"{cmd_base}/{script} --force"
+        result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
 
         # generate-manifests
 

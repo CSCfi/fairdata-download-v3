@@ -1,0 +1,86 @@
+#!/usr/bin/env bash
+#--------------------------------------------------------------------------------
+# This file is part of the Fairdata Download Service - Version 3
+#
+# Copyright (C) 2026 CSC - IT Center for Science Ltd.
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU Affero General Public License as published
+# by the Free Software Foundation, either version 3 of the License,
+# or (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful, but
+# WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+# or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero General Public
+# License for more details.
+#
+# You should have received a copy of the GNU Affero General Public License
+# along with this program. If not, see <http://www.gnu.org/licenses/>.
+#
+# @author CSC - IT Center for Science Ltd., Espoo Finland <servicedesk@csc.fi>
+# @license GNU Affero General Public License, version 3
+# @link https://www.csc.fi/
+#--------------------------------------------------------------------------------
+
+SCRIPT_PATHNAME=$(realpath "$0")
+SCRIPT_DIR=$(dirname "$SCRIPT_PATHNAME")
+SCRIPT=$(basename "$SCRIPT_PATHNAME")
+ROOT=$(dirname "$SCRIPT_DIR")
+
+USAGE="
+Updates the dataset share for the specified dataset if it exists, adding any new files
+if the dataset is cumulative, and regenerating the RO-Crate metadata and preview.
+
+Usage: $SCRIPT DATASET_ID
+       $SCRIPT -h
+
+DATASET_ID  the ID of the dataset
+-h          display this message
+"
+
+source "$SCRIPT_DIR/lib/init_appsupport_script.sh"
+
+FORCE="false"
+UPDATE="true"
+DATASET_ID=""
+
+DATASET_ID=""
+
+# Parse flags and positional arguments flexibly
+for ARG in "$@"; do
+    case "$ARG" in
+        -h)
+            echo "$USAGE"
+            exit 0
+            ;;
+        -*)
+            echo "Unknown option: $ARG" >&2
+            echo "$USAGE" >&2
+            exit 1
+            ;;
+        *)
+            if [ -z "$DATASET_ID" ]; then
+                DATASET_ID="$ARG"
+            fi
+            ;;
+    esac
+done
+
+verify_required_value "DATASET_ID"
+
+if [ "$DEBUG" = "true" ]; then
+    echo "DATASET_ID: $DATASET_ID" >&2
+fi
+
+#--------------------------------------------------------------------------------
+
+export GIT_DIR=/dev/null
+export GIT_WORK_TREE=/dev/null
+export DATASET_ID
+export FORCE
+export UPDATE
+
+cd "$ROOT" || exit 1
+source "$DOWNLOAD_VENV/bin/activate"
+
+run_python "$SCRIPT_DIR/lib/generate_dataset_share.py"

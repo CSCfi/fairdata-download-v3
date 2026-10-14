@@ -56,18 +56,18 @@ if __name__ == "__main__":
         dataset_id = get_required_env_var("DATASET_ID")
 
         force = False
-        metadata = False
+        update = False
 
         force_env = os.environ.get("FORCE")
-        metadata_env = os.environ.get("METADATA")
+        update_env = os.environ.get("UPDATE")
 
         if force_env and force_env.lower() in ["1", "true", "yes"]:
             force = True
 
-        if metadata_env and metadata_env.lower() in ["1", "true", "yes"]:
-            metadata = True
+        if update_env and update_env.lower() in ["1", "true", "yes"]:
+            update = True
 
-        generate_dataset_share(dataset_id, force, metadata)
+        generate_dataset_share(dataset_id, force, update)
 
     except Exception as e:
         print(f"Error: Failed to generate dataset share: {e}", file=sys.stderr)

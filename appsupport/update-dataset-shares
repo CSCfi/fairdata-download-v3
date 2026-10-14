@@ -28,17 +28,38 @@ SCRIPT=$(basename "$SCRIPT_PATHNAME")
 ROOT=$(dirname "$SCRIPT_DIR")
 
 USAGE="
-Update (force generate) metadata for dataset shares for all published datasets which have changed since the share was last generated
+Update dataset shares for all published datasets which have changed since the dataset share was last generated or updated
 
-Usage: $SCRIPT
+Usage: $SCRIPT [--force]
        $SCRIPT -h
 
--h  display this message
+--force  update all dataset shares regardless of modification timestamps
+-h       display this message
 "
 
 source "$SCRIPT_DIR/lib/init_appsupport_script.sh"
 
 #--------------------------------------------------------------------------------
+
+FORCE="false"
+
+# Parse flags and positional arguments flexibly
+for ARG in "$@"; do
+    case "$ARG" in
+        -h)
+            echo "$USAGE"
+            exit 0
+            ;;
+        --force)
+            FORCE="true"
+            ;;
+        *)
+            echo "Unknown option: $ARG" >&2
+            echo "$USAGE" >&2
+            exit 1
+            ;;
+    esac
+done
 
 DATASET_IDS="$($SCRIPT_DIR/list-published-datasets)"
 
@@ -56,51 +77,61 @@ for DATASET_ID in $DATASET_IDS; do
         continue
     fi
 
-    CHANGED=0
+    if [ -z "$FORCE" ]; then
 
-    # Get modified timestamp of the dataset share root directory
+        CHANGED=0
 
-    SHARE_MODIFIED=$(stat -c %Y "$DOWNLOAD_CACHE_DIR/dataset-shares/$DATASET_ID")
+        # Get latest modified timestamp of the dataset from Metax
 
-    # Get modified timestamp of the dataset from Metax
+        URL="$METAX_URL/datasets/${DATASET_ID}?fields=record_modified,modified,last_cumulative_addition"
 
-    URL="$METAX_URL/datasets/${DATASET_ID}?fields=record_modified,modified"
+        $CURL_GET -f -H "$METAX_AUTH_HEADER" "$URL" 2>"$ERR" >"$OUT"
 
-    $CURL_GET -f -H "$METAX_AUTH_HEADER" "$URL" 2>"$ERR" >"$OUT"
+        if [ $? -ne 0 ] || [ -s "$ERR" ]; then
+            MSG=$(cat "$ERR" | tr '\n' ' ')
+            echo "Failed to fetch modification timestamps for dataset $DATASET_ID: $MSG (skipping)" >&2
+            continue
+        fi
 
-    if [ $? -ne 0 ] || [ -s "$ERR" ]; then
+        TIMESTAMPS=$(jq -r '(.last_cumulative_addition, .record_modified, .modified) // empty' "$OUT" | grep -v '^null$')
+
+        DATASET_RECORD_MODIFIED=""
+
+        for ts in $TIMESTAMPS; do
+            epoch=$(date -d "$ts" +%s 2>/dev/null)
+            if [ -n "$epoch" ]; then
+                if [ -z "$DATASET_RECORD_MODIFIED" ] || [ "$epoch" -gt "$DATASET_RECORD_MODIFIED" ]; then
+                    DATASET_RECORD_MODIFIED="$epoch"
+                fi
+            fi
+        done
+
+        if [ -z "$DATASET_RECORD_MODIFIED" ]; then
+            echo "Failed to obtain modified timestamp for dataset $DATASET_ID: $(cat "$OUT") (skipping)" >&2
+            continue
+        fi
+
+        # Get modified timestamp of the detached dataset RO-Crate metadata file 
+
+        SHARE_MODIFIED=$(stat -c %Y "${DOWNLOAD_CACHE_DIR}/dataset-shares/${DATASET_ID}-ro-crate-metadata.json" 2>/dev/null)
+
+        # Compare with the modified timestamp of the dataset share
+
+        if [ "$DATASET_RECORD_MODIFIED" -gt "$SHARE_MODIFIED" ]; then
+            CHANGED=1
+        fi
+
+        if [ $CHANGED -eq 0 ]; then
+            echo "Skipping dataset $DATASET_ID (no change)"
+            continue
+        fi
+    fi
+
+    echo "Updating dataset $DATASET_ID ..."
+
+    if ! $SCRIPT_DIR/update-dataset-share "$DATASET_ID" 2>"$ERR" >/dev/null || [ -s "$ERR" ]; then
         MSG=$(cat "$ERR" | tr '\n' ' ')
-        echo "Failed to fetch modified timestamp for dataset $DATASET_ID: $MSG (skipping)" >&2
-        continue
-    fi
-
-    DATASET_RECORD_MODIFIED=$(jq -r '.record_modified // empty' "$OUT" | xargs -I {} date -d {} +%s 2>/dev/null)
-
-    if [ -z "$DATASET_RECORD_MODIFIED" ]; then
-        DATASET_RECORD_MODIFIED=$(jq -r '.modified // empty' "$OUT" | xargs -I {} date -d {} +%s 2>/dev/null)
-    fi
-
-    if [ -z "$DATASET_RECORD_MODIFIED" ]; then
-        echo "Failed to parse modified timestamp for dataset $DATASET_ID: $(cat "$OUT") (skipping)" >&2
-        continue
-    fi
-
-    # Compare with the modified timestamp of the dataset share
-
-    if [ "$DATASET_RECORD_MODIFIED" -gt "$SHARE_MODIFIED" ]; then
-        CHANGED=1
-    fi
-
-    if [ $CHANGED -eq 0 ]; then
-        echo "Skipping dataset $DATASET_ID (no change)"
-        continue
-    fi
-
-    echo "Dataset $DATASET_ID has changed, forcing regeneration ..."
-
-    if ! $SCRIPT_DIR/generate-dataset-share "$DATASET_ID" "--metadata" 2>"$ERR" >/dev/null || [ -s "$ERR" ]; then
-        MSG=$(cat "$ERR" | tr '\n' ' ')
-        echo "Failed to regenerate metadata and preview for dataset share $DATASET_ID: $MSG (skipping)" >&2
+        echo "Failed to update dataset share $DATASET_ID: $MSG (skipping)" >&2
     fi
 
 done
