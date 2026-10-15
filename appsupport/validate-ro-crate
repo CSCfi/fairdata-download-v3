@@ -2,7 +2,7 @@
 #--------------------------------------------------------------------------------
 # This file is part of the Fairdata Download Service - Version 3
 #
-# Copyright (C) 2025 CSC - IT Center for Science Ltd.
+# Copyright (C) 2026 CSC - IT Center for Science Ltd.
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU Affero General Public License as published
@@ -28,48 +28,79 @@ SCRIPT=$(basename "$SCRIPT_PATHNAME")
 ROOT=$(dirname "$SCRIPT_DIR")
 
 USAGE="
-Validate the RO-Crate for the specified dataset share content.
+Validates the RO-Crate metadata of a detached or attached dataset, using fast
+validation by default which skips explicit file validation and only validates the
+dataset metadata, unless full validation is specified. Validates the attached
+dataset RO-Crate metadata unless detached is specified.
 
-Usage: $SCRIPT DATASET_ID [--json]
+Usage: $SCRIPT DATASET_ID [--detached] [--full]
        $SCRIPT -h
 
 DATASET_ID  the ID of the dataset
 -h          display this message
+--detached  validates the detached dataset RO-Crate metadata
+--full      performs full validation
 "
 
 source "$SCRIPT_DIR/lib/init_appsupport_script.sh"
 
-DATASET_ID="$1"
+DETACHED="false"
+FULL="false"
+DATASET_ID=""
+
+# Parse flags and positional arguments flexibly
+for ARG in "$@"; do
+    case "$ARG" in
+        -h)
+            echo "$USAGE"
+            exit 0
+            ;;
+        --detached)
+            DETACHED="true"
+            ;;
+        --full)
+            FULL="true"
+            ;;
+        -*)
+            echo "Unknown option: $ARG" >&2
+            echo "$USAGE" >&2
+            exit 1
+            ;;
+        *)
+            if [ -z "$DATASET_ID" ]; then
+                DATASET_ID="$ARG"
+            fi
+            ;;
+    esac
+done
+
+verify_required_value "DOWNLOAD_CACHE_DIR"
 verify_required_value "DATASET_ID"
 
-if [ "$DEBUG" = "true" ]; then
-    echo "DATASET_ID:            $DATASET_ID" >&2
+DATASET_SHARE="${DOWNLOAD_CACHE_DIR}/dataset-shares/${DATASET_ID}"
+
+if [ "$DETACHED" = "true" ]; then
+    PATHNAME="${DATASET_SHARE}-ro-crate-metadata.json"
+else
+    PATHNAME="${DATASET_SHARE}/ro-crate-metadata.json"
 fi
 
-JSON=$(echo "$*" | grep -c -- '--json')
+if [ "$DEBUG" = "true" ]; then
+    echo "DATASET_ID: $DATASET_ID" >&2
+    echo "PATHNAME:   $PATHNAME" >&2
+    echo "DETACHED:   $DETACHED" >&2
+    echo "FULL:       $FULL" >&2
+fi
 
 #--------------------------------------------------------------------------------
 
 export GIT_DIR=/dev/null
 export GIT_WORK_TREE=/dev/null
+export PATHNAME
+export DETACHED
+export FULL
 
-RO_CRATE="$DOWNLOAD_CACHE_DIR/dataset-shares/$DATASET_ID"
+cd "$ROOT" || exit 1
+source "$DOWNLOAD_VENV/bin/activate"
 
-if [ ! -d "$RO_CRATE" ]; then
-    if [ "$FORCE" = 0 ]; then
-        echo "No dataset share for $DATASET_ID exists" >&2
-        exit 1
-    fi
-fi
-
-cd $ROOT
-source $DOWNLOAD_VENV/bin/activate
-
-VALIDATION_CACHE="/var/cache/fairdata-download-v3/rocrate-validator/http_cache"
-
-if [ "$JSON" = 0 ]; then
-    venv/bin/rocrate-validator validate --cache-path "$VALIDATION_CACHE" -v "$RO_CRATE"
-else
-    venv/bin/rocrate-validator validate --cache-path "$VALIDATION_CACHE" -f json "$RO_CRATE" | jq --indent 4
-fi
-
+run_python "$SCRIPT_DIR/lib/validate_ro_crate.py"

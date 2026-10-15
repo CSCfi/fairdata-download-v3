@@ -72,7 +72,7 @@ def main():
         else:
             print(f"{dataset_id} {authorization.get('access_id')} {authorization.get('access_token')} {authorization.get('expires')}")
 
-    except Exception as e:
+    except BaseException as e:
         print(f"Error: Failed to authorize temporary dataset share access: {e}", file=sys.stderr)
         sys.exit(1)
 

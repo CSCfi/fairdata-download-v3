@@ -44,8 +44,6 @@ FORCE="false"
 UPDATE="true"
 DATASET_ID=""
 
-DATASET_ID=""
-
 # Parse flags and positional arguments flexibly
 for ARG in "$@"; do
     case "$ARG" in

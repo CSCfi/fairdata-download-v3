@@ -69,6 +69,7 @@ if __name__ == "__main__":
 
         generate_dataset_share(dataset_id, force, update)
 
-    except Exception as e:
+    except BaseException as e:
         print(f"Error: Failed to generate dataset share: {e}", file=sys.stderr)
         sys.exit(1)
+

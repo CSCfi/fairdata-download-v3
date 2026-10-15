@@ -64,7 +64,7 @@ def main():
 
         print(access_token)
 
-    except Exception as e:
+    except BaseException as e:
         print(f"Error: Failed to generate temporary dataset share access token: {e}", file=sys.stderr)
         sys.exit(1)
 

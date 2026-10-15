@@ -63,7 +63,7 @@ def main():
 
         print(json.dumps(share_details, indent=4))
 
-    except Exception as e:
+    except BaseException as e:
         print(f"Error: Failed to generate temporary dataset share: {e}", file=sys.stderr)
         sys.exit(1)
 

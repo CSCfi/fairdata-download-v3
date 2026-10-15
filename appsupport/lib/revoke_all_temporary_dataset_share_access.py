@@ -50,5 +50,9 @@ from download.core import revoke_all_temporary_dataset_share_access
 
 
 if __name__ == "__main__":
-    revoke_all_temporary_dataset_share_access()
+    try:
+        revoke_all_temporary_dataset_share_access()
+    except BaseException as e:
+        print(f"Error: {e}", file=sys.stderr)
+        sys.exit(1)
 

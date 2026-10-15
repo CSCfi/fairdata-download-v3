@@ -50,5 +50,9 @@ from download.core import get_required_env_var, flush_dataset_share
 
 
 if __name__ == "__main__":
-    flush_dataset_share(get_required_env_var("DATASET_ID"))
+    try:
+        flush_dataset_share(get_required_env_var("DATASET_ID"))
+    except BaseException as e:
+        print(f"Error: {e}", file=sys.stderr)
+        sys.exit(1)
 

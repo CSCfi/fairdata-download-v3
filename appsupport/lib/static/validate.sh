@@ -181,6 +181,11 @@ while IFS=" " read -r line; do
         sed -e 's/@#@#@ESCAPED_QUOTE_IN_VALUE_STRING#@#@#/\\"/g')
 
     file=$(decode_ro_crate_file_id "$id")
+
+    if [ "$file" = "ro-crate-metadata.json.sha256" ]; then
+        continue
+    fi
+
     hash=$(echo "$line" | sed -e 's/^.*"sha256": "//' | sed -e 's/".*$//')
 
     if [ "$USE_ASSOC_ARRAYS" -eq 1 ]; then

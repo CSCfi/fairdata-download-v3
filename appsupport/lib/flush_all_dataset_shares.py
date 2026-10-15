@@ -22,6 +22,7 @@
 #--------------------------------------------------------------------------------
 
 import os
+import sys
 import logging
 import time
 
@@ -49,5 +50,9 @@ from download.core import flush_all_dataset_shares
 
 
 if __name__ == "__main__":
-    flush_all_dataset_shares()
+    try:
+        flush_all_dataset_shares()
+    except BaseException as e:
+        print(f"Error: {e}", file=sys.stderr)
+        sys.exit(1)
 

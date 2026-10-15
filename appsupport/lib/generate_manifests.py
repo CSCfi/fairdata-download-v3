@@ -50,4 +50,8 @@ from download.core import generate_manifests
 
 
 if __name__ == "__main__":
-    generate_manifests()
+    try:
+        generate_manifests()
+    except BaseException as e:
+        print(f"Error: {e}", file=sys.stderr)
+        sys.exit(1)

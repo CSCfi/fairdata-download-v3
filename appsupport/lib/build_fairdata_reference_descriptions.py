@@ -401,7 +401,12 @@ def generate_fairdata_dictionary():
 
 
 if __name__ == "__main__":
-    result = generate_fairdata_dictionary()
-    output_dict = result if result is not None else {}
-    formatted_json = json.dumps(output_dict, indent=4, ensure_ascii=False)
-    print(f"FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {formatted_json}")
+    try:
+        result = generate_fairdata_dictionary()
+        output_dict = result if result is not None else {}
+        formatted_json = json.dumps(output_dict, indent=4, ensure_ascii=False)
+        print(f"FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS = {formatted_json}")
+    except BaseException as e:
+        print(f"Error: {e}", file=sys.stderr)
+        sys.exit(1)
+

@@ -64,7 +64,7 @@ def main():
 
         print(expiration)
 
-    except Exception as e:
+    except BaseException as e:
         print("Error: Failed to validate temporary dataset share access token: {e}", file=sys.stderr)
         sys.exit(1)
 

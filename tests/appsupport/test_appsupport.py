@@ -198,6 +198,48 @@ class TestAppsupport(unittest.TestCase):
 
         # --------------------------------------------------------------------------------
 
+        # validate-ro-crate (full validation mode)
+
+        script = "validate-ro-crate"
+
+        print(f"Verify usage guidance for script {script}")
+        cmd = f"{cmd_base}/{script} -h"
+        result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertTrue(f"Usage: {script}" in result.stdout, result.stdout)
+
+        print(f"Full detached dataset RO-Crate validation for open test dataset {dataset_id_1} ...")
+        cmd = f"{cmd_base}/validate-ro-crate {dataset_id_1} --detached --full >/dev/null"
+        result = subprocess.run(cmd, shell=True, capture_output=True, text=True, check=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+        print(f"Full detached dataset RO-Crate validation for restricted test dataset {dataset_id_2} ...")
+        cmd = f"{cmd_base}/validate-ro-crate {dataset_id_2} --detached --full >/dev/null"
+        result = subprocess.run(cmd, shell=True, capture_output=True, text=True, check=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+        print(f"Full detached dataset RO-Crate validation for external test dataset {dataset_id_3} ...")
+        cmd = f"{cmd_base}/validate-ro-crate {dataset_id_3} --detached --full >/dev/null"
+        result = subprocess.run(cmd, shell=True, capture_output=True, text=True, check=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+        print(f"Full attached dataset RO-Crate validation for open test dataset {dataset_id_1} ...")
+        cmd = f"{cmd_base}/validate-ro-crate {dataset_id_1} --full >/dev/null"
+        result = subprocess.run(cmd, shell=True, capture_output=True, text=True, check=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+        print(f"Full attached dataset RO-Crate validation for restricted test dataset {dataset_id_2} ...")
+        cmd = f"{cmd_base}/validate-ro-crate {dataset_id_2} --full >/dev/null"
+        result = subprocess.run(cmd, shell=True, capture_output=True, text=True, check=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+        print(f"Attempt full attached dataset RO-Crate validation for external test dataset {dataset_id_3} ...")
+        cmd = f"{cmd_base}/validate-ro-crate {dataset_id_3} --full >/dev/null"
+        result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 1, result.stderr)
+
+        # --------------------------------------------------------------------------------
+
         # validate-dataset-share (and automatic disabling of invalid shares)
 
         script = "validate-dataset-share"
@@ -225,7 +267,7 @@ class TestAppsupport(unittest.TestCase):
         shutil.copy2(f"{content_dir}/testdata/test02.dat", f"{content_dir}/testdata/test03.dat")
         os.mknod(f"{content_file}_EXTRA")
 
-        print("Validating invalid dataset share and verify that it is automatically disabled")
+        print("Validate invalid dataset share and verify that it is automatically disabled")
         cmd = f"{cmd_base}/{script} {dataset_id_1}"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
         self.assertNotEqual(result.returncode, 0, result.stderr)

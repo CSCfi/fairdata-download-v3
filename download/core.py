@@ -46,6 +46,7 @@ import urllib3
 import pathlib
 import requests
 import logging
+from typing import Any
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
 from datetime import datetime, timezone
 from json_canonical import canonicalize
@@ -1253,10 +1254,10 @@ def add_dataset_package_resources(content_directory: str, rocrate: dict, rocrate
 
     rocrate["@graph"].append({
         "@id": "ro-crate-metadata.json.sha256",
-        "@type": "CreativeWork",
+        "@type": "File",
         "name": "ro-crate-metadata.json.sha256",
-        "encodingFormat": "text/plain",
         "description": "SHA256 checksum for verifying the integrity of the ro-crate-metadata.json file.",
+        "encodingFormat": "text/plain",
         "license": { "@id": "https://creativecommons.org/publicdomain/zero/1.0" }
     })
 
@@ -1966,12 +1967,89 @@ def generate_manifests():
     logger.info(f"Generated manifests for {count} datasets")
 
 
+def validate_rocrate(pathname: str, detached: bool = False, full: bool = False) -> Any:
+    """
+    Validates an RO-Crate metadata JSON or directory using roc-validator
+
+    Args:
+
+    pathname:  Path to the RO-Crate directory or ro-crate-metadata.json file
+    detached:  If True, performs metadata-only validation (skips disk file verification)
+    full:      If True, validates the complete graph. If False, prunes all File entities and clears
+               all Dataset 'hasPart' arrays for fast in-memory validation of dataset metadata only
+
+    Returns: ValidationResult object from roc-validator
+    """
+
+    if not os.path.exists(pathname):
+        raise Exception(f"Dataset RO-Crate {pathname} does not exist")
+
+    cache_path = "/var/cache/fairdata-download-v3/rocrate-validator/http_cache"
+    crate_root_dir = os.path.dirname(pathname) or "."
+
+    # 1. Fast Mode (full=False): Prune in-memory graph
+    if not full:
+
+        with open(pathname, "r", encoding="utf-8") as f:
+            metadata_dict: dict[str, Any] = json.load(f)
+
+        graph: list[dict[str, Any]] = metadata_dict.get("@graph", [])
+        pruned_graph: list[dict[str, Any]] = []
+
+        for entity in graph:
+            entity_id: str = entity.get("@id", "")
+            entity_type: str | list[str] = entity.get("@type", "")
+
+            # Normalize type checking to handle string or list of types
+            types = [entity_type] if isinstance(entity_type, str) else entity_type
+
+            # Keep entity if it is NOT a File, or if it is specifically the metadata descriptor file
+            is_file = "File" in types
+            is_metadata_descriptor = (entity_id == "ro-crate-metadata.json" or entity_id.endswith("-ro-crate-metadata.json"))
+
+            # Clear 'hasPart' references on Dataset entities to break links to pruned files except for root attached datset
+            if "hasPart" in entity:
+                if not detached and entity_id != "./":
+                    entity["hasPart"] = []
+
+            if not is_file or is_metadata_descriptor:
+                pruned_graph.append(entity)
+
+        metadata_dict["@graph"] = pruned_graph
+
+        settings = services.ValidationSettings(
+            rocrate_uri=crate_root_dir,
+            metadata_dict=metadata_dict,
+            metadata_only=True,  # in-memory pruned validation is strictly metadata-only
+            profile_identifier="ro-crate-1.2",
+            cache_path=cache_path,
+            requirement_severity=models.Severity.REQUIRED,
+        )
+
+    # 2. Full Mode (full=True): Validate direct metadata file or directory payload
+    else:
+        # If detached, validate the JSON file directly (metadata only).
+        # Otherwise, validate the dataset directory containing the metadata file.
+        target_uri = pathname if detached else crate_root_dir
+
+        settings = services.ValidationSettings(
+            rocrate_uri=target_uri,
+            metadata_only=detached,
+            profile_identifier="ro-crate-1.2",
+            cache_path=cache_path,
+            requirement_severity=models.Severity.REQUIRED,
+        )
+
+    return services.validate(settings)
+
+
 def generate_dataset_share(dataset_id: str, force: bool = False, update: bool = False):
 
     appsupport_root = get_required_env_var("APPSUPPORT_ROOT")
     download_cache_root = get_required_env_var("DOWNLOAD_CACHE_DIR")
     dataset_shares_root = os.path.join(download_cache_root, "dataset-shares")
     ida_data_root = get_required_env_var("IDA_DATA_ROOT")
+    full_rocrate_validation = os.environ.get("FULL_ROCRATE_VALIDATION", "false") == "true"
 
     if not os.path.exists(download_cache_root):
         raise Exception(f"Download cache root directory {download_cache_root} does not exist")
@@ -2072,14 +2150,7 @@ def generate_dataset_share(dataset_id: str, force: bool = False, update: bool = 
         raise e
 
     print(f"Validating detached RO-Crate ...")
-    settings = services.ValidationSettings(
-        rocrate_uri=f"{dataset_share_root}-ro-crate-metadata.json",
-        metadata_only=True,
-        profile_identifier='ro-crate-1.2',
-        cache_path=pathlib.Path("/var/cache/fairdata-download-v3/rocrate-validator/http_cache"),
-        requirement_severity=models.Severity.REQUIRED
-    )
-    result = services.validate(settings)
+    result = validate_rocrate(f"{dataset_share_root}-ro-crate-metadata.json", detached = True, full = full_rocrate_validation)
     if result.has_issues():
         messages = ""
         for issue in result.get_issues():
@@ -2167,13 +2238,7 @@ def generate_dataset_share(dataset_id: str, force: bool = False, update: bool = 
             create_output_file(attached_metadata_file, serialize_json(attached_rocrate))
 
             print(f"Validating attached RO-Crate ...")
-            settings = services.ValidationSettings(
-                rocrate_uri=dataset_share_root,
-                profile_identifier='ro-crate-1.2',
-                cache_path=pathlib.Path("/var/cache/fairdata-download-v3/rocrate-validator/http_cache"),
-                requirement_severity=models.Severity.REQUIRED
-            )
-            result = services.validate(settings)
+            result = validate_rocrate(f"{dataset_share_root}/ro-crate-metadata.json", detached = False, full = full_rocrate_validation)
             if result.has_issues():
                 messages = ""
                 for issue in result.get_issues():
