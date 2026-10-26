@@ -74,13 +74,18 @@ if os.environ.get("DEBUG", "false") == "true":
 else:
     log_level = logging.INFO
 
+log_file = "/var/log/fairdata-download-v3/api.log"
+
 logging.basicConfig(
     level=log_level,
+    filename=log_file,
+    filemode="a",
     format="%(asctime)s download %(levelname)s %(message)s",
     datefmt="%Y-%m-%dT%H:%M:%SZ",
+    force=True,
 )
 
-logger = logging.getLogger("download")
+logger = logging.getLogger("api")
 
 
 # === Security (Bearer token) ===
@@ -341,7 +346,7 @@ async def api_get_preview(
     dataset_share_root = f"{get_required_env_var('DOWNLOAD_CACHE_DIR')}/dataset-shares/{dataset_id}"
     preview_pathname = f"{dataset_share_root}/ro-crate-preview.html"
 
-    if not dataset_share_is_available(dataset_id) or not os.path.exists(preview_pathname):
+    if not os.path.exists(preview_pathname):
         raise HTTPException(status_code=404, detail="Dataset share not found or not ready")
 
     try:

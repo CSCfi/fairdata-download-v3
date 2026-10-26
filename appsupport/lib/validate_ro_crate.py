@@ -55,7 +55,7 @@ from download.core import validate_rocrate
 if __name__ == "__main__":
     try:
         result = validate_rocrate(pathname, detached, full)
-        if result.has_issues():
+        if result and result.has_issues():
             print("RO-Crate is invalid:", file=sys.stderr)
             for issue in result.get_issues():
                 print(

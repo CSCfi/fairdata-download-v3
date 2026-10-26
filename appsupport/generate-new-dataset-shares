@@ -30,18 +30,16 @@ ROOT=$(dirname "$SCRIPT_DIR")
 USAGE="
 Generate dataset shares for all newly published datasets, if they do not already exist.
 
-Usage: $SCRIPT [--force | --update]
+Usage: $SCRIPT [--force]
        $SCRIPT -h
 
---force   flush any existing dataset share before generating the new share (done automatically if share is not valid)
---update  update any existing dataset share metadata and preview, and if cumulative, add all new files
+--force   flush any existing dataset share before generating the new share
 -h        display this message
 "
 
 source "$SCRIPT_DIR/lib/init_appsupport_script.sh"
 
 FORCE=0
-UPDATE=0
 
 # Parse flags and positional arguments flexibly
 for ARG in "$@"; do
@@ -53,9 +51,6 @@ for ARG in "$@"; do
         --force)
             FORCE=1
             ;;
-        --update)
-            UPDATE=1
-            ;;
         -*)
             echo "Unknown option: $ARG" >&2
             echo "$USAGE" >&2
@@ -64,14 +59,8 @@ for ARG in "$@"; do
     esac
 done
 
-if [ "$FORCE" -eq 1 ] && [ "$UPDATE" -eq 1 ]; then
-    echo "Only one of --force or --update may be specified" >&2
-    exit 1
-fi
-
 if [ "$DEBUG" = "true" ]; then
     echo "FORCE:  $FORCE" >&2
-    echo "UPDATE: $UPDATE" >&2
 fi
 
 #--------------------------------------------------------------------------------
@@ -82,14 +71,14 @@ for DATASET_ID in $DATASET_IDS; do
 
     SENTINEL_FILE="${DOWNLOAD_CACHE_DIR}/dataset-shares/${DATASET_ID}-ro-crate-metadata.json.sha256"
 
-    if [ -e "$SENTINEL_FILE" ] && [ "$FORCE" -eq 0 ] && [ "$UPDATE" -eq 0 ]; then
+    if [ -e "$SENTINEL_FILE" ] && [ "$FORCE" -eq 0 ]; then
         echo "$DATASET_ID (dataset share exists, skipping)"
         continue
     fi
 
     echo "$DATASET_ID"
 
-    $SCRIPT_DIR/generate-dataset-share "$DATASET_ID" "$*" 2>"$ERR" >/dev/null
+    $SCRIPT_DIR/generate-dataset-share "$DATASET_ID" $* 2>"$ERR" >/dev/null
 
     if [ -s "$ERR" ]; then
         MSG=$(cat "$ERR" | tr '\n' ' ')

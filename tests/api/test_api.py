@@ -198,6 +198,27 @@ class TestApi(unittest.TestCase):
         dataset_id_3 = dataset.get('id')
         self.assertIsNotNone(dataset_id_3)
 
+        print("Creating cumulative dataset containing all files in scope of frozen baseline/ subfolder")
+        dataset_data = copy.deepcopy(DATASET_TEMPLATE)
+        dataset_data['metadata_owner']['user'] = self.ida_user
+        dataset_data['title'] = DATASET_TITLES[3]
+        dataset_data['cumulative_state'] = 1
+        dataset_data['fileset'] = {
+            "storage_service": "ida",
+            "csc_project": self.ida_project,
+            "directory_actions": [
+                {
+                    "action": "add",
+                    "pathname": "/testdata/baseline/"
+                }
+            ]
+        }
+        response = requests.post(f"{os.environ['METAX_URL']}/datasets", headers=self.metax_headers, json=dataset_data)
+        self.assertEqual(response.status_code, 201, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
+        dataset = response.json()
+        dataset_id_4 = dataset.get('id')
+        self.assertIsNotNone(dataset_id_4)
+
         # --------------------------------------------------------------------------------
 
         cmd_base = f"sudo -u download {os.environ['SERVICE_ROOT']}/appsupport"
@@ -214,6 +235,11 @@ class TestApi(unittest.TestCase):
 
         print(f"Generating dataset share for external test dataset {dataset_id_3} ...")
         cmd = f"{cmd_base}/generate-dataset-share {dataset_id_3} >/dev/null"
+        result = subprocess.run(cmd, shell=True, capture_output=True, text=True, check=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+        print(f"Generating dataset share for cumulative test dataset {dataset_id_4} ...")
+        cmd = f"{cmd_base}/generate-dataset-share {dataset_id_4} >/dev/null"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True, check=True)
         self.assertEqual(result.returncode, 0, result.stderr)
 
@@ -278,43 +304,66 @@ class TestApi(unittest.TestCase):
         response = requests.get(f"https://{self.host}/api/available/{dataset_id_2}", headers=self.headers)
         self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
 
-        print(f"Retrieve and check dataset RO-Crate preview for open test dataset {dataset_id_1}")
+        print(f"Check availability of external test dataset {dataset_id_3}") # Should not be available for access
+        response = requests.get(f"https://{self.host}/api/available/{dataset_id_3}", headers=self.headers)
+        self.assertEqual(response.status_code, 404, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
+
+        print(f"Check availability of cumulative test dataset {dataset_id_4}")
+        response = requests.get(f"https://{self.host}/api/available/{dataset_id_4}", headers=self.headers)
+        self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
+
+        print(f"Retrieve detached dataset RO-Crate preview for open test dataset {dataset_id_1}")
         response = requests.get(f"https://{self.host}/api/preview/{dataset_id_1}", headers=self.headers)
         self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
-        # TODO: spot check particular content is contained in response
+        # TODO: spot check particular content is contained in preview
 
-        print(f"Retrieve and check dataset RO-Crate preview for restricted test dataset {dataset_id_2}")
+        print(f"Retrieve detached dataset RO-Crate preview for restricted test dataset {dataset_id_2}")
         response = requests.get(f"https://{self.host}/api/preview/{dataset_id_2}", headers=self.headers)
         self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
-        # TODO: spot check particular content is contained in response
 
-        print(f"Retrieve and check the status of the dataset RO-Crate metadata for open test dataset {dataset_id_1}")
+        print(f"Retrieve detached dataset RO-Crate preview for external test dataset {dataset_id_3}")
+        response = requests.get(f"https://{self.host}/api/preview/{dataset_id_3}", headers=self.headers)
+        self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
+
+        print(f"Retrieve detached dataset RO-Crate preview for cumulative test dataset {dataset_id_4}")
+        response = requests.get(f"https://{self.host}/api/preview/{dataset_id_4}", headers=self.headers)
+        self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
+
+        print(f"Retrieve status of detached dataset RO-Crate metadata for open test dataset {dataset_id_1}")
         response = requests.head(f"https://{self.host}/api/metadata/{dataset_id_1}", headers=self.headers)
         self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
-        # TODO: spot check particular content is contained in response
 
-        print(f"Retrieve and check the status of the dataset RO-Crate metadata for restricted test dataset {dataset_id_2}")
+        print(f"Retrieve status of detached dataset RO-Crate metadata for restricted test dataset {dataset_id_2}")
         response = requests.head(f"https://{self.host}/api/metadata/{dataset_id_2}", headers=self.headers)
         self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
-        # TODO: spot check particular content is contained in response
 
-        print(f"Retrieve and check dataset RO-Crate metadata for restricted test dataset {dataset_id_2}")
-        response = requests.get(f"https://{self.host}/api/metadata/{dataset_id_2}", headers=self.headers)
+        print(f"Retrieve status of detached dataset RO-Crate metadata for external test dataset {dataset_id_3}")
+        response = requests.head(f"https://{self.host}/api/metadata/{dataset_id_3}", headers=self.headers)
         self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
-        details = response.json()
-        # TODO: verify RO-Crate metadata
 
-        print(f"Retrieve and check dataset RO-Crate metadata for open test dataset {dataset_id_1}")
+        print(f"Retrieve status of detached dataset RO-Crate metadata for cumulative test dataset {dataset_id_4}")
+        response = requests.head(f"https://{self.host}/api/metadata/{dataset_id_4}", headers=self.headers)
+        self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
+
+        print(f"Retrieve detached dataset RO-Crate metadata for open test dataset {dataset_id_1}")
         response = requests.get(f"https://{self.host}/api/metadata/{dataset_id_1}", headers=self.headers)
         self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
         details = response.json()
-        # TODO: verify RO-Crate metadata
 
-        print(f"Retrieve and check dataset RO-Crate metadata for restricted test dataset {dataset_id_2}")
+        print(f"Retrieve detached dataset RO-Crate metadata for restricted test dataset {dataset_id_2}")
         response = requests.get(f"https://{self.host}/api/metadata/{dataset_id_2}", headers=self.headers)
         self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
         details = response.json()
-        # TODO: verify RO-Crate metadata
+
+        print(f"Retrieve detached dataset RO-Crate metadata for external test dataset {dataset_id_3}")
+        response = requests.get(f"https://{self.host}/api/metadata/{dataset_id_3}", headers=self.headers)
+        self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
+        details = response.json()
+
+        print(f"Retrieve detached dataset RO-Crate metadata for cumulative test dataset {dataset_id_4}")
+        response = requests.get(f"https://{self.host}/api/metadata/{dataset_id_4}", headers=self.headers)
+        self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
+        details = response.json()
 
         print("Authorize download of the complete dataset, triggering generation of a new temporary dataset share")
         data = { "dataset_id": dataset_id_1 }

@@ -42,6 +42,7 @@ source "$SCRIPT_DIR/lib/init_appsupport_script.sh"
 #--------------------------------------------------------------------------------
 
 FORCE="false"
+ERRORS="false"
 
 # Parse flags and positional arguments flexibly
 for ARG in "$@"; do
@@ -70,44 +71,46 @@ fi
 
 for DATASET_ID in $DATASET_IDS; do
 
-    echo "$DATASET_ID"
-
-    if [ ! -d "$DOWNLOAD_CACHE_DIR/dataset-shares/$DATASET_ID" ]; then
+    if [ ! -e "$DOWNLOAD_CACHE_DIR/dataset-shares/$DATASET_ID-ro-crate-metadata.json" ]; then
         echo "Ignoring dataset $DATASET_ID (no existing share)"
         continue
     fi
 
-    if [ -z "$FORCE" ]; then
+    if [ "$FORCE" = "true" ]; then
 
-        CHANGED=0
+        echo "Updating dataset $DATASET_ID ..."
 
-        # Get latest modified timestamp of the dataset from Metax
+        if ! $SCRIPT_DIR/update-dataset-share "$DATASET_ID" 2>"$ERR" >/dev/null || [ -s "$ERR" ]; then
+            MSG=$(cat "$ERR" | tr '\n' ' ')
+            echo "Failed to update dataset share $DATASET_ID: $MSG (skipping)" >&2
+            ERRORS="true"
+        fi
 
-        URL="$METAX_URL/datasets/${DATASET_ID}?fields=record_modified,modified,last_cumulative_addition"
+    else
+
+        # Get timestamp when dataset metadata was last modified in Metax and whether the dataset still is published
+
+        URL="$METAX_URL/datasets/${DATASET_ID}?fields=record_modified"
 
         $CURL_GET -f -H "$METAX_AUTH_HEADER" "$URL" 2>"$ERR" >"$OUT"
 
         if [ $? -ne 0 ] || [ -s "$ERR" ]; then
             MSG=$(cat "$ERR" | tr '\n' ' ')
-            echo "Failed to fetch modification timestamps for dataset $DATASET_ID: $MSG (skipping)" >&2
+            echo "Failed to fetch modification timestamp for dataset $DATASET_ID: $MSG (skipping)" >&2
+            ERRORS="true"
             continue
         fi
 
-        TIMESTAMPS=$(jq -r '(.last_cumulative_addition, .record_modified, .modified) // empty' "$OUT" | grep -v '^null$')
-
-        DATASET_RECORD_MODIFIED=""
-
-        for ts in $TIMESTAMPS; do
-            epoch=$(date -d "$ts" +%s 2>/dev/null)
-            if [ -n "$epoch" ]; then
-                if [ -z "$DATASET_RECORD_MODIFIED" ] || [ "$epoch" -gt "$DATASET_RECORD_MODIFIED" ]; then
-                    DATASET_RECORD_MODIFIED="$epoch"
-                fi
-            fi
-        done
+        ts=$(jq -r '.record_modified // empty' "$OUT")
+        if [ -n "$ts" ] && [ "$ts" != "null" ]; then
+            DATASET_RECORD_MODIFIED=$(date -d "$ts" +%s 2>/dev/null)
+        else
+            DATASET_RECORD_MODIFIED=""
+        fi
 
         if [ -z "$DATASET_RECORD_MODIFIED" ]; then
             echo "Failed to obtain modified timestamp for dataset $DATASET_ID: $(cat "$OUT") (skipping)" >&2
+            ERRORS="true"
             continue
         fi
 
@@ -115,25 +118,32 @@ for DATASET_ID in $DATASET_IDS; do
 
         SHARE_MODIFIED=$(stat -c %Y "${DOWNLOAD_CACHE_DIR}/dataset-shares/${DATASET_ID}-ro-crate-metadata.json" 2>/dev/null)
 
-        # Compare with the modified timestamp of the dataset share
+        # Compare with the modified timestamp of the dataset share and update if modified
 
         if [ "$DATASET_RECORD_MODIFIED" -gt "$SHARE_MODIFIED" ]; then
-            CHANGED=1
-        fi
 
-        if [ $CHANGED -eq 0 ]; then
+            echo "Updating dataset $DATASET_ID ..."
+
+            if ! $SCRIPT_DIR/update-dataset-share "$DATASET_ID" 2>"$ERR" >/dev/null || [ -s "$ERR" ]; then
+                MSG=$(cat "$ERR" | tr '\n' ' ')
+                echo "Failed to update dataset share $DATASET_ID: $MSG (skipping)" >&2
+                ERRORS="true"
+            fi
+
+        else
+
             echo "Skipping dataset $DATASET_ID (no change)"
             continue
+
         fi
-    fi
-
-    echo "Updating dataset $DATASET_ID ..."
-
-    if ! $SCRIPT_DIR/update-dataset-share "$DATASET_ID" 2>"$ERR" >/dev/null || [ -s "$ERR" ]; then
-        MSG=$(cat "$ERR" | tr '\n' ' ')
-        echo "Failed to update dataset share $DATASET_ID: $MSG (skipping)" >&2
     fi
 
 done
 
+echo "Re-generating manifests ..."
+
 "$SCRIPT_DIR/generate-manifests"
+
+if [ "$ERRORS" = "true" ]; then
+    exit 1
+fi

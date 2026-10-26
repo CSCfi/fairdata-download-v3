@@ -292,5 +292,6 @@ REMOTE_RESOURCES = [
 DATASET_TITLES = [
     { "en": "Test Dataset 1", "fi": "Testiaineisto 1", "sv": "Testdataset 1" },
     { "en": "Test Dataset 2", "fi": "Testiaineisto 2", "sv": "Testdataset 2" },
-    { "en": "Test Dataset 3", "fi": "Testiaineisto 3", "sv": "Testdataset 3" }
+    { "en": "Test Dataset 3", "fi": "Testiaineisto 3", "sv": "Testdataset 3" },
+    { "en": "Test Dataset 4", "fi": "Testiaineisto 4", "sv": "Testdataset 4" }
 ]

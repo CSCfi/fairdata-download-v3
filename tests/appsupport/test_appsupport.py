@@ -179,6 +179,27 @@ class TestAppsupport(unittest.TestCase):
         dataset_id_3 = dataset.get('id')
         self.assertIsNotNone(dataset_id_3)
 
+        print("Creating cumulative dataset containing all files in scope of frozen baseline/ subfolder")
+        dataset_data = copy.deepcopy(DATASET_TEMPLATE)
+        dataset_data['metadata_owner']['user'] = self.ida_user
+        dataset_data['title'] = DATASET_TITLES[3]
+        dataset_data['cumulative_state'] = 1
+        dataset_data['fileset'] = {
+            "storage_service": "ida",
+            "csc_project": self.ida_project,
+            "directory_actions": [
+                {
+                    "action": "add",
+                    "pathname": "/testdata/baseline/"
+                }
+            ]
+        }
+        response = requests.post(f"{os.environ['METAX_URL']}/datasets", headers=self.metax_headers, json=dataset_data)
+        self.assertEqual(response.status_code, 201, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
+        dataset = response.json()
+        dataset_id_4 = dataset.get('id')
+        self.assertIsNotNone(dataset_id_4)
+
         # --------------------------------------------------------------------------------
 
         print(f"Generating dataset share for open test dataset {dataset_id_1} ...")
@@ -193,6 +214,11 @@ class TestAppsupport(unittest.TestCase):
 
         print(f"Generating dataset share for external test dataset {dataset_id_3} ...")
         cmd = f"{cmd_base}/generate-dataset-share {dataset_id_3} >/dev/null"
+        result = subprocess.run(cmd, shell=True, capture_output=True, text=True, check=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+        print(f"Generating dataset share for cumulative test dataset {dataset_id_4} ...")
+        cmd = f"{cmd_base}/generate-dataset-share {dataset_id_4} >/dev/null"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True, check=True)
         self.assertEqual(result.returncode, 0, result.stderr)
 
@@ -223,6 +249,11 @@ class TestAppsupport(unittest.TestCase):
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True, check=True)
         self.assertEqual(result.returncode, 0, result.stderr)
 
+        print(f"Full detached dataset RO-Crate validation for cumulative test dataset {dataset_id_4} ...")
+        cmd = f"{cmd_base}/validate-ro-crate {dataset_id_4} --detached --full >/dev/null"
+        result = subprocess.run(cmd, shell=True, capture_output=True, text=True, check=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
         print(f"Full attached dataset RO-Crate validation for open test dataset {dataset_id_1} ...")
         cmd = f"{cmd_base}/validate-ro-crate {dataset_id_1} --full >/dev/null"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True, check=True)
@@ -237,6 +268,11 @@ class TestAppsupport(unittest.TestCase):
         cmd = f"{cmd_base}/validate-ro-crate {dataset_id_3} --full >/dev/null"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
         self.assertEqual(result.returncode, 1, result.stderr)
+
+        print(f"Full attached dataset RO-Crate validation for cumulative test dataset {dataset_id_4} ...")
+        cmd = f"{cmd_base}/validate-ro-crate {dataset_id_4} --full >/dev/null"
+        result = subprocess.run(cmd, shell=True, capture_output=True, text=True, check=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
 
         # --------------------------------------------------------------------------------
 
@@ -629,20 +665,161 @@ class TestAppsupport(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertTrue(f"Usage: {script}" in result.stdout, result.stdout)
 
-        # TODO
-        # Update the description of an existing dataset
-        # Make on of the test datasets cumulative and add a file
-        # Run script and verify both and only those two dataset shares were updated
-
-        print(f"Update all modified dataset shares")
+        print(f"Update all modified dataset shares (none modified)")
         cmd = f"{cmd_base}/{script}"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertTrue(f"Skipping dataset {dataset_id_1}" in result.stdout)
+        self.assertTrue(f"Skipping dataset {dataset_id_2}" in result.stdout)
+        self.assertTrue(f"Skipping dataset {dataset_id_3}" in result.stdout)
+        self.assertTrue(f"Skipping dataset {dataset_id_4}" in result.stdout)
+
+        print(f"Record current state of metadata and preview for open dataset {dataset_id_1}")
+
+        dataset_share_root = f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_1}"
+        detached_metadata_file = f"{dataset_share_root}-ro-crate-metadata.json"
+        detached_metadata_file_checksum = f"{detached_metadata_file}.sha256"
+        attached_preview_file = f"{dataset_share_root}/ro-crate-preview.html"
+        attached_metadata_file = f"{dataset_share_root}/ro-crate-metadata.json"
+        attached_metadata_file_checksum = f"{attached_metadata_file}.sha256"
+
+        detached_metadata_file_1_old_size = os.stat(detached_metadata_file).st_size
+        detached_metadata_file_1_old_modified = os.stat(detached_metadata_file).st_mtime
+        attached_preview_file_1_old_size = os.stat(attached_preview_file).st_size
+        attached_preview_file_1_old_modified = os.stat(attached_preview_file).st_mtime
+        attached_metadata_file_1_old_size = os.stat(attached_metadata_file).st_size
+        attached_metadata_file_1_old_modified = os.stat(attached_metadata_file).st_mtime
+
+        print(f"Record current state of metadata and preview for cumulative dataset {dataset_id_4}")
+
+        dataset_share_root = f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_4}"
+        detached_metadata_file = f"{dataset_share_root}-ro-crate-metadata.json"
+        detached_metadata_file_checksum = f"{detached_metadata_file}.sha256"
+        attached_preview_file = f"{dataset_share_root}/ro-crate-preview.html"
+        attached_metadata_file = f"{dataset_share_root}/ro-crate-metadata.json"
+        attached_metadata_file_checksum = f"{attached_metadata_file}.sha256"
+
+        detached_metadata_file_4_old_size = os.stat(detached_metadata_file).st_size
+        detached_metadata_file_4_old_modified = os.stat(detached_metadata_file).st_mtime
+        attached_preview_file_4_old_size = os.stat(attached_preview_file).st_size
+        attached_preview_file_4_old_modified = os.stat(attached_preview_file).st_mtime
+        attached_metadata_file_4_old_size = os.stat(attached_metadata_file).st_size
+        attached_metadata_file_4_old_modified = os.stat(attached_metadata_file).st_mtime
+        new_content_file_link_4 = f"{dataset_share_root}/dataset/testdata/test01.dat"
+
+        print(f"Verify new file to be added to cumulative dataset {dataset_id_4} has no link in dataset share")
+        self.assertFalse(os.path.exists(new_content_file_link_4))
+
+        print(f"Update the description of open dataset {dataset_id_1}")
+
+        response = requests.get(f"{os.environ['METAX_URL']}/datasets/{dataset_id_1}", headers=self.metax_headers)
+        self.assertEqual(response.status_code, 200)
+        dataset_data = response.json()
+        if isinstance(dataset_data.get('description'), dict):
+            for lang in dataset_data['description']:
+                dataset_data['description'][lang] += " --- UPDATED ---"
+        elif isinstance(dataset_data.get('description'), str):
+            dataset_data['description'] += " --- UPDATED ---"
+        else:
+            dataset_data['description'] = " --- UPDATED ---"
+        response = requests.patch(
+            f"{os.environ['METAX_URL']}/datasets/{dataset_id_1}",
+            headers=self.metax_headers,
+            json=dataset_data
+        )
+        self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
+
+        print(f"Add new files to cumulative dataset {dataset_id_4}")
+
+        response = requests.get(f"{os.environ['METAX_URL']}/datasets/{dataset_id_4}", headers=self.metax_headers)
+        self.assertEqual(response.status_code, 200)
+        dataset_data = response.json()
+        dataset_data['fileset'] = {
+            "storage_service": "ida",
+            "csc_project": self.ida_project,
+            "directory_actions": [
+                {
+                    "action": "add",
+                    "pathname": "/testdata/"
+                }
+            ]
+        }
+        response = requests.patch(
+            f"{os.environ['METAX_URL']}/datasets/{dataset_id_4}",
+            headers=self.metax_headers,
+            json=dataset_data
+        )
+        self.assertEqual(response.status_code, 200, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
+
+        print(f"Update dataset shares for all modified datasets")
+
+        cmd = f"{cmd_base}/{script}"
+        result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertTrue(f"Updating dataset {dataset_id_1}" in result.stdout, result.stdout)
+        self.assertTrue(f"Skipping dataset {dataset_id_2}" in result.stdout, result.stdout)
+        self.assertTrue(f"Skipping dataset {dataset_id_3}" in result.stdout, result.stdout)
+        self.assertTrue(f"Updating dataset {dataset_id_4}" in result.stdout, result.stdout)
+
+        print(f"Record updated state of metadata and preview for open dataset {dataset_id_1}")
+
+        dataset_share_root = f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_1}"
+        detached_metadata_file = f"{dataset_share_root}-ro-crate-metadata.json"
+        detached_metadata_file_checksum = f"{detached_metadata_file}.sha256"
+        attached_preview_file = f"{dataset_share_root}/ro-crate-preview.html"
+        attached_metadata_file = f"{dataset_share_root}/ro-crate-metadata.json"
+        attached_metadata_file_checksum = f"{attached_metadata_file}.sha256"
+
+        detached_metadata_file_1_updated_size = os.stat(detached_metadata_file).st_size
+        detached_metadata_file_1_updated_modified = os.stat(detached_metadata_file).st_mtime
+        attached_preview_file_1_updated_size = os.stat(attached_preview_file).st_size
+        attached_preview_file_1_updated_modified = os.stat(attached_preview_file).st_mtime
+        attached_metadata_file_1_updated_size = os.stat(attached_metadata_file).st_size
+        attached_metadata_file_1_updated_modified = os.stat(attached_metadata_file).st_mtime
+
+        print(f"Record updated state of metadata and preview for cumulative dataset {dataset_id_4}")
+
+        dataset_share_root = f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_4}"
+        detached_metadata_file = f"{dataset_share_root}-ro-crate-metadata.json"
+        detached_metadata_file_checksum = f"{detached_metadata_file}.sha256"
+        attached_preview_file = f"{dataset_share_root}/ro-crate-preview.html"
+        attached_metadata_file = f"{dataset_share_root}/ro-crate-metadata.json"
+        attached_metadata_file_checksum = f"{attached_metadata_file}.sha256"
+
+        detached_metadata_file_4_updated_size = os.stat(detached_metadata_file).st_size
+        detached_metadata_file_4_updated_modified = os.stat(detached_metadata_file).st_mtime
+        attached_preview_file_4_updated_size = os.stat(attached_preview_file).st_size
+        attached_preview_file_4_updated_modified = os.stat(attached_preview_file).st_mtime
+        attached_metadata_file_4_updated_size = os.stat(attached_metadata_file).st_size
+        attached_metadata_file_4_updated_modified = os.stat(attached_metadata_file).st_mtime
+
+        print(f"Verify metadata and preview were updated for open dataset {dataset_id_1}")
+        self.assertNotEqual(detached_metadata_file_1_old_size, detached_metadata_file_1_updated_size)
+        self.assertNotEqual(detached_metadata_file_1_old_modified, detached_metadata_file_1_updated_modified)
+        self.assertNotEqual(attached_preview_file_1_old_size, attached_preview_file_1_updated_size)
+        self.assertNotEqual(attached_preview_file_1_old_modified, attached_preview_file_1_updated_modified)
+        self.assertNotEqual(attached_metadata_file_1_old_size, attached_metadata_file_1_updated_size)
+        self.assertNotEqual(attached_metadata_file_1_old_modified, attached_metadata_file_1_updated_modified)
+
+        print(f"Verify metadata and preview were updated for cumulative dataset {dataset_id_4}")
+        self.assertNotEqual(detached_metadata_file_4_old_size, detached_metadata_file_4_updated_size)
+        self.assertNotEqual(detached_metadata_file_4_old_modified, detached_metadata_file_4_updated_modified)
+        self.assertNotEqual(attached_preview_file_4_old_size, attached_preview_file_4_updated_size)
+        self.assertNotEqual(attached_preview_file_4_old_modified, attached_preview_file_4_updated_modified)
+        self.assertNotEqual(attached_metadata_file_4_old_size, attached_metadata_file_4_updated_size)
+        self.assertNotEqual(attached_metadata_file_4_old_modified, attached_metadata_file_4_updated_modified)
+
+        print(f"Verify new file link added to dataset share of cumulative dataset {dataset_id_4}")
+        self.assertTrue(os.path.exists(new_content_file_link_4))
 
         print(f"Force update all existing dataset shares")
         cmd = f"{cmd_base}/{script} --force"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertTrue(f"Updating dataset {dataset_id_1}" in result.stdout)
+        self.assertTrue(f"Updating dataset {dataset_id_2}" in result.stdout)
+        self.assertTrue(f"Updating dataset {dataset_id_3}" in result.stdout)
+        self.assertTrue(f"Updating dataset {dataset_id_4}" in result.stdout)
 
         # generate-manifests
 

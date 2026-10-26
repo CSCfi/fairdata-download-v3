@@ -41,6 +41,7 @@ import pwd
 import grp
 import errno
 import stat
+import uuid
 import shutil
 import urllib3
 import pathlib
@@ -58,10 +59,35 @@ from download.metax2rocrate import convert_metax_to_detached_rocrate, convert_by
 
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
+# Enforce UTF-8 default encoding for Python IO
+os.environ["PYTHONUTF8"] = "1"
 sys.stdout.reconfigure(encoding='utf-8', line_buffering=True)
 sys.stderr.reconfigure(encoding='utf-8', line_buffering=True)
 
-logger = logging.getLogger("download")
+
+# === Setup basic logging ===
+
+
+logging.Formatter.converter = time.gmtime
+
+if os.environ.get("DEBUG", "false") == "true":
+    log_level = logging.DEBUG
+else:
+    log_level = logging.INFO
+
+log_file = "/var/log/fairdata-download-v3/core.log"
+
+logging.basicConfig(
+    level=log_level,
+    filename=log_file,
+    filemode="a",
+    format="%(asctime)s download %(levelname)s %(message)s",
+    datefmt="%Y-%m-%dT%H:%M:%SZ",
+    force=True,
+)
+
+logger = logging.getLogger("core")
+
 
 PROJECT_USER_PREFIX = 'PSO_'
 STAGING_FOLDER_SUFFIX = '+'
@@ -378,18 +404,8 @@ def fetch_metax_dataset_files(dataset_id: str) -> list[dict]:
 
 def dataset_share_is_available(dataset_id: str) -> bool:
 
-    dataset_share_root = f"{get_required_env_var('DOWNLOAD_CACHE_DIR')}/dataset-shares/{dataset_id}"
-
-    # Check for detached dataset RO-Crate metadata checksum sentinel file
-    metadata_pathname = f"{dataset_share_root}-ro-crate-metadata.json"
-    checksum_pathname = f"{metadata_pathname}.sha256"
-    if not os.path.exists(checksum_pathname):
-        return False
-
     # Check for attached dataset RO-Crate metadata checksum sentinel file
-    metadata_pathname = f"{dataset_share_root}/ro-crate-metadata.json"
-    checksum_pathname = f"{metadata_pathname}.sha256"
-    if os.path.exists(metadata_pathname) and not os.path.exists(checksum_pathname):
+    if not os.path.exists(f"{get_required_env_var('DOWNLOAD_CACHE_DIR')}/dataset-shares/{dataset_id}/ro-crate-metadata.json.sha256"):
         return False
 
     return True
@@ -653,8 +669,8 @@ def generate_temporary_dataset_share_access_details(dataset_id: str, scope: str,
         </ol>
     </p>
     <p>
-        The successfully mounted dataset will appear under <code>This&nbsp;PC</code> with the chosen drive letter and
-        the dataset will be available in the subfolder <code>{dataset_id}</code>.
+        The successfully mounted dataset will appear under <code class="nocopy">This&nbsp;PC</code> with the chosen drive letter and
+        the dataset will be available in the subfolder <code class="nocopy">{dataset_id}</code>.
     </p>
 </div>
 """
@@ -674,8 +690,8 @@ def generate_temporary_dataset_share_access_details(dataset_id: str, scope: str,
         </ol>
     </p>
     <p>
-        Liitetty aineisto näkyy <code>Tämä&nbsp;PC</code> -kohdassa valitulla asemakirjaimella ja aineisto on
-        saatavilla alikansiossa <code>{dataset_id}</code>.
+        Liitetty aineisto näkyy <code class="nocopy">Tämä&nbsp;PC</code> -kohdassa valitulla asemakirjaimella ja aineisto on
+        saatavilla alikansiossa <code class="nocopy">{dataset_id}</code>.
     </p>
 </div>
 """
@@ -695,8 +711,8 @@ def generate_temporary_dataset_share_access_details(dataset_id: str, scope: str,
         </ol>
     </p>
     <p>
-        Den monterade dataset visas under <code>Den&nbsp;här&nbsp;datorn</code> med den valda enhetsbeteckningen
-        och dataset finns tillgängligt i undermappen <code>{dataset_id}</code>.
+        Den monterade dataset visas under <code class="nocopy">Den&nbsp;här&nbsp;datorn</code> med den valda enhetsbeteckningen
+        och dataset finns tillgängligt i undermappen <code class="nocopy">{dataset_id}</code>.
     </p>
 </div>
 """
@@ -716,7 +732,7 @@ def generate_temporary_dataset_share_access_details(dataset_id: str, scope: str,
         </ol>
     </p>
     <p>
-        The successfully mounted dataset will be accessible as <code>/Volumes/{access_id}/{dataset_id}</code>
+        The successfully mounted dataset will be accessible as <code class="nocopy">/Volumes/{access_id}/{dataset_id}</code>
     </p>
 </div>
 """
@@ -735,7 +751,7 @@ def generate_temporary_dataset_share_access_details(dataset_id: str, scope: str,
         </ol>
     </p>
     <p>
-        Liitetty aineisto on käytettävissä polussa <code>/Volumes/{access_id}/{dataset_id}</code>
+        Liitetty aineisto on käytettävissä polussa <code class="nocopy">/Volumes/{access_id}/{dataset_id}</code>
     </p>
 </div>
 """
@@ -754,7 +770,7 @@ def generate_temporary_dataset_share_access_details(dataset_id: str, scope: str,
         </ol>
     </p>
     <p>
-        Det monterade dataset kommer att vara tillgängligt som <code>/Volumes/{access_id}/{dataset_id}</code>
+        Det monterade dataset kommer att vara tillgängligt som <code class="nocopy">/Volumes/{access_id}/{dataset_id}</code>
     </p>
 </div>
 """
@@ -777,8 +793,8 @@ def generate_temporary_dataset_share_access_details(dataset_id: str, scope: str,
         </ol>
     </p>
     <p>
-        The mounted dataset will appear in the left sidebar under "Other Locations" as <code>{access_id}</code> and can be
-        accessed under <code>/run/user/&lt;uid&gt;/gvfs/dav:host={download_host},ssl=true,user={access_id},prefix=%2Fwebdav/{access_id}/{dataset_id}</code>.
+        The mounted dataset will appear in the left sidebar under "Other Locations" as <code class="nocopy">{access_id}</code> and can be
+        accessed under <code class="nocopy">/run/user/&lt;uid&gt;/gvfs/dav:host={download_host},ssl=true,user={access_id},prefix=%2Fwebdav/{access_id}/{dataset_id}</code>.
     </p>
     <p>
         Other variants of Linux should work similarly. Consult the user documentation for your specific variant of
@@ -804,9 +820,9 @@ def generate_temporary_dataset_share_access_details(dataset_id: str, scope: str,
         </ol>
     </p>
     <p>
-        Liitetty aineisto näkyy vasemmassa sivupalkissa "Other Locations" -kohdassa nimellä <code>{access_id}</code>
+        Liitetty aineisto näkyy vasemmassa sivupalkissa "Other Locations" -kohdassa nimellä <code class="nocopy">{access_id}</code>
         ja siihen pääsee käsiksi polusta
-        <code>/run/user/&lt;uid&gt;/gvfs/dav:host={download_host},ssl=true,user={access_id},prefix=%2Fwebdav/{access_id}/{dataset_id}</code>.
+        <code class="nocopy">/run/user/&lt;uid&gt;/gvfs/dav:host={download_host},ssl=true,user={access_id},prefix=%2Fwebdav/{access_id}/{dataset_id}</code>.
     </p>
     <p>
         Muiden Linux-jakeluiden tulisi toimia samankaltaisesti. Katso käyttöohjeet omalle Linux-variantillesi tai
@@ -832,8 +848,8 @@ def generate_temporary_dataset_share_access_details(dataset_id: str, scope: str,
         </ol>
     </p>
     <p>
-        Det monterade dataset visas i sidofältet under ”Andra platser” som <code>{access_id}</code> och kan nås
-        under <code>/run/user/&lt;uid&gt;/gvfs/dav:host={download_host},ssl=true,user={access_id},prefix=%2Fwebdav/{access_id}/{dataset_id}</code>.
+        Det monterade dataset visas i sidofältet under ”Andra platser” som <code class="nocopy">{access_id}</code> och kan nås
+        under <code class="nocopy">/run/user/&lt;uid&gt;/gvfs/dav:host={download_host},ssl=true,user={access_id},prefix=%2Fwebdav/{access_id}/{dataset_id}</code>.
     </p>
     <p>
         Andra Linux-varianter bör fungera på liknande sätt. Se användardokumentationen för din specifika
@@ -848,10 +864,10 @@ def generate_temporary_dataset_share_access_details(dataset_id: str, scope: str,
         To mount the dataset locally using rclone, execute the following command in a terminal:
     </p>
     <p>
-        <code>{rclone_mount}</code>
+        <code class="nocopy">{rclone_mount}</code>
     </p>
     <p>
-        The successfully mounted dataset will be available in <code>./{target}</code>
+        The successfully mounted dataset will be available in <code class="nocopy">./{target}</code>
     </p>
 </div>
 """
@@ -861,10 +877,10 @@ def generate_temporary_dataset_share_access_details(dataset_id: str, scope: str,
         Liittääksesi aineiston paikallisesti rclonen avulla, suorita seuraava komento terminaalissa:
     </p>
     <p>
-        <code>{rclone_mount}</code>
+        <code class="nocopy">{rclone_mount}</code>
     </p>
     <p>
-        Onnistuneesti liitetty aineisto on saatavilla kohteessa <code>./{target}</code>
+        Onnistuneesti liitetty aineisto on saatavilla kohteessa <code class="nocopy">./{target}</code>
     </p>
 </div>
 """
@@ -874,10 +890,10 @@ def generate_temporary_dataset_share_access_details(dataset_id: str, scope: str,
         För att montera dataset lokalt med rclone, kör följande kommando i en terminal:
     </p>
     <p>
-        <code>{rclone_mount}</code>
+        <code class="nocopy">{rclone_mount}</code>
     </p>
     <p>
-        Det monterade dataset kommer att finnas tillgängligt i <code>./{target}</code>
+        Det monterade dataset kommer att finnas tillgängligt i <code class="nocopy">./{target}</code>
     </p>
 </div>
 """
@@ -888,10 +904,10 @@ def generate_temporary_dataset_share_access_details(dataset_id: str, scope: str,
         To download the dataset using rclone, execute the following command in a terminal:
     </p>
     <p>
-        <code>{rclone_copy}</code>
+        <code class="nocopy">{rclone_copy}</code>
     </p>
     <p>
-        The successfully downloaded dataset will be available in <code>./{dataset_id}</code>
+        The successfully downloaded dataset will be available in <code class="nocopy">./{dataset_id}</code>
     </p>
 </div>
 """
@@ -901,10 +917,10 @@ def generate_temporary_dataset_share_access_details(dataset_id: str, scope: str,
         Ladataksesi aineiston rclonen avulla, suorita seuraava komento terminaalissa:
     </p>
     <p>
-        <code>{rclone_copy}</code>
+        <code class="nocopy">{rclone_copy}</code>
     </p>
     <p>
-        <code>Onnistuneesti ladattu aineisto on saatavilla kohteessa <code>./{dataset_id}</code>
+        Onnistuneesti ladattu aineisto on saatavilla kohteessa <code class="nocopy">./{dataset_id}</code>
     </p>
 </div>
 """
@@ -914,10 +930,10 @@ def generate_temporary_dataset_share_access_details(dataset_id: str, scope: str,
         För att ladda ner datasetet med rclone, kör följande kommando i en terminal:
     </p>
     <p>
-        <code>{rclone_copy}</code>
+        <code class="nocopy">{rclone_copy}</code>
     </p>
     <p>
-        <code>Det nedladdade datasetet kommer att finnas tillgängligt i <code>./{dataset_id}</code>
+        Det nedladdade datasetet kommer att finnas tillgängligt i <code class="nocopy">./{dataset_id}</code>
     </p>
 </div>
 """
@@ -1801,6 +1817,10 @@ def convert_detached_rocrate_to_attached_rocrate(detached_rocrate: dict) -> tupl
         elif object_type == "File":
             pathname = object_id.split("#")[-1]
             package_id = f"dataset/{pathname}"
+            if object.get("contentSize") is None:
+                raise Exception("The file {package_id} does not have a content size defined")
+            if object.get("sha256") is None:
+                raise Exception("The file {package_id} does not have a checksum defined")
             object["@id"] = package_id
             object["sameAs"] = { "@id": object_id }
             file_map[object_id] = package_id
@@ -1981,56 +2001,68 @@ def validate_rocrate(pathname: str, detached: bool = False, full: bool = False) 
     Returns: ValidationResult object from roc-validator
     """
 
-    if not os.path.exists(pathname):
-        raise Exception(f"Dataset RO-Crate {pathname} does not exist")
+    try:
 
-    cache_path = "/var/cache/fairdata-download-v3/rocrate-validator/http_cache"
-    crate_root_dir = os.path.dirname(pathname) or "."
+        if not os.path.exists(pathname):
+            raise Exception(f"Dataset RO-Crate {pathname} does not exist")
 
-    # 1. Fast Mode (full=False): Prune in-memory graph
-    if not full:
+        cache_path = pathlib.Path("/var/cache/fairdata-download-v3/rocrate-validator/http_cache")
+        temp_dir = None
 
-        with open(pathname, "r", encoding="utf-8") as f:
-            metadata_dict: dict[str, Any] = json.load(f)
+        print(f"Validate RO-Crate: pathname: {pathname}")
+        print(f"Validate RO-Crate: detached: {detached}")
+        print(f"Validate RO-Crate: full:     {full}")
 
-        graph: list[dict[str, Any]] = metadata_dict.get("@graph", [])
-        pruned_graph: list[dict[str, Any]] = []
+        # 1. Fast Mode (full=False): Prune in-memory graph
+        if not full:
 
-        for entity in graph:
-            entity_id: str = entity.get("@id", "")
-            entity_type: str | list[str] = entity.get("@type", "")
+            temp_dir = os.path.join("/var/tmp", f"rocrate-{uuid.uuid4().hex[:8]}")
+            print(f"Validate RO-Crate: temp dir: {temp_dir}")
 
-            # Normalize type checking to handle string or list of types
-            types = [entity_type] if isinstance(entity_type, str) else entity_type
+            with open(pathname, "r", encoding="utf-8") as f:
+                metadata_dict: dict[str, Any] = json.load(f)
 
-            # Keep entity if it is NOT a File, or if it is specifically the metadata descriptor file
-            is_file = "File" in types
-            is_metadata_descriptor = (entity_id == "ro-crate-metadata.json" or entity_id.endswith("-ro-crate-metadata.json"))
+            graph: list[dict[str, Any]] = metadata_dict.get("@graph", [])
+            pruned_graph: list[dict[str, Any]] = []
 
-            # Clear 'hasPart' references on Dataset entities to break links to pruned files except for root attached datset
-            if "hasPart" in entity:
-                if not detached and entity_id != "./":
-                    entity["hasPart"] = []
+            print(f"Validate RO-Crate: complete: {len(graph)} objects")
 
-            if not is_file or is_metadata_descriptor:
-                pruned_graph.append(entity)
+            for entity in graph:
+                entity_id: str = entity.get("@id", "")
+                entity_type: str | list[str] = entity.get("@type", "")
 
-        metadata_dict["@graph"] = pruned_graph
+                # Normalize type checking to handle string or list of types
+                types = [entity_type] if isinstance(entity_type, str) else entity_type
 
-        settings = services.ValidationSettings(
-            rocrate_uri=crate_root_dir,
-            metadata_dict=metadata_dict,
-            metadata_only=True,  # in-memory pruned validation is strictly metadata-only
-            profile_identifier="ro-crate-1.2",
-            cache_path=cache_path,
-            requirement_severity=models.Severity.REQUIRED,
-        )
+                # Keep entity if it is NOT a File, or if it is specifically the metadata descriptor file
+                is_file = "File" in types
+                is_metadata_descriptor = (entity_id == "ro-crate-metadata.json" or entity_id.endswith("-ro-crate-metadata.json"))
 
-    # 2. Full Mode (full=True): Validate direct metadata file or directory payload
-    else:
-        # If detached, validate the JSON file directly (metadata only).
-        # Otherwise, validate the dataset directory containing the metadata file.
-        target_uri = pathname if detached else crate_root_dir
+                # Clear 'hasPart' references on Dataset entities to break links to pruned files except for root attached datset
+                if "hasPart" in entity:
+                    if detached or entity_id != "./":
+                        entity["hasPart"] = []
+
+                if not is_file or is_metadata_descriptor:
+                    pruned_graph.append(entity)
+
+            metadata_dict["@graph"] = pruned_graph
+
+            print(f"Validate RO-Crate: pruned:   {len(pruned_graph)} objects")
+
+            basename = os.path.basename(pathname)
+            temp_pathname = os.path.join(temp_dir, basename)
+            create_output_file(temp_pathname, serialize_json(metadata_dict))
+            print(f"Validate RO-Crate: tempfile: {temp_pathname}")
+
+            if not detached:
+                os.makedirs(f"{temp_dir}/dataset", exist_ok=True)
+
+            target_uri = temp_pathname if detached else temp_dir
+
+        # 2. Full Mode (full=True): Validate direct detached dataset metadata file or attached dataset directory
+        else:
+            target_uri = pathname if detached else os.path.dirname(pathname)
 
         settings = services.ValidationSettings(
             rocrate_uri=target_uri,
@@ -2040,7 +2072,11 @@ def validate_rocrate(pathname: str, detached: bool = False, full: bool = False) 
             requirement_severity=models.Severity.REQUIRED,
         )
 
-    return services.validate(settings)
+        return services.validate(settings)
+
+    finally:
+        if temp_dir and os.path.exists(temp_dir):
+            shutil.rmtree(temp_dir, ignore_errors=True)
 
 
 def generate_dataset_share(dataset_id: str, force: bool = False, update: bool = False):
@@ -2063,18 +2099,12 @@ def generate_dataset_share(dataset_id: str, force: bool = False, update: bool = 
 
     dataset_share_root = f"{download_cache_root}/dataset-shares/{dataset_id}"
 
-    # Only allow update if share exists and is ready (metadata files exist and are valid)
+    # Only allow update if share exists
     if (
         update
-        and (
-            not os.path.exists(f"{dataset_share_root}-ro-crate-metadata.json.sha256")
-            or (
-                os.path.exists(f"{dataset_share_root}/ro-crate-metadata.json")
-                and not os.path.exists(f"{dataset_share_root}/ro-crate-metadata.json.sha256")
-            )
-        )
+        and not os.path.exists(dataset_share_root)
     ):
-        raise Exception(f"Dataset share {dataset_id} does not exist or is not ready")
+        raise Exception(f"Dataset share {dataset_id} does not exist")
 
     # If the dataset share exists and not force or update, stop
     if (
@@ -2109,6 +2139,7 @@ def generate_dataset_share(dataset_id: str, force: bool = False, update: bool = 
     print("Verifying dataset exists and is actively published ...")
 
     metax_dataset = fetch_metax_dataset(dataset_id)
+    dataset_is_cumulative = metax_dataset.get("cumulative_state", 0) != 0
     generated = new_timestamp()
     download_host = get_required_env_var('DOWNLOAD_HOST')
     domain = get_service_domain(download_host)
@@ -2124,6 +2155,7 @@ def generate_dataset_share(dataset_id: str, force: bool = False, update: bool = 
     show_file_metadata = metax_dataset.get("access_rights", {}).get("show_file_metadata", True)
 
     if fileset:
+        print("Retrieving dataset file metadata ...")
         dataset_files = fetch_metax_dataset_files(dataset_id)
         filecount = len(dataset_files)
         print(f"Dataset file count: {filecount}")
@@ -2151,13 +2183,13 @@ def generate_dataset_share(dataset_id: str, force: bool = False, update: bool = 
 
     print(f"Validating detached RO-Crate ...")
     result = validate_rocrate(f"{dataset_share_root}-ro-crate-metadata.json", detached = True, full = full_rocrate_validation)
-    if result.has_issues():
+    if result and result.has_issues():
         messages = ""
         for issue in result.get_issues():
             message = f"Detected detached RO-Crate {issue.severity.name} issue with check \"{issue.check.identifier}\": {issue.message}"
             print(message, file=sys.stderr)
             messages += f"{message}\n"
-        raise Exception(f"Detached RO-Crate is invalid:\n{messages}")
+        raise Exception(f"Detached RO-Crate {dataset_id} is invalid:\n{messages}")
 
     print(f"Generating detached dataset RO-Crate checksum ...")
     csum_result = subprocess.run(
@@ -2196,8 +2228,13 @@ def generate_dataset_share(dataset_id: str, force: bool = False, update: bool = 
         if filecount == 0:
             raise Exception("Failed to retrieve dataset file metadata from Metax")
         else:
-            print("Mirroring dataset files stored in IDA ...")
-            mirror_dataset_files(dataset_id, dataset_files, frozen_area_root, dataset_share_root)
+            if not update or dataset_is_cumulative:
+                print("Mirroring dataset files stored in IDA ...")
+                if dataset_is_cumulative:
+                    for root, dirs, _ in os.walk(dataset_share_root):
+                        for d in dirs:
+                            os.chmod(os.path.join(root, d), 0o770)
+                mirror_dataset_files(dataset_id, dataset_files, frozen_area_root, dataset_share_root)
 
             if not update:
                 print(f"Adding static resources ...")
@@ -2239,7 +2276,7 @@ def generate_dataset_share(dataset_id: str, force: bool = False, update: bool = 
 
             print(f"Validating attached RO-Crate ...")
             result = validate_rocrate(f"{dataset_share_root}/ro-crate-metadata.json", detached = False, full = full_rocrate_validation)
-            if result.has_issues():
+            if result and result.has_issues():
                 messages = ""
                 for issue in result.get_issues():
                     message = f"Detected attached RO-Crate {issue.severity.name} issue with check \"{issue.check.identifier}\": {issue.message}"
@@ -2279,7 +2316,7 @@ def generate_dataset_share(dataset_id: str, force: bool = False, update: bool = 
         print(f"{msg}")
         logger.info(msg)
 
-    if not update:
+    if not update or dataset_is_cumulative:
         print(f"Fixing package permissions ...")
         fix_permissions(dataset_share_root)
         make_read_only(dataset_share_root)
@@ -2304,6 +2341,7 @@ def flush_dataset_share(dataset_id: str) -> None:
     share_root = os.path.join(download_cache_root, "dataset-shares", dataset_id)
     metadata_json_path = f"{share_root}-ro-crate-metadata.json"
     metadata_json_checksum_path = f"{metadata_json_path}.sha256"
+    metadata_json_pruned_path = f"{metadata_json_path}_PRUNED"
     metadata_json_disabled_path = f"{metadata_json_path}.sha256_DISABLED"
     validation_errors_path = f"{share_root}-VALIDATON_ERRORS"
 
@@ -2326,6 +2364,12 @@ def flush_dataset_share(dataset_id: str) -> None:
             os.remove(metadata_json_disabled_path)
         except Exception as e:
             raise Exception(f"Failed to flush dataset share detached RO-Crate metadata disabled checksum file for {dataset_id}: {e}")
+
+    if os.path.isfile(metadata_json_pruned_path):
+        try:
+            os.remove(metadata_json_pruned_path)
+        except Exception as e:
+            raise Exception(f"Failed to flush dataset share detached RO-Crate metadata pruned file for {dataset_id}: {e}")
 
     if os.path.isfile(validation_errors_path):
         try:

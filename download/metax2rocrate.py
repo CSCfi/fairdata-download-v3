@@ -286,7 +286,7 @@ def convert_metax_to_detached_rocrate(metax_dataset: dict, metax_dataset_files: 
     rocrate_dataset["name"] = get_lang_string(metax_dataset.get("title")) or metax_dataset_id
 
     # Description
-    rocrate_dataset["description"] = get_lang_string(metax_dataset.get("description"))
+    rocrate_dataset["description"] = get_lang_string(metax_dataset.get("description")) or f"Dataset {metax_dataset_id}"
 
     # Data Catalog
     data_catalog = metax_dataset["data_catalog"]
@@ -371,9 +371,15 @@ def convert_metax_to_detached_rocrate(metax_dataset: dict, metax_dataset_files: 
                 added_to_graph[id] = True
 
     # Published
-    published = normalize_timestamp(metax_dataset.get("issued"))
+    published = normalize_timestamp(
+        metax_dataset.get("issued")
+        or metax_dataset.get("created")
+        or metax_dataset.get("record_created")
+    )
     if published:
         rocrate_dataset["datePublished"] = published[:10]
+    else:
+        raise Exception ("Metax metadata defines no suitable publication timestamp")
 
     # Created (earliest defined relevant timestamp)
     keys = [
@@ -594,12 +600,19 @@ def convert_metax_to_detached_rocrate(metax_dataset: dict, metax_dataset_files: 
     for file in metax_dataset_files:
         pathname = file["pathname"].lstrip("/")
         id = f"{dataset_identifier}#{url_escape_rocrate_id(pathname)}"
+        checksum_uri = file.get("checksum") or ""
+        prefix, sep, checksum = checksum_uri.partition(":")
+        if not sep or not prefix or prefix != "sha256":
+            checksum = None
+        size = file.get("size")
+        if size is not None:
+            size = str(size)
         ro_file = {
             "@id": id,
             "@type": "File",
             "name": pathname,
-            "contentSize": str(file["size"]),
-            "sha256": file["checksum"].replace("sha256:", "")
+            "contentSize": size,
+            "sha256": checksum
         }
         rocrate_dataset["hasPart"].append({ "@id": id })
         rocrate_graph.append(ro_file)

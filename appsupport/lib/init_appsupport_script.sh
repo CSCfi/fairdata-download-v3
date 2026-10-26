@@ -76,6 +76,14 @@ fi
 
 #--------------------------------------------------------------------------------
 
+LANG="C.UTF-8"
+LC_ALL="C.UTF-8"
+PYTHONIOENCODING="utf-8"
+PYTHONUTF8=1
+PYTHONUNBUFFERED=1
+
+#--------------------------------------------------------------------------------
+
 verify_required_value() {
 
     local VARNAME="$1"
@@ -220,5 +228,9 @@ export TEST_DATASET_FILES_JSON
 export TEST_DATASET_DATACITE
 export TEST_DATASET_FROZEN_AREA_ROOT
 export TESTING
+export LANG
+export LC_ALL
 export PYTHON
-export PYTHONUNBUFFERED=1
+export PYTHONIOENCODING
+export PYTHONUTF8
+export PYTHONUNBUFFERED
