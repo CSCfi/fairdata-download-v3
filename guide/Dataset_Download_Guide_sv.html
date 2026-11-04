@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fairdata Dataset Nedladdningsguide</title>
+    <title>Nedladdningsguide för Fairdata-dataset</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 
@@ -28,136 +28,133 @@
             <a href="https://www.fairdata.fi/en" target="_blank">
                 <img src="img/fairdata-logo.svg" alt="Fairdata Logo" style="height: 50px;">
             </a>
-            Fairdata Dataset Nedladdningsguide
+            Nedladdningsguide för Fairdata-dataset
         </h1>
 
         <p>
-            Denna guide innehåller anvisningar för hur man får åtkomst till och laddar ned datasetinnehåll från
-            Fairdata-nedladdningstjänsten via antingen <a href="https://datatracker.ietf.org/doc/html/rfc4918" target="_blank">WebDAV</a>
-            eller <a href="/api/docs" target="_blank">Fairdata-nedladdningstjänstens API</a>, helt eller delvis.
+            Den här guiden beskriver hur du kommer åt och laddar ner ett dataset, helt eller delvis, från Fairdatas
+            nedladdningstjänst via <a href="https://datatracker.ietf.org/doc/html/rfc4918" target="_blank">WebDAV</a>
+            eller via <a href="/api/docs" target="_blank">nedladdningstjänstens API</a>.
         </p>
 
         <nav id="toc" style="font-size: smaller; margin-bottom: 1em;">
             <ul style="list-style: none; margin: 0;">
-                <li><a href="#downloading">Datasetpaketsdelningar</a></li>
-                <li><a href="#mounting_share">Montering av en datasetpaketsdelning</a></li>
+                <li><a href="#downloading">Delning av datasetpaket</a></li>
+                <li><a href="#mounting_share">Montera en delning</a></li>
                 <ul style="list-style: none; padding-left: 1em; margin: 0;">
                     <li><a href="#mounting_share_windows">Windows</a></li>
                     <li><a href="#mounting_share_mac">MacOS</a></li>
                     <li><a href="#mounting_share_linux">Linux (Ubuntu)</a></li>
                     <li><a href="#mounting_share_rclone">Rclone</a></li>
                 </ul>
-                <li><a href="#downloading">Nedladdning av ett datasetpaket</a>
+                <li><a href="#downloading">Ladda ner ett datasetpaket</a>
                     <ul style="list-style: none; padding-left: 1em; margin: 0;">
-                        <li><a href="#downloading_share">Lokal kopia från monterad delning</a></li>
-                        <li><a href="#downloading_rclone">Rclone-kopiering via WebDAV</a></li>
-                        <li><a href="#downloading_zip">Zip-paketnedladdning via nedladdnings-URL</a></li>
+                        <li><a href="#downloading_share">Kopiera från en monterad delning</a></li>
+                        <li><a href="#downloading_rclone">Kopiera med Rclone via WebDAV</a></li>
+                        <li><a href="#downloading_zip">Ladda ner som zip-fil via nedladdningslänk</a></li>
                     </ul>
                 </li>
             </ul>
         </nav>
 
-        <h2 id="shares">Datasetpaketsdelningar</h2>
+        <h2 id="shares">Delning av datasetpaket</h2>
         <p>
-            Fairdata-datasetpaket tillhandahålls via tidsbegränsade temporära delningar som skapas för varje begäran om
-            åtkomst till datasetpaketet.
+            Fairdatas datasetpaket görs tillgängliga via tillfälliga delningar. En ny delning skapas varje gång någon
+            begär åtkomst till ett datasetpaket.
         </p>
         <p>
-            Se <a href="Dataset_Package_Guide_sv.html" target="_blank">Fairdata Datasetpaketsguide</a> för mer information om organisationen
-            och egenskaperna hos Fairdata-datasetpaket.
+            Mer information om hur Fairdatas datasetpaket är uppbyggda finns i
+            <a href="Dataset_Package_Guide_sv.html" target="_blank">guiden till Fairdatas datasetpaket</a>.
         </p>
         <p>
-            För att begära åtkomst till ett datasetpaket, gå i din webbläsare till datafliken för datasetet i <a
-                href="https://etsin.fairdata.fi" target="_blank">Etsin</a> och klicka på knappen ”Ladda ner”.
+            Du begär åtkomst till ett datasetpaket genom att öppna datasetets dataflik i <a
+                href="https://etsin.fairdata.fi" target="_blank">Etsin</a> och klicka på ”Ladda ner”.
             </p>
         <p>
-            Varje datasetpaketsdelning har ett unikt ACCESS_ID och en ACCESS_TOKEN, och kan nås både via en
-            nedladdnings-URL och via WebDAV, med hjälp av ett brett urval av stödda metoder som beskrivs nedan.
+            Varje delning har ett eget ACCESS_ID och en egen ACCESS_TOKEN. Du kan komma åt den både via en
+            nedladdningslänk och via WebDAV, på flera olika sätt som beskrivs nedan.
         </p>
         <p>
-            Datasetpaketsdelningar är tidsbegränsade och upphör att gälla efter en förutbestämd tidsperiod. Om en
-            delning löper ut måste man begära åtkomst till datasetpaketet på nytt, varvid en ny delning skapas med ett
-            nytt ACCESS_ID och en ny ACCESS_TOKEN.
+            Delningarna är tidsbegränsade och slutar gälla efter en viss tid. Om en delning har gått ut måste du begära
+            åtkomst till datasetpaketet på nytt. Då skapas en ny delning med nytt ACCESS_ID och ny ACCESS_TOKEN.
         </p>
 
-        <h3 id="mounting_share">Montering av en datasetpaketsdelning</h3>
+        <h3 id="mounting_share">Montera en delning</h3>
         <p>
-            Det mest effektiva sättet att få åtkomst till ett datasetpaket är att montera datasetpaketsdelningen lokalt
-            på din dator via WebDAV.
+            Det smidigaste sättet att komma åt ett datasetpaket är att montera delningen på din dator via WebDAV.
         </p>
         <p>
-            Att montera en datasetpaketsdelning lokalt förbrukar inget lokalt diskutrymme och säkerställer att
-            datasetpaketets innehåll alltid förblir giltigt, eftersom monterade datasetpaketsdelningar är skrivskyddade
-            och inte kan ändras på den lokala klienten.
+            En monterad delning tar inget diskutrymme på din dator. Den är dessutom skrivskyddad och kan inte ändras
+            från din dator, så innehållet är alltid korrekt.
         </p>
 
         <h4 id="mounting_share_windows">Windows</h4>
         <p>
-            För att montera en datasetdelning lokalt i Windows:
+            Så här monterar du en delning i Windows:
         </p>
         <p>
             <ol>
                 <li>Öppna Utforskaren</li>
-                <li>Högerklicka på "Nätverk" i det vänstra sidofältet och välj "Anslut nätverksenhet"</li>
-                <li>I fältet "Mapp", ange <code>\\download.fairdata.fi@SSL\webdav\ACCESS_ID</code>, markera alternativet "Anslut med andra autentiseringsuppgifter" och klicka på "Slutför"</li>
-                <li>När du blir ombedd att ange autentiseringsuppgifter, fyll i följande:<br>
+                <li>Högerklicka på ”Nätverk” i sidofältet till vänster och välj ”Anslut nätverksenhet”</li>
+                <li>Ange <code>\\download.fairdata.fi@SSL\webdav\ACCESS_ID</code> i fältet ”Mapp”, markera ”Anslut med andra autentiseringsuppgifter” och klicka på ”Slutför”</li>
+                <li>Ange följande när du ombeds logga in:<br>
                     <b class="prompt">Användarnamn:</b> <code>ACCESS_ID</code><br>
                     <b class="prompt">Lösenord:</b> <code>ACCESS_TOKEN</code></li>
             </ol>
         </p>
         <p>
-            Den monterade datasetpaketet visas under <code>Den&nbsp;här&nbsp;datorn</code> med den valda enhetsbeteckningen
-            och datasetpaketet finns tillgängligt i undermappen <code>DATASET_ID</code>.
+            Det monterade datasetpaketet visas under <code>Den&nbsp;här&nbsp;datorn</code> med den enhetsbokstav du valde,
+            och datasetet finns i undermappen <code>DATASET_ID</code>.
         </p>
 
         <h4 id="mounting_share_mac">MacOS</h4>
         <p>
-            För att montera en datasetdelning lokalt i MacOS:
+            Så här monterar du en delning i macOS:
         </p>
         <p>
             <ol>
-                <li>Öppna Finder och tryck Kommando-K eller välj ”Anslut till server” från menyn ”Gå”</li>
-                <li>I fältet för server-URL, ange <code>https://download.fairdata.fi/webdav/ACCESS_ID</code> och klicka på ”Anslut”</li>
-                <li>När du blir ombedd om inloggningsuppgifter, ange följande:<br>
+                <li>Öppna Finder och tryck Kommando-K, eller välj ”Anslut till server” i menyn ”Gå”</li>
+                <li>Ange <code>https://download.fairdata.fi/webdav/ACCESS_ID</code> som serveradress och klicka på ”Anslut”</li>
+                <li>Ange följande när du ombeds logga in:<br>
                     <b class="prompt">Namn:</b> <code>ACCESS_ID</code><br>
                     <b class="prompt">Lösenord:</b> <code>ACCESS_TOKEN</code>
                 </li>
             </ol>
         </p>
         <p>
-            Det monterade datasetpaketet kommer att vara tillgängligt som <code>/Volumes/ACCESS_ID/DATASET_ID</code>
+            Det monterade datasetpaketet finns sedan i <code>/Volumes/ACCESS_ID/DATASET_ID</code>
         </p>
 
         <h4 id="mounting_share_linux">Linux (Ubuntu GNOME/Nautilus)</h4>
         <p>
-            För att montera en datasetdelning lokalt i Linux Ubuntu:
+            Så här monterar du en delning i Ubuntu:
         </p>
         <p>
             <ol>
                 <li>Öppna programmet <b>Filer</b> (Nautilus)</li>
                 <li>Klicka på <b>Andra platser</b> i sidofältet till vänster</li>
-                <li>Längst ned, i fältet ”Anslut till server”, ange
+                <li>Ange
                     <code>davs://ACCESS_ID@download.fairdata.fi/webdav/ACCESS_ID</code>
-                    och klicka på <b>Anslut</b>
+                    i fältet ”Anslut till server” längst ner och klicka på <b>Anslut</b>
                 </li>
-                <li>När du blir ombedd, välj <b>Registrerad användare</b> och ange:<br>
+                <li>Välj <b>Registrerad användare</b> när du ombeds logga in och ange:<br>
                     <b class="prompt-long">Användarnamn:</b> <code>ACCESS_ID</code><br>
                     <b class="prompt-long">Lösenord:</b> <code>ACCESS_TOKEN</code>
                 </li>
             </ol>
         </p>
         <p>
-            Det monterade datasetpaketet visas i sidofältet under ”Andra platser” som <code>ACCESS_ID</code> och kan nås
-            under <code>/run/user/&lt;uid&gt;/gvfs/dav:host=download.fairdata.fi,ssl=true,user=ACCESS_ID,prefix=%2Fwebdav/ACCESS_ID/DATASET_ID</code>.
+            Det monterade datasetpaketet visas i sidofältet under ”Andra platser” som <code>ACCESS_ID</code> och finns
+            i <code>/run/user/&lt;uid&gt;/gvfs/dav:host=download.fairdata.fi,ssl=true,user=ACCESS_ID,prefix=%2Fwebdav/ACCESS_ID/DATASET_ID</code>.
         </p>
         <p>
-            Andra Linux-varianter bör fungera på liknande sätt. Se användardokumentationen för din specifika
-            Linux-variant eller skrivbordsmiljö för instruktioner om hur man monterar fjärrdelningar via WebDAV.
+            Andra Linuxdistributioner fungerar på ungefär samma sätt. Se dokumentationen för din distribution eller
+            skrivbordsmiljö för hur du monterar en WebDAV-resurs.
         </p>
 
         <h4 id="mounting_share_rclone">Rclone</h4>
         <p>
-            För att montera en datasetdelning lokalt med Rclone, kör följande lokala kommandon:
+            Så här monterar du en delning med Rclone:
         </p>
         <pre class="literal-example">
 cd LOCAL_TARGET_DIRECTORY
@@ -168,38 +165,36 @@ rclone mount ':webdav:DATASET_ID' ./DATASET_ID \
 --poll-interval 0 --read-only --no-modtime --umask 022 --allow-other
 </pre>
         <p>
-            Monteringen förblir aktiv i det skalet tills <code>Ctrl-C</code> anges.
+            Delningen är monterad tills du trycker <code>Ctrl-C</code> i terminalen.
         </p>
 
-        <h2 id="downloading">Nedladdning av ett datasetpaket</h2>
+        <h2 id="downloading">Ladda ner ett datasetpaket</h2>
         <p>
-            Datasetpaket kan laddas ned, antingen helt eller delvis, via antingen WebDAV (rekommenderas) eller via
-            Fairdatas nedladdningstjänsts API.
+            Du kan ladda ner hela datasetpaketet eller delar av det via WebDAV (rekommenderas) eller via
+            nedladdningstjänstens API.
         </p>
         <p>
-            Vid nedladdning via WebDAV, oavsett om det gäller en komplett eller partiell nedladdning, sparas innehållet
-            till den lokala lagringen utan Zip-paketering och följer filsystemets struktur för paketets innehåll.
+            När du laddar ner via WebDAV sparas filerna direkt på din dator, utan zip-paketering, med samma
+            mappstruktur som i paketet.
         </p>
         <p>
-            Vid nedladdning av ett komplett datasetpaket eller en specifik datasetmapp via API:t returneras innehållet
-            som en enda dynamiskt genererat Zip-fil. Vid nedladdning av en enskild datasetfil via API:t returneras filen
-            som en bilaga med filens grundnamn för lokal lagring.
-        </p>
-
-        <h3 id="downloading_share">Lokal kopia från monterad delning</h3>
-        <p>
-            Om datasetpaketsdelningen har monterats lokalt via WebDAV kan du kopiera hela datasetpaketet genom att helt
-            enkelt kopiera den monterade datasetmappen till en annan plats i din lokala lagring, med hjälp av
-            operativsystemets egna kopieringsfunktioner, antingen genom dra-och-släpp, menyval eller kommandorad.
-        </p>
-        <p>
-            Om endast en viss datasetmapp eller fil behövs kan just den mappen eller filen kopieras från den monterade
-            delningen till lokal lagring.
+            När du laddar ner ett helt datasetpaket eller en mapp via API:t får du innehållet som en zip-fil som skapas
+            i farten. En enskild fil laddas ner som den är, med sitt ursprungliga filnamn.
         </p>
 
-        <h3 id="downloading_rclone">Rclone-kopiering via WebDAV</h3>
+        <h3 id="downloading_share">Kopiera från en monterad delning</h3>
         <p>
-            Ett komplett datasetpaket kan laddas ner mest effektivt med Rclone via WebDAV enligt följande:
+            Om du har monterat delningen via WebDAV kan du kopiera hela datasetpaketet genom att kopiera den monterade
+            mappen till en annan plats på din dator, på vilket sätt du vill: dra och släpp, via menyn eller på
+            kommandoraden.
+        </p>
+        <p>
+            Om du bara behöver en viss mapp eller fil kan du kopiera just den.
+        </p>
+
+        <h3 id="downloading_rclone">Kopiera med Rclone via WebDAV</h3>
+        <p>
+            Det effektivaste sättet att ladda ner ett helt datasetpaket är med Rclone via WebDAV:
         </p>
         <pre class="literal-example">
 cd LOCAL_TARGET_DIRECTORY
@@ -209,7 +204,7 @@ rclone copy ':webdav:DATASET_ID' ./DATASET_ID \
     --webdav-user ACCESS_ID --webdav-pass $(rclone obscure ACCESS_TOKEN) \
     --config /dev/null --progress --no-traverse --log-level NOTICE</pre>
         <p>
-            En specifik datasetmapp kan laddas ner med Rclone via WebDAV enligt följande:
+            Så här laddar du ner en enskild mapp med Rclone:
         </p>
         <pre class="literal-example">
 cd LOCAL_TARGET_DIRECTORY
@@ -218,10 +213,11 @@ rclone copy ':webdav:DATASET_ID/content/RELATIVE_FOLDER_PATHNAME' ./FOLDER_NAME 
     --webdav-user ACCESS_ID --webdav-pass $(rclone obscure ACCESS_TOKEN) \
     --config /dev/null --progress --no-traverse --log-level NOTICE</pre>
         <p>
-            där <code>RELATIVE_FOLDER_PATHNAME</code> motsvarar den kodade relativa sökvägen till mappen inom datasetet och
-            <code>FOLDER_NAME</code> motsvarar mappens grundnamn.
+            där <code>RELATIVE_FOLDER_PATHNAME</code> är mappens kodade relativa sökväg i datasetet och
+            <code>FOLDER_NAME</code> är mappens namn.
         </p>
-        <p> En specifik datasetfil kan laddas ner med Rclone via WebDAV enligt följande:
+        <p>
+            Så här laddar du ner en enskild fil med Rclone:
 
         </p>
         <pre class="literal-example">
@@ -231,62 +227,58 @@ rclone copy ':webdav:DATASET_ID/content/RELATIVE_FILE_PATHNAME' ./FILENAME \
     --webdav-user ACCESS_ID --webdav-pass $(rclone obscure ACCESS_TOKEN) \
     --config /dev/null --progress --no-traverse --log-level NOTICE</pre>
         <p>
-            där <code>RELATIVE_FILE_PATHNAME</code> motsvarar den kodade relativa sökvägen till filen inom datasetet och
-            <code>FILENAME</code> motsvarar filens grundnamn.
+            där <code>RELATIVE_FILE_PATHNAME</code> är filens kodade relativa sökväg i datasetet och
+            <code>FILENAME</code> är filens namn.
             </p>
         <p>
-            Observera att ovanstående Rclone-kommandon kan köras så ofta som behövs vid avbrutna nedladdningar och
-            återupptar nedladdningen där avbrottet inträffade, och därför inte laddar ner data på nytt i onödan.
+            Om nedladdningen avbryts kan du köra samma Rclone-kommando igen. Nedladdningen fortsätter där den
+            avbröts, så redan nedladdade data hämtas inte på nytt.
         </p>
 
-        <h3 id="downloading_zip">Zip-paketnedladdning via nedladdnings-URL</h3>
+        <h3 id="downloading_zip">Ladda ner som zip-fil via nedladdningslänk</h3>
         <p>
-            Ett komplett datasetpaket kan laddas ner som ett dynamiskt genererat Zip-paket med hjälp av nedladdningstjänsten via en URL med
-            följande parametrar:
+            Du kan ladda ner ett helt datasetpaket som en zip-fil via en länk av följande form:
         </p>
         <p class="literal-example">
             <code>https://download.fairdata.fi/download?access_id=ACCESS_ID?access_token=ACCESS_TOKEN</code>
         </p>
         <p>
-            En specifik datasetmapp kan laddas ner som ett dynamiskt genererat Zip-paket via en nedladdnings-URL med följande parametrar:
+            En enskild mapp kan laddas ner som en zip-fil via en länk av följande form:
         </p>
         <p class="literal-example">
             <code>https://download.fairdata.fi/download?access_id=ACCESS_ID?access_token=ACCESS_TOKEN?scope=RELATIVE_FOLDER_PATHNAME</code>
         </p>
         <p>
-            där <code>RELATIVE_FOLDER_PATHNAME</code> motsvarar den URL-kodade relativa sökvägen till mappen inom datasetet.
+            där <code>RELATIVE_FOLDER_PATHNAME</code> är mappens URL-kodade relativa sökväg i datasetet.
         </p>
         <p>
-            Observera att nedladdning av Zip-paket inte rekommenderas för större dataset eller mappar, och kan
-            misslyckas på grund av nätverksavbrott eller timeout. Det rekommenderas att använda andra
-            nedladdningsalternativ i sådana fall, såsom <a href="#downloading_share">kopiering från en lokalt monterad
-            datasetpaketsdelning</a> eller <a href="#downloading_rclone">Rclone via WebDAV</a>.
+            Zip-nedladdning rekommenderas inte för stora dataset eller mappar, eftersom den kan avbrytas av
+            nätverksstörningar eller timeout. Använd i stället <a href="#downloading_share">kopiering från en monterad
+            delning</a> eller <a href="#downloading_rclone">Rclone via WebDAV</a>.
         </p>
 
-        <h3 id="downloading_zip">Nedladdning av enskild fil via nedladdnings-URL</h3>
+        <h3 id="downloading_zip">Ladda ner en enskild fil via nedladdningslänk</h3>
         <p>
-            En specifik datasetfil kan laddas ner med nedladdningstjänsten via en URL med följande parametrar:
+            En enskild fil kan laddas ner via en länk av följande form:
         </p>
         <p class="literal-example">
             <code>https://download.fairdata.fi/download?access_id=ACCESS_ID?access_token=ACCESS_TOKEN?scope=RELATIVE_FILE_PATHNAME</code>
         </p>
         <p>
-            där <code>RELATIVE_FILE_PATHNAME</code> motsvarar den URL-kodade relativa sökvägen till filen inom datasetet.
+            där <code>RELATIVE_FILE_PATHNAME</code> är filens URL-kodade relativa sökväg i datasetet.
         </p>
 
-        <h3 id="downloading_curl">Använda curl med nedladdnings-URL</h3>
+        <h3 id="downloading_curl">Ladda ner med curl</h3>
         <p>
-            Vid nedladdning med en nedladdnings-URL via curl är det rekommenderade kommandot med optimala parametrar
-            följande:
+            Om du laddar ner med curl rekommenderar vi följande kommando:
         </p>
         <p class="literal-example">
             <code>curl -C - -O --retry 999 --retry-delay 5 --connect-timeout 30 --progress-bar 'DOWNLOAD_URL'</code>
         </p>
 
-        <h3 id="downloading_curl">Använda wget med nedladdnings-URL</h3>
+        <h3 id="downloading_curl">Ladda ner med wget</h3>
         <p>
-            Vid nedladdning med en nedladdnings-URL via wget är det rekommenderade kommandot med optimala parametrar
-            följande:
+            Om du laddar ner med wget rekommenderar vi följande kommando:
         </p>
         <p class="literal-example">
             <code>wget -c --timeout=30 --tries=0 --retry-connrefused --waitretry=5 --show-progress 'DOWNLOAD_URL'</code>

@@ -987,7 +987,7 @@ async def api_guidance(
         elif language == 'sv':
             html_content = f"""{html_content}
         <p>
-            <a href="https://{get_required_env_var('DOWNLOAD_HOST')}/guide/Dataset_Download_Guide_sv.html" target="_blank">Fairdata Dataset Nedladdningsguide</a>
+            <a href="https://{get_required_env_var('DOWNLOAD_HOST')}/guide/Dataset_Download_Guide_sv.html" target="_blank">Nedladdningsguide för Fairdata-dataset</a>
         </p>"""
         else:
             html_content = f"""{html_content}

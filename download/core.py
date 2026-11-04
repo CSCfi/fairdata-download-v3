@@ -698,21 +698,21 @@ def generate_temporary_dataset_share_access_details(dataset_id: str, scope: str,
     windows_mount_sv = f"""
 <div {snippet}>
     <p>
-        För att montera en dataset lokalt i Windows:
+        Så här monterar du datasetet i Windows:
     </p>
     <p>
         <ol>
             <li>Öppna Utforskaren</li>
-            <li>Högerklicka på ”Nätverk” i det vänstra sidofältet och välj ”Anslut nätverksenhet”</li>
-            <li>I fältet ”Mapp”, ange <code>\\\\{download_host}@SSL\\webdav\\{access_id}</code>, markera alternativet ”Anslut med andra autentiseringsuppgifter” och klicka på ”Slutför”</li>
-            <li>När du blir ombedd att ange autentiseringsuppgifter, fyll i följande:<br>
+            <li>Högerklicka på ”Nätverk” i sidofältet till vänster och välj ”Anslut nätverksenhet”</li>
+            <li>Ange <code>\\\\{download_host}@SSL\\webdav\\{access_id}</code> i fältet ”Mapp”, markera ”Anslut med andra autentiseringsuppgifter” och klicka på ”Slutför”</li>
+            <li>Ange följande när du ombeds logga in:<br>
                 <b {label_bold}>Användarnamn:</b> <code>{access_id}</code><br>
                 <b {label_bold}>Lösenord:</b> <code>{access_token}</code></li>
         </ol>
     </p>
     <p>
-        Den monterade dataset visas under <code class="nocopy">Den&nbsp;här&nbsp;datorn</code> med den valda enhetsbeteckningen
-        och dataset finns tillgängligt i undermappen <code class="nocopy">{dataset_id}</code>.
+        Det monterade datasetet visas under <code class="nocopy">Den&nbsp;här&nbsp;datorn</code> med den enhetsbokstav du valde,
+        och datasetet finns i undermappen <code class="nocopy">{dataset_id}</code>.
     </p>
 </div>
 """
@@ -758,19 +758,19 @@ def generate_temporary_dataset_share_access_details(dataset_id: str, scope: str,
     macos_mount_sv = f"""
 <div {snippet}>
     <p>
-        För att montera en dataset lokalt i MacOS:
+        Så här monterar du datasetet i macOS:
     </p>
     <p>
         <ol>
-            <li>Öppna Finder och tryck Kommando-K eller välj ”Anslut till server” från menyn ”Gå”</li>
-            <li>I fältet för server-URL, ange <code>https://{download_host}/webdav/{access_id}</code> och klicka på ”Anslut”</li>
-            <li>När du blir ombedd om inloggningsuppgifter, ange följande:<br>
+            <li>Öppna Finder och tryck Kommando-K, eller välj ”Anslut till server” i menyn ”Gå”</li>
+            <li>Ange <code>https://{download_host}/webdav/{access_id}</code> som serveradress och klicka på ”Anslut”</li>
+            <li>Ange följande när du ombeds logga in:<br>
                 <b {label_bold}>Namn:</b> <code>{access_id}</code><br>
                 <b {label_bold}>Lösenord:</b> <code>{access_token}</code></li>
         </ol>
     </p>
     <p>
-        Det monterade dataset kommer att vara tillgängligt som <code class="nocopy">/Volumes/{access_id}/{dataset_id}</code>
+        Det monterade datasetet finns sedan i <code class="nocopy">/Volumes/{access_id}/{dataset_id}</code>
     </p>
 </div>
 """
@@ -833,27 +833,27 @@ def generate_temporary_dataset_share_access_details(dataset_id: str, scope: str,
     linux_mount_sv = f"""
 <div {snippet}>
     <p>
-        För att montera en dataset lokalt i Linux Ubuntu (GNOME/Nautilus):
+        Så här monterar du datasetet i Ubuntu (GNOME/Nautilus):
     </p>
     <p>
         <ol>
             <li>Öppna programmet <b>Filer</b> (Nautilus)</li>
             <li>Klicka på <b>Andra platser</b> i sidofältet till vänster</li>
-            <li>Längst ned, i fältet ”Anslut till server”, ange
+            <li>Ange
                 <code>davs://{access_id}@{download_host}/webdav/{access_id}</code>
-                och klicka på <b>Anslut</b></li>
-            <li>När du blir ombedd, välj <b>Registrerad användare</b> och ange:<br>
+                i fältet ”Anslut till server” längst ner och klicka på <b>Anslut</b></li>
+            <li>Välj <b>Registrerad användare</b> när du ombeds logga in och ange:<br>
                 <b {label_bold_long}>Användarnamn:</b> <code>{access_id}</code><br>
                 <b {label_bold_long}>Lösenord:</b> <code>{access_token}</code></li>
         </ol>
     </p>
     <p>
-        Det monterade dataset visas i sidofältet under ”Andra platser” som <code class="nocopy">{access_id}</code> och kan nås
-        under <code class="nocopy">/run/user/&lt;uid&gt;/gvfs/dav:host={download_host},ssl=true,user={access_id},prefix=%2Fwebdav/{access_id}/{dataset_id}</code>.
+        Det monterade datasetet visas i sidofältet under ”Andra platser” som <code class="nocopy">{access_id}</code> och finns
+        i <code class="nocopy">/run/user/&lt;uid&gt;/gvfs/dav:host={download_host},ssl=true,user={access_id},prefix=%2Fwebdav/{access_id}/{dataset_id}</code>.
     </p>
     <p>
-        Andra Linux-varianter bör fungera på liknande sätt. Se användardokumentationen för din specifika
-        Linux-variant eller skrivbordsmiljö för instruktioner om hur man monterar fjärrdelningar via WebDAV.
+        Andra Linuxdistributioner fungerar på ungefär samma sätt. Se dokumentationen för din distribution eller
+        skrivbordsmiljö för hur du monterar en WebDAV-resurs.
     </p>
 </div>
 """
@@ -887,13 +887,13 @@ def generate_temporary_dataset_share_access_details(dataset_id: str, scope: str,
     rclone_mount_sv = f"""
 <div {snippet}>
     <p>
-        För att montera dataset lokalt med rclone, kör följande kommando i en terminal:
+        Montera datasetet med rclone genom att köra följande kommando i en terminal:
     </p>
     <p>
         <code class="nocopy">{rclone_mount}</code>
     </p>
     <p>
-        Det monterade dataset kommer att finnas tillgängligt i <code class="nocopy">./{target}</code>
+        Det monterade datasetet finns sedan i <code class="nocopy">./{target}</code>
     </p>
 </div>
 """
@@ -927,13 +927,13 @@ def generate_temporary_dataset_share_access_details(dataset_id: str, scope: str,
     rclone_copy_sv = f"""
 <div {snippet}>
     <p>
-        För att ladda ner datasetet med rclone, kör följande kommando i en terminal:
+        Ladda ner datasetet med rclone genom att köra följande kommando i en terminal:
     </p>
     <p>
         <code class="nocopy">{rclone_copy}</code>
     </p>
     <p>
-        Det nedladdade datasetet kommer att finnas tillgängligt i <code class="nocopy">./{dataset_id}</code>
+        Det nedladdade datasetet finns sedan i <code class="nocopy">./{dataset_id}</code>
     </p>
 </div>
 """

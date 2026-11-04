@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fairdata Datasetpaketsguide</title>
+    <title>Guide till Fairdatas datasetpaket</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 
@@ -28,12 +28,12 @@
             <a href="https://www.fairdata.fi/en" target="_blank">
                 <img src="img/fairdata-logo.svg" alt="Fairdata Logo" style="height: 50px;">
             </a>
-            Fairdata Datasetpaketsguide
+            Guide till Fairdatas datasetpaket
         </h1>
 
         <nav id="toc" style="font-size: smaller; margin-bottom: 1em;">
             <ul style="list-style: none; margin: 0;">
-                <li><a href="#package">Datasettpaketets struktur</a>
+                <li><a href="#package">Datasetpaketets struktur</a>
                     <ul style="list-style: none; padding-left: 1em; margin: 0;">
                         <li><a href="#resources">Dokumentation och verktyg</a></li>
                         <li><a href="#ro-crate">Research Object Crate</a></li>
@@ -41,15 +41,15 @@
                         <li><a href="#dataset">Datasetets innehåll</a></li>
                     </ul>
                 </li>
-                <li><a href="#validation">Validering av datasettpaket</a></li>
+                <li><a href="#validation">Validering av datasetpaket</a></li>
             </ul>
         </nav>
 
-        <h2>Organisation av datamängdspaket</h2>
+        <h2 id="package">Datasetpaketets struktur</h2>
         <p>
-            Fairdata-datapaket är organiserat som en <a href="#ro-crate">Research Object Crate (RO-Crate)</a>, vilket sammanfogar
-            datasetets innehåll med rik metadata, nödvändig dokumentation och andra externa resurser som
-            underlättar distribution och användning av materialet:
+            Ett Fairdata-datasetpaket är uppbyggt som en <a href="#ro-crate">Research Object Crate (RO-Crate)</a>, som samlar
+            datasetets innehåll, utförlig metadata, nödvändig dokumentation och andra resurser som gör det
+            lättare att distribuera och använda datasetet:
         </p>
         <div class="package-diagram">
             <table>
@@ -72,7 +72,7 @@
                         </table>
                         <table>
                             <tr>
-                                <td style="width: 26em;" class="label" rowspan="5">Dokumentation, Metadata och validering</td>
+                                <td style="width: 26em;" class="label" rowspan="5">Dokumentation, metadata och validering</td>
                                 <td>README.html</td>
                             </tr>
                             <tr>
@@ -95,79 +95,75 @@
 
         <h3 id="resources">Dokumentation och verktyg</h3>
         <p>
-            Varje Fairdata-datasetpaket innehåller dokumentation som beskriver datasetet samt hur datasetpaketet är
-            organiserat och kan användas på ett effektivt sätt.
+            Varje Fairdata-datasetpaket innehåller dokumentation som beskriver datasetet och hur paketet är
+            uppbyggt, samt hur du använder det på bästa sätt.
         </p>
         <p>
-            Instruktioner ges också för olika sätt att komma åt datasetpaketet, antingen genom att ladda ner hela eller
-            delar av paketet, eller genom att montera paketet på distans.
-            Se <a href="Dataset_Download_Guide_sv.html" target="_blank">Datasetets nedladdningsguide</a> för mer
-            information.
+            Där finns också anvisningar för olika sätt att komma åt paketet: du kan ladda ner hela paketet eller
+            delar av det, eller montera det som en nätverksenhet.
+            Mer information finns i <a href="Dataset_Download_Guide_sv.html" target="_blank">nedladdningsguiden</a>.
         </p>
         <p>
-            Plattformoberoende verktyg tillhandahålls även för att validera ett datasetpaket som har laddats ner till
-            lokal lagring.
+            Paketet innehåller dessutom plattformsoberoende verktyg för att validera ett datasetpaket som du har laddat
+            ner till din dator.
         </p>
         <p>
-            All dokumentation och alla verktyg fungerar helt utan nätverksanslutning (även om länkar till externa
-            webbplatser används och inte fungerar offline), och har utformats för att vara så portabla som möjligt över
-            ett brett spektrum av operativsystem och webbläsare.
+            All dokumentation och alla verktyg fungerar utan nätverksanslutning (länkar till externa webbplatser
+            fungerar dock inte offline) och är gjorda för att fungera i så många operativsystem och webbläsare som
+            möjligt.
         </p>
 
         <h3 id="ro-crate">Research Object Crate</h3>
         <p>
-            En Research Object Crate (RO-Crate) är en standardiserad paketstruktur som buntar digital data tillsammans
-            med rik metadata. Detta säkerställer att dataset är portabla, interoperabla och i full överensstämmelse med
-            <a href="https://www.fairdata.fi/en/about-fairdata/fair-principles/" target="_blank">FAIR</a>-principerna.
-            Denna struktur gör forskningsdata enklare att dela, förstå och återanvända över olika system och
-            discipliner, och används i enlighet med
-            <a href="https://fairdo.org/specifications/" target="_blank">FAIR Digital Objects (FDO)</a>-standarden.
+            En Research Object Crate (RO-Crate) är en standardiserad paketstruktur som samlar digitala data och
+            utförlig metadata i ett och samma paket. Det gör datasetet portabelt och interoperabelt och följer
+            <a href="https://www.fairdata.fi/en/about-fairdata/fair-principles/" target="_blank">FAIR</a>-principerna fullt ut.
+            Strukturen gör forskningsdata lättare att dela, förstå och återanvända mellan olika system och
+            discipliner, och den används i enlighet med standarden
+            <a href="https://fairdo.org/specifications/" target="_blank">FAIR Digital Objects (FDO)</a>.
         </p>
         <p>
-            Se <a href="https://www.researchobject.org/ro-crate/specification/1.1/index.html" target="_blank">Research
-                Object Crate-specifikationen</a> för mer information.
+            Mer information finns i <a href="https://www.researchobject.org/ro-crate/specification/1.1/index.html"
+                target="_blank">specifikationen för Research Object Crate</a>.
         </p>
 
         <h3 id="metadata">Metadata</h3>
         <p>
-            Flera metadatafiler ingår i varje Fairdata-datasetpaket. Den primära metadatafilen är Research Object
-            Crate-metadatafilen <code>ro-crate-metadata.json</code> som är en
-            <a href="https://www.w3.org/TR/json-ld/" target="_blank">JSON-LD</a>-kodad beskrivning av både datasetet
-            och alla filer som ingår.
-            Dessutom finns filen <code>ro-crate-metadata.json.sha256</code>, som innehåller
-            SHA-256-kontrollsumman för filen <code>ro-crate-metadata.json</code>.
+            Varje Fairdata-datasetpaket innehåller flera metadatafiler. Den viktigaste är RO-Crate-metadatafilen
+            <code>ro-crate-metadata.json</code>, som beskriver både datasetet och alla filer i det i formatet
+            <a href="https://www.w3.org/TR/json-ld/" target="_blank">JSON-LD</a>.
+            Filen <code>ro-crate-metadata.json.sha256</code> innehåller SHA-256-kontrollsumman för
+            <code>ro-crate-metadata.json</code>.
         </p>
         <p>
-            En förhandsgranskningsfil <code>ro-crate-preview.html</code> (denna fil) ingår också, vilken ger en läsbar
-            sammanfattning av datamängden, samt allmän vägledning om datamängdspaketets struktur och hur man validerar
-            innehållet i datamängdspaketet. Filen <code>README.html</code> omdirigerar helt enkelt till filen
-            <code>ro-crate-preview.html</code>, vilket ger en mer användarvänlig och intuitiv ingångspunkt till datamängdens
-            metadata och dokumentation.
+            Paketet innehåller också förhandsgranskningsfilen <code>ro-crate-preview.html</code> (den här filen), som ger
+            en läsbar sammanfattning av datasetet och allmänna anvisningar om paketets struktur och hur du validerar
+            innehållet. Filen <code>README.html</code> leder bara vidare till <code>ro-crate-preview.html</code>, så att
+            det ska vara lätt att hitta datasetets metadata och dokumentation.
        </p>
 
         <h3 id="dataset">Datasetets innehåll</h3>
         <p>
-            De faktiska filerna som tillhor det publicerade datasetet finns i Fairdata-datasetpaketets struktur
-            i underkatalogen <code>dataset/</code>. Endast filer i denna underkatalog ar en del av det publicerade datasetet.
-            All annan information och alla andra filer som ingar i Fairdata-datasetpaketet utanfor dataset-underkatalogen
-            tillhandahalls enbart for att underlatta effektiv distribution och anvandning av datasetet.
+            Filerna som hör till det publicerade datasetet finns i underkatalogen <code>dataset/</code> i
+            datasetpaketet. Endast filerna i den underkatalogen är en del av det publicerade datasetet.
+            Alla andra filer i paketet, utanför <code>dataset/</code>, finns där bara för att göra det lättare att
+            distribuera och använda datasetet.
         </p>
 
         <h2 id="validation">Validering av datasetpaket</h2>
         <p>
-            Ett plattformoberoende valideringsskript ingår i varje Fairdata-datasetpaket. Det består av ett
-            <a href="https://www.gnu.org/software/bash/" target="_blank">Bash</a>-skript som kan köras mot det
-            nedladdade datasetpaketet.
+            Varje Fairdata-datasetpaket innehåller ett plattformsoberoende valideringsskript, ett
+            <a href="https://www.gnu.org/software/bash/" target="_blank">Bash</a>-skript som du kan köra på det
+            nedladdade paketet.
         </p>
         <p>
-            Skriptet kan endast köras mot datasetpaket som har laddats ner till lokal lagring. Det kan inte användas för
-            att validera datasetpaket som är monterade som skrivskyddad delning, och validering är inte heller nödvändig
-            för sådana delningar eftersom de inte kan ändras av externa klienter och deras giltighet säkerställs av
-            Fairdatas nedladdningstjänst.
+            Skriptet fungerar bara för datasetpaket som har laddats ner till din dator. Det kan inte användas för
+            paket som är monterade som en skrivskyddad nätverksenhet, men där behövs ingen validering heller: en
+            monterad delning kan inte ändras från din dator, och Fairdatas nedladdningstjänst garanterar att
+            innehållet är korrekt.
         </p>
         <p>
-            För att validera ett lokalt lagrat Fairdata-datasetpaket, kör helt enkelt valideringsskriptet med följande
-            kommando från roten av det datasetpaketet:
+            Validera ett nedladdat Fairdata-datasetpaket genom att köra följande kommando i paketets rotkatalog:
         </p>
         <p>
             <code>bash validate.sh</code>
@@ -177,20 +173,20 @@
         </p>
         <ul>
             <li>
-                verifiera att alla filer som listas i <code>ro-crate-metadata.json</code> finns med i den lokala kopian
-                av datasetpaketet
+                kontrollera att alla filer som listas i <code>ro-crate-metadata.json</code> finns i den lokala kopian
+                av paketet
             </li>
             <li>
-                verifiera att varje fil i den lokala kopian av datasetpaketet matchar den kontrollsumma
-                som anges i <code>ro-crate-metadata.json</code>
+                kontrollera att varje fil i den lokala kopian stämmer överens med kontrollsumman i
+                <code>ro-crate-metadata.json</code>
             </li>
             <li>
-                verifiera att det inte finns några oväntade filer i det lokala utrymmet för datasetpaketet som inte
-                ingår i <code>ro-crate-metadata.json</code>
+                kontrollera att den lokala kopian inte innehåller några extra filer som saknas i
+                <code>ro-crate-metadata.json</code>
             </li>
         </ul>
         <p>
-            Eventuella fel rapporteras av skriptet, annars rapporteras att den lokala kopian av datasetpaketet är
+            Skriptet rapporterar eventuella fel. Om allt stämmer meddelar det att den lokala kopian av paketet är
             giltig.
         </p>
 
