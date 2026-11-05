@@ -4,7 +4,7 @@ The following are proposed snippets of user messaging which can be included in n
 
 ----
 
-The new version of the Fairdata Download Service introduces more dynamic, scalable, and resource efficient methods for accessing dataset content, based on WebDAV, which provide immediate access to all available datasets of any size without the need to first request the generation of download packages and wait for generation to complete. 
+The new version of the Fairdata Download Service introduces more dynamic, scalable, and resource efficient methods for accessing dataset content, based on WebDAV, which provide immediate access to all available datasets of any size without the need to first request the generation of download packages and wait for generation to complete.
 
 The new Download Service supports mounting datasets read-only in your local filesystem, alleviating the need to first download the dataset before accessing the dataset content, as well as using tools such as rclone for efficient download and easy resumption of interupted downloads. Because these new access methods do not correspond to traditional download of monolithic zip packages, and are highly flexible and dynamic, the nature of user consumption of dataset content via the Download Service has become much more varied and complex to track. Consequently, total zip downloads will no longer be as informative regarding user access and engagement with the dataset content, and for larger datasets, zip download will seldom if ever be used.
 

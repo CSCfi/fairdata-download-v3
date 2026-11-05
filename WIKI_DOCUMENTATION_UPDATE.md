@@ -26,7 +26,7 @@ Dataset views and access events have been recorded since 2021-08.
 
 The total number of page views of all of the four dataset view tabs, per unique visitor per day, since the dataset was published.
 
-### What does “Access days (total)” mean?
+### What does “Days accessed (total)” mean?
 
 The total number of days when at least one user accessed the dataset content in any manner, either downloading the dataset wholly or in part, or mounting the dataset content remotely.
 
