@@ -48,13 +48,13 @@ These metrics reflect how active a particular dataset has been with regard to us
 
 Dataset reporting will be simplified to only report Access Day totals, such that datasets are ordered from most access days to least:
 
-    Dataset | Access Days 
+    Dataset | Days accessed
 
 All Download Service events that have been recorded and reported to date will continue to be recorded and reported, just not in the HTML reports, but will be available in the JSON and CSV reports, and those metrics will also be available to Etsin in the syndicated JSON summary of all dataset metrics to date.
 
 ### Etsin UI changes
 
-In conjunction with deploying the updated reporting and re-generating all legacy reports to date, Etsin should be updated so that in the "Metrics" section of each dataset landing page, "Downloads (total)" is changed to "Access Days (total)" based on the new "access_days" value that will then be defined in the `datasets.json` file fetched from the metrics server by Etsin.
+In conjunction with deploying the updated reporting and re-generating all legacy reports to date, Etsin should be updated so that in the "Metrics" section of each dataset landing page, "Downloads (total)" is changed to "Days accessed (total)" based on the new "access_days" value that will then be defined in the `datasets.json` file fetched from the metrics server by Etsin.
 
 ### Rationale and comments
 

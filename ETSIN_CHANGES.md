@@ -89,4 +89,4 @@ else
 
 ### Metrics
 
-In conjunction with the updated reporting and re-generating all legacy reports to date, whereby the HTML reports only report the total "Access Days" for each dataset, Etsin should be updated so that in the "Metrics" section of each dataset landing page, "Downloads (total)" is changed to "Access Days (total)" based on the new "access_days" value that will then be defined in the `datasets.json` file fetched from the metrics server by Etsin.
+In conjunction with the updated reporting and re-generating all legacy reports to date, whereby the HTML reports only report the total "Days accessed" for each dataset, Etsin should be updated so that in the "Metrics" section of each dataset landing page, "Downloads (total)" is changed to "Days accessed (total)" based on the new "access_days" value that will then be defined in the `datasets.json` file fetched from the metrics server by Etsin.
