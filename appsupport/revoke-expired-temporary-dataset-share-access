@@ -52,6 +52,6 @@ for ACCESS_ID in $(ls 2>/dev/null); do
     fi
     if [ "$EXPIRATION" -lt "$NOW" ]; then
         echo "Flushing expired temporary dataset share access $ACCESS_ID"
-        DEBUG=false $SCRIPT_DIR/revoke-temporary-dataset-share0-access "$ACCESS_ID" --force >/dev/null
+        DEBUG=false $SCRIPT_DIR/revoke-temporary-dataset-share-access "$ACCESS_ID" --force >/dev/null
     fi
 done
