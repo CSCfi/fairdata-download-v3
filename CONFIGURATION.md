@@ -163,33 +163,37 @@ Note: Any playbooks for the current download service which affect the group sett
     systemctl start fairdata-download-v3
     /usr/local/fd/fairdata-download-v3/tests/run-tests
 
-## Configure the following cron jobs in /etc/crontab
+## Configure the following cron jobs in /etc/cron.d/fairdata-download-v3
+
+    SHELL=/bin/bash
+    PATH=/sbin:/bin:/usr/sbin:/usr/bin
+    MAILTO=ida-dev-request@listat.csc.fi
 
     # Add dataset shares for newly published datasets
     # Run every 5 minutes, but only if not already running
     # Runs at :00, :05, :10, :15, :20, :25, :30, :35, :40, :45, :50, :55
-    */5 * * * * download flock -n /tmp/generate-new-dataset-shares.lock /usr/local/fd/fairdata-download-v3/appsupport/generate-new-dataset-shares >/dev/null 2>&1
+    */5 * * * * download flock -n /tmp/generate-new-dataset-shares.lock /usr/local/fd/fairdata-download-v3/appsupport/generate-new-dataset-shares >/dev/null
 
     # Flush shares for datasets that are no longer published
     # Run every 5 minutes, with 1 minute offset, but only if not already running
     # Runs at :01, :06, :11, :16, :21, :26, :31, :36, :41, :46, :51, :56
-    1-59/5 * * * * download flock -n /tmp/flush-deprecated-dataset-shares.lock /usr/local/fd/fairdata-download-v3/appsupport/flush-deprecated-dataset-shares >/dev/null 2>&1
+    1-59/5 * * * * download flock -n /tmp/flush-deprecated-dataset-shares.lock /usr/local/fd/fairdata-download-v3/appsupport/flush-deprecated-dataset-shares >/dev/null
 
     # Revoke temporary dataset share access where tokens have expired or where the dataset share no longer exists
     # Run every 5 minutes, with 2 minute offset, but only if not already running
     # Runs at :02, :07, :12, :17, :22, :27, :32, :37, :42, :47, :52, :57
-    2-59/5 * * * * download flock -n /tmp/revoke-expired-temporary-dataset-share-access.lock /usr/local/fd/fairdata-download-v3/appsupport/revoke-expired-temporary-dataset-share-access >/dev/null 2>&1
+    2-59/5 * * * * download flock -n /tmp/revoke-expired-temporary-dataset-share-access.lock /usr/local/fd/fairdata-download-v3/appsupport/revoke-expired-temporary-dataset-share-access >/dev/null
 
     # Update dataset shares for datasets that have changed
     # Run every 5 minutes, with 3 minute offset, but only if not already running
     # Runs at :03, :08, :13, :18, :23, :28, :33, :38, :43, :48, :53, :58
-    3-59/5 * * * * download flock -n /tmp/update-dataset-shares.lock /usr/local/fd/fairdata-download-v3/appsupport/update-dataset-shares >/dev/null 2>&1
+    3-59/5 * * * * download flock -n /tmp/update-dataset-shares.lock /usr/local/fd/fairdata-download-v3/appsupport/update-dataset-shares >/dev/null
 
     # Validate all dataset shares (regularly scheduled fixity checks)
     # Run every night at midnight, but only if not already running
     # Any dataset shares still being regenerated will be skipped / ignored
     # Runs daily at 00:00
-    0 0 * * * download flock -n /tmp/validate-all-dataset-shares.lock /usr/local/fd/fairdata-download-v3/appsupport/validate-all-dataset-shares >/dev/null 2>&1
+    0 0 * * * download flock -n /tmp/validate-all-dataset-shares.lock /usr/local/fd/fairdata-download-v3/appsupport/validate-all-dataset-shares >/dev/null
 
 ## Configuring git to ignore files in tests/datasets
 
