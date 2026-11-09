@@ -305,6 +305,7 @@ class TestAppsupport(unittest.TestCase):
         content_dir = f"{dataset_share_root}/dataset"
         content_file = f"{content_dir}/testdata/test01.dat"
         os.rename(content_file, f"{content_file}_INVALID")
+        os.remove(f"{content_dir}/testdata/test03.dat")
         shutil.copy2(f"{content_dir}/testdata/test02.dat", f"{content_dir}/testdata/test03.dat")
         os.mknod(f"{content_file}_EXTRA")
 
@@ -371,6 +372,7 @@ class TestAppsupport(unittest.TestCase):
         os.remove(f"{content_file}_EXTRA")
         os.remove(f"{dataset_share_root}-VALIDATION_ERRORS")
         os.rename(f"{detached_metadata_file_checksum}_DISABLED", detached_metadata_file_checksum)
+        os.remove(f"{content_dir}/testdata/test03.dat")
         shutil.copy2(f"{content_dir}/testdata/baseline/test03.dat", f"{content_dir}/testdata/test03.dat")
 
         # validate-all-dataset-shares (validate-dataset-share, validate.sh)
