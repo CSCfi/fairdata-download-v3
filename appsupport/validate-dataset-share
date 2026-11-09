@@ -32,11 +32,12 @@ ROOT=$(dirname "$SCRIPT_DIR")
 USAGE="
 Validate the dataset share in the cache.
 
-Usage: $SCRIPT DATASET_ID
+Usage: $SCRIPT DATASET_ID [--quick-check]
        $SCRIPT [-h]
 
-DATASET_ID  the ID of the dataset
--h          display this message
+DATASET_ID     the ID of the dataset
+-h             display this message
+--quick-check  perform a quick validation that only checks file sizes, not checksums
 "
 
 DATASET_ID="$1"
@@ -44,6 +45,12 @@ DATASET_ID="$1"
 if [ -z "$DATASET_ID" ]; then
     echo "$USAGE"
     exit 1
+fi
+
+if [ "$2" = "--quick-check" ]; then
+    QUICK_CHECK="true"
+else
+    QUICK_CHECK="false"
 fi
 
 source "$SCRIPT_DIR/lib/init_appsupport_script.sh"
@@ -84,7 +91,7 @@ if [ -f "${DATASET_SHARE}/ro-crate-metadata.json.sha256" ]; then
 
     echo "Validating attached dataset share package ..."
 
-    FORCE_VALIDATION=true bash "${DATASET_SHARE}/validate.sh" > "$OUT" 2>&1
+    FORCE_VALIDATION="true" QUICK_CHECK="$QUICK_CHECK" bash "${DATASET_SHARE}/validate.sh" > "$OUT" 2>&1
 
     OK=$(cat "$OUT" | grep "Dataset package is valid")
 

@@ -32,10 +32,11 @@ ROOT=$(dirname "$SCRIPT_DIR")
 USAGE="
 Validate all dataset shares in the cache.
 
-Usage: $SCRIPT
+Usage: $SCRIPT [--quick-check]
        $SCRIPT [-h]
 
--h          display this message
+-h             display this message
+--quick-check  perform a quick validation that only checks file sizes, not checksums
 "
 
 source "$SCRIPT_DIR/lib/init_appsupport_script.sh"
@@ -52,7 +53,7 @@ for DATASET_SHARE in $DATASET_SHARES; do
 
     echo "DATASET: $DATASET_ID"
 
-    $SCRIPT_DIR/validate-dataset-share "$DATASET_ID" 2> "$ERR" >/dev/null
+    $SCRIPT_DIR/validate-dataset-share "$DATASET_ID" $* 2> "$ERR" >/dev/null
 
     if [ -s "$ERR" ]; then
         echo "ERROR: Validation failed for dataset share of dataset $DATASET_ID" >&2

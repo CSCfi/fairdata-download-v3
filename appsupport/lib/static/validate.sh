@@ -21,7 +21,7 @@
 #
 # Reports only problems:
 # - MISSING: files listed in the manifest but not found in the package content
-# - FAIL:    checksum mismatch between manifest and file on disk
+# - FAIL:    checksum mismatch between manifest and file on disk (or size mismatch if QUICK_CHECK=true)
 # - EXTRA:   files present in the dataset package space but not in the manifest
 #
 # This script is intended to be highly portable and compatible with most flavors
@@ -41,7 +41,13 @@ else
     echo "
 *** Warning: Bash version < 4 detected ($BASH_VERSION)
 *** This script may fail or run slowly on very large datasets when using
-*** older versions of Bash. Consider upgrading to version 4 or higher." >&2
+*** older versions of Bash. Consider upgrading to version 4 or higher."
+fi
+
+if [ "$QUICK_CHECK" = "true" ]; then
+    echo "
+*** Warning: Performing quick check using file sizes in place of checksums
+*** Full validation is NOT being performed!"
 fi
 
 VALIDATION_DIR="$( cd -- "$( dirname -- "$0" )" &> /dev/null && pwd )"
@@ -118,20 +124,26 @@ decode_ro_crate_file_id() {
         sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//' | \
         # Delete all other control characters (literal newline, carriage return, form feed, backspace, null bytes, etc.)
         tr -d '[:cntrl:]'
-}   
+}    
 
-# Choose appropriate hashing command
+# Choose appropriate hashing or size command
 if [ "$OS_TYPE" = "Darwin" ]; then
     HASHCMD="shasum -a 256"
+    SIZECMD="stat -L -f %z"
 else
     HASHCMD="sha256sum"
+    SIZECMD="stat -L -c %s"
 fi
 
 echo
 echo "Package content:  $VALIDATION_DIR"
 echo "Package manifest: $MANIFEST_FILE"
 echo
-echo "Using $HASHCMD"
+if [ "$QUICK_CHECK" = "true" ]; then
+    echo "Using $SIZECMD (Quick check mode)"
+else
+    echo "Using $HASHCMD"
+fi
 echo "Validating the manifest ..."
 
 # Validate manifest file
@@ -167,7 +179,7 @@ fi
 # but we do not want to impose any requirements to install any non-native utilities, so we
 # achieve the needed end result using standard Posix commands.
 
-file_details=$(grep -E '^ {12}"(@id|@type|sha256)"' "$MANIFEST_FILE" | \
+file_details=$(grep -E '^ {12}"(@id|@type|sha256|contentSize)"' "$MANIFEST_FILE" | \
                tr '\n' ' ' | \
                sed 's/ "@id"/\n"@id"/g' | \
                grep '"@type": "File"')
@@ -186,12 +198,10 @@ while IFS=" " read -r line; do
         continue
     fi
 
-    hash=$(echo "$line" | sed -e 's/^.*"sha256": "//' | sed -e 's/".*$//')
-
-    if [ "$USE_ASSOC_ARRAYS" -eq 1 ]; then
-        manifest_files["$file"]=1
+    if [ "$QUICK_CHECK" = "true" ]; then
+        expected_size=$(echo "$line" | sed -e 's/^.*"contentSize": "//' | sed -e 's/".*$//')
     else
-        manifest_files_string="${manifest_files_string}|$file|"
+        hash=$(echo "$line" | sed -e 's/^.*"sha256": "//' | sed -e 's/".*$//')
     fi
 
     echo -n "."
@@ -213,13 +223,26 @@ while IFS=" " read -r line; do
         continue
     fi
 
-    # Compare checksum
+    # Compare checksum or file size
 
-    calc=$($HASHCMD "$file" | awk '{print $1}')
+    if [ "$QUICK_CHECK" = "true" ]; then
+        calc=$($SIZECMD "$file")
+        expected="$expected_size"
+    else
+        calc=$($HASHCMD "$file" | awk '{print $1}')
+        expected="$hash"
+    fi
 
-    if [ "$calc" != "$hash" ]; then
+    if [ "$calc" != "$expected" ]; then
         echo
         echo "INVALID: $file"
+        if [ "$QUICK_CHECK" = "true" ]; then
+            echo "  Expected size: $expected bytes"
+            echo "  Actual size:   $calc bytes"
+        else
+            echo "  Expected checksum: $expected"
+            echo "  Actual checksum:   $calc"
+        fi
         ((INVALID++))
     fi
 
@@ -261,8 +284,8 @@ echo "Total missing files:    $MISSING"
 echo "Total unexpected files: $UNEXPECTED"
 echo
 if [ "$ERRORS" -gt 0 ]; then
-    echo "Dataset package is NOT valid" >&2
-    echo "Errors detected: $ERRORS" >&2
+    echo "Dataset package is NOT valid"
+    echo "Errors detected: $ERRORS"
 else
     echo "Dataset package is valid"
 fi

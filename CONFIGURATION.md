@@ -189,11 +189,15 @@ Note: Any playbooks for the current download service which affect the group sett
     # Runs at :03, :08, :13, :18, :23, :28, :33, :38, :43, :48, :53, :58
     3-59/5 * * * * download flock -n /tmp/update-dataset-shares.lock /usr/local/fd/fairdata-download-v3/appsupport/update-dataset-shares >/dev/null
 
-    # Validate all dataset shares (regularly scheduled fixity checks)
-    # Run every night at midnight, but only if not already running
+    # Perform quick check validation on all dataset shares
+    # Run daily, every night at midnight, but only if not already running
     # Any dataset shares still being regenerated will be skipped / ignored
-    # Runs daily at 00:00
-    0 0 * * * download flock -n /tmp/validate-all-dataset-shares.lock /usr/local/fd/fairdata-download-v3/appsupport/validate-all-dataset-shares >/dev/null
+    0 0 * * * download flock -n /tmp/validate-all-dataset-shares-quick-check.lock /usr/local/fd/fairdata-download-v3/appsupport/validate-all-dataset-shares --quick-check >/dev/null
+
+    # Perform full checksum validation on all dataset shares
+    # Run weekly, every Friday at midnight, but only if not already running
+    # Any dataset shares still being regenerated will be skipped / ignored
+    0 0 * * 5 download flock -n /tmp/validate-all-dataset-shares-full.lock /usr/local/fd/fairdata-download-v3/appsupport/validate-all-dataset-shares >/dev/null
 
 ## Configuring git to ignore files in tests/datasets
 

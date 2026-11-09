@@ -291,6 +291,11 @@ class TestAppsupport(unittest.TestCase):
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stderr)
 
+        print(f"Validate dataset share {dataset_id_1} in quick check mode")
+        cmd = f"{cmd_base}/{script} {dataset_id_1} --quick-check"
+        result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
         print("Invalidating dataset share for test dataset")
         dataset_share_root = f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_1}"
         detached_metadata_file = f"{dataset_share_root}-ro-crate-metadata.json"
@@ -307,6 +312,9 @@ class TestAppsupport(unittest.TestCase):
         cmd = f"{cmd_base}/{script} {dataset_id_1}"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
         self.assertNotEqual(result.returncode, 0, result.stderr)
+        self.assertTrue("INVALID: dataset/testdata/test03.dat" in result.stderr)
+        self.assertTrue("Expected checksum:" in result.stderr)
+        self.assertTrue("Actual checksum:" in result.stderr)
         self.assertTrue("MISSING: dataset/testdata/test01.dat" in result.stderr)
         self.assertTrue("UNEXPECTED: dataset/testdata/test01.dat_EXTRA" in result.stderr)
         self.assertTrue("UNEXPECTED: dataset/testdata/test01.dat_INVALID" in result.stderr)
@@ -329,6 +337,35 @@ class TestAppsupport(unittest.TestCase):
         self.assertEqual(result.returncode, 1, result.stderr)
         self.assertTrue("The specified dataset share has already been validated and found to contain errors" in result.stderr)
 
+        print("Resetting invalid dataset share")
+        os.remove(f"{dataset_share_root}-VALIDATION_ERRORS")
+        os.rename(f"{detached_metadata_file_checksum}_DISABLED", detached_metadata_file_checksum)
+
+        print("Validate invalid dataset share in quick check mode and verify that it is automatically disabled")
+        cmd = f"{cmd_base}/{script} {dataset_id_1} --quick-check"
+        result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
+        self.assertNotEqual(result.returncode, 0, result.stderr)
+        self.assertTrue("*** Warning: Performing quick check using file sizes in place of checksums" in result.stderr)
+        self.assertTrue("*** Full validation is NOT being performed!" in result.stderr)
+        self.assertTrue("INVALID: dataset/testdata/test03.dat" in result.stderr)
+        self.assertTrue("Expected size:" in result.stderr)
+        self.assertTrue("Actual size:" in result.stderr)
+        self.assertTrue("MISSING: dataset/testdata/test01.dat" in result.stderr)
+        self.assertTrue("UNEXPECTED: dataset/testdata/test01.dat_EXTRA" in result.stderr)
+        self.assertTrue("UNEXPECTED: dataset/testdata/test01.dat_INVALID" in result.stderr)
+        self.assertTrue("Total files validated:  15" in result.stderr)
+        self.assertTrue("Total invalid files:    1" in result.stderr)
+        self.assertTrue("Total missing files:    1" in result.stderr)
+        self.assertTrue("Total unexpected files: 2" in result.stderr)
+        self.assertTrue("Dataset package is NOT valid" in result.stderr)
+        self.assertTrue("Errors detected: 4" in result.stderr)
+        self.assertTrue(os.path.exists(f"{content_file}_INVALID"))
+        self.assertTrue(os.path.exists(f"{content_file}_EXTRA"))
+        self.assertTrue(os.path.exists(f"{dataset_share_root}-VALIDATION_ERRORS"))
+        self.assertTrue(os.path.exists(f"{detached_metadata_file_checksum}_DISABLED"))
+        self.assertTrue(os.path.exists(f"{attached_metadata_file_checksum}"))
+        self.assertFalse(os.path.exists(f"{attached_metadata_file_checksum}_DISABLED"))
+
         print("Repairing invalid dataset share")
         os.rename(f"{content_file}_INVALID", content_file)
         os.remove(f"{content_file}_EXTRA")
@@ -348,6 +385,12 @@ class TestAppsupport(unittest.TestCase):
 
         print("Validate all dataset shares")
         cmd = f"{cmd_base}/{script}"
+        result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        print(result.stdout.strip())
+
+        print("Validate all dataset shares in quick check mode")
+        cmd = f"{cmd_base}/{script} --quick-check"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stderr)
         print(result.stdout.strip())
