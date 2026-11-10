@@ -57,3 +57,4 @@ source $DOWNLOAD_VENV/bin/activate
 
 run_python "$SCRIPT_DIR/lib/flush_dataset_share.py"
 
+rm -f "${DOWNLOAD_CACHE_DIR}/dataset-shares/${DATASET_ID}_*" 2>/dev/null

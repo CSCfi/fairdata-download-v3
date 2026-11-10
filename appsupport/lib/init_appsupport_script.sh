@@ -66,6 +66,8 @@ ENV_TEST_DATASET_ID="$TEST_DATASET_ID"
 
 source "$DOWNLOAD_SETTINGS"
 
+#--------------------------------------------------------------------------------
+
 if [ "$ENV_DEBUG" ]; then
     DEBUG="$ENV_DEBUG"
 fi
@@ -126,8 +128,8 @@ verify_required_value "TRUSTED_SERVICE_TOKEN"
 verify_required_value "DOWNLOAD_HOST"
 verify_required_value "DOWNLOAD_SETTINGS"
 verify_required_value "DOWNLOAD_CACHE_DIR"
-verify_required_value "METAX_URL"
 verify_required_value "IDA_DATA_ROOT"
+verify_required_value "METAX_URL"
 
 #--------------------------------------------------------------------------------
 
@@ -163,8 +165,13 @@ if [ -z "$DOWNLOAD_VENV" ]; then
 fi
 
 verify_directory_exists "$DOWNLOAD_VENV"
-verify_directory_exists "$DOWNLOAD_CACHE_DIR"
-verify_directory_exists "$IDA_DATA_ROOT"
+verify_directory_exists "$DOWNLOAD_CACHE_DIR/dataset-shares"
+verify_directory_exists "$IDA_DATA_ROOT/control"
+
+if [ -e "$IDA_DATA_ROOT/control/OFFLINE" ]; then
+    echo "Error: The IDA service is offline! Aborting" >&2
+    exit 1
+fi
 
 if [ "$DEBUG" = "true" ]; then
     echo "ENVIRONMENT:           $ENVIRONMENT" >&2

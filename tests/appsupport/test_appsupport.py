@@ -327,7 +327,7 @@ class TestAppsupport(unittest.TestCase):
         self.assertTrue("Errors detected: 4" in result.stderr)
         self.assertTrue(os.path.exists(f"{content_file}_INVALID"))
         self.assertTrue(os.path.exists(f"{content_file}_EXTRA"))
-        self.assertTrue(os.path.exists(f"{dataset_share_root}-VALIDATION_ERRORS"))
+        self.assertTrue(os.path.exists(f"{dataset_share_root}_ERRORS"))
         self.assertTrue(os.path.exists(f"{detached_metadata_file_checksum}_DISABLED"))
         self.assertTrue(os.path.exists(f"{attached_metadata_file_checksum}"))
         self.assertFalse(os.path.exists(f"{attached_metadata_file_checksum}_DISABLED"))
@@ -339,7 +339,7 @@ class TestAppsupport(unittest.TestCase):
         self.assertTrue("The specified dataset share has already been validated and found to contain errors" in result.stderr)
 
         print("Resetting invalid dataset share")
-        os.remove(f"{dataset_share_root}-VALIDATION_ERRORS")
+        os.remove(f"{dataset_share_root}_ERRORS")
         os.rename(f"{detached_metadata_file_checksum}_DISABLED", detached_metadata_file_checksum)
 
         print("Validate invalid dataset share in quick check mode and verify that it is automatically disabled")
@@ -362,7 +362,7 @@ class TestAppsupport(unittest.TestCase):
         self.assertTrue("Errors detected: 4" in result.stderr)
         self.assertTrue(os.path.exists(f"{content_file}_INVALID"))
         self.assertTrue(os.path.exists(f"{content_file}_EXTRA"))
-        self.assertTrue(os.path.exists(f"{dataset_share_root}-VALIDATION_ERRORS"))
+        self.assertTrue(os.path.exists(f"{dataset_share_root}_ERRORS"))
         self.assertTrue(os.path.exists(f"{detached_metadata_file_checksum}_DISABLED"))
         self.assertTrue(os.path.exists(f"{attached_metadata_file_checksum}"))
         self.assertFalse(os.path.exists(f"{attached_metadata_file_checksum}_DISABLED"))
@@ -370,7 +370,7 @@ class TestAppsupport(unittest.TestCase):
         print("Repairing invalid dataset share")
         os.rename(f"{content_file}_INVALID", content_file)
         os.remove(f"{content_file}_EXTRA")
-        os.remove(f"{dataset_share_root}-VALIDATION_ERRORS")
+        os.remove(f"{dataset_share_root}_ERRORS")
         os.rename(f"{detached_metadata_file_checksum}_DISABLED", detached_metadata_file_checksum)
         os.remove(f"{content_dir}/testdata/test03.dat")
         shutil.copy2(f"{content_dir}/testdata/baseline/test03.dat", f"{content_dir}/testdata/test03.dat")
@@ -1219,6 +1219,23 @@ class TestAppsupport(unittest.TestCase):
         self.assertTrue(f"Usage: {script}" in result.stdout, result.stdout)
 
         print("Generate Sitemap and ResourceSync manifests for all dataset shares")
+        cmd = f"{cmd_base}/{script}"
+        result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+        # reset-all-disabled-dataset-shares (list-disabled-dataset-shares, reset-disabled-dataset-share)
+
+        # TODO manually simulate disabling a dataset share
+
+        script = "reset-all-disabled-dataset-shares"
+
+        print(f"Verify usage guidance for script {script}")
+        cmd = f"{cmd_base}/{script} -h"
+        result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertTrue(f"Usage: {script}" in result.stdout, result.stdout)
+
+        print("Reset all disabled dataset shares")
         cmd = f"{cmd_base}/{script}"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stderr)
