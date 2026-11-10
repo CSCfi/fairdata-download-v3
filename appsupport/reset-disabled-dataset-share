@@ -54,11 +54,11 @@ DISABLED_FILE="${CHECKSUM_FILE}_DISABLED"
 ERRORS_FILE="${DATASET_SHARE}_ERRORS"
 NOW=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
 
-if [ -e "ERRORS_FILE" ]; then
+if [ -e "$ERRORS_FILE" ]; then
     mv "$ERRORS_FILE" "${ERRORS_FILE}_${NOW}"
 fi
 
-if [ -e "DISABLED_FILE" ]; then
+if [ -e "$DISABLED_FILE" ]; then
     mv "$DISABLED_FILE" "$CHECKSUM_FILE"
     touch "${DATASET_SHARE}_RESET_${NOW}"
 fi
