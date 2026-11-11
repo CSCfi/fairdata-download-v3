@@ -261,7 +261,7 @@ def convert_metax_to_detached_rocrate(metax_dataset: dict, metax_dataset_files: 
 
     rocrate_graph = [
         {
-            "@id": f"{metax_dataset_id}-ro-crate-metadata.json",
+            "@id": "ro-crate-metadata.json",
             "@type": "CreativeWork",
             "description": "RO-Crate Metadata File Descriptor (Detached Dataset)",
             "dateCreated": timestamp,
