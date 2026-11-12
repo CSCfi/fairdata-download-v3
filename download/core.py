@@ -52,6 +52,7 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoes
 from datetime import datetime, timezone
 from json_canonical import canonicalize
 from xml.etree import ElementTree as ET
+from rocrate.rocrate import ROCrate
 from rocrate_validator import services, models
 from download.fairdata import FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS
 from download.metax2rocrate import convert_metax_to_detached_rocrate, convert_bytes_to_human_friendly_string, \
@@ -1190,7 +1191,7 @@ def mirror_dataset_files(dataset_id, dataset_files, frozen_area_root, dataset_sh
             raise Exception(f"Source file {source_pathname} does not exist")
 
 
-def add_dataset_package_resources(content_directory: str, rocrate: dict, rocrate_dataset: dict):
+def add_dataset_package_resources(content_directory: str, rocrate: dict, rocrate_dataset: dict) -> list:
     """
     Crawls the files and folders in content_directory, ignoring the immediate
     child directory 'dataset', and finds all files that should be registered
@@ -1282,6 +1283,8 @@ def add_dataset_package_resources(content_directory: str, rocrate: dict, rocrate
 
     rocrate["@graph"].append(supporting_resources)
     rocrate_dataset["hasPart"].append({ "@id": "#dataset_package_resources" })
+
+    return supporting_resources["hasPart"]
 
 
 def extract_template_values_from_metax_dataset(dataset: dict) -> dict:
@@ -1989,7 +1992,7 @@ def generate_manifests():
 
 def validate_rocrate(pathname: str, detached: bool = False, full: bool = False) -> Any:
     """
-    Validates an RO-Crate metadata JSON or directory using roc-validator
+    Validates an RO-Crate metadata JSON or directory using roc-validator and ensures compatibility with the rocrate library
 
     Args:
 
@@ -2063,6 +2066,9 @@ def validate_rocrate(pathname: str, detached: bool = False, full: bool = False) 
         # 2. Full Mode (full=True): Validate direct detached dataset metadata file or attached dataset directory
         else:
             target_uri = pathname if detached else os.path.dirname(pathname)
+
+        print("Validate RO-Crate: Verify ROCrate library compatibility")
+        ROCrate(target_uri)
 
         settings = services.ValidationSettings(
             rocrate_uri=target_uri,
@@ -2259,7 +2265,14 @@ def generate_dataset_share(dataset_id: str, force: bool = False, update: bool = 
                     os.remove(attached_metadata_file_checksum)
 
             print(f"Adding package resources to attached RO-Crate ...")
-            add_dataset_package_resources(f"{dataset_share_root}", attached_rocrate, attached_dataset)
+            package_resources = add_dataset_package_resources(f"{dataset_share_root}", attached_rocrate, attached_dataset)
+            # Even though included in the hasPart array of #dataset_package_resources, the resource files (other than
+            # ro-crate-metadata.json) also must be explicitly included in the hasPart array of the root dataset, as the
+            # ROCrate library is otherwise unable to find them in a descendant object denoted by a local node identifier
+            # (starting with '#'), so we add them here
+            for object in package_resources:
+                if object["@id"] != "ro-crate-metadata.json":
+                    attached_dataset["hasPart"].append(object)
 
             # Produce canonical alphanumeric ordering of hasPart and graph arrays, but keeping ro-crate-metadata.json
             # and the root Dataset objects at the start of the graph, to align better with common practice

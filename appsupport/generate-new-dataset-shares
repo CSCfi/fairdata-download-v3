@@ -39,7 +39,8 @@ Usage: $SCRIPT [--force]
 
 source "$SCRIPT_DIR/lib/init_appsupport_script.sh"
 
-FORCE=0
+FORCE="false"
+ERRORS="false"
 
 # Parse flags and positional arguments flexibly
 for ARG in "$@"; do
@@ -49,7 +50,7 @@ for ARG in "$@"; do
             exit 0
             ;;
         --force)
-            FORCE=1
+            FORCE="true"
             ;;
         -*)
             echo "Unknown option: $ARG" >&2
@@ -71,20 +72,31 @@ for DATASET_ID in $DATASET_IDS; do
 
     SENTINEL_FILE="${DOWNLOAD_CACHE_DIR}/dataset-shares/${DATASET_ID}-ro-crate-metadata.json"
 
-    if [ -e "$SENTINEL_FILE" ] && [ "$FORCE" -eq 0 ]; then
-        echo "$DATASET_ID (dataset share exists, skipping)"
+    if [ -e "$SENTINEL_FILE" ] && [ "$FORCE" = "false" ]; then
+        echo "Skipping $DATASET_ID (share exists)"
         continue
     fi
 
-    echo "$DATASET_ID"
+    if [ "$FORCE" = "true" ]; then
+        echo "Generating $DATASET_ID (forced)"
+    else
+        echo "Generating $DATASET_ID"
+    fi
 
     $SCRIPT_DIR/generate-dataset-share "$DATASET_ID" $* 2>"$ERR" >/dev/null
 
     if [ -s "$ERR" ]; then
         MSG=$(cat "$ERR" | tr '\n' ' ')
         echo "Failed to generate dataset share for $DATASET_ID: $MSG (skipping)" >&2
+        ERRORS="true"
     fi
 
 done
 
+echo "Re-generating manifests ..."
+
 "$SCRIPT_DIR/generate-manifests"
+
+if [ "$ERRORS" = "true" ]; then
+    exit 1
+fi

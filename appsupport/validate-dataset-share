@@ -109,9 +109,7 @@ if [ -s "$ERR" ]; then
 
     # Save and report detected errors
     cat "$ERR" > "${DATASET_SHARE}_ERRORS"
-    cat "$ERR" >&2
-    echo "" >&2
-
+    echo "Validation failed: ${DATASET_SHARE}_ERRORS" >&2
     exit 1
 fi
 

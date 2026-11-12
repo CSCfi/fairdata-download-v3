@@ -72,13 +72,13 @@ fi
 for DATASET_ID in $DATASET_IDS; do
 
     if [ ! -e "$DOWNLOAD_CACHE_DIR/dataset-shares/$DATASET_ID-ro-crate-metadata.json" ]; then
-        echo "Ignoring dataset $DATASET_ID (no existing share)"
+        echo "Ignoring $DATASET_ID (no existing share)"
         continue
     fi
 
     if [ "$FORCE" = "true" ]; then
 
-        echo "Updating dataset $DATASET_ID ..."
+        echo "Updating $DATASET_ID"
 
         if ! $SCRIPT_DIR/update-dataset-share "$DATASET_ID" 2>"$ERR" >/dev/null || [ -s "$ERR" ]; then
             MSG=$(cat "$ERR" | tr '\n' ' ')
@@ -122,7 +122,7 @@ for DATASET_ID in $DATASET_IDS; do
 
         if [ "$DATASET_RECORD_MODIFIED" -gt "$SHARE_MODIFIED" ]; then
 
-            echo "Updating dataset $DATASET_ID ..."
+            echo "Updating $DATASET_ID"
 
             if ! $SCRIPT_DIR/update-dataset-share "$DATASET_ID" 2>"$ERR" >/dev/null || [ -s "$ERR" ]; then
                 MSG=$(cat "$ERR" | tr '\n' ' ')
@@ -132,7 +132,7 @@ for DATASET_ID in $DATASET_IDS; do
 
         else
 
-            echo "Skipping dataset $DATASET_ID (no change)"
+            echo "Skipping $DATASET_ID (no change)"
             continue
 
         fi

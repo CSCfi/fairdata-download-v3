@@ -64,7 +64,7 @@ if __name__ == "__main__":
                 )
             sys.exit(1)
         else:
-            print("RO-Crate is valid", file=sys.stderr)
+            print("RO-Crate is valid", file=sys.stdout)
     except BaseException as e:
         print(f"Error: {e}", file=sys.stderr)
         sys.exit(1)
