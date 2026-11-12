@@ -273,7 +273,13 @@ while IFS= read -r f; do
             ((UNEXPECTED++))
         fi
     fi
-done < <(find . \( -type f -o -type l \) ! -xtype d | sort)
+done < <(find . \( -type f -o -type l \) | while read -r f; do
+    if [ -L "$f" ] && [ -d "$f" ]; then
+        # Ignore symlinks to directories
+        continue
+    fi
+    printf '%s\n' "$f"
+done | sort)
 
 ERRORS=$((MISSING + INVALID + UNEXPECTED))
 
