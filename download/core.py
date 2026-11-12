@@ -1191,7 +1191,7 @@ def mirror_dataset_files(dataset_id, dataset_files, frozen_area_root, dataset_sh
             raise Exception(f"Source file {source_pathname} does not exist")
 
 
-def add_dataset_package_resources(content_directory: str, rocrate: dict, rocrate_dataset: dict) -> list:
+def add_dataset_package_resources(content_directory: str, rocrate: dict, rocrate_dataset: dict):
     """
     Crawls the files and folders in content_directory, ignoring the immediate
     child directory 'dataset', and finds all files that should be registered
@@ -1203,14 +1203,6 @@ def add_dataset_package_resources(content_directory: str, rocrate: dict, rocrate
         raise Exception(f"No such content directory: {content_directory}")
 
     content_directory = os.path.abspath(content_directory)
-
-    supporting_resources = {
-        "@id": "#dataset_package_resources",
-        "@type": "CreativeWork",
-        "name": "Dataset Package Resources",
-        "description": "Files which are part of the dataset package resources are not part of the published dataset content produced by the attributed creators and contributors, but are metadata, package documentation, validation utilities, and other supporting resources which facilitate the distribution and consumption of the dataset content.",
-        "hasPart": []
-    }
 
     for root, dirs, files in os.walk(content_directory):
 
@@ -1267,7 +1259,7 @@ def add_dataset_package_resources(content_directory: str, rocrate: dict, rocrate
             elif relative_pathname in [ "ro-crate-preview.html", "README.html" ]:
                 ro_file["license"] = { "@id": "https://creativecommons.org/publicdomain/zero/1.0" }
             rocrate["@graph"].append(ro_file)
-            supporting_resources["hasPart"].append({ "@id": id })
+            rocrate_dataset["hasPart"].append({ "@id": id })
 
     rocrate["@graph"].append({
         "@id": "ro-crate-metadata.json.sha256",
@@ -1277,14 +1269,7 @@ def add_dataset_package_resources(content_directory: str, rocrate: dict, rocrate
         "encodingFormat": "text/plain",
         "license": { "@id": "https://creativecommons.org/publicdomain/zero/1.0" }
     })
-
-    supporting_resources["hasPart"].append({ "@id": "ro-crate-metadata.json" })
-    supporting_resources["hasPart"].append({ "@id": "ro-crate-metadata.json.sha256" })
-
-    rocrate["@graph"].append(supporting_resources)
-    rocrate_dataset["hasPart"].append({ "@id": "#dataset_package_resources" })
-
-    return supporting_resources["hasPart"]
+    rocrate_dataset["hasPart"].append({ "@id": "ro-crate-metadata.json.sha256" })
 
 
 def extract_template_values_from_metax_dataset(dataset: dict) -> dict:
@@ -1807,11 +1792,10 @@ def convert_detached_rocrate_to_attached_rocrate(detached_rocrate: dict) -> tupl
             # Even though the dataset package is itself a Dataset, we emphasize that the main entity being
             # provided is the published dataset content located in the dataset/ subdirectory
             object["mainEntity"] = { "@id": "dataset/" }
-            # The following are defined for "#dataset_package_resources" of which this file is a part,
-            # so we remove the redundant attribution statements which will otherwise be inherited
-            object["creator"] = None
-            object["copyrightHolder"] = None
-            object["publisher"] = None
+            # The attached dataset package is created/owned/published by CSC
+            object["creator"] = { "@id": "https://ror.org/04m8m1253" },         # CSC
+            object["copyrightHolder"] = { "@id": "https://ror.org/04m8m1253" }, # CSC
+            object["publisher"] = { "@id": "https://ror.org/04m8m1253" },       # CSC
         elif object_type == "Dataset":
             detached_dataset = object
             dataset_identifier = object_id
@@ -2265,18 +2249,11 @@ def generate_dataset_share(dataset_id: str, force: bool = False, update: bool = 
                     os.remove(attached_metadata_file_checksum)
 
             print(f"Adding package resources to attached RO-Crate ...")
-            package_resources = add_dataset_package_resources(f"{dataset_share_root}", attached_rocrate, attached_dataset)
-            # Even though included in the hasPart array of #dataset_package_resources, the resource files (other than
-            # ro-crate-metadata.json) also must be explicitly included in the hasPart array of the root dataset, as the
-            # ROCrate library is otherwise unable to find them in a descendant object denoted by a local node identifier
-            # (starting with '#'), so we add them here
-            for object in package_resources:
-                if object["@id"] != "ro-crate-metadata.json":
-                    attached_dataset["hasPart"].append(object)
+            add_dataset_package_resources(f"{dataset_share_root}", attached_rocrate, attached_dataset)
 
             # Produce canonical alphanumeric ordering of hasPart and graph arrays, but keeping ro-crate-metadata.json
             # and the root Dataset objects at the start of the graph, to align better with common practice
-            priority_order = ["ro-crate-metadata.json", "./", "dataset/", "#dataset_package_resources"]
+            priority_order = ["ro-crate-metadata.json", "./", "dataset/"]
             def rocrate_sort_key(obj):
                 # Give priority: 0 for metadata, 1 for dataset root, 2+ for everything else
                 if obj["@id"] in priority_order:
