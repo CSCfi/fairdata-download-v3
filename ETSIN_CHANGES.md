@@ -89,4 +89,26 @@ else
 
 ### Metrics
 
-In conjunction with the updated reporting and re-generating all legacy reports to date, whereby the HTML reports only report the total "Days accessed" for each dataset, Etsin should be updated so that in the "Metrics" section of each dataset landing page, "Downloads (total)" is changed to "Days accessed (total)" based on the new "access_days" value that will then be defined in the `datasets.json` file fetched from the metrics server by Etsin.
+In conjunction with deploying the updated reporting and re-generating all legacy reports to date, Etsin should be updated so that in the "Metrics" section of each dataset landing page, "Downloads (total)" should no longer be presented as a key metric, as it no longer can be presumed to reflect total downloads as it does not include any WebDAV access.
+
+The best option is likely to not show any explicit metrics in the page content, but rather, in the "Metrics" section provide a button that will open a modal that shows in a two column table the same information that is shown for the dataset in the HTML report page, combining both the view and download table total to date metrics, obtained from `datasets.json` for that dataset:
+
+    |-------------------------------------------|
+    |  Total Views                    |   123   |
+    |  Details Views                  |   123   |
+    |  Data Views                     |   123   |
+    |  Events Views                   |   123   |
+    |  Maps Views                     |   123   |
+    |  Total Days Accessed            |   123   |
+    |  WebDAV Days Accessed           |   123   |
+    |  API Days Accessed              |   123   |
+    |  Access Granted                 |   123   |
+    |  WebDAV Access                  |   123   |
+    |  Complete Zip Downloads         |   123   |
+    |  Partial Zip Downloads          |   123   |
+    |  Individual File Downloads      |   123   |
+    |-------------------------------------------|
+
+Users then are presented with exactly the same information that is presented in the HTML reports, in exactly the same order, and are free to intepret those values as they like.
+
+There also should be a link, either next to the button or in the modal with a link to the Fairdata documentation page [Dataset Views and Downloads](https://www.fairdata.fi/en/dataset-views-and-downloads/).
