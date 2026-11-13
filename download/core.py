@@ -1257,7 +1257,7 @@ def add_dataset_package_resources(content_directory: str, rocrate: dict, rocrate
             if relative_pathname in [ "validate.sh" ]:
                 ro_file["license"] = { "@id": "https://www.gnu.org/licenses/agpl-3.0.html" }
             elif relative_pathname in [ "ro-crate-preview.html", "README.html" ]:
-                ro_file["license"] = { "@id": "https://creativecommons.org/publicdomain/zero/1.0" }
+                ro_file["license"] = { "@id": "https://creativecommons.org/publicdomain/zero/1.0/" }
             rocrate["@graph"].append(ro_file)
             rocrate_dataset["hasPart"].append({ "@id": id })
 
@@ -1267,7 +1267,7 @@ def add_dataset_package_resources(content_directory: str, rocrate: dict, rocrate
         "name": "ro-crate-metadata.json.sha256",
         "description": "SHA256 checksum for verifying the integrity of the ro-crate-metadata.json file.",
         "encodingFormat": "text/plain",
-        "license": { "@id": "https://creativecommons.org/publicdomain/zero/1.0" }
+        "license": { "@id": "https://creativecommons.org/publicdomain/zero/1.0/" }
     })
     rocrate_dataset["hasPart"].append({ "@id": "ro-crate-metadata.json.sha256" })
 
@@ -1829,7 +1829,7 @@ def convert_detached_rocrate_to_attached_rocrate(detached_rocrate: dict) -> tupl
         "creator": { "@id": "https://ror.org/04m8m1253" },         # CSC
         "copyrightHolder": { "@id": "https://ror.org/04m8m1253" }, # CSC
         "publisher": { "@id": "https://ror.org/04m8m1253" },       # CSC
-        "license": { "@id": "https://creativecommons.org/licenses/by/4.0" },
+        "license": { "@id": "https://creativecommons.org/licenses/by/4.0/" },
         "hasPart": [{ "@id": "dataset/" }]
     }
 
