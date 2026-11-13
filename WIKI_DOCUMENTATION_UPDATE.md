@@ -18,6 +18,8 @@ Dataset metrics are updated once per day, and become visible on a dataset's land
 
 Dataset metrics have been recorded since 2021-08.
 
+**Note:** The dataset metrics reported for the Fairdata services are primarily intended for internal service management and do not provide any indication of actual dataset utilization in research. Only citations can reliably provide such insights, and dataset publishers should track citations of their published datasets and not infer too much from the metrics reported for the Fairdata services. The Fairdata services do not track nor report citations of published datasets.
+
 ### What do the different reported metrics mean?
 
 #### Total Views
