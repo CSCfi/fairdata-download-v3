@@ -270,7 +270,7 @@ def convert_metax_to_detached_rocrate(metax_dataset: dict, metax_dataset_files: 
             "about": { "@id": dataset_identifier },
             "author": { "@id": "https://ror.org/04m8m1253" },          # CSC
             "copyrightHolder": { "@id": "https://ror.org/04m8m1253" }, # CSC
-            "license": { "@id": "https://creativecommons.org/publicdomain/zero/1.0" }
+            "license": { "@id": "https://creativecommons.org/publicdomain/zero/1.0/" }
         },
         rocrate_dataset
     ]
