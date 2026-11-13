@@ -28,11 +28,9 @@ Note: public reports will no longer include such events, but they will be record
 
 ## New WebDAV events
 
-WebDAV access will be reported for the total number of unique webdav access ids per dataset per day:
+WebDAV access will be reported for the total number of (approximated) webdav access sessions per access ID derived from PROPFIND requests (providing very coarse indication of general WebDAV access, though precise WebDAV interaction cannot be tracked):
 
     {ENVIRONMENT} / DOWNLOAD / {DATASET_ID} / WEBDAV / {ACCESS_ID}
-
-Note: public reports will not include such events, but they will be recorded for internal use, to track the frequency of WebDAV access.
 
 ## New Access Metrics
 
@@ -46,26 +44,55 @@ These metrics reflect how active a particular dataset has been with regard to us
 
 ## Reporting changes
 
-Dataset reporting will be simplified to only report Access Day totals, such that datasets are ordered from most access days to least:
+Dataset HTML reports will be simplified to report the new access day metrics and WebDAV access, along with successful zip and file downloads, but omitting metrics about total requests and failed downloads:
 
-    Dataset | Days accessed
+    Dataset
+    Total Days Accessed
+    WebDAV Days Accessed
+    API Days Accessed
+    Access Granted
+    WebDAV Access
+    Complete Zip Downloads
+    Partial Zip Downloads
+    Individual File Downloads
 
-All Download Service events that have been recorded and reported to date will continue to be recorded and reported, just not in the HTML reports, but will be available in the JSON and CSV reports, and those metrics will also be available to Etsin in the syndicated JSON summary of all dataset metrics to date.
+All Download Service events that have been recorded and reported to date will continue to be recorded and reported, just not in the HTML reports, but will be available in the JSON and CSV reports, and those metrics will also be available to Etsin in the syndicated JSON summary `datasets.json` of all dataset metrics to date.
 
 ### Etsin UI changes
 
-In conjunction with deploying the updated reporting and re-generating all legacy reports to date, Etsin should be updated so that in the "Metrics" section of each dataset landing page, "Downloads (total)" is changed to "Days accessed (total)" based on the new "access_days" value that will then be defined in the `datasets.json` file fetched from the metrics server by Etsin.
+In conjunction with deploying the updated reporting and re-generating all legacy reports to date, Etsin should be updated so that in the "Metrics" section of each dataset landing page, "Downloads (total)" should no longer be presented as a key metric, as it no longer can be presumed to reflect total downloads as it does not include any WebDAV access.
+
+The best option is likely to not show any explicit metrics in the page content, but rather, in the "Metrics" section provide a button that will open a modal that shows in a two column table the same information that is shown for the dataset in the HTML report page, combining both the view and download table total to date metrics, obtained from `datasets.json` for that dataset::
+
+    ---------------------------------------------
+    |  Total Views                    |   123   |
+    |  Details Views                  |   123   |
+    |  Data Views                     |   123   |
+    |  Events Views                   |   123   |
+    |  Maps Views                     |   123   |
+    |  Total Days Accessed            |   123   |
+    |  WebDAV Days Accessed           |   123   |
+    |  API Days Accessed              |   123   |
+    |  Access Granted                 |   123   |
+    |  WebDAV Access                  |   123   |
+    |  Complete Zip Downloads         |   123   |
+    |  Partial Zip Downloads          |   123   |
+    |  Individual File Downloads      |   123   |
+    ---------------------------------------------
+
+Users then are presented with exactly the same information that is presented in the HTML reports, in exactly the same order, and are free to intepret those values as they like.
+
+There also should be a link, either next to the button or in the modal with a link to the Fairdata documentation page [Dataset Views and Downloads](https://www.fairdata.fi/en/dataset-views-and-downloads/).
 
 ### Rationale and comments
 
 * All Download Service events that have been recorded and reported to date will continue to be recorded and reported (just not in the HTML reports, but only in the JSON and CSV reports)
-Etsin will not directly offer zip download options, only rclone copy or mounting over WebDAV, and individual file download (proposed, assumed), which will offer the same consistent, efficient, and fully functional options for all datasets, no matter how large or how many files
 
-* With the adoption of WebDAV mounts and rclone copy, there will be few if any zip downloads, and zero zip downloads for larger datasets, so total zip downloads as a metric will no longer reliably reflect how often/much a given dataset has been accessed by users and cannot be used to reliably order datasets in any meaningful way (and never reliably indicated actual utilization of the dataset in research, so it's actually good to not enable users to delude themselves with such metrics)
+* With the adoption of WebDAV mounts and rclone copy, there will be fewer zip downloads for many datasets, and few to zero zip downloads for larger datasets, so total zip downloads as a metric will no longer reliably reflect how often/much a given dataset has been accessed by users and cannot be used to reliably order datasets in any meaningful way (and never reliably indicated actual utilization of the dataset in research, so it's actually good to not enable users to delude themselves with such metrics)
 
-* For technical reasons due to the nature of how WebDAV/HTTP works, we cannot effectively and reasonably track the exact nature of WebDAV access, and therefore we cannot track whether users who are accessing the dataset content via WebDAV fully download the dataset, partially download the dataset, only download a file, or mount the dataset and interact with it live
+* For technical reasons due to the nature of how WebDAV/HTTP works, we cannot effectively and reasonably track the exact nature of WebDAV access, only a coarse pseudo-session frequency providing a very general indication of WebDAV utilization, and therefore we cannot track whether users who are accessing the dataset content via WebDAV fully download the dataset, partially download the dataset, only download a file, or mount the dataset and interact with it live — thus WebDAV events cannot be mapped in any way to complete/partial download events
 
-* The single most reliable and meaningful metric we can provide to dataset publishers to indicate general level of user engagement with dataset content, and which will be properly interpreted by users, is total access days, which works for all datasets for all time and is resistant to distortion due to the variabilities of dataset characteristics and user access choices and behavior
+* The single most reliable and meaningful metric we can provide to dataset publishers to indicate general level of user engagement with dataset content, and which will be properly interpreted by users, is total access days, which works for all datasets for all time and is resistant to distortion due to the variabilities of dataset characteristics and user access choices and behavior (whether any users will either understand that metric or be satisfied with that metric is unknown, but we should still offer it, because it is the single most accurate and consistent metric we can offer)
 
 * We have no obligation to provide any metrics of any kind to dataset publishers, and have simply allowed our own internal metrics reports to be available to dataset publishers, in the case they are found useful, and we are free to change those metrics however we choose, to suit our own purposes
 

@@ -2,8 +2,6 @@
 
 The following is an updated version of the page content of the `fairdata.fi` user documentation page [https://www.fairdata.fi/en/dataset-views-and-downloads/](https://www.fairdata.fi/en/dataset-views-and-downloads/) which explains the new Fairdata dataset metrics reports per the new additions for tracking total access days per month, year to date, and to date. The markdown content below the triple horizontal rules immediately below should be copy-pastable directly into the wiki page editor, entirely replacing the existing page content.
 
-NOTE: The Etsin UI and the derived metrics screenshot [https://www.fairdata.fi/wp-content/uploads/2025/02/Etsin-Metrics.png](https://www.fairdata.fi/wp-content/uploads/2025/02/Etsin-Metrics.png) needs to be udpated to replace "Downloads (total)" with "Access days (total)".
-
 ----
 ----
 ----
@@ -12,43 +10,96 @@ NOTE: The Etsin UI and the derived metrics screenshot [https://www.fairdata.fi/w
 
 ## Dataset view and access metrics in Etsin
 
-Each dataset landing page in Etsin includes a summary of key metrics for the dataset, including the total number of page views and, for datasets stored in the IDA Service, the total number of access days since the dataset was published.
+Each dataset landing page in Etsin includes a summary of key metrics for the dataset, including the total number of page views and, for datasets stored in the IDA Service, metrics pertaining to user access of the dataset content since the dataset was published.
 
 Note that no access metrics are gathered or reported for datasets which are not stored in the IDA Service.
 
 Dataset metrics are updated once per day, and become visible on a dataset's landing page within a day following when the first view and/or access event is recorded.
 
-Dataset views and access events have been recorded since 2021-08.
+Dataset metrics have been recorded since 2021-08.
 
-![Etsin dataset metrics screenshot](https://www.fairdata.fi/wp-content/uploads/2025/02/Etsin-Metrics.png)
+### What do the different reported metrics mean?
 
-### What does “Views (total)” mean?
+#### Total Views
 
 The total number of page views of all of the four dataset view tabs, per unique visitor per day, since the dataset was published.
 
-### What does “Days accessed (total)” mean?
+#### Details Views
+
+The total number of page views of the dataset Details tab, per unique visitor per day, since the dataset was published.
+
+#### Data Views
+
+The total number of page views of the dataset Data tab, per unique visitor per day, since the dataset was published.
+
+#### Events Views
+
+The total number of page views of the dataset Events tab, per unique visitor per day, since the dataset was published.
+
+#### Maps Views
+
+The total number of page views of the dataset Maps tab, per unique visitor per day, since the dataset was published.
+
+#### Total Days Accessed
 
 The total number of days when at least one user accessed the dataset content in any manner, either downloading the dataset wholly or in part, or mounting the dataset content remotely.
 
 Given the broad range of variability in dataset type, content organization, byte size, and file counts, as well as the various ways in which users who are granted access to a dataset's content can interact with and consume that dataset content, the most reliably informative and meaningful metric to gauge user engagement with a given dataset, insofar as the Fairdata Download Service is able to track, is the total number of days per month, year to date, and total to date during which at least one user accessed the dataset content in some manner; which is what is reported in Etsin and in the online dataset metrics reports (detailed below).
 
-Other dataset metrics are collected and available in JSON and CSV format via the online dataset report pages, but they are intended primarily for Fairdata internal use and require specialized knowledge of how the Fairdata services function, and may be easily misinterpreted by end users; therefore, they are not included in any user-targeted online content.
+Other dataset metrics are collected and available in both the HTML reports as well as in JSON and CSV format via the online dataset report pages, but they are intended primarily for Fairdata internal use and require specialized knowledge of how the Fairdata services function, and may be easily misinterpreted by end users; therefore, they are not included in any user-targeted online content.
+
+#### WebDAV Days Accessed
+
+The total number of days when at least one user accessed the dataset content via WebDAV, either downloading the dataset wholly or in part, or mounting the dataset content remotely.
+
+#### API Days Accessed
+
+The total number of days when at least one user accessed the dataset content via the API, either downloading the dataset wholly or in part as a zip archive, or downloading individual dataset files.
+
+#### Access Granted
+
+The total number of times a user requested and was granted access to the dataset content.
+
+Note that previous versions of the Fairdata Download Service granted single use access for each individual download request; however, latter versions of the service grant time-limited access such that all mount and download requests using the time-limited access credentials are not counted indivudially as distinct access granted events. This results in some degree of skewing of the totals for datasets which have been published and accessed via both older and newer versions of the service, and such skewing should be taken into account when interpreting this metric.
+
+#### WebDAV Access
+
+A coarse, imprecise metric that corresponds to the total number of WebDAV pseudo-sessions for each particular access granted, which provides a rough indication of access via WebDAV.
+
+Note that due to the technical nature of WebDAV access, it is not practical to track the precise nature of user access via WebDAV with regards to complete or partial download of the dataset content. This metric is intended only for internal use and is not expected to offer significant value to dataset publishers.
+
+#### Complete Zip Downloads
+
+The total number of successful complete downloads of the dataset via the API as a zip archive.
+
+Note that this metric does not include any successful complete downloads via WebDAV and should not be presumed to reflect the total number of successful complete downloads of the dataset content.
+
+#### Partial Zip Downloads
+
+The total number of successful partial downloads of the dataset via the API as a zip archive.
+
+Note that this metric does not include any successful partial downloads via WebDAV and should not be presumed to reflect the total number of successful partial downloads of the dataset content.
+
+#### Individual File Downloads
+
+The total number of successful individual dataset file downloads via the API.
+
+Note that this metric does not include any successful downloads via WebDAV and should not be presumed to reflect the total number of successful individual dataset file downloads.
 
 ## Online Metrics Reports
 
-The latest dataset reports are available at [https://metrics.fairdata.fi/reports/DATASETS-this-month.html](https://metrics.fairdata.fi/reports/DATASETS-this-month.html).
+The latest complete dataset reports are available at [https://metrics.fairdata.fi/reports/DATASETS-this-month.html](https://metrics.fairdata.fi/reports/DATASETS-this-month.html).
+
+In addition to totals to date, as provided in Etsin, reports are also provided for each year to date and per month, since 2021-08.
 
 ## Frequently Asked Questions
 
 ### What do you track?
 
-We track and report two primary metrics pertaining to published datasets in Fairdata Etsin:
+We track and report metrics pertaining to published datasets in Fairdata Etsin:
 
 * Views of (visits to) a dataset landing page or any of its sub-view pages
 * Days during which any user has accessed the dataset content in any manner
-
-In addition, we also track technical metrics for particular service events pertaining to access methods, including:
-
 * Access to dataset content granted to unique users
 * WebDAV requests pertaining to dataset content
 * API requests for complete dataset download as a zip file
