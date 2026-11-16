@@ -2155,9 +2155,9 @@ def generate_dataset_share(dataset_id: str, force: bool = False, update: bool = 
         print("The specified dataset does not have any files defined in Metax")
 
     # The detached dataset RO-Crate metadata and checksum are generated for all published datasets,
-    # regardless whether they have any files explicitly defined or whether stored in IDA. This will
-    # likely change in the future once the download service is not providing the reference implementation
-    # of detached dataset RO-Crates for all Fairdata datasets, which eventually will be provided by Metax.
+    # regardless whether they have any files explicitly defined or whether stored in IDA. Metax and
+    # Etsin link to / retrieve detached RO-Crates cached by the download service, so that all RO-Crate
+    # related functionality is managed in one place.
 
     print(f"Generating detached dataset RO-Crate ...")
     try:

@@ -26,10 +26,12 @@ import socket
 import subprocess
 import copy
 import shutil
+import uuid
 import json
 import unittest
 from common.utils import *
 from common.templates import *
+from download.core import validate_rocrate
 
 
 class TestAppsupport(unittest.TestCase):
@@ -223,6 +225,74 @@ class TestAppsupport(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
 
         # --------------------------------------------------------------------------------
+
+        # flatten-for-ingestion
+
+        script = "flatten-for-ingestion"
+
+        print(f"Verify usage guidance for script {script}")
+        cmd = f"{cmd_base}/{script} -h"
+        result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertTrue(f"Usage: {script}" in result.stdout, result.stdout)
+
+        print(f"Creating flattened version of dataset share for open test dataset {dataset_id_1} ...")
+
+        dataset_share_root = f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_1}"
+        unique_id = uuid.uuid4().hex[:8]
+        temp_dir = f"/tmp/flatten-for-ingestion_{unique_id}"
+        cmd = f"sudo -E -u download mkdir -p {temp_dir}"
+        result = subprocess.run(cmd, shell=True, capture_output=True, text=True, check=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+        temp_root = f"{temp_dir}/{dataset_id_1}"
+        cmd = f"sudo -E -u download cp -rL \"{dataset_share_root}\" \"{temp_root}\""
+        result = subprocess.run(cmd, shell=True, capture_output=True, text=True, check=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+        cmd = f"sudo -E -u download chmod -R u+w \"{temp_root}\""
+        result = subprocess.run(cmd, shell=True, capture_output=True, text=True, check=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+        cmd = f"{cmd_base}/{script} {temp_root} -y >/dev/null"
+        result = subprocess.run(cmd, shell=True, capture_output=True, text=True, check=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+        self.assertFalse(os.path.exists(os.path.join(temp_root, "dataset")))
+        self.assertFalse(os.path.exists(os.path.join(temp_root, "README.html")))
+        self.assertFalse(os.path.exists(os.path.join(temp_root, "ro-crate-metadata.json.sha256")))
+        self.assertFalse(os.path.exists(os.path.join(temp_root, "validate.sh")))
+        self.assertTrue(os.path.exists(os.path.join(temp_root, "ro-crate-metadata.json")))
+        self.assertTrue(os.path.exists(os.path.join(temp_root, "ro-crate-preview.html")))
+
+        with open(os.path.join(temp_root, "ro-crate-metadata.json"), "r", encoding="utf-8") as f:
+            metadata_content = f.read()
+        self.assertNotIn('"@id": "dataset/"', metadata_content)
+        self.assertNotIn('"@id": "README.html"', metadata_content)
+        self.assertNotIn('"@id": "ro-crate-metadata.json.sha256"', metadata_content)
+        self.assertNotIn('"@id": "validate.sh"', metadata_content)
+
+        with open(os.path.join(temp_root, "ro-crate-preview.html"), "r", encoding="utf-8") as f:
+            html_content = f.read()
+        self.assertNotIn('id="dataset_package_documentation"', html_content)
+
+        print(f"Full flattened attached dataset RO-Crate validation for open test dataset {dataset_id_1} ...")
+        try:
+            result = validate_rocrate(f"{temp_root}/ro-crate-metadata.json", detached=False, full=True)
+            if result and result.has_issues():
+                print("RO-Crate is invalid:", file=sys.stderr)
+                for issue in result.get_issues():
+                    print(
+                        f"Detected detached RO-Crate {issue.severity.name} issue with check \"{issue.check.identifier}\": {issue.message}",
+                        file=sys.stderr
+                    )
+                self.fail("RO-Crate validation of flattened share failed")
+        except Exception as e:
+            self.fail(e)
+
+        cmd = f"sudo -E -u download rm -fr \"{temp_dir}\""
+        result = subprocess.run(cmd, shell=True, capture_output=True, text=True, check=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
 
         # validate-ro-crate (full validation mode)
 
