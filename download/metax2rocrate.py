@@ -213,7 +213,7 @@ def collapse_singleton_lists(obj: dict | list, target_fields: list[str] | None =
         target_fields (list): List of keys that are allowed to be collapsed from a list to a scalar.
     """
     if target_fields is None:
-        target_fields = ["seeAlso", "url", "describedby", "sameAs"]
+        target_fields = ["seeAlso", "url", "describedby"]
 
     if isinstance(obj, dict):
         for key in list(obj.keys()):
@@ -276,13 +276,6 @@ def convert_metax_to_detached_rocrate(metax_dataset: dict, metax_dataset_files: 
                 "wkt": {
                     "@id": "http://www.opengis.net/ont/geosparql#asWKT",
                     "@type": "http://www.w3.org/2001/XMLSchema#string"
-                },
-                # We use the W3C RDF Schema "seeAlso" property to link from controlled values in the
-                # http://uri.suomi.fi/codelist/fairdata/ space to their corresponding definitions in
-                # the https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/ space
-                "seeAlso": {
-                    "@id": "http://www.w3.org/2000/01/rdf-schema#seeAlso",
-                    "@type": "@id"
                 }
             }
         ]
@@ -381,7 +374,6 @@ def convert_metax_to_detached_rocrate(metax_dataset: dict, metax_dataset_files: 
             value_description = copy.deepcopy(value_description)
             identifier = value_description.get("identifier")
             if identifier:
-                value_description["sameAs"] = id
                 id = identifier
         else:
             value_description = {
@@ -404,7 +396,6 @@ def convert_metax_to_detached_rocrate(metax_dataset: dict, metax_dataset_files: 
             value_description = copy.deepcopy(value_description)
             identifier = value_description.get("identifier")
             if identifier:
-                value_description["sameAs"] = id
                 id = identifier
             if not added_to_graph.get(id): 
                 value_description["@id"] = id
@@ -488,7 +479,6 @@ def convert_metax_to_detached_rocrate(metax_dataset: dict, metax_dataset_files: 
                     # Use ROR identifier if defined and equate to Metax suomi.fi URI
                     identifier = org_description.get("identifier")
                     if identifier:
-                        org_description["sameAs"] = orgid
                         orgid = identifier
                         affiliation = { "@id": orgid }
                     if not added_to_graph.get(orgid):
@@ -633,7 +623,6 @@ def convert_metax_to_detached_rocrate(metax_dataset: dict, metax_dataset_files: 
         orgid = "http://uri.suomi.fi/codelist/fairdata/organization/code/09206320"
         org_description = copy.deepcopy(FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS.get(orgid))
         org_description["@id"] = ror
-        org_description["sameAs"] = orgid
         rocrate_graph.append(org_description)
         added_to_graph[ror] = True
 
