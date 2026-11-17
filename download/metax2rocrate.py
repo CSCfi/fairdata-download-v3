@@ -213,7 +213,7 @@ def collapse_singleton_lists(obj: dict | list, target_fields: list[str] | None =
         target_fields (list): List of keys that are allowed to be collapsed from a list to a scalar.
     """
     if target_fields is None:
-        target_fields = ["seeAlso", "url", "describedby"]
+        target_fields = ["seeAlso", "url", "describedby", "sameAs"]
 
     if isinstance(obj, dict):
         for key in list(obj.keys()):

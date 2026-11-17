@@ -56,7 +56,8 @@ from rocrate.rocrate import ROCrate
 from rocrate_validator import services, models
 from download.fairdata import FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS
 from download.metax2rocrate import convert_metax_to_detached_rocrate, convert_bytes_to_human_friendly_string, \
-                                   url_escape_rocrate_id, purge_empty_values, sanitize_files_from_detached_rocrate
+                                   url_escape_rocrate_id, purge_empty_values, collapse_singleton_lists, \
+                                   sanitize_files_from_detached_rocrate
 
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
@@ -1845,6 +1846,7 @@ def convert_detached_rocrate_to_attached_rocrate(detached_rocrate: dict) -> tupl
     })
 
     purge_empty_values(attached_rocrate)
+    collapse_singleton_lists(attached_rocrate)
 
     return attached_rocrate, attached_dataset
 
