@@ -1799,7 +1799,7 @@ def convert_detached_rocrate_to_attached_rocrate(detached_rocrate: dict) -> tupl
         elif object_type == "Dataset":
             detached_dataset = object
             dataset_identifier = object_id
-            object["sameAs"] = { "@id": dataset_identifier }
+            object["sameAs"] = dataset_identifier
             object["@id"] = "dataset/"
         elif object_type == "File":
             pathname = object_id.split("#")[-1]
@@ -1809,7 +1809,7 @@ def convert_detached_rocrate_to_attached_rocrate(detached_rocrate: dict) -> tupl
             if object.get("sha256") is None:
                 raise Exception("The file {package_id} does not have a checksum defined")
             object["@id"] = package_id
-            object["sameAs"] = { "@id": object_id }
+            object["sameAs"] = object_id
             file_map[object_id] = package_id
 
     for part in detached_dataset["hasPart"]:
@@ -1839,7 +1839,7 @@ def convert_detached_rocrate_to_attached_rocrate(detached_rocrate: dict) -> tupl
         "@id": "https://www.gnu.org/licenses/agpl-3.0.html",
         "@type": "CreativeWork",
         "name": "GNU Affero General Public License v3.0 or later",
-        "describedby": { "@id": "https://spdx.org/licenses/AGPL-3.0-or-later.jsonld" },
+        "describedby": "https://spdx.org/licenses/AGPL-3.0-or-later.jsonld",
         "identifier": "https://www.gnu.org/licenses/agpl-3.0.html",
         "url": "https://www.gnu.org/licenses/agpl-3.0.html"
     })

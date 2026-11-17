@@ -203,6 +203,38 @@ def purge_empty_values(obj: dict | list, exempt_fields: list[str] | None = None)
     return obj
 
 
+def collapse_singleton_lists(obj: dict | list, target_fields: list[str] | None = None):
+    """
+    Recursively replaces singleton lists with their single member, 
+    but ONLY for dictionary keys explicitly listed in target_fields.
+
+    Args:
+        obj (dict | list): The object/document to process
+        target_fields (list): List of keys that are allowed to be collapsed from a list to a scalar.
+    """
+    if target_fields is None:
+        target_fields = ["seeAlso", "url", "describedby"]
+
+    if isinstance(obj, dict):
+        for key in list(obj.keys()):
+            value = obj[key]
+            
+            # Recurse first (post-order traversal)
+            collapse_singleton_lists(value, target_fields)
+
+            # ONLY collapse if the key is explicitly in our target allowlist
+            if key in target_fields:
+                while isinstance(obj[key], list) and len(obj[key]) == 1:
+                    obj[key] = obj[key][0]
+
+    elif isinstance(obj, list):
+        # Process all items inside the list recursively
+        for i in range(len(obj)):
+            collapse_singleton_lists(obj[i], target_fields)
+
+    return obj
+
+
 def convert_metax_to_detached_rocrate(metax_dataset: dict, metax_dataset_files: list[dict], domain: str = None) -> dict:
     """
     Create a detached RO-Crate metadata description from the provided Metax dataset and file metadata
@@ -234,15 +266,24 @@ def convert_metax_to_detached_rocrate(metax_dataset: dict, metax_dataset_files: 
                 # We use the W3C Powder property "describedby", which is the official linked data property
                 # for the IANA "describedby" relation (same as used in FAIR Signposting), to map from  the
                 # suomi.fi license URLs to their JSON-LD SPDX descriptions.
-                "describedby": "https://www.w3.org/2007/05/powder-s#describedby",
+                "describedby": {
+                    "@id": "https://www.w3.org/2007/05/powder-s#describedby",
+                    "@type": "@id"
+                },
                 # The "wkt" property for defining the content location GeoShape is not included
                 # in either the RO-Crate context nor Schema.org vocabulary, so we reference the
                 # property definition in the OpenGIS ontology.
-                "wkt": "http://www.opengis.net/ont/geosparql#asWKT",
+                "wkt": {
+                    "@id": "http://www.opengis.net/ont/geosparql#asWKT",
+                    "@type": "http://www.w3.org/2001/XMLSchema#string"
+                },
                 # We use the W3C RDF Schema "seeAlso" property to link from controlled values in the
                 # http://uri.suomi.fi/codelist/fairdata/ space to their corresponding definitions in
                 # the https://koodistot.suomi.fi/codelist-api/api/v1/coderegistries/fairdata/ space
-                "seeAlso": "http://www.w3.org/2000/01/rdf-schema#seeAlso"
+                "seeAlso": {
+                    "@id": "http://www.w3.org/2000/01/rdf-schema#seeAlso",
+                    "@type": "@id"
+                }
             }
         ]
     }
@@ -340,7 +381,7 @@ def convert_metax_to_detached_rocrate(metax_dataset: dict, metax_dataset_files: 
             value_description = copy.deepcopy(value_description)
             identifier = value_description.get("identifier")
             if identifier:
-                value_description["sameAs"] = { "@id": id }
+                value_description["sameAs"] = id
                 id = identifier
         else:
             value_description = {
@@ -363,7 +404,7 @@ def convert_metax_to_detached_rocrate(metax_dataset: dict, metax_dataset_files: 
             value_description = copy.deepcopy(value_description)
             identifier = value_description.get("identifier")
             if identifier:
-                value_description["sameAs"] = { "@id": id }
+                value_description["sameAs"] = id
                 id = identifier
             if not added_to_graph.get(id): 
                 value_description["@id"] = id
@@ -447,7 +488,7 @@ def convert_metax_to_detached_rocrate(metax_dataset: dict, metax_dataset_files: 
                     # Use ROR identifier if defined and equate to Metax suomi.fi URI
                     identifier = org_description.get("identifier")
                     if identifier:
-                        org_description["sameAs"] = { "@id": orgid }
+                        org_description["sameAs"] = orgid
                         orgid = identifier
                         affiliation = { "@id": orgid }
                     if not added_to_graph.get(orgid):
@@ -592,7 +633,7 @@ def convert_metax_to_detached_rocrate(metax_dataset: dict, metax_dataset_files: 
         orgid = "http://uri.suomi.fi/codelist/fairdata/organization/code/09206320"
         org_description = copy.deepcopy(FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS.get(orgid))
         org_description["@id"] = ror
-        org_description["sameAs"] = { "@id": orgid }
+        org_description["sameAs"] = orgid
         rocrate_graph.append(org_description)
         added_to_graph[ror] = True
 
@@ -621,6 +662,7 @@ def convert_metax_to_detached_rocrate(metax_dataset: dict, metax_dataset_files: 
     rocrate["@graph"] = rocrate_graph
 
     purge_empty_values(rocrate)
+    collapse_singleton_lists(rocrate)
 
     return rocrate
  
