@@ -390,7 +390,7 @@ def generate_fairdata_dictionary():
                     broader_code_uri = None
 
                     # For the name, first retrieve the full code details and try to build the name from labels in
-                    # theh full code details, taking into account broader code labels if defined, and ultimately
+                    # the full code details, taking into account broader code labels if defined, and ultimately
                     # falling back to what is defined for the code itself.
 
                     response = requests.get(code_url, headers=headers, timeout=30)
@@ -420,18 +420,30 @@ def generate_fairdata_dictionary():
                     if not name:
                         raise Exception("Missing name")
                 
+                    # These are the defaults, which will be overridden by any additional details defined
                     code_details = {
                         "@type": SCHEME_TYPES.get(scheme_uri, "PropertyValue"),
-                        "name": name
+                        "name": name,
+                        "url": code_uri,
+                        "identifier": code_uri
                     }
 
                     additional_details = ADDITIONAL_DETAILS.get(code_uri)
                     
-                    if not additional_details and broader_code_uri:
-                        additional_details = ADDITIONAL_DETAILS.get(broader_code_uri)
+                    #if not additional_details and broader_code_uri:
+                    #    additional_details = ADDITIONAL_DETAILS.get(broader_code_uri)
 
                     if additional_details:
-                        code_details.update({k: v for k, v in additional_details.items() if k != "seeAlso"})
+                        code_details.update({k: v for k, v in additional_details.items()})
+
+                    if broader_code_uri and "uri.suomi.fi/codelist/fairdata/organization/code/" in broader_code_uri:
+                        parent_details = ADDITIONAL_DETAILS.get(broader_code_uri)
+                        if parent_details:
+                            parent_identifier = parent_details.get("identifier")
+                        else:
+                            parent_identifier = broader_code_uri
+                        if parent_identifier:
+                            code_details["parentOrganization"] = { "@id": parent_identifier }
 
                     fairdata_dict[code_uri] = code_details
 
