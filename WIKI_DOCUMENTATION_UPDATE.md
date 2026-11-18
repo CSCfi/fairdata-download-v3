@@ -12,7 +12,7 @@ The following is an updated version of the page content of the `fairdata.fi` use
 
 Each dataset landing page in Etsin includes a summary of key metrics for the dataset, including the total number of page views and, for datasets stored in the IDA Service, metrics pertaining to user access of the dataset content since the dataset was published.
 
-Metrics pertaining to access of dataset content are also gathered or reported for datasets which are stored in the IDA Service.
+Metrics pertaining to access of dataset content are also gathered and reported for datasets which are stored in the IDA Service.
 
 Dataset metrics are updated once per day, and become visible on a dataset's landing page within a day following when the first view and/or access event is recorded.
 
