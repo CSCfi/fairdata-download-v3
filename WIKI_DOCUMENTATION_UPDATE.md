@@ -12,7 +12,7 @@ The following is an updated version of the page content of the `fairdata.fi` use
 
 Each dataset landing page in Etsin includes a summary of key metrics for the dataset, including the total number of page views and, for datasets stored in the IDA Service, metrics pertaining to user access of the dataset content since the dataset was published.
 
-Note that no access metrics are gathered or reported for datasets which are not stored in the IDA Service.
+Metrics pertaining to access of dataset content are also gathered or reported for datasets which are stored in the IDA Service.
 
 Dataset metrics are updated once per day, and become visible on a dataset's landing page within a day following when the first view and/or access event is recorded.
 
@@ -62,31 +62,31 @@ The total number of days when at least one user accessed the dataset content via
 
 The total number of times a user requested and was granted access to the dataset content.
 
-Note that previous versions of the Fairdata Download Service granted single use access for each individual download request; however, latter versions of the service grant time-limited access such that all mount and download requests using the time-limited access credentials are not counted indivudially as distinct access granted events. This results in some degree of skewing of the totals for datasets which have been published and accessed via both older and newer versions of the service, and such skewing should be taken into account when interpreting this metric.
+**Note:** Previous versions of the Fairdata Download Service granted single use access for each individual download request; however, latter versions of the service grant time-limited access such that all mount and download requests using the time-limited access credentials are not counted indivudially as distinct access granted events. This results in some degree of skewing of the totals for datasets which have been published and accessed via both older and newer versions of the service, and such skewing should be taken into account when interpreting this metric.
 
 #### WebDAV Access
 
 A coarse, imprecise metric that corresponds to the total number of WebDAV pseudo-sessions for each particular access granted, which provides a rough indication of access via WebDAV.
 
-Note that due to the technical nature of WebDAV access, it is not practical to track the precise nature of user access via WebDAV with regards to complete or partial download of the dataset content. This metric is intended only for internal use and is not expected to offer significant value to dataset publishers.
+**Note:** Due to the technical nature of WebDAV access, it is not practical to track the precise nature of user access via WebDAV with regards to complete or partial download of the dataset content. This metric is intended only for internal use and is not expected to offer significant value to dataset publishers.
 
 #### Complete Zip Downloads
 
 The total number of successful complete downloads of the dataset via the API as a zip archive.
 
-Note that this metric does not include any successful complete downloads via WebDAV and should not be presumed to reflect the total number of successful complete downloads of the dataset content.
+**Note:** This metric does not include any successful complete downloads via WebDAV and should not be presumed to reflect the total number of successful complete downloads of the dataset content.
 
 #### Partial Zip Downloads
 
 The total number of successful partial downloads of the dataset via the API as a zip archive.
 
-Note that this metric does not include any successful partial downloads via WebDAV and should not be presumed to reflect the total number of successful partial downloads of the dataset content.
+**Note:** This metric does not include any successful partial downloads via WebDAV and should not be presumed to reflect the total number of successful partial downloads of the dataset content.
 
 #### Individual File Downloads
 
 The total number of successful individual dataset file downloads via the API.
 
-Note that this metric does not include any successful downloads via WebDAV and should not be presumed to reflect the total number of successful individual dataset file downloads.
+**Note:** This metric does not include any successful downloads via WebDAV and should not be presumed to reflect the total number of successful individual dataset file downloads.
 
 ## Online Metrics Reports
 
