@@ -12,6 +12,16 @@ The new Fairdata Download Service supports mounting datasets read-only in your l
 
 See the new [Fairdata Dataset Download Guide](https://download-v3.fairdata.fi/guide/Dataset_Download_Guide_en.html) for details.
 
+## New dataset package structure
+
+The new Fairdata Download Service introduces a new uniform dataset package structure, organized as a
+[Research Object Crate (RO-Crate)](https://download-v3.fairdata.fi/guide/Dataset_Package_Guide_en.html#ro-crate)
+which bundles the dataset content together with rich metadata, essential documentation and other non-dataset
+resources facilitating distribution and consumption of the dataset content, including utilities for validating
+downloaded dataset content at any time to verify that the use-copy of the dataset remains valid.
+
+See the new [Fairdata Dataset Package Guide](https://download-v3.fairdata.fi/guide/Dataset_Package_Guide_en.html) for details.
+
 ## Activating use of the new Fairdata Download Service
 
 To opt-in to the public pilot and use the new version of the service, click on the following link:
