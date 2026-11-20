@@ -55,7 +55,8 @@ class TestApi(unittest.TestCase):
 
         self.host = os.environ.get('DOWNLOAD_HOST', socket.getfqdn())
 
-        self.metax_headers = { "Authorization": f"Token {os.environ['METAX_PASS_TESTING']}" }
+        self.metax_headers = { "Authorization": f"Token {os.environ['METAX_PASS']}" }
+        self.metax_test_headers = { "Authorization": f"Token {os.environ['METAX_PASS_TESTING']}" }
 
         self.ida_project = os.environ['IDA_TEST_PROJECT']
         self.ida_user = os.environ['IDA_TEST_USER']
@@ -158,7 +159,7 @@ class TestApi(unittest.TestCase):
                 }
             ]
         }
-        response = requests.post(f"{os.environ['METAX_URL']}/datasets", headers=self.metax_headers, json=dataset_data)
+        response = requests.post(f"{os.environ['METAX_URL']}/datasets", headers=self.metax_test_headers, json=dataset_data)
         self.assertEqual(response.status_code, 201, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
         dataset = response.json()
         dataset_id_1 = dataset.get('id')
@@ -179,7 +180,7 @@ class TestApi(unittest.TestCase):
                 }
             ]
         }
-        response = requests.post(f"{os.environ['METAX_URL']}/datasets", headers=self.metax_headers, json=dataset_data)
+        response = requests.post(f"{os.environ['METAX_URL']}/datasets", headers=self.metax_test_headers, json=dataset_data)
         self.assertEqual(response.status_code, 201, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
         dataset = response.json()
         dataset_id_2 = dataset.get('id')
@@ -192,7 +193,7 @@ class TestApi(unittest.TestCase):
         dataset_data["remote_resources"] = REMOTE_RESOURCES
         dataset_data['metadata_owner']['user'] = self.ida_user
         dataset_data['title'] = DATASET_TITLES[2]
-        response = requests.post(f"{os.environ['METAX_URL']}/datasets", headers=self.metax_headers, json=dataset_data)
+        response = requests.post(f"{os.environ['METAX_URL']}/datasets", headers=self.metax_test_headers, json=dataset_data)
         self.assertEqual(response.status_code, 201, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
         dataset = response.json()
         dataset_id_3 = dataset.get('id')
@@ -213,7 +214,7 @@ class TestApi(unittest.TestCase):
                 }
             ]
         }
-        response = requests.post(f"{os.environ['METAX_URL']}/datasets", headers=self.metax_headers, json=dataset_data)
+        response = requests.post(f"{os.environ['METAX_URL']}/datasets", headers=self.metax_test_headers, json=dataset_data)
         self.assertEqual(response.status_code, 201, f"{response.status_code} {response.content.decode(sys.stdout.encoding)[:1000]}")
         dataset = response.json()
         dataset_id_4 = dataset.get('id')

@@ -50,14 +50,20 @@ def flush_ida(self):
 
 def flush_metax(self):
 
-    print("Flushing test data from Metax...")
+    print("Attempt to flush test data from Metax with read-only credentials...")
 
     url ="%s/files?csc_project=%s&storage_service=ida&flush=true" % (os.environ['METAX_URL'], os.environ['IDA_TEST_PROJECT'])
     response = requests.delete(url, headers=self.metax_headers)
+    self.assertFalse(response.status_code in [ 200, 204, 404 ],  "%s %s" % (response.status_code, response.content.decode(sys.stdout.encoding)[:1000]))
+
+    print("Flushing test data from Metax...")
+
+    url ="%s/files?csc_project=%s&storage_service=ida&flush=true" % (os.environ['METAX_URL'], os.environ['IDA_TEST_PROJECT'])
+    response = requests.delete(url, headers=self.metax_test_headers)
     self.assertTrue(response.status_code in [ 200, 204, 404 ],  "%s %s" % (response.status_code, response.content.decode(sys.stdout.encoding)[:1000]))
 
     url = "%s/users/%s/data?flush=true" % (os.environ['METAX_URL'], os.environ['IDA_TEST_USER'])
-    response = requests.delete(url, headers=self.metax_headers)
+    response = requests.delete(url, headers=self.metax_test_headers)
     self.assertTrue(response.status_code in [ 200, 204, 404 ],  "%s %s" % (response.status_code, response.content.decode(sys.stdout.encoding)[:1000]))
 
 
