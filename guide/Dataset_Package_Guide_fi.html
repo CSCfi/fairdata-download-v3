@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fairdata Aineistopaketin Opas</title>
+    <title>Fairdata-aineistopaketin opas</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 
@@ -28,7 +28,7 @@
             <a href="https://www.fairdata.fi" target="_blank">
                 <img src="img/fairdata-logo.svg" alt="Fairdata Logo" style="height: 50px;">
             </a>
-            Fairdata Aineistopaketin Opas
+            Fairdata-aineistopaketin opas
         </h1>
 
         <nav id="toc" style="font-size: smaller; margin-bottom: 1em;">
@@ -45,7 +45,7 @@
             </ul>
         </nav>
 
-        <h2>Aineistopaketin järjestely</h2>
+        <h2 id="package">Aineistopaketin rakenne</h2>
         <p>
             Fairdata-aineistopaketti on järjestetty <a href="#ro-crate">Research Object Crate (RO-Crate)</a> -muotoon.
             Se paketoi aineiston sisällön yhteen kattavan metatiedon, keskeisen dokumentaation
@@ -101,8 +101,8 @@
         </p>
         <p>
             Pakettiin sisältyy myös ohjeet eri tavoista, joilla aineistopaketti voidaan ottaa käyttöön, joko lataamalla
-            se kokonaan tai osittain, tai liittämällä paketti etäyhteyden kautta.
-            Katso lisätietoja <a href="Dataset_Download_Guide_fi.html" target="_blank">Datasetin latausoppaasta</a>.
+            se kokonaan tai osittain, tai liittämällä paketti paikalliseen tiedostojärjestelmään.
+            Katso lisätietoja <a href="Dataset_Download_Guide_fi.html" target="_blank">Fairdata-aineiston latausoppaasta</a>.
         </p>
 
         <p>
@@ -120,7 +120,7 @@
         <p>
             Research Object Crate (RO-Crate) on standardoitu pakkausrakenne, joka kokoaa digitaalisen datan ja sen
             rikkaat metatiedot yhteen. Se varmistaa, että aineistot ovat siirrettäviä, yhteentoimivia ja täysin
-            <a href="https://www.fairdata.fi/en/about-fairdata/fair-principles/" target="_blank">FAIR-periaatteiden</a>
+            <a href="https://www.fairdata.fi/tietoa-fairdatasta/fair-periaatteet/" target="_blank">FAIR-periaatteiden</a>
             mukaisia. Tämä rakenne helpottaa tutkimusaineistojen jakamista, ymmärtämistä ja uudelleenkäyttöä eri
             järjestelmien ja tieteenalojen välillä, ja sitä käytetään
             <a href="https://fairdo.org/specifications/" target="_blank">FAIR Digital Objects (FDO)</a> -standardin
@@ -134,8 +134,8 @@
 
         <h3 id="metadata">Metatiedot</h3>
         <p>
-            Jokainen Fairdata-aineistopaketti sisältää useita metatiedostotiedostoja. Pääasiallinen metatiedostotiedosto
-            on Research Object Crate -metatiedosto <code>ro-crate-metadata.json</code>, joka on
+            Jokainen Fairdata-aineistopaketti sisältää useita metatietotiedostoja. Pääasiallisin näistä
+            on Research Object Crate -metatietotiedosto <code>ro-crate-metadata.json</code>, joka on
             <a href="https://www.w3.org/TR/json-ld/" target="_blank">JSON-LD</a>-koodattu kuvaus sekä aineistosta että
             kaikista sen sisältämistä tiedostoista.
             Lisäksi mukana on tiedosto <code>ro-crate-metadata.json.sha256</code>, joka sisältää
@@ -152,9 +152,9 @@
         <h3 id="dataset">Aineiston sisältö</h3>
         <p>
             Julkaistuun tutkimusaineistoon kuuluvat varsinaiset tiedostot sijaitsevat Fairdata-aineistopaketin rakenteessa
-            alihakemistossa <code>dataset/</code>. Vain tassa alihakemistossa olevat tiedostot ovat osa julkaistua aineistoa.
-            Kaikki muu Fairdata-aineistopakettiin sisaltyva tieto ja tiedostot dataset-alihakemiston ulkopuolella
-            on tarjottu ainoastaan helpottamaan aineiston tehokasta jakelua ja hyodyntamista.
+            alihakemistossa <code>dataset/</code>. Vain tässä alihakemistossa olevat tiedostot ovat osa julkaistua aineistoa.
+            Kaikki muu Fairdata-aineistopakettiin sisältyvä tieto sekä dataset-alihakemiston ulkopuolelta löytyvät tiedostot
+            on tarjottu ainoastaan helpottamaan aineiston tehokasta jakelua ja hyödyntämistä.
         </p>
 
         <h2 id="validation">Aineistopaketin validointi</h2>
@@ -165,12 +165,12 @@
         </p>
         <p>
             Skriptiä voidaan suorittaa vain paikallisesti tallennettujen aineistopakettien kanssa. Sitä ei voi käyttää
-            read-only-etäliitosten validointiin, eikä validointi ole tarpeen tällaisille liitoksille, koska ne ovat
-            vain luku -tilassa eikä niitä voi muokata, ja niiden eheys on varmistettu Fairdatan latauspalvelun kautta.
+            paikalliseen tiedostojärjestelmään liitettyjen pakettijakojen validointiin, eikä validointi ole tällaisille liitoksille myöskään tarpeen, koska ne ovat
+            vain luku -tilassa (read only) eikä niiden sisältöä voi muokata. Jakojen eheys on varmistettu Fairdata-latauspalvelun toimesta.
         </p>
         <p>
-            Paikallisesti tallennetun Fairdata-datasarjapaketin validoimiseksi suorita yksinkertaisesti validointiskripti
-            seuraavalla komennolla datasarjapaketin juurihakemistosta:
+            Paikallisesti tallennetun Fairdata-aineistopaketin validoimiseksi suorita validointiskripti
+            seuraavalla komennolla aineistopaketin juurihakemistossa:
         </p>
         <p>
             <code>bash validate.sh</code>
@@ -180,16 +180,16 @@
         </p>
         <ul>
             <li>
-                varmista, että kaikki tiedostot, jotka on lueteltu tiedostossa <code>ro-crate-metadata.json</code>, ovat
-                mukana dataset-paketin paikallisessa kopiassa
+                varmistaa, että kaikki tiedostot, jotka on lueteltu metatietotiedostossa <code>ro-crate-metadata.json</code>, ovat
+                mukana aineistopaketin paikallisessa kopiossa
             </li>
             <li>
-                varmista, että jokainen dataset-paketin paikallisen kopion tiedosto vastaa tiedostossa
+                varmistaa, että jokainen aineistopaketin paikallisen kopion tiedosto vastaa metatietotiedostossa
                 <code>ro-crate-metadata.json</code> määritettyä tarkistussummaa
             </li>
             <li>
-                varmista, ettei dataset-paketin paikallisessa tilassa ole odottamattomia tiedostoja, joita ei ole
-                sisällytetty tiedostoon <code>ro-crate-metadata.json</code>
+                varmistaa, ettei aineistopaketin paikallisessa tilassa ole odottamattomia tiedostoja, joita ei ole
+                sisällytetty metatietotiedostoon <code>ro-crate-metadata.json</code>
             </li>
         </ul>
         <p>

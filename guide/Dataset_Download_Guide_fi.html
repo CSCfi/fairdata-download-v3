@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fairdata Aineiston Latausopas</title>
+    <title>Fairdata-aineiston latausopas</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 
@@ -28,95 +28,99 @@
             <a href="https://www.fairdata.fi" target="_blank">
                 <img src="img/fairdata-logo.svg" alt="Fairdata Logo" style="height: 50px;">
             </a>
-            Fairdata Aineiston Latausopas
+            Fairdata-aineiston latausopas
         </h1>
 
         <p>
-            Tämä opas sisältää ohjeet aineistosisällön käyttämiseen ja lataamiseen Fairdata-latauspalvelusta
-            joko <a href="https://datatracker.ietf.org/doc/html/rfc4918" target="_blank">WebDAVin</a> kautta tai
+            Tässä oppaassa kerrotaan miten voit ottaa käyttöön tai ladata aineistosisällön Fairdata-latauspalvelusta
+            joko <a href="https://datatracker.ietf.org/doc/html/rfc4918" target="_blank">WebDAVin</a> tai
             <a href="/api/docs" target="_blank">Fairdata-latauspalvelun API:n</a> kautta, kokonaan tai osittain.
         </p>
 
         <nav id="toc" style="font-size: smaller; margin-bottom: 1em;">
             <ul style="list-style: none; margin: 0;">
-                <li><a href="#downloading">Dataset-pakettien jaot</a></li>
-                <li><a href="#mounting_share">Dataset-paketin jaon liittäminen</a></li>
+                <li><a href="#downloading">Aineistopakettien jaot</a></li>
+                <li><a href="#mounting_share">Aineistopaketin liittäminen tiedostojärjestelmään</a></li>
                 <ul style="list-style: none; padding-left: 1em; margin: 0;">
                     <li><a href="#mounting_share_windows">Windows</a></li>
                     <li><a href="#mounting_share_mac">MacOS</a></li>
                     <li><a href="#mounting_share_linux">Linux (Ubuntu)</a></li>
                     <li><a href="#mounting_share_rclone">Rclone</a></li>
                 </ul>
-                <li><a href="#downloading">Dataset-paketin lataaminen</a>
+                <li><a href="#downloading">Aineistopaketin lataaminen</a>
                     <ul style="list-style: none; padding-left: 1em; margin: 0;">
-                        <li><a href="#downloading_share">Paikallinen kopio liitetyltä jaolta</a></li>
-                        <li><a href="#downloading_rclone">Rclone kopio WebDAVin kautta</a></li>
-                        <li><a href="#downloading_zip">Zip-paketin lataus lataus-URL:n avulla</a></li>
+                        <li><a href="#downloading_share">Paikallinen kopio tiedostojärjestelmään liitetyltä jaolta</a></li>
+                        <li><a href="#downloading_rclone">Rclone-kopio WebDAVin kautta</a></li>
+                        <li><a href="#downloading_zip">Zip-paketin lataus URL:n avulla</a></li>
                     </ul>
                 </li>
             </ul>
         </nav>
 
-        <h2 id="shares">Dataset-pakettien jaot</h2>
+        <h2 id="shares">Aineistopakettien jaot</h2>
         <p>
-            Fairdata-dataset-paketit tarjotaan ajallisesti rajoitettujen väliaikaisten jakojen kautta, jotka luodaan
-            jokaiselle pyynnölle dataset-paketin käyttöön.
+            Fairdata-aineistopaketit tarjotaan ajallisesti rajattujen jakojen kautta. 
+            Jokaista aineistopaketin käyttöoikeuspyyntöä varten luodaan oma jako.
         </p>
         <p>
-            Katso <a href="Dataset_Package_Guide_fi.html" target="_blank">Fairdata Aineistopaketin Opas</a> saadaksesi lisätietoja
-            Fairdata-dataset-pakettien järjestelystä ja ominaisuuksista.
+            Katso <a href="Dataset_Package_Guide_fi.html" target="_blank">Fairdata-aineistopaketin opas</a> saadaksesi lisätietoja
+            Fairdata-aineistopakettien rakenteesta ja ominaisuuksista.
         </p>
         <p>
-            Dataset-paketin käyttöoikeuden pyytämiseksi siirry selaimellasi datasetin tietojen välilehteen <a
-                href="https://etsin.fairdata.fi" target="_blank">Etsinissä</a> ja napsauta "Lataa"-painiketta.
+            Aineistopaketin käyttöoikeuden pyytämiseksi siirry selaimellasi aineiston Data-välilehteen <a
+                href="https://etsin.fairdata.fi" target="_blank">Etsimessä</a> ja paina "Lataa"-painiketta.
         </p>
         <p>
-            Jokaisella dataset-paketin jaolla on yksilöllinen jaon tunnus ACCESS_ID ja autentikointitunnus ACCESS_TOKEN, ja
-            siihen pääsee käsiksi sekä lataus-URL:n kautta että WebDAV:in kautta käyttämällä monia tuettuja menetelmiä,
-            kuten alla on kuvattu.
+            Jokaisella aineistopaketin jaolla on yksilöllinen jakotunnus ACCESS_ID sekä autentikointitunnus ACCESS_TOKEN, joita 
+            tarvitaan paketin lataamiseksi sekä lataus-URL:n että WebDAV:in kautta. Lataamiseen voi käyttää monia tuettuja menetelmiä,
+            jotka on kuvattu alla.
         </p>
         <p>
-            Dataset-paketin jaot ovat ajallisesti rajoitettuja ja ne vanhenevat ennalta asetetun ajan jälkeen. Jos jako
-            vanhenee, on pyydettävä uudelleen pääsy dataset-pakettiin, jolloin luodaan uusi jako uudella ACCESS_ID:llä ja
-            ACCESS_TOKEN:lla.
+            Aineistopaketin jaot ovat ajallisesti rajoitettuja, eli ne vanhenevat ennalta asetetun ajan jälkeen. Jos jako
+            vanhenee, pääsy aineistopakettiin on pyydettävä uudelleen. Tällöin luodaan uusi jako uudella ACCESS_ID:llä ja
+            ACCESS_TOKENilla.
         </p>
 
-        <h3 id="mounting_share">Dataset-paketin jaon liittäminen</h3>
+        <h3 id="mounting_share">Aineistopaketin liittäminen tiedostojärjestelmään</h3>
         <p>
-            Tehokkain tapa käyttää dataset-pakettia on liittää dataset-paketin jako paikallisesti tietokoneellesi WebDAV:in kautta.
+            Tehokkain tapa käyttää aineistopakettia on liittää sen jako tietokoneesi paikalliseen tiedostojärjestelmään WebDAVin kautta.
         </p>
         <p>
-            Paikallisesti liittäminen ei kuluta levytilaa ja varmistaa, että dataset-paketin sisältö pysyy aina oikeana,
-            koska liitetyt dataset-paketin jaot ovat vain luku -tilassa, eikä niitä voi muokata paikallisella koneella.
+            Jaon liittäminen paikalliseen tiedostojärjestelmään ei kuluta tietokoneesi levytilaa. 
+            Se myös varmistaa, että aineistopaketin sisältö pysyy muuttumattomana, sillä jako on "vain luku" -tilassa (read-only) eikä sen sisältöä voi muokata paikallisesti.
+        </p>
+
+        <p>
+            Ohjeet jaon liittämiseen eri käyttöjärjestelmissä löytyvät alta.
         </p>
 
         <h4 id="mounting_share_windows">Windows</h4>
         <p>
-            Dataset-jaon liittäminen paikallisesti Windowsissa:
+            Aineistopaketin jaon liittäminen paikallisesti Windowsissa:
         </p>
         <p>
             <ol>
                 <li>Avaa Resurssienhallinta</li>
-                <li>Napsauta hiiren kakkospainikkeella vasemman sivupalkin kohtaa "Verkko" ja valitse "Yhdistä verkkolevyyn"</li>
-                <li>Kirjoita "Kansio"-kenttään <code>\\download.fairdata.fi@SSL\webdav\ACCESS_ID</code>, valitse vaihtoehto "Muodosta yhteys eri tunnistetiedoilla" ja napsauta "Valmis"</li>
+                <li>Paina hiiren kakkospainikkeella vasemman sivupalkin kohtaa "Verkko" ja valitse "Yhdistä verkkolevyyn"</li>
+                <li>Kirjoita "Kansio"-kenttään <code>\\download.fairdata.fi@SSL\webdav\ACCESS_ID</code>, valitse vaihtoehto "Muodosta yhteys eri tunnistetiedoilla" ja paina "Valmis"</li>
                 <li>Kun järjestelmä kysyy tunnistetietoja, syötä seuraavat tiedot:<br>
                     <b class="prompt">Käyttäjänimi:</b> <code>ACCESS_ID</code><br>
                     <b class="prompt">Salasana:</b> <code>ACCESS_TOKEN</code></li>
             </ol>
         </p>
         <p>
-            Liitetty dataset-paketti näkyy <code>Tämä&nbsp;PC</code> -kohdassa valitulla asemakirjaimella ja dataset on
+            Liitetty aineistopaketti näkyy <code>Tämä&nbsp;Tietokone</code> -kohdassa valitulla asemakirjaimella ja aineisto on
             saatavilla alikansiossa <code>DATASET_ID</code>.
         </p>
 
         <h4 id="mounting_share_mac">MacOS</h4>
         <p>
-            Dataset-jaon liittäminen paikallisesti MacOS:ssa:
+            Aineistopaketin jaon liittäminen paikallisesti MacOS:ssa:
         </p>
         <p>
             <ol>
                 <li>Avaa Finder ja paina Command-K tai valitse "Go" → "Connect to Server"</li>
-                <li>Kirjoita palvelimen URL-kenttään <code>https://download.fairdata.fi/webdav/ACCESS_ID</code> ja napsauta
+                <li>Kirjoita palvelimen URL-kenttään <code>https://download.fairdata.fi/webdav/ACCESS_ID</code> ja paina
                     "Connect"</li>
                 <li>Kirjautumista pyydettäessä anna seuraavat tiedot:<br>
                     <b class="prompt">Nimi:</b> <code>ACCESS_ID</code><br>
@@ -125,20 +129,20 @@
             </ol>
         </p>
         <p>
-            Liitetty dataset-paketti on käytettävissä polussa <code>/Volumes/ACCESS_ID/DATASET_ID</code>
+            Liitetty aineistopaketti on käytettävissä polussa <code>/Volumes/ACCESS_ID/DATASET_ID</code>
         </p>
 
         <h4 id="mounting_share_linux">Linux (Ubuntu GNOME/Nautilus)</h4>
         <p>
-            Dataset-jaon liittäminen paikallisesti Linux Ubuntussa:
+            Aineistopaketin jaon liittäminen paikallisesti Linux Ubuntussa:
         </p>
         <p>
             <ol>
                 <li>Avaa <b>Files</b>-sovellus (Nautilus)</li>
                 <li>Vasemman sivupalkin kautta valitse <b>Other Locations</b></li>
-                <li>Alareunassa "Connect to Server" -kenttään kirjoita
+                <li>Kirjoita alareunassa "Connect to Server" -kenttään:
                     <code>davs://ACCESS_ID@download.fairdata.fi/webdav/ACCESS_ID</code>
-                    ja napsauta <b>Connect</b>
+                    ja paina <b>Connect</b>
                 </li>
                 <li>Kirjautumista pyydettäessä valitse <b>Registered User</b> ja anna:<br>
                     <b class="prompt-long">Käyttäjätunnus:</b> <code>ACCESS_ID</code><br>
@@ -147,17 +151,17 @@
             </ol>
         </p>
         <p>
-            Liitetty dataset-paketti näkyy vasemmassa sivupalkissa "Other Locations" -kohdassa nimellä <code>ACCESS_ID</code>
+            Liitetty aineistopaketti näkyy vasemmassa sivupalkissa "Other Locations" -kohdassa nimellä <code>ACCESS_ID</code>
             ja siihen pääsee käsiksi polusta <code>/run/user/&lt;uid&gt;/gvfs/dav:host=download.fairdata.fi,ssl=true,user=ACCESS_ID,prefix=%2Fwebdav/ACCESS_ID/DATASET_ID</code>.
         </p>
         <p>
-            Muiden Linux-jakeluiden tulisi toimia samankaltaisesti. Katso käyttöohjeet omalle Linux-variantillesi tai
-            työpöytäympäristöllesi WebDAV-jaon liittämistä varten.
+            Muiden Linux-jakeluiden tulisi toimia samankaltaisesti. Tarkista WebDAV-jaon liittämisen käyttöohjeet omalle Linux-variantillesi tai
+            työpöytäympäristöllesi tarvittaessa.
         </p>
 
         <h4 id="mounting_share_rclone">Rclone</h4>
         <p>
-            Dataset-jaon liittäminen paikallisesti Rclonea käyttäen onnistuu seuraavasti:
+            Aineistopaketin jaon liittäminen paikallisesti Rclonella:
         </p>
         <pre class="literal-example">
 cd LOCAL_TARGET_DIRECTORY
@@ -168,38 +172,37 @@ rclone mount ':webdav:DATASET_ID' ./DATASET_ID \
     --config /dev/null --dir-cache-time 60s --vfs-cache-mode full --vfs-cache-max-age 1h --vfs-cache-max-size 2G \
     --poll-interval 0 --read-only --no-modtime --umask 022 --allow-other</pre>
         <p>
-            Liitos pysyy aktiivisena kyseisessä komentorivissä kunnes painetaan <code>Ctrl-C</code>.
+            Liitos pysyy aktiivisena, kunnes se keskeytetään painamalla <code>Ctrl-C</code>.
         </p>
 
-        <h2 id="downloading">Dataset-paketin lataaminen</h2>
+        <h2 id="downloading">Aineistopaketin lataaminen</h2>
         <p>
-            Dataset-paketit voidaan ladata kokonaan tai osittain joko WebDAV:n kautta (suositeltu) tai Fairdata Download
-            Service -rajapinnan kautta.  
+            Aineistopaketit voidaan ladata kokonaan tai osittain joko WebDAV:n kautta (suositeltu) tai Fairdata-latauspalvelun rajapinnan kautta.  
         </p>
         <p>
             WebDAV:in kautta lataaminen tallentaa sisällön paikallisesti ilman Zip-pakkausta ja säilyttää paketin
             tiedostojärjestyksen.
         </p>
         <p>
-            Kokonaisen dataset-paketin tai tietyn dataset-kansion lataaminen API:n kautta palauttaa sisällön yhtenä
-            dynaamisesti luotuna Zip-tiedostona. Yhden dataset-tiedoston lataaminen API:n kautta palauttaa tiedoston liitteenä käyttäen
+            Kokonaisen aineistopaketin tai tietyn aineiston kansion lataaminen API:n kautta palauttaa sisällön yhtenä
+            dynaamisesti luotuna Zip-tiedostona. Yhden tiedoston lataaminen API:n kautta palauttaa tiedoston liitteenä käyttäen
             tiedoston alkuperäistä nimeä paikallista tallennusta varten.
         </p>
 
-        <h3 id="downloading_share">Paikallinen kopio liitetyltä jaolta</h3>
+        <h3 id="downloading_share">Paikallinen kopio tiedostojärjestelmään liitetyltä jaolta</h3>
         <p>
-            Jos dataset-paketin jako on liitetty paikallisesti WebDAV:n kautta, koko dataset-paketti voidaan kopioida
-            yksinkertaisesti kopioimalla liitetty kansio paikalliseen tallennukseen, joko drag-and-dropilla, valikoista
+            Jos aineistopaketin jako on liitetty paikalliseen tiedostojärjestelmään WebDAV:n kautta, koko aineistopaketin voi tallentaa
+            kopioimalla liitetyn kansion paikalliseen tallennustilaan joko raahaamalla, valikoiden kautta
             tai komentoriviltä.
         </p>
         <p>
-            Jos tarvitaan vain tietty kansio tai tiedosto, se voidaan kopioida liitetystä jaosta paikalliseen
-            tallennukseen.
+            Jos tarvitaan vain jokin tietty kansio tai tiedosto, se voidaan kopioida yksittäin liitetystä jaosta paikalliseen
+            tallennustilaan.
         </p>
 
-        <h3 id="downloading_rclone">Rclone kopio WebDAV:n kautta</h3>
+        <h3 id="downloading_rclone">Rclone-kopio WebDAVin kautta</h3>
         <p>
-            Koko dataset-paketti voidaan ladata tehokkaimmin Rclone:lla WebDAV:n kautta seuraavasti:
+            Koko aineistopaketti voidaan ladata tehokkaimmin Rclonella WebDAVin kautta seuraavasti:
         </p>
         <pre class="literal-example">
 cd LOCAL_TARGET_DIRECTORY
@@ -209,7 +212,7 @@ rclone copy ':webdav:DATASET_ID' ./DATASET_ID \
     --webdav-user ACCESS_ID --webdav-pass $(rclone obscure ACCESS_TOKEN) \
     --config /dev/null --progress --no-traverse --log-level NOTICE</pre>
         <p>
-            Tietty dataset-kansio voidaan ladata Rclone:lla WebDAV:n kautta seuraavasti:
+            Yksittäinen kansio voidaan ladata Rclonella WebDAVin kautta seuraavasti:
         </p>
         <pre class="literal-example">
 cd LOCAL_TARGET_DIRECTORY
@@ -219,11 +222,11 @@ rclone copy ':webdav:DATASET_ID/content/RELATIVE_FOLDER_PATHNAME' ./FOLDER_NAME 
     --webdav-user ACCESS_ID --webdav-pass $(rclone obscure ACCESS_TOKEN) \
     --config /dev/null --progress --no-traverse --log-level NOTICE</pre>
         <p>
-            jossa <code>RELATIVE_FOLDER_PATHNAME</code> vastaa kansion suhteellista polkua datasetin sisällä ja <code>FOLDER_NAME</code> on
+            jossa <code>RELATIVE_FOLDER_PATHNAME</code> vastaa kansion suhteellista polkua aineiston sisällä ja <code>FOLDER_NAME</code> on
             kansion alkuperäinen nimi.
         </p>
         <p>
-            Tietty dataset-tiedosto voidaan ladata Rclone:lla WebDAV:n kautta seuraavasti:
+            Yksittäinen tiedosto voidaan ladata Rclonella WebDAVin kautta seuraavasti:
         </p>
         <pre class="literal-example">
 cd LOCAL_TARGET_DIRECTORY
@@ -233,51 +236,51 @@ rclone copy ':webdav:DATASET_ID/content/RELATIVE_FILE_PATHNAME' ./FILENAME \
     --webdav-user ACCESS_ID --webdav-pass $(rclone obscure ACCESS_TOKEN) \
     --config /dev/null --progress --no-traverse --log-level NOTICE</pre>
         <p>
-            jossa <code>RELATIVE_FILE_PATHNAME</code> vastaa tiedoston suhteellista polkua datasetin sisällä ja <code>FILENAME</code> on tiedoston
+            jossa <code>RELATIVE_FILE_PATHNAME</code> vastaa tiedoston suhteellista polkua aineiston sisällä ja <code>FILENAME</code> on tiedoston
             alkuperäinen nimi.
         </p>
         <p>
-            Huom: yllä olevia Rclone-komentoja voidaan suorittaa niin usein kuin tarvitaan katkoksien yhteydessä. Ne
-            jatkavat latausta katkoksen kohdalta, eikä tietoja ladata turhaan uudelleen.
+            Huom: Yllä olevia Rclone-komentoja voi suorittaa niin usein kuin on tarve, jos lataus keskeytyy. 
+            Komennot jatkavat latausta siitä, mihin se keskeytyi, eikä kaikkia tietoja tarvitse ladata uudelleen.
         </p>
 
-        <h3 id="downloading_zip">Zip-paketin lataus lataus-URL:n avulla</h3>
+        <h3 id="downloading_zip">Zip-paketin lataus URL:n avulla</h3>
         <p>
-            Koko dataset-paketti voidaan ladata dynaamisesti luotuna Zip-pakettina latauspalvelun kautta seuraavalla URL:llä:
+            Koko aineistopaketti voidaan ladata dynaamisesti luotuna Zip-pakettina Fairdata-latauspalvelun kautta seuraavalla URL:llä:
         </p>
         <p class="literal-example">
             <code>https://download.fairdata.fi/download?access_id=ACCESS_ID?access_token=ACCESS_TOKEN</code>
         </p>
         <p>
-            Tietty dataset-kansio voidaan ladata dynaamisesti luotuna Zip-pakettina latauspalvelun kautta seuraavalla URL:llä:
+            Yksittäinen kansio voidaan ladata dynaamisesti luotuna Zip-pakettina Fairdata-latauspalvelun kautta seuraavalla URL:llä:
         </p>
         <p class="literal-example">
             <code>https://download.fairdata.fi/download?access_id=ACCESS_ID?access_token=ACCESS_TOKEN?scope=RELATIVE_FOLDER_PATHNAME</code>
         </p>
         <p>
-            jossa <code>RELATIVE_FOLDER_PATHNAME</code> vastaa kansion suhteellista polkua datasetin sisällä.
+            jossa <code>RELATIVE_FOLDER_PATHNAME</code> vastaa kansion suhteellista polkua aineiston sisällä.
         </p>
         <p>
-            Huom: Zip-pakettien lataamista ei suositella suurille dataset-paketeille tai kansioille, koska lataus voi
-            epäonnistua verkon katkoksien tai aikakatkaisujen vuoksi. Tällöin suositellaan muita latausvaihtoehtoja,
+            Huom: Zip-pakettien lataamista ei suositella suurille aineistopaketeille tai kansioille, koska lataus voi
+            epäonnistua verkon katkosten tai aikakatkaisujen vuoksi. Näissä tapauksissa suositellaan muita latausvaihtoehtoja,
             kuten <a href="#downloading_share">paikallisen liitetyn jaon kopiointi</a> tai <a
-                href="#downloading_rclone">Rclone WebDAV:n kautta</a>.
+                href="#downloading_rclone">Rclone-kopio WebDAVin kautta</a>.
         </p>
 
-        <h3 id="downloading_zip">Yksittäisen tiedoston lataus lataus-URL:n avulla</h3>
+        <h3 id="downloading_zip">Yksittäisen tiedoston lataus URL:n avulla</h3>
         <p>
-            Tietty dataset-tiedosto voidaan ladata latauspalvelun kautta seuraavalla URL:llä:
+            Yksittäinen tiedosto voidaan ladata Fairdata-latauspalvelun kautta seuraavalla URL:llä:
         </p>
         <p class="literal-example">
             <code>https://download.fairdata.fi/download?access_id=ACCESS_ID?access_token=ACCESS_TOKEN?scope=RELATIVE_FILE_PATHNAME</code>
         </p>
         <p>
-            jossa <code>RELATIVE_FILE_PATHNAME</code> vastaa tiedoston suhteellista polkua datasetin sisällä.
+            jossa <code>RELATIVE_FILE_PATHNAME</code> vastaa tiedoston suhteellista polkua aineiston sisällä.
         </p>
 
         <h3 id="downloading_curl">curl-komennon käyttö lataus-URL:n kanssa</h3>
         <p>
-            Lataettaessa curl:lla, suositeltu komento optimaaliparametreilla on seuraava:
+            Ladattaessa curl:lla, suositeltu komento optimaaliparametreilla on seuraava:
         </p>
         <p class="literal-example">
             <code>curl -C - -O --retry 999 --retry-delay 5 --connect-timeout 30 --progress-bar 'DOWNLOAD_URL'</code>
@@ -285,7 +288,7 @@ rclone copy ':webdav:DATASET_ID/content/RELATIVE_FILE_PATHNAME' ./FILENAME \
 
         <h3 id="downloading_curl">wget-komennon käyttö lataus-URL:n kanssa</h3>
         <p>
-            Lataettaessa wget:llä, suositeltu komento optimaaliparametreilla on seuraava:
+            Ladattaessa wgetillä, suositeltu komento optimaaliparametreilla on seuraava:
         </p>
         <p class="literal-example">
             <code>wget -c --timeout=30 --tries=0 --retry-connrefused --waitretry=5 --show-progress 'DOWNLOAD_URL'</code>
