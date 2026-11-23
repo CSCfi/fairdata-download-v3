@@ -659,7 +659,8 @@ async def api_download(
 )
 async def api_test_form(request: Request) -> HTMLResponse:
 
-    if os.environ.get("ENVIRONMENT") == "PRODUCTION":
+    # TODO Remove test/exception for SHOW_TEST_PAGE_IN_PRODUCTION after official start of pilot as then no longer needed
+    if os.environ.get("ENVIRONMENT") == "PRODUCTION" and os.environ.get("SHOW_TEST_PAGE_IN_PRODUCTION") != "true":
         raise HTTPException(status_code=403, detail="Forbidden")
 
     dataset_id = os.environ.get('TEST_DATASET_ID', '')
@@ -799,7 +800,8 @@ async def api_test_form(request: Request) -> HTMLResponse:
 )
 async def api_test(request: Request) -> RedirectResponse:
 
-    if os.environ.get("ENVIRONMENT") == "PRODUCTION":
+    # TODO Remove test/exception for SHOW_TEST_PAGE_IN_PRODUCTION after official start of pilot as then no longer needed
+    if os.environ.get("ENVIRONMENT") == "PRODUCTION" and os.environ.get("SHOW_TEST_PAGE_IN_PRODUCTION") != "true":
         raise HTTPException(status_code=403, detail="Forbidden")
 
     form_data = await request.form()
@@ -911,9 +913,6 @@ async def api_guidance(
         show_all = None
 
     try:
-
-        if os.environ.get("ENVIRONMENT") == "PRODUCTION":
-            raise HTTPException(status_code=403, detail="Forbidden")
 
         details = generate_temporary_dataset_share_access_details(dataset_id, scope, access_id, access_token)
 
