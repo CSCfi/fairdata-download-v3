@@ -66,6 +66,12 @@ os.environ["PYTHONUTF8"] = "1"
 sys.stdout.reconfigure(encoding='utf-8', line_buffering=True)
 sys.stderr.reconfigure(encoding='utf-8', line_buffering=True)
 
+# Configure ResourceSync XML generator
+SITEMAP_NS = "http://www.sitemaps.org/schemas/sitemap/0.9"
+RS_NS = "http://www.openarchives.org/rs/terms/"
+ET.register_namespace("", SITEMAP_NS)
+ET.register_namespace("rs", RS_NS)
+
 
 # === Setup basic logging ===
 
@@ -1358,6 +1364,7 @@ def extract_template_values_from_metax_dataset(dataset: dict) -> dict:
                     license_snippet += f'<a href="{url}" target="_blank">{name}</a>'
                 else:
                     license_snippet += name
+                first = False
     else:
         license_snippet = "Unknown"
 
@@ -1417,7 +1424,7 @@ def extract_template_values_from_metax_dataset(dataset: dict) -> dict:
                     creators_snippet += f'<a href="{url}" target="_blank">{name}</a>'
                 else:
                     creators_snippet += name
-            first = False
+                first = False
     if contributors:
         first = True
         for contributor in contributors:
@@ -1430,7 +1437,7 @@ def extract_template_values_from_metax_dataset(dataset: dict) -> dict:
                     contributors_snippet += f'<a href="{url}" target="_blank">{name}</a>'
                 else:
                     contributors_snippet += name
-            first = False
+                first = False
     if publishers:
         first = True
         for publisher in publishers:
@@ -1443,7 +1450,7 @@ def extract_template_values_from_metax_dataset(dataset: dict) -> dict:
                     publishers_snippet += f'<a href="{url}" target="_blank">{name}</a>'
                 else:
                     publishers_snippet += name
-            first = False
+                first = False
     if curators:
         first = True
         for curator in curators:
@@ -1456,7 +1463,7 @@ def extract_template_values_from_metax_dataset(dataset: dict) -> dict:
                     curators_snippet += f'<a href="{url}" target="_blank">{name}</a>'
                 else:
                     curators_snippet += name
-            first = False
+                first = False
     if holders:
         first = True
         for holder in holders:
@@ -1469,7 +1476,7 @@ def extract_template_values_from_metax_dataset(dataset: dict) -> dict:
                     holders_snippet += f'<a href="{url}" target="_blank">{name}</a>'
                 else:
                     holders_snippet += name
-            first = False
+                first = False
 
     # Extract fileset info
     fs = dataset.get("fileset")
@@ -1503,7 +1510,7 @@ def extract_template_values_from_metax_dataset(dataset: dict) -> dict:
                     fields_snippet += f'<a href="{url}" target="_blank">{name}</a>'
                 else:
                     fields_snippet += name
-            first = False
+                first = False
 
     # Extract subjects
     subjects = []
@@ -1528,7 +1535,7 @@ def extract_template_values_from_metax_dataset(dataset: dict) -> dict:
                     subjects_snippet += f'<a href="{url}" target="_blank">{name}</a>'
                 else:
                     subjects_snippet += name
-            first = False
+                first = False
 
     # Extract keywords
     keywords_snippet = ""
@@ -1583,28 +1590,31 @@ def extract_template_values_from_metax_dataset(dataset: dict) -> dict:
                     spatial_coverage_snippet += f'<a href="{url}" target="_blank">{name}</a>'
                 else:
                     spatial_coverage_snippet += name
-            first = False
+                first = False
     if locations and spatial_coverage_snippet == "":
         spatial_coverage_snippet = "(see ro-crate-metadata.json)"
 
     # Determine URLs to use for FDO record citations and redirections
 
     download_host = get_required_env_var("DOWNLOAD_HOST")
+    domain = get_service_domain(download_host)
+    etsin_host = f"etsin.{domain}"
 
     metadata_url = f"https://{download_host}/api/metadata/{dataset_id}"
+    canonical_url = f"https://{etsin_host}/dataset/{dataset_id}"
 
     if pid.startswith("doi:"):
         doi = pid[4:]
         citation_url = f"https://doi.org/{doi}"
     else:
-        domain = get_service_domain(download_host)
-        citation_url = f"https://etsin.{domain}/dataset/{dataset_id}"
+        citation_url = canonical_url
 
     # Extend the initial 'label_' values with dataset derived values
     values.update({
         "id": dataset_id,
         "pid": pid,
         "citation_url": citation_url,
+        "canonical_url": canonical_url,
         "metadata_url": metadata_url,
         "title": title,
         "description": description,
@@ -1626,7 +1636,7 @@ def extract_template_values_from_metax_dataset(dataset: dict) -> dict:
         "subjects": subjects_snippet,
         "temporal_coverage": temporal_coverage_snippet,
         "spatial_coverage": spatial_coverage_snippet,
-        "current_year": datetime.utcnow().year
+        "current_year": datetime.now(timezone.utc).year
     })
 
     return values
@@ -1806,9 +1816,9 @@ def convert_detached_rocrate_to_attached_rocrate(detached_rocrate: dict) -> tupl
             pathname = object_id.split("#")[-1]
             package_id = f"dataset/{pathname}"
             if object.get("contentSize") is None:
-                raise Exception("The file {package_id} does not have a content size defined")
+                raise Exception(f"The file {package_id} does not have a content size defined")
             if object.get("sha256") is None:
-                raise Exception("The file {package_id} does not have a checksum defined")
+                raise Exception(f"The file {package_id} does not have a checksum defined")
             object["@id"] = package_id
             object["sameAs"] = object_id
             file_map[object_id] = package_id
@@ -1852,33 +1862,34 @@ def convert_detached_rocrate_to_attached_rocrate(detached_rocrate: dict) -> tupl
 
 
 def build_resourcesync_xml(resources, capability, output_path, is_change=False):
+    root = ET.Element(f"{{{SITEMAP_NS}}}urlset")
 
-    root = ET.Element("urlset")
-
-    # ResourceSync Capability Metadata
-    rs_md = ET.SubElement(root, "{http://www.openarchives.org/rs/terms/}md")
+    rs_md = ET.SubElement(root, f"{{{RS_NS}}}md")
     rs_md.set("capability", capability)
-    rs_md.set("at", datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'))
+    rs_md.set("at", datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
 
     for res in resources:
-        url_node = ET.SubElement(root, "url")
+        url_node = ET.SubElement(root, f"{{{SITEMAP_NS}}}url")
 
-        loc = ET.SubElement(url_node, "loc")
-        loc.text = res["loc"]
+        loc = ET.SubElement(url_node, f"{{{SITEMAP_NS}}}loc")
+        loc.text = res["landing"]
 
-        lastmod = ET.SubElement(url_node, "lastmod")
+        lastmod = ET.SubElement(url_node, f"{{{SITEMAP_NS}}}lastmod")
         lastmod.text = res["lastmod"]
 
-        # Link to the RO-Crate JSON directly
-        rs_ln = ET.SubElement(url_node, "{http://www.openarchives.org/rs/terms/}ln")
-        rs_ln.set("rel", "describedby")
-        rs_ln.set("href", res["metadata"])
-        rs_ln.set("type", "application/ld+json")
+        meta_ln = ET.SubElement(url_node, f"{{{RS_NS}}}ln")
+        meta_ln.set("rel", "describedby")
+        meta_ln.set("href", res["metadata"])
+        meta_ln.set("type", "application/ld+json")
+
+        alt_ln = ET.SubElement(url_node, f"{{{RS_NS}}}ln")
+        alt_ln.set("rel", "alternate")
+        alt_ln.set("href", res["preview"])
+        alt_ln.set("type", "text/html")
 
         if is_change:
-            # For a brute force crawl, we assume these are 'created' or 'updated'
-            res_md = ET.SubElement(url_node, "{http://www.openarchives.org/rs/terms/}md")
-            res_md.set("change", "created")
+            res_md = ET.SubElement(url_node, f"{{{RS_NS}}}md")
+            res_md.set("change", res.get("change", "updated"))
 
     tree = ET.ElementTree(root)
     ET.indent(tree, space="  ", level=0)
@@ -1887,21 +1898,17 @@ def build_resourcesync_xml(resources, capability, output_path, is_change=False):
 
 def build_traditional_sitemap_xml(resources, output_path):
 
-    root = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
+    root = ET.Element(f"{{{SITEMAP_NS}}}urlset")
 
     for res in resources:
-        url_node = ET.SubElement(root, "url")
+        url_node = ET.SubElement(root, f"{{{SITEMAP_NS}}}url")
 
         # General bots only care about the human-readable Landing Page
-        loc = ET.SubElement(url_node, "loc")
-        loc.text = res["loc"]
+        loc = ET.SubElement(url_node, f"{{{SITEMAP_NS}}}loc")
+        loc.text = res["preview"]
 
-        lastmod = ET.SubElement(url_node, "lastmod")
+        lastmod = ET.SubElement(url_node, f"{{{SITEMAP_NS}}}lastmod")
         lastmod.text = res["lastmod"]
-
-        # Tell how often these metadata pages change
-        changefreq = ET.SubElement(url_node, "changefreq")
-        changefreq.text = "monthly"
 
     tree = ET.ElementTree(root)
     ET.indent(tree, space="  ")
@@ -1926,15 +1933,18 @@ def generate_manifests():
         print("Error: DOWNLOAD_HOST environment variable not set.")
         return
 
+    etsin_host = f"etsin.{get_service_domain(download_host)}"
+
     # Configuration for EOSC-ready endpoints
+    ETSIN_BASE = f"https://{etsin_host}/dataset/"
     PREVIEW_BASE = f"https://{download_host}/api/preview/"
     METADATA_BASE = f"https://{download_host}/api/metadata/"
 
     # Namespaces
-    rs_ns = "http://www.openarchives.org/rs/terms/"
-    sitemap_ns = "http://www.sitemaps.org/schemas/sitemap/0.9"
-    ET.register_namespace('', sitemap_ns)
-    ET.register_namespace('rs', rs_ns)
+    #rs_ns = "http://www.openarchives.org/rs/terms/"
+    #sitemap_ns = "http://www.sitemaps.org/schemas/sitemap/0.9"
+    #ET.register_namespace('', sitemap_ns)
+    #ET.register_namespace('rs', rs_ns)
 
     # 2. Collect resources via "brute force" crawl
     resources = []
@@ -1952,7 +1962,8 @@ def generate_manifests():
             mtime = os.path.getmtime(full_path)
             lastmod = datetime.fromtimestamp(mtime, tz=timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
             resources.append({
-                "loc": f"{PREVIEW_BASE}{dataset_id}",
+                "landing": f"{ETSIN_BASE}{dataset_id}",
+                "preview": f"{PREVIEW_BASE}{dataset_id}",
                 "metadata": f"{METADATA_BASE}{dataset_id}",
                 "lastmod": lastmod
             })

@@ -456,10 +456,8 @@ async def api_get_metadata(
         filename = os.path.basename(metadata_pathname)
         encoded_filename = urllib.parse.quote(filename)
 
-        # 1. Use content type application/json for maximum compatibility, even though JSON-LD
-        # 2. Add Link headers to inform FDO agents it's JSON-LD and provide checksum
         headers = {
-            "Content-Type": "application/json",
+            "Content-Type": "application/ld+json",
             "Content-Length": str(file_stats.st_size),
             "Content-Disposition": f'attachment; filename="{filename}"; filename*=UTF-8\'\'{encoded_filename}',
             "Last-Modified": email.utils.formatdate(timeval=file_stats.st_mtime, usegmt=True),

@@ -14,11 +14,12 @@
     {% if citation_url %}
     <link rel="cite-as" href="{{ citation_url }}">
     {% endif %}
+    {% if canonical_url %}
+    <link rel="canonical" href="{{ canonical_url }}">
+    {% endif %}
     {% if metadata_url %}
-    <link rel="describedby" type="application/json" href="{{ metadata_url }}">
     <link rel="describedby" type="application/ld+json" href="{{ metadata_url }}">
     {% endif %}
-    <link rel="describedby" type="application/json" href="ro-crate-metadata.json">
     <link rel="describedby" type="application/ld+json" href="ro-crate-metadata.json">
     {% for url in license_urls %}
     <link rel="license" href="{{ url }}">
