@@ -1604,8 +1604,9 @@ def extract_template_values_from_metax_dataset(dataset: dict) -> dict:
     canonical_url = f"https://{etsin_host}/dataset/{dataset_id}"
 
     if pid.startswith("doi:"):
-        doi = pid[4:]
-        citation_url = f"https://doi.org/{doi}"
+        citation_url = f"https://doi.org/{pid[4:]}"
+    elif pid.startswith("urn:nbn:fi:"):
+        citation_url = f"https://urn.fi/{pid}"
     else:
         citation_url = canonical_url
 
