@@ -45,7 +45,7 @@
             }
         },
         {
-            "@id": "FairdataDatasetDistribution.shacl.ttl",
+            "@id": "shacl.ttl",
             "@type": "File",
             "name": "Fairdata Dataset Distribution RO-Crate Profile SHACL (v1.0)",
             "encodingFormat": "text/turtle",
@@ -54,7 +54,7 @@
             }
         },
         {
-            "@id": "FairdataDatasetDistribution.schema.json",
+            "@id": "schema.json",
             "@type": "File",
             "name": "Fairdata Dataset Distribution RO-Crate Profile JSON Schema (v1.0)",
             "encodingFormat": "application/schema+json",
@@ -90,10 +90,10 @@
             },
             "hasArtifact": [
                 {
-                    "@id": "FairdataDatasetDistribution.shacl.ttl"
+                    "@id": "shacl.ttl"
                 },
                 {
-                    "@id": "FairdataDatasetDistribution.schema.json"
+                    "@id": "schema.json"
                 }
             ]
         },
@@ -129,10 +129,10 @@
                     "@id": "example.json"
                 },
                 {
-                    "@id": "FairdataDatasetDistribution.shacl.ttl"
+                    "@id": "shacl.ttl"
                 },
                 {
-                    "@id": "FairdataDatasetDistribution.schema.json"
+                    "@id": "schema.json"
                 }
             ],
             "hasResource": [
@@ -146,7 +146,7 @@
                     "@id": "#hasConstraint"
                 }
             ],
-            "datePublished": "2026-11-27T10:57:06.8529740Z",
+            "datePublished": "2026-11-27T11:18:30.7872560Z",
             "isProfileOf": {
                 "@id": "https://w3id.org/ro/crate/1.2"
             }

@@ -296,13 +296,13 @@ examples = [
 constraints = [
     TextualResource(
         name = f"Fairdata Dataset Distribution RO-Crate Profile SHACL (v{VERSION})",
-        file_path = "FairdataDatasetDistribution.shacl.ttl",
+        file_path = "shacl.ttl",
         encoding_format = "text/turtle",
         root_data_entity_id = id
     ),
     TextualResource(
         name = f"Fairdata Dataset Distribution RO-Crate Profile JSON Schema (v{VERSION})",
-        file_path = "FairdataDatasetDistribution.schema.json",
+        file_path = "schema.json",
         encoding_format = "application/schema+json",
         root_data_entity_id = id
     )
