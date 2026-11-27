@@ -3,24 +3,24 @@
 
 A `FairdataDataset` is a detached `Dataset` RO-Crate which, in addition to including all manditory metadata as defined in this specification, includes descriptions of every `File` included in the RO-Crate which defines the `name`, `contentSize` in bytes, and `sha256` checksum, such that the RO-Crate metadata provides an exhaustive manifest of the dataset content suitable for rigorous validation of any use-copy of the dataset content.
 
+A `FairdataDataset` is typically a representation of a published [Fairdata](https://www.fairdata.fi/en) dataset.
+
 ## Fairdata Dataset Metadata Requirements
 
-A `FairdataDataset` is (typically) a representation of a published dataset based on the dataset metadata maintained in the [Fairdata Metax Service](https://metax.fairdata.fi), from which the RO-Crate metadata is derived; however, the metadata description of the `FairdataDataset` MUST include the following properties:
+The metadata description of the `FairdataDataset` MUST include the following properties:
 
 * name
 * description
-* dateCreated
 * datePublished
 * identifier
 * url
-* isBasedOn
 * creator
 * copyrightHolder
 * publisher
 * license
 * hasPart
 
-The `FairdataDataset` `@id` and `identifier` values MUST correspond to the canonical persistent identifier of the published dataset (which may not be web resolvable).
+The `FairdataDataset` `@id` and `identifier` values MUST both correspond to the canonical persistent identifier of the published dataset, which MAY not be directly web resolvable, such as an unadorned DOI or URN.
 
 The `FairdataDataset` `url` value MUST correspond to a URL which resolves to the official landing page of the published dataset.
 
@@ -29,6 +29,8 @@ All `FairdataDataset` `creator` (and any other actor), `copyrightHolder`, and `p
 All `FairdataDataset` date values MUST be in ISO 8601 format `YYYY-MM-DD`.
 
 All `FairdataDataset` datetime values MUST be in ISO 8601 UTC Zulu format `YYYY-MM-DDThh:mm:ssZ`.
+
+All `FairdataDataset` date and datetime values MUST correspond to the relevant date(time) of the published dataset, not the RO-Crate.
 
 All `FairdataDataset` `license` values MUST use the official, canonical URI of the license as specified by the license publisher as the `@id`; though each license description SHOULD include references to all useful alternative representations of the license, such as SPDX URLs.
 

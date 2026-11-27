@@ -31,27 +31,27 @@
     <main typeof="http://www.w3.org/ns/dx/prof/Profile">
         <h1>Fairdata Dataset RO-Crate Profile Specification</h1>
         <p>A <code>FairdataDataset</code> is a detached <code>Dataset</code> RO-Crate which, in addition to including all manditory metadata as defined in this specification, includes descriptions of every <code>File</code> included in the RO-Crate which defines the <code>name</code>, <code>contentSize</code> in bytes, and <code>sha256</code> checksum, such that the RO-Crate metadata provides an exhaustive manifest of the dataset content suitable for rigorous validation of any use-copy of the dataset content.</p>
+        <p>A <code>FairdataDataset</code> is typically a representation of a published <a href="https://www.fairdata.fi/en">Fairdata</a> dataset.</p>
         <h2>Fairdata Dataset Metadata Requirements</h2>
-        <p>A <code>FairdataDataset</code> is (typically) a representation of a published dataset based on the dataset metadata maintained in the <a href="https://metax.fairdata.fi">Fairdata Metax Service</a>, from which the RO-Crate metadata is derived; however, the metadata description of the <code>FairdataDataset</code> MUST include the following properties:</p>
+        <p>The metadata description of the <code>FairdataDataset</code> MUST include the following properties:</p>
         <ul>
         <li>name</li>
         <li>description</li>
-        <li>dateCreated</li>
         <li>datePublished</li>
         <li>identifier</li>
         <li>url</li>
-        <li>isBasedOn</li>
         <li>creator</li>
         <li>copyrightHolder</li>
         <li>publisher</li>
         <li>license</li>
         <li>hasPart</li>
         </ul>
-        <p>The <code>FairdataDataset</code> <code>@id</code> and <code>identifier</code> values MUST correspond to the canonical persistent identifier of the published dataset (which may not be web resolvable).</p>
+        <p>The <code>FairdataDataset</code> <code>@id</code> and <code>identifier</code> values MUST both correspond to the canonical persistent identifier of the published dataset, which MAY not be directly web resolvable, such as an unadorned DOI or URN.</p>
         <p>The <code>FairdataDataset</code> <code>url</code> value MUST correspond to a URL which resolves to the official landing page of the published dataset.</p>
         <p>All <code>FairdataDataset</code> <code>creator</code> (and any other actor), <code>copyrightHolder</code>, and <code>publisher</code> values SHOULD be an Orchid or ROR URL.</p>
         <p>All <code>FairdataDataset</code> date values MUST be in ISO 8601 format <code>YYYY-MM-DD</code>.</p>
         <p>All <code>FairdataDataset</code> datetime values MUST be in ISO 8601 UTC Zulu format <code>YYYY-MM-DDThh:mm:ssZ</code>.</p>
+        <p>All <code>FairdataDataset</code> date and datetime values MUST correspond to the relevant date(time) of the published dataset, not the RO-Crate.</p>
         <p>All <code>FairdataDataset</code> <code>license</code> values MUST use the official, canonical URI of the license as specified by the license publisher as the <code>@id</code>; though each license description SHOULD include references to all useful alternative representations of the license, such as SPDX URLs.</p>
         <p>The <code>FairdataDataset</code> MUST have a <code>hasPart</code> value which includes all files which are included in the published dataset content.</p>
         <h2>Fairdata Dataset File Metadata Requirements</h2>
@@ -73,7 +73,7 @@
         </p>
     </main>
     <footer style="text-align: center;">
-        <p>Version: 1.0 — Generated: 2026-11-27T11:18:30Z</p>
+        <p>Version: 1.0 — Generated: 2026-11-27T12:38:54Z</p>
     </footer>
 </body>
 </html>

@@ -1770,18 +1770,19 @@ def convert_detached_rocrate_to_attached_rocrate(detached_rocrate: dict) -> tupl
     # number of essential distribution-related files. Both attached and detached dataset RO-Crate constitute
     # compatible and faithful representations of the same published dataset.
     #
-    # The Schema.org 'sameAs' property is used to relate the 'dataset/' part of the attached dataset
-    # RO-Crate to the published dataset and to relate each file within the dataset distribution to its canonical
-    # identity as defined in the detached dataset RO-Crate. The more formal and powerful OWL 'sameAs'
-    # property (http://www.w3.org/2002/07/owl#sameAs) is not used, as the resources in question can be
-    # deemed to be distinct instances or representations and do not share the denotational equality that
-    # the RDF model theory would entail if OWL sameAs were used. We therefore use Schema.org 'sameAs' to
-    # assert that the resources in question are "the same for all practical purposes" without making the
-    # stronger claim of denotational equality.
+    # The OWL 'sameAs' property is used to equate each file within the dataset distribution to its
+    # canonical identity as defined in the detached dataset RO-Crate. 
 
     timestamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
     attached_rocrate = copy.deepcopy(detached_rocrate)
+
+    attached_rocrate["@context"].append({
+        "sameAs": {
+            "@id": "http://www.w3.org/2002/07/owl#sameAs",
+            "@type": "@id"
+          }
+    })
 
     file_map = {}
 
@@ -1812,10 +1813,9 @@ def convert_detached_rocrate_to_attached_rocrate(detached_rocrate: dict) -> tupl
             object["creator"] = { "@id": "https://ror.org/04m8m1253" },         # CSC
             object["copyrightHolder"] = { "@id": "https://ror.org/04m8m1253" }, # CSC
             object["publisher"] = { "@id": "https://ror.org/04m8m1253" },       # CSC
-        elif object_type == "Dataset" or (isinstance(object_type, list) and "Dataset" in object_type):
+        elif object_type == "Dataset":
             detached_dataset = object
             dataset_identifier = object_id
-            object["sameAs"] = dataset_identifier
             object["@id"] = "dataset/"
         elif object_type == "File":
             pathname = object_id.split("#")[-1]

@@ -31,7 +31,7 @@
     <main typeof="http://www.w3.org/ns/dx/prof/Profile">
         <h1>Fairdata Dataset Distribution RO-Crate Profile Specification</h1>
         <p>A <code>FairdataDatasetDistribution</code> is an attached <code>Dataset</code> RO-Crate which encapsulates as its <code>mainEntity</code> the content of a published <code>Dataset</code> which conforms to the <a href="/profiles/FairdataDataset"><code>FairdataDataset</code> RO-Crate profile</a> and provides an exhaustive manifest of all content suitable for rigorous validation of any use copy.</p>
-        <p>A <code>FairdataDatasetDistribution</code> is typically derived from a <code>FairdataDataset</code> representation of a published Fairdata dataset, and when so derived is a superset of the published dataset content described by the <code>FairdataDataset</code>, and MUST be semantically consistent with the <code>FairdataDataset</code> representation from which it is derived.</p>
+        <p>A <code>FairdataDatasetDistribution</code> is typically derived from a <code>FairdataDataset</code> representation of a published <a href="https://www.fairdata.fi/en">Fairdata</a> dataset, and when so derived MUST be a perfect superset of the published dataset content described by the <code>FairdataDataset</code>, and its metadata MUST be semantically consistent with the <code>FairdataDataset</code> from which it is derived.</p>
         <h2>Fairdata Dataset Distribution Root Organization</h2>
         <p>The <code>FairdataDatasetDistribution</code> MUST have a <code>hasPart</code> value corresponding to exactly the following contents:</p>
 <pre><code>hasPart&quot;: [
@@ -49,11 +49,8 @@
         <ul>
         <li>name</li>
         <li>description</li>
-        <li>dateCreated</li>
         <li>datePublished</li>
-        <li>identifier</li>
         <li>url</li>
-        <li>isBasedOn</li>
         <li>creator</li>
         <li>copyrightHolder</li>
         <li>publisher</li>
@@ -61,20 +58,22 @@
         <li>hasPart</li>
         </ul>
         <p>The <code>FairdataDatasetDistribution</code> <code>@id</code> value MUST be &quot;./&quot; as stipulated by the RO-Crate specification.</p>
+        <p>The <code>FairdataDatasetDistribution</code> <code>url</code> value MUST correspond to a URL which resolves to the official landing page of the published dataset.</p>
         <p>All <code>FairdataDatasetDistribution</code> <code>creator</code> (and any other actor), <code>copyrightHolder</code>, and <code>publisher</code> values SHOULD be an Orchid or ROR URL.</p>
         <p>All <code>FairdataDatasetDistribution</code> date values MUST be in ISO 8601 format <code>YYYY-MM-DD</code>.</p>
         <p>All <code>FairdataDatasetDistribution</code> datetime values MUST be in ISO 8601 UTC Zulu format <code>YYYY-MM-DDThh:mm:ssZ</code>.</p>
+        <p>All <code>FairdataDatasetDistribution</code> date and datetime values MUST correspond to the relevant date(time) of the published dataset, not the RO-Crate.</p>
         <p>All <code>FairdataDatasetDistribution</code> <code>license</code> values MUST use the official, canonical URI of the license as specified by the license publisher as the <code>@id</code>; though each license description SHOULD include references to all useful alternative representations of the license, such as SPDX URLs.</p>
         <p>If the <code>FairdataDatasetDistribution</code> is derived from a detached <code>FairdataDataset</code>, then the following requirements also apply:</p>
-        <p>The <code>FairdataDatasetDistribution</code> <code>name</code> value MUST equal the <code>name</code> of the detached <code>FairdataDataset</code> from which it is derived, with the following appended: &quot; (Fairdata Dataset Distribution)&quot;.</p>
-        <p>The <code>FairdataDatasetDistribution</code> <code>description</code> value MUST equal the <code>description</code> of the detached <code>FairdataDataset</code> from which it is derived, with the following appended: &quot;\n\n(Includes dataset distribution resources which are not part of the originally published dataset)&quot;.</p>
-        <p>The <code>FairdataDatasetDistribution</code> <code>url</code> value MUST equal the <code>url</code> of the detached <code>FairdataDataset</code> from which it is derived.</p>
-        <p>The <code>FairdataDatasetDistribution</code> <code>isBasedOn</code> value MUST equal the canonical dataset identifier (<code>@id</code>) of the detached <code>FairdataDataset</code> from which it is derived.</p>
+        <p>The <code>FairdataDatasetDistribution</code> <code>name</code> value MUST equal the <code>name</code> value of the detached <code>FairdataDataset</code> from which it is derived, with the following appended: &quot; (Fairdata Dataset Distribution)&quot;.</p>
+        <p>The <code>FairdataDatasetDistribution</code> <code>description</code> value MUST equal the <code>description</code> value of the detached <code>FairdataDataset</code> from which it is derived, with the following appended: &quot;\n\n(Includes dataset distribution resources which are not part of the originally published dataset)&quot;.</p>
+        <p>The <code>FairdataDatasetDistribution</code> <code>url</code> value MUST equal the <code>url</code> value of the detached <code>FairdataDataset</code> from which it is derived.</p>
         <p>The <code>FairdataDatasetDistribution</code> <code>creator</code> (and any other actor), <code>copyrightHolder</code>, <code>publisher</code>, and <code>license</code> values MAY be different from what is defined for the detached <code>FairdataDataset</code> from which it is derived.</p>
         <h2>Main Entity FairdataDataset</h2>
         <p>The <code>FairdataDatasetDistribution</code> MUST define one and only one <code>mainEntity</code> which corresponds to the encapsulated published dataset.</p>
-        <p>The <code>FairdataDatasetDistribution</code> <code>mainEntity</code> value MUST be <code>{ &quot;@id&quot;: &quot;dataset/&quot; }</code></p>
-        <p>The content of the <code>mainEntity</code> <code>FairdataDatset</code> MUST be contained within a <code>dataset/</code> subdirectory</p>
+        <p>The <code>FairdataDatasetDistribution</code> <code>mainEntity</code> value MUST be exactly <code>{ &quot;@id&quot;: &quot;dataset/&quot; }</code></p>
+        <p>A <code>FairdataDatasetDistribution</code> <code>isBasedOn</code> value MUST be defined and MUST equal to the canonical persistent dataset identifier of the published dataset corresponding to the <code>mainEntity</code> <code>FairdataDataset</code>.</p>
+        <p>The content of the published dataset corresponding to the <code>mainEntity</code> <code>FairdataDatset</code> MUST be exclusively contained within a <code>dataset/</code> subdirectory.</p>
         <h2>Main Entity Fairdata Dataset Metadata Requirements</h2>
         <p>The metadata of the main entity <code>FairdataDataset</code> must conform to the <a href="/profiles/FairdataDataset"><code>FairdataDataset</code> RO-Crate profile</a>, unless specified otherwise herein.</p>
         <p>The <code>mainEntity</code> <code>FairdataDataset</code> MUST have a <code>hasPart</code> list which includes every file included in the <code>dataset/</code> subdirectory, where the <code>@id</code> for each included file MUST correspond to the relative pathname of the file starting with <code>dataset/</code>.</p>
@@ -82,7 +81,8 @@
         <p>Every main entity <code>FairdataDataset</code> <code>File</code> description MUST define the <code>name</code> of the file, which should correspond to the relative pathname of the file within the dataset scope, excluding the <code>dataset/</code> prefix.</p>
         <p>Every main entity <code>FairdataDataset</code> <code>File</code> description MUST define the <code>contentSize</code> of the file in bytes.</p>
         <p>Every main entity <code>FairdataDataset</code> <code>File</code> description MUST define the <code>sha256</code> checksum of the file.</p>
-        <p>Every main entity <code>FairdataDataset</code> <code>File</code> description MUST define a <code>sameAs</code> URI which corresponds to the canonical URI of the file which is equal to the <code>@id</code> of the file in the detached <code>Dataset</code> RO-Crate representation of the <code>FairdataDataset</code> from which the <code>FairdataDatasetDistribution</code> is derived.</p>
+        <p>If the <code>FairdataDatasetDistribution</code> is derived from a detached <code>FairdataDataset</code>, then the following requirements also apply:</p>
+        <p>Every main entity <code>FairdataDataset</code> <code>File</code> description MUST define an <code>owl:sameAs</code> URI which corresponds to the canonical URI of the file which is equal to the <code>@id</code> of the file in the detached <code>Dataset</code> RO-Crate representation of the <code>FairdataDataset</code> from which the <code>FairdataDatasetDistribution</code> is derived.</p>
         <h2>Fairdata Dataset Distribution Auxiliary Files</h2>
         <p>A <code>FairdataDatasetDistribution</code> MUST include the following and only the following auxiliary files in the root of the RO-Crate:</p>
         <h3>ro-crate-metadata.json.sha256</h3>
@@ -119,7 +119,7 @@
         </p>
     </main>
     <footer style="text-align: center;">
-        <p>Version: 1.0 — Generated: 2026-11-27T11:18:30Z</p>
+        <p>Version: 1.0 — Generated: 2026-11-27T12:38:54Z</p>
     </footer>
 </body>
 </html>

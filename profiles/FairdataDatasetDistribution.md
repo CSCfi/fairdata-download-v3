@@ -3,7 +3,7 @@
 
 A `FairdataDatasetDistribution` is an attached `Dataset` RO-Crate which encapsulates as its `mainEntity` the content of a published `Dataset` which conforms to the [`FairdataDataset` RO-Crate profile](/profiles/FairdataDataset) and provides an exhaustive manifest of all content suitable for rigorous validation of any use copy.
 
-A `FairdataDatasetDistribution` is typically derived from a `FairdataDataset` representation of a published Fairdata dataset, and when so derived is a superset of the published dataset content described by the `FairdataDataset`, and MUST be semantically consistent with the `FairdataDataset` representation from which it is derived.
+A `FairdataDatasetDistribution` is typically derived from a `FairdataDataset` representation of a published [Fairdata](https://www.fairdata.fi/en) dataset, and when so derived MUST be a perfect superset of the published dataset content described by the `FairdataDataset`, and its metadata MUST be semantically consistent with the `FairdataDataset` from which it is derived.
 
 ## Fairdata Dataset Distribution Root Organization
 
@@ -25,11 +25,8 @@ The metadata description of the `FairdataDatasetDistribution` MUST include the f
 
 * name
 * description
-* dateCreated
 * datePublished
-* identifier
 * url
-* isBasedOn
 * creator
 * copyrightHolder
 * publisher
@@ -38,23 +35,25 @@ The metadata description of the `FairdataDatasetDistribution` MUST include the f
 
 The `FairdataDatasetDistribution` `@id` value MUST be "./" as stipulated by the RO-Crate specification.
 
+The `FairdataDatasetDistribution` `url` value MUST correspond to a URL which resolves to the official landing page of the published dataset.
+
 All `FairdataDatasetDistribution` `creator` (and any other actor), `copyrightHolder`, and `publisher` values SHOULD be an Orchid or ROR URL.
 
 All `FairdataDatasetDistribution` date values MUST be in ISO 8601 format `YYYY-MM-DD`.
 
 All `FairdataDatasetDistribution` datetime values MUST be in ISO 8601 UTC Zulu format `YYYY-MM-DDThh:mm:ssZ`.
 
+All `FairdataDatasetDistribution` date and datetime values MUST correspond to the relevant date(time) of the published dataset, not the RO-Crate.
+
 All `FairdataDatasetDistribution` `license` values MUST use the official, canonical URI of the license as specified by the license publisher as the `@id`; though each license description SHOULD include references to all useful alternative representations of the license, such as SPDX URLs.
 
 If the `FairdataDatasetDistribution` is derived from a detached `FairdataDataset`, then the following requirements also apply:
 
-The `FairdataDatasetDistribution` `name` value MUST equal the `name` of the detached `FairdataDataset` from which it is derived, with the following appended: " (Fairdata Dataset Distribution)".
+The `FairdataDatasetDistribution` `name` value MUST equal the `name` value of the detached `FairdataDataset` from which it is derived, with the following appended: " (Fairdata Dataset Distribution)".
 
-The `FairdataDatasetDistribution` `description` value MUST equal the `description` of the detached `FairdataDataset` from which it is derived, with the following appended: "\n\n(Includes dataset distribution resources which are not part of the originally published dataset)".
+The `FairdataDatasetDistribution` `description` value MUST equal the `description` value of the detached `FairdataDataset` from which it is derived, with the following appended: "\n\n(Includes dataset distribution resources which are not part of the originally published dataset)".
 
-The `FairdataDatasetDistribution` `url` value MUST equal the `url` of the detached `FairdataDataset` from which it is derived.
-
-The `FairdataDatasetDistribution` `isBasedOn` value MUST equal the canonical dataset identifier (`@id`) of the detached `FairdataDataset` from which it is derived.
+The `FairdataDatasetDistribution` `url` value MUST equal the `url` value of the detached `FairdataDataset` from which it is derived.
 
 The `FairdataDatasetDistribution` `creator` (and any other actor), `copyrightHolder`, `publisher`, and `license` values MAY be different from what is defined for the detached `FairdataDataset` from which it is derived.
 
@@ -62,9 +61,11 @@ The `FairdataDatasetDistribution` `creator` (and any other actor), `copyrightHol
 
 The `FairdataDatasetDistribution` MUST define one and only one `mainEntity` which corresponds to the encapsulated published dataset.
 
-The `FairdataDatasetDistribution` `mainEntity` value MUST be `{ "@id": "dataset/" }`
+The `FairdataDatasetDistribution` `mainEntity` value MUST be exactly `{ "@id": "dataset/" }`
 
-The content of the `mainEntity` `FairdataDatset` MUST be contained within a `dataset/` subdirectory
+A `FairdataDatasetDistribution` `isBasedOn` value MUST be defined and MUST equal to the canonical persistent dataset identifier of the published dataset corresponding to the `mainEntity` `FairdataDataset`.
+
+The content of the published dataset corresponding to the `mainEntity` `FairdataDatset` MUST be exclusively contained within a `dataset/` subdirectory.
 
 ## Main Entity Fairdata Dataset Metadata Requirements
 
@@ -80,7 +81,9 @@ Every main entity `FairdataDataset` `File` description MUST define the `contentS
 
 Every main entity `FairdataDataset` `File` description MUST define the `sha256` checksum of the file.
 
-Every main entity `FairdataDataset` `File` description MUST define a `sameAs` URI which corresponds to the canonical URI of the file which is equal to the `@id` of the file in the detached `Dataset` RO-Crate representation of the `FairdataDataset` from which the `FairdataDatasetDistribution` is derived.
+If the `FairdataDatasetDistribution` is derived from a detached `FairdataDataset`, then the following requirements also apply:
+
+Every main entity `FairdataDataset` `File` description MUST define an `owl:sameAs` URI which corresponds to the canonical URI of the file which is equal to the `@id` of the file in the detached `Dataset` RO-Crate representation of the `FairdataDataset` from which the `FairdataDatasetDistribution` is derived.
 
 ## Fairdata Dataset Distribution Auxiliary Files
 
