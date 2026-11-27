@@ -1198,7 +1198,7 @@ def mirror_dataset_files(dataset_id, dataset_files, frozen_area_root, dataset_sh
             raise Exception(f"Source file {source_pathname} does not exist")
 
 
-def add_dataset_package_resources(content_directory: str, rocrate: dict, rocrate_dataset: dict):
+def add_dataset_distribution_resources(content_directory: str, rocrate: dict, rocrate_dataset: dict):
     """
     Crawls the files and folders in content_directory, ignoring the immediate
     child directory 'dataset', and finds all files that should be registered
@@ -1761,17 +1761,17 @@ def convert_detached_rocrate_to_attached_rocrate(detached_rocrate: dict) -> tupl
     # published dataset. The detached dataset and attached dataset RO-Crates are both representations
     # of the published dataset, with slightly different characteristics. The attached dataset RO-Crate
     # will include metadata, documentation, and validation utility files which are part of the dataset
-    # package representation but are not part of the originally published dataset.
+    # distribution representation but are not part of the originally published dataset.
     #
     # The Schema.org 'isBasedOn' property is used to indicate that the attached dataset RO-Crate is
     # derived from the published dataset, which is more conservatively represented by the detached
     # dataset RO-Crate.  The attached dataset RO-Crate is a perfect superset of the detached dataset
     # RO-Crate, containing all metadata and files defined in the detached dataset RO-Crate plus a
-    # number of essential package-related files. Both attached and detached dataset RO-Crate constitute
+    # number of essential distribution-related files. Both attached and detached dataset RO-Crate constitute
     # compatible and faithful representations of the same published dataset.
     #
     # The Schema.org 'sameAs' property is used to relate the 'dataset/' part of the attached dataset
-    # RO-Crate to the published dataset and to relate each file within the dataset package to its canonical
+    # RO-Crate to the published dataset and to relate each file within the dataset distribution to its canonical
     # identity as defined in the detached dataset RO-Crate. The more formal and powerful OWL 'sameAs'
     # property (http://www.w3.org/2002/07/owl#sameAs) is not used, as the resources in question can be
     # deemed to be distinct instances or representations and do not share the denotational equality that
@@ -1798,31 +1798,35 @@ def convert_detached_rocrate_to_attached_rocrate(detached_rocrate: dict) -> tupl
 
         if object_id == "ro-crate-metadata.json":
             object["about"]["@id"] = "./"
-            object["description"] = "RO-Crate Metadata File Descriptor (Fairdata Dataset Package)"
+            object["description"] = "RO-Crate Metadata File Descriptor (Fairdata Dataset Distribution)"
+            object["conformsTo"] = [
+                { "@id": "https://w3id.org/ro/crate/1.2" },
+                { "@id": "https://download-v3.fairdata.fi/profiles/FairdataDatasetDistribution/1.0" }
+            ]
             object["dateCreated"] = timestamp
             object["name"] = object_id
-            # Even though the dataset package is itself a Dataset, we emphasize that the main entity being
+            # Even though the dataset distribution is itself a Dataset, we emphasize that the main entity being
             # provided is the published dataset content located in the dataset/ subdirectory
             object["mainEntity"] = { "@id": "dataset/" }
-            # The attached dataset package is created/owned/published by CSC
+            # The attached dataset distribution is created/owned/published by CSC
             object["creator"] = { "@id": "https://ror.org/04m8m1253" },         # CSC
             object["copyrightHolder"] = { "@id": "https://ror.org/04m8m1253" }, # CSC
             object["publisher"] = { "@id": "https://ror.org/04m8m1253" },       # CSC
-        elif object_type == "Dataset":
+        elif object_type == "Dataset" or (isinstance(object_type, list) and "Dataset" in object_type):
             detached_dataset = object
             dataset_identifier = object_id
             object["sameAs"] = dataset_identifier
             object["@id"] = "dataset/"
         elif object_type == "File":
             pathname = object_id.split("#")[-1]
-            package_id = f"dataset/{pathname}"
+            distribution_id = f"dataset/{pathname}"
             if object.get("contentSize") is None:
-                raise Exception(f"The file {package_id} does not have a content size defined")
+                raise Exception(f"The file {distribution_id} does not have a content size defined")
             if object.get("sha256") is None:
-                raise Exception(f"The file {package_id} does not have a checksum defined")
-            object["@id"] = package_id
+                raise Exception(f"The file {distribution_id} does not have a checksum defined")
+            object["@id"] = distribution_id
             object["sameAs"] = object_id
-            file_map[object_id] = package_id
+            file_map[object_id] = distribution_id
 
     for part in detached_dataset["hasPart"]:
         new_file_id = file_map.get(part["@id"])
@@ -1832,8 +1836,8 @@ def convert_detached_rocrate_to_attached_rocrate(detached_rocrate: dict) -> tupl
     attached_dataset = {
         "@id": "./",
         "@type": "Dataset",
-        "name": f"{detached_dataset["name"]} [Dataset Package]",
-        "description": f"{detached_dataset["description"]}\n\n(Includes dataset package resources not part of the originally published dataset)",
+        "name": f"{detached_dataset["name"]} (Fairdata Dataset Distribution)",
+        "description": f"{detached_dataset["description"]}\n\n(Includes dataset distribution resources which are not part of the originally published dataset)",
         "dateCreated": timestamp,
         "datePublished": timestamp[:10],
         "url": detached_dataset["url"],
@@ -1854,6 +1858,14 @@ def convert_detached_rocrate_to_attached_rocrate(detached_rocrate: dict) -> tupl
         "describedby": "https://spdx.org/licenses/AGPL-3.0-or-later.jsonld",
         "identifier": "https://www.gnu.org/licenses/agpl-3.0.html",
         "url": "https://www.gnu.org/licenses/agpl-3.0.html"
+    })
+
+    graph.append({
+        "@id": "https://download-v3.fairdata.fi/profiles/FairdataDatasetDistribution/1.0",
+        "@type": "Profile",
+        "name": "Fairdata Dataset Distribution RO-Crate Profile (v1.0)",
+        "description": "Profile defining a Fairdata Dataset Distribution (attached dataset) Research Object Crate",
+        "describedby": "https://download-v3.fairdata.fi/profiles/FairdataDatasetDistribution/1.0/ro-crate-metadata.json"
     })
 
     purge_empty_values(attached_rocrate)
@@ -2262,8 +2274,8 @@ def generate_dataset_share(dataset_id: str, force: bool = False, update: bool = 
                     os.chmod(attached_metadata_file_checksum, 0o666)
                     os.remove(attached_metadata_file_checksum)
 
-            print(f"Adding package resources to attached RO-Crate ...")
-            add_dataset_package_resources(f"{dataset_share_root}", attached_rocrate, attached_dataset)
+            print(f"Adding distribution resources to attached RO-Crate ...")
+            add_dataset_distribution_resources(f"{dataset_share_root}", attached_rocrate, attached_dataset)
 
             # Produce canonical alphanumeric ordering of hasPart and graph arrays, but keeping ro-crate-metadata.json
             # and the root Dataset objects at the start of the graph, to align better with common practice
@@ -2321,7 +2333,7 @@ def generate_dataset_share(dataset_id: str, force: bool = False, update: bool = 
         logger.info(msg)
 
     if not update or dataset_is_cumulative:
-        print(f"Fixing package permissions ...")
+        print(f"Fixing distribution permissions ...")
         fix_permissions(dataset_share_root)
         make_read_only(dataset_share_root)
 

@@ -1,0 +1,45 @@
+
+# Fairdata Dataset RO-Crate Profile Specification
+
+A `FairdataDataset` is a detached `Dataset` RO-Crate which, in addition to including all manditory metadata as defined in this specification, includes descriptions of every `File` included in the RO-Crate which defines the `name`, `contentSize` in bytes, and `sha256` checksum, such that the RO-Crate metadata provides an exhaustive manifest of the dataset content suitable for rigorous validation of any use-copy of the dataset content.
+
+## Fairdata Dataset Metadata Requirements
+
+A `FairdataDataset` is (typically) a representation of a published dataset based on the dataset metadata maintained in the [Fairdata Metax Service](https://metax.fairdata.fi), from which the RO-Crate metadata is derived; however, the metadata description of the `FairdataDataset` MUST include the following properties:
+
+* name
+* description
+* dateCreated
+* datePublished
+* identifier
+* url
+* isBasedOn
+* creator
+* copyrightHolder
+* publisher
+* license
+* hasPart
+
+The `FairdataDataset` `@id` and `identifier` values MUST correspond to the canonical persistent identifier of the published dataset (which may not be web resolvable).
+
+The `FairdataDataset` `url` value MUST correspond to a URL which resolves to the official landing page of the published dataset.
+
+All `FairdataDataset` `creator` (and any other actor), `copyrightHolder`, and `publisher` values SHOULD be an Orchid or ROR URL.
+
+All `FairdataDataset` date values MUST be in ISO 8601 format `YYYY-MM-DD`.
+
+All `FairdataDataset` datetime values MUST be in ISO 8601 UTC Zulu format `YYYY-MM-DDThh:mm:ssZ`.
+
+All `FairdataDataset` `license` values MUST use the official, canonical URI of the license as specified by the license publisher as the `@id`; though each license description SHOULD include references to all useful alternative representations of the license, such as SPDX URLs.
+
+The `FairdataDataset` MUST have a `hasPart` value which includes all files which are included in the published dataset content.
+
+## Fairdata Dataset File Metadata Requirements
+
+Every `FairdataDataset` `File` description MUST define the `name` of the file, which SHOULD correspond to a relative pathname of the file within the dataset content scope, and MUST be unique within the dataset content scope.
+
+Every `FairdataDataset` `File` description MUST define the `@id` to be a URI composed of the `@id` value of the `FairdataDataset` joined with a URI fragment component corresponding to the `File` `name` value; i.e. if the `FairdataDataset` `@id` is "doi:10.23729/fd-9428b6d1-e0a6-3bb6-b98c-a813d9180045" and the `File` `name` is "rstudio/penguins.Rproj" then the `File` `@id` MUST be "doi:10.23729/fd-9428b6d1-e0a6-3bb6-b98c-a813d9180045#rstudio/penguins.Rproj".
+
+Every `FairdataDataset` `File` description MUST define the `contentSize` of the file in bytes.
+
+Every `FairdataDataset` `File` description MUST define the `sha256` checksum of the file.

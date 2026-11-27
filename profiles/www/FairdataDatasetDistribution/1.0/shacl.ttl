@@ -1,0 +1,352 @@
+@prefix sh:     <http://www.w3.org/ns/shacl#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix fdprof: <https://download-v3.fairdata.fi/profiles/FairdataDatasetDistribution/1.0/shapes#> .
+
+# ---------------------------------------------------------------------------
+# Reusable Date & Datetime Shapes
+# ---------------------------------------------------------------------------
+fdprof:IsoDateShape a sh:NodeShape ;
+    sh:pattern "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" ;
+    sh:message "Date values MUST be in ISO 8601 format (YYYY-MM-DD)." .
+
+fdprof:IsoDateTimeZuluShape a sh:NodeShape ;
+    sh:pattern "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$" ;
+    sh:message "Datetime values MUST be in ISO 8601 UTC Zulu format (YYYY-MM-DDThh:mm:ssZ)." .
+
+# ---------------------------------------------------------------------------
+# Root Distribution Dataset (./) Constraints
+# ---------------------------------------------------------------------------
+fdprof:FairdataDatasetDistributionRootShape a sh:NodeShape ;
+    sh:targetNode <./ > ;
+    sh:name "Fairdata Dataset Distribution Root Constraints" ;
+    sh:description "Validates required properties, root hasPart entries, mainEntity, and derived metadata conventions on ./" ;
+
+    sh:property [
+        sh:path schema:name ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "FairdataDatasetDistribution MUST include a name." ;
+    ] ;
+    sh:property [
+        sh:path schema:description ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "FairdataDatasetDistribution MUST include a description." ;
+    ] ;
+    sh:property [
+        sh:path schema:dateCreated ;
+        sh:minCount 1 ;
+        sh:node fdprof:IsoDateTimeZuluShape ;
+        sh:message "FairdataDatasetDistribution dateCreated MUST be in ISO 8601 UTC Zulu format (YYYY-MM-DDThh:mm:ssZ)." ;
+    ] ;
+    sh:property [
+        sh:path schema:datePublished ;
+        sh:minCount 1 ;
+        sh:node fdprof:IsoDateShape ;
+        sh:message "FairdataDatasetDistribution datePublished MUST be in ISO 8601 format (YYYY-MM-DD)." ;
+    ] ;
+    sh:property [
+        sh:path schema:identifier ;
+        sh:minCount 1 ;
+        sh:message "FairdataDatasetDistribution MUST include an identifier." ;
+    ] ;
+    sh:property [
+        sh:path schema:url ;
+        sh:minCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:message "FairdataDatasetDistribution url MUST be an IRI." ;
+    ] ;
+    sh:property [
+        sh:path schema:isBasedOn ;
+        sh:minCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:message "FairdataDatasetDistribution MUST include isBasedOn." ;
+    ] ;
+    sh:property [
+        sh:path schema:creator ;
+        sh:minCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:message "FairdataDatasetDistribution MUST include at least one creator." ;
+    ] ;
+    sh:property [
+        sh:path schema:copyrightHolder ;
+        sh:minCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:message "FairdataDatasetDistribution MUST include at least one copyrightHolder." ;
+    ] ;
+    sh:property [
+        sh:path schema:publisher ;
+        sh:minCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:message "FairdataDatasetDistribution MUST include at least one publisher." ;
+    ] ;
+    sh:property [
+        sh:path schema:license ;
+        sh:minCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:message "FairdataDatasetDistribution MUST include at least one license IRI." ;
+    ] ;
+    sh:property [
+        sh:path schema:mainEntity ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:hasValue <dataset/> ;
+        sh:message "FairdataDatasetDistribution MUST define one and only one mainEntity with @id 'dataset/'." ;
+    ] ;
+
+    # Recommended (SHOULD): ORCID or ROR URLs for creator, copyrightHolder, publisher
+    sh:property [
+        sh:path schema:creator ;
+        sh:severity sh:Warning ;
+        sh:pattern "^https://(orcid\\.org/[0-9]{4}-[0-9]{4}-[0-9]{4}-[0-9]{3}[0-9X]|ror\\.org/0[a-z0-9]{6}[0-9]{2})$" ;
+        sh:message "FairdataDatasetDistribution creator SHOULD be an ORCID or ROR URL." ;
+    ] ;
+    sh:property [
+        sh:path schema:copyrightHolder ;
+        sh:severity sh:Warning ;
+        sh:pattern "^https://(orcid\\.org/[0-9]{4}-[0-9]{4}-[0-9]{4}-[0-9]{3}[0-9X]|ror\\.org/0[a-z0-9]{6}[0-9]{2})$" ;
+        sh:message "FairdataDatasetDistribution copyrightHolder SHOULD be an ORCID or ROR URL." ;
+    ] ;
+    sh:property [
+        sh:path schema:publisher ;
+        sh:severity sh:Warning ;
+        sh:pattern "^https://(orcid\\.org/[0-9]{4}-[0-9]{4}-[0-9]{4}-[0-9]{3}[0-9X]|ror\\.org/0[a-z0-9]{6}[0-9]{2})$" ;
+        sh:message "FairdataDatasetDistribution publisher SHOULD be an ORCID or ROR URL." ;
+    ] ;
+
+    # Root hasPart MUST contain exactly the 5 specified root items
+    sh:sparql [
+        sh:select """
+            SELECT $this
+            WHERE {
+                {
+                    SELECT $this (COUNT(DISTINCT ?p) AS ?cnt)
+                    WHERE {
+                        $this schema:hasPart ?p .
+                    }
+                    GROUP BY $this
+                }
+                FILTER(?cnt != 5)
+            }
+        """ ;
+        sh:message "FairdataDatasetDistribution hasPart MUST contain exactly 5 items: README.html, dataset/, ro-crate-metadata.json.sha256, ro-crate-preview.html, and validate.sh." ;
+    ] ;
+    sh:sparql [
+        sh:select """
+            SELECT $this ?p
+            WHERE {
+                $this schema:hasPart ?p .
+                FILTER(
+                    STR(?p) != "README.html" &&
+                    STR(?p) != "dataset/" &&
+                    STR(?p) != "ro-crate-metadata.json.sha256" &&
+                    STR(?p) != "ro-crate-preview.html" &&
+                    STR(?p) != "validate.sh"
+                )
+            }
+        """ ;
+        sh:message "FairdataDatasetDistribution hasPart contains an unexpected item." ;
+    ] ;
+
+    # When derived (isBasedOn present), check name and description suffixes
+    sh:sparql [
+        sh:select """
+            SELECT $this ?name
+            WHERE {
+                $this schema:isBasedOn ?src ;
+                      schema:name ?name .
+                FILTER(!STRENDS(STR(?name), " (Fairdata Dataset Distribution)"))
+            }
+        """ ;
+        sh:message "Derived FairdataDatasetDistribution name MUST end with ' (Fairdata Dataset Distribution)'." ;
+    ] ;
+    sh:sparql [
+        sh:select """
+            SELECT $this ?desc
+            WHERE {
+                $this schema:isBasedOn ?src ;
+                      schema:description ?desc .
+                FILTER(!STRENDS(STR(?desc), "(Includes dataset distribution resources which are not part of the originally published dataset)"))
+            }
+        """ ;
+        sh:message "Derived FairdataDatasetDistribution description MUST end with '(Includes dataset distribution resources which are not part of the originally published dataset)'." ;
+    ] .
+
+# ---------------------------------------------------------------------------
+# Main Entity Dataset (dataset/) Constraints
+# ---------------------------------------------------------------------------
+fdprof:MainEntityDatasetShape a sh:NodeShape ;
+    sh:targetNode <dataset/> ;
+    sh:name "Main Entity FairdataDataset Constraints" ;
+    sh:description "Validates required metadata and dataset/ file parts on the encapsulated mainEntity Dataset." ;
+
+    sh:property [
+        sh:path schema:name ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "Main entity Dataset MUST include a name." ;
+    ] ;
+    sh:property [
+        sh:path schema:description ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "Main entity Dataset MUST include a description." ;
+    ] ;
+    sh:property [
+        sh:path schema:dateCreated ;
+        sh:minCount 1 ;
+        sh:node fdprof:IsoDateTimeZuluShape ;
+        sh:message "Main entity Dataset dateCreated MUST be in ISO 8601 UTC Zulu format (YYYY-MM-DDThh:mm:ssZ)." ;
+    ] ;
+    sh:property [
+        sh:path schema:datePublished ;
+        sh:minCount 1 ;
+        sh:node fdprof:IsoDateShape ;
+        sh:message "Main entity Dataset datePublished MUST be in ISO 8601 format (YYYY-MM-DD)." ;
+    ] ;
+    sh:property [
+        sh:path schema:dateModified ;
+        sh:node fdprof:IsoDateTimeZuluShape ;
+        sh:message "Main entity Dataset dateModified MUST be in ISO 8601 UTC Zulu format (YYYY-MM-DDThh:mm:ssZ)." ;
+    ] ;
+    sh:property [
+        sh:path schema:identifier ;
+        sh:minCount 1 ;
+        sh:message "Main entity Dataset MUST include an identifier." ;
+    ] ;
+    sh:property [
+        sh:path schema:url ;
+        sh:minCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:message "Main entity Dataset url MUST be an IRI." ;
+    ] ;
+    sh:property [
+        sh:path schema:isBasedOn ;
+        sh:minCount 1 ;
+        sh:message "Main entity Dataset MUST include isBasedOn." ;
+    ] ;
+    sh:property [
+        sh:path schema:creator ;
+        sh:minCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:message "Main entity Dataset MUST include at least one creator." ;
+    ] ;
+    sh:property [
+        sh:path schema:copyrightHolder ;
+        sh:minCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:message "Main entity Dataset MUST include at least one copyrightHolder." ;
+    ] ;
+    sh:property [
+        sh:path schema:publisher ;
+        sh:minCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:message "Main entity Dataset MUST include at least one publisher." ;
+    ] ;
+    sh:property [
+        sh:path schema:license ;
+        sh:minCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:message "Main entity Dataset MUST include at least one license IRI." ;
+    ] ;
+    sh:property [
+        sh:path schema:hasPart ;
+        sh:minCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:message "Main entity Dataset MUST include hasPart entries for files under dataset/." ;
+    ] ;
+
+    # Every hasPart @id on dataset/ MUST start with 'dataset/'
+    sh:sparql [
+        sh:select """
+            SELECT $this ?part
+            WHERE {
+                $this schema:hasPart ?part .
+                FILTER(!STRSTARTS(STR(?part), "dataset/"))
+            }
+        """ ;
+        sh:message "Every hasPart entry on main entity dataset/ MUST have an @id starting with 'dataset/'." ;
+    ] .
+
+# ---------------------------------------------------------------------------
+# File Entity Constraints (Main Entity Dataset Files vs. Auxiliary Files)
+# ---------------------------------------------------------------------------
+fdprof:DistributionFileShape a sh:NodeShape ;
+    sh:targetClass schema:MediaObject ;
+    sh:name "Distribution File Constraints" ;
+    sh:description "Validates file metadata for main-entity dataset/ files and root auxiliary files." ;
+
+    sh:property [
+        sh:path schema:name ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "Every File MUST define a single name." ;
+    ] ;
+
+    # contentSize and sha256 required for all Files EXCEPT ro-crate-metadata.json.sha256
+    sh:sparql [
+        sh:select """
+            SELECT $this ?name
+            WHERE {
+                $this schema:name ?name .
+                FILTER(STR(?name) != "ro-crate-metadata.json.sha256")
+                FILTER NOT EXISTS { $this schema:contentSize ?sz }
+            }
+        """ ;
+        sh:message "Every File (except ro-crate-metadata.json.sha256) MUST define contentSize." ;
+    ] ;
+    sh:property [
+        sh:path schema:contentSize ;
+        sh:maxCount 1 ;
+        sh:pattern "^(0|[1-9][0-9]*)$" ;
+        sh:message "File contentSize MUST be a non-negative integer value." ;
+    ] ;
+    sh:sparql [
+        sh:select """
+            SELECT $this ?name
+            WHERE {
+                $this schema:name ?name .
+                FILTER(STR(?name) != "ro-crate-metadata.json.sha256")
+                FILTER NOT EXISTS { $this <https://schema.org/sha256> ?h }
+            }
+        """ ;
+        sh:message "Every File (except ro-crate-metadata.json.sha256) MUST define a sha256 checksum." ;
+    ] ;
+    sh:property [
+        sh:path <https://schema.org/sha256> ;
+        sh:maxCount 1 ;
+        sh:pattern "^[a-f0-9]{64}$" ;
+        sh:message "File sha256 MUST be a 64-character lowercase hex digest." ;
+    ] ;
+
+    # Main entity dataset/ files: @id == 'dataset/' + name, and sameAs == '<dataset_identifier>#' + name
+    sh:sparql [
+        sh:select """
+            SELECT $this ?name
+            WHERE {
+                <dataset/> schema:hasPart $this .
+                $this schema:name ?name .
+                FILTER(STR($this) != CONCAT("dataset/", STR(?name)))
+            }
+        """ ;
+        sh:message "Main entity File @id MUST equal 'dataset/<name>' where <name> excludes the 'dataset/' prefix." ;
+    ] ;
+    sh:sparql [
+        sh:select """
+            SELECT $this ?name ?id ?sameAs
+            WHERE {
+                <dataset/> schema:hasPart $this ;
+                           schema:identifier ?id .
+                $this schema:name ?name .
+                OPTIONAL { $this schema:sameAs ?sameAs }
+                FILTER(
+                    !BOUND(?sameAs) ||
+                    STR(?sameAs) != CONCAT(STR(?id), "#", STR(?name))
+                )
+            }
+        """ ;
+        sh:message "Main entity File MUST define sameAs equal to '<dataset_identifier>#<name>'." ;
+    ] .

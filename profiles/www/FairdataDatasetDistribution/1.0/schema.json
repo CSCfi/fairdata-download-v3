@@ -1,0 +1,357 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://download-v3.fairdata.fi/profiles/FairdataDatasetDistribution/1.0/schema.json",
+  "title": "Fairdata Dataset Distribution RO-Crate Metadata Schema",
+  "description": "Structural JSON Schema for an attached FairdataDatasetDistribution RO-Crate metadata document.",
+  "type": "object",
+  "required": ["@context", "@graph"],
+  "properties": {
+    "@context": {
+      "type": "array",
+      "minItems": 1,
+      "contains": {
+        "const": "https://w3id.org/ro/crate/1.2/context"
+      }
+    },
+    "@graph": {
+      "type": "array",
+      "minItems": 3,
+      "allOf": [
+        {
+          "contains": {
+            "$ref": "#/$defs/RoCrateMetadataDescriptor"
+          }
+        },
+        {
+          "contains": {
+            "$ref": "#/$defs/DistributionRootDataset"
+          }
+        },
+        {
+          "contains": {
+            "$ref": "#/$defs/MainEntityDataset"
+          }
+        }
+      ],
+      "items": {
+        "allOf": [
+          {
+            "type": "object",
+            "required": ["@id", "@type"],
+            "properties": {
+              "@id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "@type": {
+                "oneOf": [
+                  { "type": "string", "minLength": 1 },
+                  {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": { "type": "string", "minLength": 1 }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "@type": {
+                  "oneOf": [
+                    { "const": "File" },
+                    {
+                      "type": "array",
+                      "contains": { "const": "File" }
+                    }
+                  ]
+                }
+              },
+              "required": ["@type"]
+            },
+            "then": {
+              "$ref": "#/$defs/DistributionFileEntity"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "IsoDate": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "IsoDateTimeZulu": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+    },
+    "IdRef": {
+      "type": "object",
+      "required": ["@id"],
+      "properties": {
+        "@id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": true
+    },
+    "ActorOrIdRef": {
+      "oneOf": [
+        { "$ref": "#/$defs/IdRef" },
+        {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/IdRef" }
+        }
+      ]
+    },
+    "RoCrateMetadataDescriptor": {
+      "type": "object",
+      "required": ["@id", "@type", "about", "conformsTo"],
+      "properties": {
+        "@id": { "const": "ro-crate-metadata.json" },
+        "@type": {
+          "oneOf": [
+            { "const": "CreativeWork" },
+            {
+              "type": "array",
+              "contains": { "const": "CreativeWork" }
+            }
+          ]
+        },
+        "about": {
+          "type": "object",
+          "required": ["@id"],
+          "properties": {
+            "@id": { "const": "./" }
+          }
+        },
+        "conformsTo": {
+          "type": "array",
+          "contains": {
+            "properties": {
+              "@id": { "const": "https://download-v3.fairdata.fi/profiles/FairdataDatasetDistribution/1.0" }
+            },
+            "required": ["@id"]
+          }
+        }
+      }
+    },
+    "DistributionRootDataset": {
+      "type": "object",
+      "required": [
+        "@id",
+        "@type",
+        "name",
+        "description",
+        "dateCreated",
+        "datePublished",
+        "identifier",
+        "url",
+        "isBasedOn",
+        "creator",
+        "copyrightHolder",
+        "publisher",
+        "license",
+        "hasPart",
+        "mainEntity"
+      ],
+      "properties": {
+        "@id": { "const": "./" },
+        "@type": {
+          "oneOf": [
+            { "const": "Dataset" },
+            {
+              "type": "array",
+              "contains": { "const": "Dataset" }
+            }
+          ]
+        },
+        "name": {
+          "type": "string",
+          "pattern": " \\(Fairdata Dataset Distribution\\)$"
+        },
+        "description": {
+          "type": "string",
+          "pattern": "\\(Includes dataset distribution resources which are not part of the originally published dataset\\)$"
+        },
+        "dateCreated": {
+          "$ref": "#/$defs/IsoDateTimeZulu"
+        },
+        "datePublished": {
+          "$ref": "#/$defs/IsoDate"
+        },
+        "identifier": {
+          "oneOf": [
+            { "type": "string", "minLength": 1 },
+            { "$ref": "#/$defs/IdRef" },
+            {
+              "type": "array",
+              "minItems": 1
+            }
+          ]
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "isBasedOn": {
+          "$ref": "#/$defs/IdRef"
+        },
+        "creator": { "$ref": "#/$defs/ActorOrIdRef" },
+        "copyrightHolder": { "$ref": "#/$defs/ActorOrIdRef" },
+        "publisher": { "$ref": "#/$defs/ActorOrIdRef" },
+        "license": { "$ref": "#/$defs/ActorOrIdRef" },
+        "mainEntity": {
+          "type": "object",
+          "required": ["@id"],
+          "properties": {
+            "@id": { "const": "dataset/" }
+          },
+          "additionalProperties": false
+        },
+        "hasPart": {
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 5,
+          "allOf": [
+            { "contains": { "type": "object", "required": ["@id"], "properties": { "@id": { "const": "README.html" } } } },
+            { "contains": { "type": "object", "required": ["@id"], "properties": { "@id": { "const": "dataset/" } } } },
+            { "contains": { "type": "object", "required": ["@id"], "properties": { "@id": { "const": "ro-crate-metadata.json.sha256" } } } },
+            { "contains": { "type": "object", "required": ["@id"], "properties": { "@id": { "const": "ro-crate-preview.html" } } } },
+            { "contains": { "type": "object", "required": ["@id"], "properties": { "@id": { "const": "validate.sh" } } } }
+          ],
+          "items": { "$ref": "#/$defs/IdRef" }
+        }
+      }
+    },
+    "MainEntityDataset": {
+      "type": "object",
+      "required": [
+        "@id",
+        "@type",
+        "name",
+        "description",
+        "dateCreated",
+        "datePublished",
+        "identifier",
+        "url",
+        "isBasedOn",
+        "creator",
+        "copyrightHolder",
+        "publisher",
+        "license",
+        "hasPart"
+      ],
+      "properties": {
+        "@id": { "const": "dataset/" },
+        "@type": {
+          "oneOf": [
+            { "const": "Dataset" },
+            {
+              "type": "array",
+              "contains": { "const": "Dataset" }
+            }
+          ]
+        },
+        "name": { "type": "string", "minLength": 1 },
+        "description": { "type": "string", "minLength": 1 },
+        "dateCreated": { "$ref": "#/$defs/IsoDateTimeZulu" },
+        "dateModified": { "$ref": "#/$defs/IsoDateTimeZulu" },
+        "datePublished": { "$ref": "#/$defs/IsoDate" },
+        "identifier": {
+          "oneOf": [
+            { "type": "string", "minLength": 1 },
+            { "$ref": "#/$defs/IdRef" },
+            { "type": "array", "minItems": 1 }
+          ]
+        },
+        "url": { "type": "string", "format": "uri" },
+        "isBasedOn": {
+          "oneOf": [
+            { "$ref": "#/$defs/IdRef" },
+            { "type": "string", "minLength": 1 },
+            { "type": "array", "minItems": 1 }
+          ]
+        },
+        "creator": { "$ref": "#/$defs/ActorOrIdRef" },
+        "copyrightHolder": { "$ref": "#/$defs/ActorOrIdRef" },
+        "publisher": { "$ref": "#/$defs/ActorOrIdRef" },
+        "license": { "$ref": "#/$defs/ActorOrIdRef" },
+        "hasPart": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["@id"],
+            "properties": {
+              "@id": {
+                "type": "string",
+                "pattern": "^dataset/.+"
+              }
+            }
+          }
+        }
+      }
+    },
+    "DistributionFileEntity": {
+      "type": "object",
+      "required": ["@id", "@type", "name"],
+      "properties": {
+        "@id": { "type": "string", "minLength": 1 },
+        "@type": {
+          "oneOf": [
+            { "const": "File" },
+            {
+              "type": "array",
+              "contains": { "const": "File" }
+            }
+          ]
+        },
+        "name": { "type": "string", "minLength": 1 },
+        "contentSize": {
+          "oneOf": [
+            { "type": "integer", "minimum": 0 },
+            { "type": "string", "pattern": "^(0|[1-9][0-9]*)$" }
+          ]
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "sameAs": {
+          "type": "string",
+          "pattern": "^[^#]+#.+$"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "name": { "const": "ro-crate-metadata.json.sha256" }
+            },
+            "required": ["name"]
+          },
+          "then": true,
+          "else": {
+            "required": ["contentSize", "sha256"]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "@id": { "pattern": "^dataset/.+" }
+            },
+            "required": ["@id"]
+          },
+          "then": {
+            "required": ["sameAs"]
+          }
+        }
+      ]
+    }
+  }
+}

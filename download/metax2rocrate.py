@@ -300,13 +300,23 @@ def convert_metax_to_detached_rocrate(metax_dataset: dict, metax_dataset_files: 
             "description": "RO-Crate Metadata File Descriptor (Detached Dataset)",
             "dateCreated": timestamp,
             "name": f"{metax_dataset_id}-ro-crate-metadata.json",
-            "conformsTo": { "@id": "https://w3id.org/ro/crate/1.2" },
+            "conformsTo": [
+                { "@id": "https://w3id.org/ro/crate/1.2" },
+                { "@id": "https://download-v3.fairdata.fi/profiles/FairdataDataset/1.0" }
+            ],
             "about": { "@id": dataset_identifier },
             "author": { "@id": "https://ror.org/04m8m1253" },          # CSC
             "copyrightHolder": { "@id": "https://ror.org/04m8m1253" }, # CSC
             "license": { "@id": "https://creativecommons.org/publicdomain/zero/1.0/" }
         },
-        rocrate_dataset
+        rocrate_dataset,
+        {
+            "@id": "https://download-v3.fairdata.fi/profiles/FairdataDataset/1.0",
+            "@type": "Profile",
+            "name": "Fairdata Dataset RO-Crate Profile (v1.0)",
+            "description": "Profile defining a Fairdata Dataset (detached dataset) Research Object Crate",
+            "describedby": "https://download-v3.fairdata.fi/profiles/FairdataDataset/1.0/ro-crate-metadata.json"
+        }
     ]
 
     # URL

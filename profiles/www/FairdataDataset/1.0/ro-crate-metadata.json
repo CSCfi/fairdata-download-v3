@@ -1,0 +1,168 @@
+{
+    "@context": "https://w3id.org/ro/crate/1.2/context",
+    "@graph": [
+        {
+            "@id": "https://www.gnu.org/licenses/agpl-3.0.html",
+            "@type": "CreativeWork",
+            "name": "GNU Affero General Public License v3.0 or later"
+        },
+        {
+            "@id": "https://orcid.org/0009-0008-9425-4840",
+            "@type": "Person",
+            "name": "Patrick Stickler"
+        },
+        {
+            "@id": "ro-crate-preview.html",
+            "@type": "File",
+            "name": "Fairdata Dataset RO-Crate Profile Specification (v1.0)",
+            "encodingFormat": "text/html",
+            "about": {
+                "@id": "./"
+            }
+        },
+        {
+            "@id": "https://schema.org/CreativeWork",
+            "@type": "DefinedTerm",
+            "name": "CreativeWork"
+        },
+        {
+            "@id": "https://schema.org/File",
+            "@type": "DefinedTerm",
+            "name": "File"
+        },
+        {
+            "@id": "http://www.w3.org/ns/dx/prof/Profile",
+            "@type": "DefinedTerm",
+            "name": "Profile"
+        },
+        {
+            "@id": "example.json",
+            "@type": "File",
+            "name": "Fairdata Dataset RO-Crate Profile Example (v1.0)",
+            "encodingFormat": "application/ld+json",
+            "about": {
+                "@id": "./"
+            }
+        },
+        {
+            "@id": "shacl.ttl",
+            "@type": "File",
+            "name": "Fairdata Dataset RO-Crate Profile SHACL (v1.0)",
+            "encodingFormat": "text/turtle",
+            "about": {
+                "@id": "./"
+            }
+        },
+        {
+            "@id": "schema.json",
+            "@type": "File",
+            "name": "Fairdata Dataset RO-Crate Profile JSON Schema (v1.0)",
+            "encodingFormat": "application/schema+json",
+            "about": {
+                "@id": "./"
+            }
+        },
+        {
+            "@id": "#hasSpecification",
+            "@type": "ResourceDescriptor",
+            "hasRole": {
+                "@id": "http://www.w3.org/ns/dx/prof/role/specification"
+            },
+            "hasArtifact": {
+                "@id": "ro-crate-preview.html"
+            }
+        },
+        {
+            "@id": "#hasExample",
+            "@type": "ResourceDescriptor",
+            "hasRole": {
+                "@id": "http://www.w3.org/ns/dx/prof/role/example"
+            },
+            "hasArtifact": {
+                "@id": "example.json"
+            }
+        },
+        {
+            "@id": "#hasConstraint",
+            "@type": "ResourceDescriptor",
+            "hasRole": {
+                "@id": "http://www.w3.org/ns/dx/prof/role/constraints"
+            },
+            "hasArtifact": [
+                {
+                    "@id": "shacl.ttl"
+                },
+                {
+                    "@id": "schema.json"
+                }
+            ]
+        },
+        {
+            "@id": "./",
+            "@type": [
+                "Dataset",
+                "Profile"
+            ],
+            "license": {
+                "@id": "https://www.gnu.org/licenses/agpl-3.0.html"
+            },
+            "name": "Fairdata Dataset RO-Crate Profile",
+            "description": "Profile defining a Fairdata Dataset (detached dataset) Research Object Crate",
+            "author": {
+                "@id": "https://orcid.org/0009-0008-9425-4840"
+            },
+            "version": "1.0",
+            "hasPart": [
+                {
+                    "@id": "ro-crate-preview.html"
+                },
+                {
+                    "@id": "https://schema.org/CreativeWork"
+                },
+                {
+                    "@id": "https://schema.org/File"
+                },
+                {
+                    "@id": "http://www.w3.org/ns/dx/prof/Profile"
+                },
+                {
+                    "@id": "example.json"
+                },
+                {
+                    "@id": "shacl.ttl"
+                },
+                {
+                    "@id": "schema.json"
+                }
+            ],
+            "hasResource": [
+                {
+                    "@id": "#hasSpecification"
+                },
+                {
+                    "@id": "#hasExample"
+                },
+                {
+                    "@id": "#hasConstraint"
+                }
+            ],
+            "datePublished": "2026-11-27T10:57:06.8040330Z",
+            "isProfileOf": {
+                "@id": "https://w3id.org/ro/crate/1.2"
+            }
+        },
+        {
+            "@id": "ro-crate-metadata.json",
+            "@type": "CreativeWork",
+            "about": {
+                "@id": "./"
+            },
+            "license": {
+                "@id": "https://www.gnu.org/licenses/agpl-3.0.html"
+            },
+            "conformsTo": {
+                "@id": "https://w3id.org/ro/crate/1.2"
+            }
+        }
+    ]
+}

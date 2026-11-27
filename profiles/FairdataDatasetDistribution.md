@@ -1,0 +1,120 @@
+
+# Fairdata Dataset Distribution RO-Crate Profile Specification
+
+A `FairdataDatasetDistribution` is an attached `Dataset` RO-Crate which encapsulates as its `mainEntity` the content of a published `Dataset` which conforms to the [`FairdataDataset` RO-Crate profile](/profiles/FairdataDataset) and provides an exhaustive manifest of all content suitable for rigorous validation of any use copy.
+
+A `FairdataDatasetDistribution` is typically derived from a `FairdataDataset` representation of a published Fairdata dataset, and when so derived is a superset of the published dataset content described by the `FairdataDataset`, and MUST be semantically consistent with the `FairdataDataset` representation from which it is derived.
+
+## Fairdata Dataset Distribution Root Organization
+
+The `FairdataDatasetDistribution` MUST have a `hasPart` value corresponding to exactly the following contents:
+
+    hasPart": [
+        "README.html",
+        "dataset/",
+        "ro-crate-preview..html",
+        "ro-crate-metadata.json.sha256",
+        "validate.sh"
+    ]
+
+The root directory of a `FairdataDatasetDistribution` will thus consist of six and only six items, namely the five items included in the `hasPart` list above and the `ro-crate-metadata.json` file.
+
+## Fairdata Dataset Distribution Metadata Requirements
+
+The metadata description of the `FairdataDatasetDistribution` MUST include the following properties:
+
+* name
+* description
+* dateCreated
+* datePublished
+* identifier
+* url
+* isBasedOn
+* creator
+* copyrightHolder
+* publisher
+* license
+* hasPart
+
+The `FairdataDatasetDistribution` `@id` value MUST be "./" as stipulated by the RO-Crate specification.
+
+All `FairdataDatasetDistribution` `creator` (and any other actor), `copyrightHolder`, and `publisher` values SHOULD be an Orchid or ROR URL.
+
+All `FairdataDatasetDistribution` date values MUST be in ISO 8601 format `YYYY-MM-DD`.
+
+All `FairdataDatasetDistribution` datetime values MUST be in ISO 8601 UTC Zulu format `YYYY-MM-DDThh:mm:ssZ`.
+
+All `FairdataDatasetDistribution` `license` values MUST use the official, canonical URI of the license as specified by the license publisher as the `@id`; though each license description SHOULD include references to all useful alternative representations of the license, such as SPDX URLs.
+
+If the `FairdataDatasetDistribution` is derived from a detached `FairdataDataset`, then the following requirements also apply:
+
+The `FairdataDatasetDistribution` `name` value MUST equal the `name` of the detached `FairdataDataset` from which it is derived, with the following appended: " (Fairdata Dataset Distribution)".
+
+The `FairdataDatasetDistribution` `description` value MUST equal the `description` of the detached `FairdataDataset` from which it is derived, with the following appended: "\n\n(Includes dataset distribution resources which are not part of the originally published dataset)".
+
+The `FairdataDatasetDistribution` `url` value MUST equal the `url` of the detached `FairdataDataset` from which it is derived.
+
+The `FairdataDatasetDistribution` `isBasedOn` value MUST equal the canonical dataset identifier (`@id`) of the detached `FairdataDataset` from which it is derived.
+
+The `FairdataDatasetDistribution` `creator` (and any other actor), `copyrightHolder`, `publisher`, and `license` values MAY be different from what is defined for the detached `FairdataDataset` from which it is derived.
+
+## Main Entity FairdataDataset
+
+The `FairdataDatasetDistribution` MUST define one and only one `mainEntity` which corresponds to the encapsulated published dataset.
+
+The `FairdataDatasetDistribution` `mainEntity` value MUST be `{ "@id": "dataset/" }`
+
+The content of the `mainEntity` `FairdataDatset` MUST be contained within a `dataset/` subdirectory
+
+## Main Entity Fairdata Dataset Metadata Requirements
+
+The metadata of the main entity `FairdataDataset` must conform to the [`FairdataDataset` RO-Crate profile](/profiles/FairdataDataset), unless specified otherwise herein.
+
+The `mainEntity` `FairdataDataset` MUST have a `hasPart` list which includes every file included in the `dataset/` subdirectory, where the `@id` for each included file MUST correspond to the relative pathname of the file starting with `dataset/`.
+
+## Main Entity Fairdata Dataset File Metadata Requirements
+
+Every main entity `FairdataDataset` `File` description MUST define the `name` of the file, which should correspond to the relative pathname of the file within the dataset scope, excluding the `dataset/` prefix.
+
+Every main entity `FairdataDataset` `File` description MUST define the `contentSize` of the file in bytes.
+
+Every main entity `FairdataDataset` `File` description MUST define the `sha256` checksum of the file.
+
+Every main entity `FairdataDataset` `File` description MUST define a `sameAs` URI which corresponds to the canonical URI of the file which is equal to the `@id` of the file in the detached `Dataset` RO-Crate representation of the `FairdataDataset` from which the `FairdataDatasetDistribution` is derived.
+
+## Fairdata Dataset Distribution Auxiliary Files
+
+A `FairdataDatasetDistribution` MUST include the following and only the following auxiliary files in the root of the RO-Crate:
+
+### ro-crate-metadata.json.sha256
+
+The file `ro-crate-metadata.json.sha256` MUST contain exactly and only the unadorned SHA-256 checksum for the `ro-crate-metadata.json` file, enabling rigorous validation of every file in the RO-Crate filesystem scope against a checksum.
+
+### ro-crate-preview.html
+
+The file `ro-crate-preview.html` MUST provide a platform-portable, static, human-readable summary of the dataset, as well as an overview of the RO-Crate filesystem organization and validation guidance.
+
+### README.html
+
+The file `README.html` MUST simply redirect to `ro-crate-preview.html`, providing a more user-friendly and intuitive entry point to the dataset metadata and documentation.
+
+### validate.sh
+
+The file `validate.sh` MUST be a highly portable bash script which validates the full content of the `FairdataDatasetDistribution` use-copy directory tree, based on the manifest details provided by the `ro-crate-metadata.json` file and the `ro-crate-metadata.json.sha256` checksum.
+
+The script MUST:
+
+* verify that the `ro-crate-metadata.json` is valid based on the checksum stored in `ro-crate-metadata.json.sha256`
+* verify that all files listed in `ro-crate-metadata.json` are present
+* verify that each file matches the checksum specified in `ro-crate-metadata.json`
+* verify that there are no unexpected files present which are not included in `ro-crate-metadata.json`
+
+Any errors MUST be reported by the script accordingly, else the script MUST report that the use copy is valid.
+
+## Auxiliary File Metadata Requirements
+
+Every auxiliary `File` description MUST define the `name` of the file, which should correspond to the filename of the file within the root scope, with no path.
+
+Every auxiliary `File` description (except for `ro-crate-metadata.json.sha256`) MUST define the `contentSize` of the file in bytes.
+
+Every auxiliary `File` description (except for `ro-crate-metadata.json.sha256`) MUST define the `sha256` checksum of the file.

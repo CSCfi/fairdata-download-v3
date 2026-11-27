@@ -1,0 +1,350 @@
+#--------------------------------------------------------------------------------
+# This file is part of the Fairdata Download Service - Version 3
+#
+# Copyright (C) 2026 CSC - IT Center for Science Ltd.
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU Affero General Public License as published
+# by the Free Software Foundation, either version 3 of the License,
+# or (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful, but
+# WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+# or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero General Public
+# License for more details.
+#
+# You should have received a copy of the GNU Affero General Public License
+# along with this program. If not, see <http://www.gnu.org/licenses/>.
+#
+# @author CSC - IT Center for Science Ltd., Espoo Finland <servicedesk@csc.fi>
+# @license GNU Affero General Public License, version 3
+# @link https://www.csc.fi/
+#--------------------------------------------------------------------------------
+
+import re
+import shutil
+import zipfile
+from datetime import datetime, timezone
+from pathlib import Path
+from markdown_it import MarkdownIt
+from markupsafe import Markup, escape
+from rocratepcc import *
+
+#--------------------------------------------------------------------------------
+
+VERSION = "1.0"
+
+#--------------------------------------------------------------------------------
+
+PROFILE_TYPE_URI = "http://www.w3.org/ns/dx/prof/Profile"
+
+_BLOCK_PRESERVE_RE = re.compile(
+    r"(<(?:pre|textarea)\b[^>]*>.*?</(?:pre|textarea)>)",
+    re.DOTALL | re.IGNORECASE,
+)
+
+
+def zip_profile_dir(source_dir: Path, zip_path: Path, archive_root: str) -> None:
+    root_path = Path(archive_root)
+    with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+        for file_path in source_dir.rglob("*"):
+            if file_path.is_file():
+                rel_path = file_path.relative_to(source_dir)
+                zf.write(file_path, arcname=str(root_path / rel_path))
+
+
+def build_md_renderer() -> MarkdownIt:
+    md = MarkdownIt("commonmark")
+    md.enable("table")
+    return md
+
+
+def indent_block(html_fragment: str, spaces: int = 4) -> str:
+    """Indent non-code block lines of an HTML fragment by `spaces` spaces."""
+    pad = " " * spaces
+    parts = _BLOCK_PRESERVE_RE.split(html_fragment)
+    out: list[str] = []
+
+    for idx, part in enumerate(parts):
+        if not part:
+            continue
+        if idx % 2 == 1:
+            out.append(part)
+            continue
+
+        indented_lines = [
+            f"{pad}{line}" if line.strip() else ""
+            for line in part.splitlines()
+        ]
+        out.append("\n".join(indented_lines))
+
+    return "\n".join(out)
+
+
+def write_preview_html(
+    md: MarkdownIt,
+    md_path: Path,
+    output_dir: Path,
+    title: str,
+    profile: str,
+) -> Path:
+    md_text = md_path.read_text(encoding="utf-8")
+    raw_body_html = md.render(md_text)
+    indented_body_html = Markup(indent_block(raw_body_html, spaces=8))
+
+    ts = datetime.now(timezone.utc)
+    timestamp_str = escape(ts.strftime("%Y-%m-%dT%H:%M:%SZ"))
+
+    safe_title = escape(title)
+    safe_profile_type = escape(PROFILE_TYPE_URI)
+
+    links = Markup(
+        '        <p class="ro-crate-metadata-link">\n'
+        '            <a href="example.json" type="application/ld+json" target="_blank">Example</a>\n'
+        "        </p>"
+        '        <p class="ro-crate-metadata-link">\n'
+        '            <a href="ro-crate-metadata.json" type="application/ld+json" target="_blank">Profile RO-Crate Metadata (JSON-LD)</a>\n'
+        "        </p>"
+        '        <p class="ro-crate-metadata-link">\n'
+        '            <a href="shacl.ttl" type="text/turtle" target="_blank">Profile SHACL <span style="color: red; font-size: 0.6em; vertical-align: text-top;">[experimental]</span></a>\n'
+        "        </p>"
+        '        <p class="ro-crate-metadata-link">\n'
+        '            <a href="schema.json" type="application/schema+json" target="_blank">Profile JSON Schema <span style="color: red; font-size: 0.6em; vertical-align: text-top;">[experimental]</span></a>\n'
+        "        </p>"
+        '        <p class="ro-crate-metadata-link">\n'
+        '            <a href="../{profile}-{version}.zip" type="application/zip">Download</a>\n'
+        "        </p>"
+    ).format(profile=profile, version=VERSION)
+
+    footer_html = Markup(
+        '    <footer style="text-align: center;">\n'
+        "        <p>Version: {version} — Generated: {timestamp}</p>\n"
+        "    </footer>"
+    ).format(
+        timestamp=timestamp_str,
+        version=VERSION,
+    )
+
+    doc_html = Markup(
+        "<!DOCTYPE html>\n"
+        '<html lang="en">\n'
+        "<head>\n"
+        '    <meta charset="utf-8">\n'
+        '    <meta name="viewport" content="width=device-width, initial-scale=1">\n'
+        "    <title>{title} (v{version})</title>\n"
+        '    <meta name="dc.type" content="{profile_type}">\n'
+        '    <link rel="alternate" type="application/ld+json" href="ro-crate-metadata.json" title="Profile RO-Crate Metadata (JSON-LD)">\n'
+        '    <style>\n'
+        '        body {{\n'
+        '            padding: 50px 200px 50px 200px;\n'
+        '            font-family: Arial, Helvetica, sans-serif;\n'
+        '            font-weight: 100;\n'
+        '            font-style: normal;\n'
+        '            font-size: 1em;\n'
+        '            line-height: 1.5;\n'
+        '        }}\n'
+        '        .ro-crate-metadata-link {{\n'
+        '            font-size: 1.4em;\n'
+        '        }}\n'
+        '        a {{\n'
+        '            color: #0076a3;\n'
+        '            text-decoration: none;\n'
+        '        }}\n'
+        '        a:hover {{\n'
+        '            text-decoration: underline;\n'
+        '        }}\n'
+        '    </style>\n'
+        "</head>\n"
+        "<body>\n"
+        '    <main typeof="{profile_type}">\n'
+        "{body}\n"
+        "        <hr>\n"
+        "{links}\n"
+        "    </main>\n"
+        "{footer}\n"
+        "</body>\n"
+        "</html>\n"
+    ).format(
+        title=safe_title,
+        profile_type=safe_profile_type,
+        links=links,
+        body=indented_body_html,
+        footer=footer_html,
+        version=VERSION,
+    )
+
+    output_dir.mkdir(parents=True, exist_ok=True)
+    index_path = output_dir / "ro-crate-preview.html"
+    index_path.write_text(str(doc_html), encoding="utf-8")
+    return index_path
+
+
+script_dir = Path(__file__).resolve().parent
+md_renderer = build_md_renderer()
+
+types = [
+    UsedType(iri = "https://schema.org/CreativeWork", name = "CreativeWork"),
+    UsedType(iri = "https://schema.org/File", name = "File"),
+    UsedType(iri = PROFILE_TYPE_URI, name = "Profile"),
+]
+
+authors = [
+    Author(orcid = "0009-0008-9425-4840", name = "Patrick Stickler")
+]
+
+id = "./"
+license = License(iri = "https://www.gnu.org/licenses/agpl-3.0.html", name = "GNU Affero General Public License v3.0 or later")
+
+spec_md_file = "ro-crate-profile-specification.md"
+
+# Fairdata Dataset
+
+specifications = [
+    TextualResource(
+        name = f"Fairdata Dataset RO-Crate Profile Specification (v{VERSION})",
+        file_path = "ro-crate-preview.html",
+        encoding_format = "text/html",
+        root_data_entity_id = id
+    )
+]
+
+examples = [
+    TextualResource(
+        name = f"Fairdata Dataset RO-Crate Profile Example (v{VERSION})",
+        file_path = "example.json",
+        encoding_format = "application/ld+json",
+        root_data_entity_id = id
+    )
+]
+
+constraints = [
+    TextualResource(
+        name = f"Fairdata Dataset RO-Crate Profile SHACL (v{VERSION})",
+        file_path = "shacl.ttl",
+        encoding_format = "text/turtle",
+        root_data_entity_id = id
+    ),
+    TextualResource(
+        name = f"Fairdata Dataset RO-Crate Profile JSON Schema (v{VERSION})",
+        file_path = "schema.json",
+        encoding_format = "application/schema+json",
+        root_data_entity_id = id
+    )
+]
+
+resourceDescriptors = [
+    Specification(specifications),
+    Example(examples),
+    Constraint(constraints)
+]
+
+title = "Fairdata Dataset RO-Crate Profile"
+rootEntity = RootDataEntity(
+        id = id,
+        name = title,
+        description = "Profile defining a Fairdata Dataset (detached dataset) Research Object Crate",
+        version = VERSION,
+        license = license,
+        used_types = types,
+        resource_descriptors = resourceDescriptors,
+        authors = authors
+    )
+
+profile = Profile(
+        rootEntity,
+        license = license
+    )
+
+profile_name = "FairdataDataset"
+output_root_dir = script_dir / "www" / profile_name
+output_dir = output_root_dir / VERSION
+output_dir.mkdir(parents=True, exist_ok=True)
+md_source = script_dir / f"{profile_name}.md"
+
+with open(output_dir / "ro-crate-metadata.json", "w", encoding="utf-8") as f:
+    f.write(profile.ToROCrateJsonString(spaces = 4))
+write_preview_html(md_renderer, md_source, output_dir, title, profile_name)
+
+shutil.copy2(script_dir / f"{profile_name}.example.json", output_dir / "example.json")
+shutil.copy2(script_dir / f"{profile_name}.shacl.ttl", output_dir / "shacl.ttl")
+shutil.copy2(script_dir / f"{profile_name}.schema.json", output_dir / "schema.json")
+
+zip_basename = f"{profile_name}-{VERSION}"
+zip_filename = f"{zip_basename}.zip"
+zip_profile_dir(Path(output_dir), Path(output_root_dir / zip_filename), zip_basename)
+
+# Fairdata Dataset Distribution
+
+specifications = [
+    TextualResource(
+        name = f"Fairdata Dataset Distribution RO-Crate Profile Specification (v{VERSION})",
+        file_path = "ro-crate-preview.html",
+        encoding_format = "text/html",
+        root_data_entity_id = id
+    )
+]
+
+examples = [
+    TextualResource(
+        name = f"Fairdata Dataset Distribution RO-Crate Profile Example (v{VERSION})",
+        file_path = "example.json",
+        encoding_format = "application/ld+json",
+        root_data_entity_id = id
+    )
+]
+
+constraints = [
+    TextualResource(
+        name = f"Fairdata Dataset Distribution RO-Crate Profile SHACL (v{VERSION})",
+        file_path = "FairdataDatasetDistribution.shacl.ttl",
+        encoding_format = "text/turtle",
+        root_data_entity_id = id
+    ),
+    TextualResource(
+        name = f"Fairdata Dataset Distribution RO-Crate Profile JSON Schema (v{VERSION})",
+        file_path = "FairdataDatasetDistribution.schema.json",
+        encoding_format = "application/schema+json",
+        root_data_entity_id = id
+    )
+]
+
+resourceDescriptors = [
+    Specification(specifications),
+    Example(examples),
+    Constraint(constraints)
+]
+
+title = "Fairdata Dataset Distribution RO-Crate Profile"
+rootEntity = RootDataEntity(
+        id = id,
+        name = title,
+        description = "Profile defining a Fairdata Dataset Distribution (attached dataset) Research Object Crate",
+        version = VERSION,
+        license = license,
+        used_types = types,
+        resource_descriptors = resourceDescriptors,
+        authors = authors
+    )
+
+profile = Profile(
+        rootEntity,
+        license = license
+    )
+
+profile_name = "FairdataDatasetDistribution"
+output_root_dir = script_dir / "www" / profile_name
+output_dir = output_root_dir / VERSION
+output_dir.mkdir(parents=True, exist_ok=True)
+md_source = script_dir / f"{profile_name}.md"
+
+with open(output_dir / "ro-crate-metadata.json", "w", encoding="utf-8") as f:
+    f.write(profile.ToROCrateJsonString(spaces = 4))
+write_preview_html(md_renderer, md_source, output_dir, title, profile_name)
+
+shutil.copy2(script_dir / f"{profile_name}.example.json", output_dir / "example.json")
+shutil.copy2(script_dir / f"{profile_name}.shacl.ttl", output_dir / "shacl.ttl")
+shutil.copy2(script_dir / f"{profile_name}.schema.json", output_dir / "schema.json")
+
+zip_basename = f"{profile_name}-{VERSION}"
+zip_filename = f"{zip_basename}.zip"
+zip_profile_dir(Path(output_dir), Path(output_root_dir / zip_filename), zip_basename)

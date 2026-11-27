@@ -1,0 +1,147 @@
+@prefix sh:     <http://www.w3.org/ns/shacl#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix fdprof: <https://download-v3.fairdata.fi/profiles/FairdataDataset/1.0/shapes#> .
+
+# ---------------------------------------------------------------------------
+# Reusable Date & Datetime Shapes
+# ---------------------------------------------------------------------------
+fdprof:IsoDateShape a sh:NodeShape ;
+    sh:pattern "^[0-9]{4}-[0-9]{2}-[0-9]{2}\$" ;
+    sh:message "Date values MUST be in ISO 8601 format (YYYY-MM-DD)." .
+
+fdprof:IsoDateTimeZuluShape a sh:NodeShape ;
+    sh:pattern "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z\$" ;
+    sh:message "Datetime values MUST be in ISO 8601 UTC Zulu format (YYYY-MM-DDThh:mm:ssZ)." .
+
+# ---------------------------------------------------------------------------
+# Fairdata Dataset (schema:Dataset) Constraints
+# ---------------------------------------------------------------------------
+fdprof:FairdataDatasetShape a sh:NodeShape ;
+    sh:targetClass schema:Dataset ;
+    sh:name "Fairdata Dataset Constraints" ;
+    sh:description "Validates required metadata properties, identifiers, dates/datetimes, licenses, and file parts on a FairdataDataset." ;
+
+    # Required metadata properties (MUST)
+    sh:property [
+        sh:path schema:name ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "FairdataDataset MUST include a name." ;
+    ] ;
+    sh:property [
+        sh:path schema:description ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "FairdataDataset MUST include a description." ;
+    ] ;
+    sh:property [
+        sh:path schema:dateCreated ;
+        sh:minCount 1 ;
+        sh:node fdprof:IsoDateTimeZuluShape ;
+        sh:message "FairdataDataset dateCreated MUST be in ISO 8601 UTC Zulu format (YYYY-MM-DDThh:mm:ssZ)." ;
+    ] ;
+    sh:property [
+        sh:path schema:datePublished ;
+        sh:minCount 1 ;
+        sh:node fdprof:IsoDateShape ;
+        sh:message "FairdataDataset datePublished MUST be in ISO 8601 format (YYYY-MM-DD)." ;
+    ] ;
+    sh:property [
+        sh:path schema:dateModified ;
+        sh:node fdprof:IsoDateTimeZuluShape ;
+        sh:message "FairdataDataset dateModified MUST be in ISO 8601 UTC Zulu format (YYYY-MM-DDThh:mm:ssZ)." ;
+    ] ;
+    sh:property [
+        sh:path schema:identifier ;
+        sh:minCount 1 ;
+        sh:message "FairdataDataset MUST include an identifier matching its canonical persistent identifier." ;
+    ] ;
+    sh:property [
+        sh:path schema:url ;
+        sh:minCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:message "FairdataDataset url MUST be an IRI resolving to the dataset landing page." ;
+    ] ;
+    sh:property [
+        sh:path schema:isBasedOn ;
+        sh:minCount 1 ;
+        sh:message "FairdataDataset MUST include isBasedOn." ;
+    ] ;
+    sh:property [
+        sh:path schema:creator ;
+        sh:minCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:message "FairdataDataset MUST include at least one creator." ;
+    ] ;
+    sh:property [
+        sh:path schema:copyrightHolder ;
+        sh:minCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:message "FairdataDataset MUST include at least one copyrightHolder." ;
+    ] ;
+    sh:property [
+        sh:path schema:publisher ;
+        sh:minCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:message "FairdataDataset MUST include at least one publisher." ;
+    ] ;
+    sh:property [
+        sh:path schema:license ;
+        sh:minCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:message "FairdataDataset MUST include at least one license IRI." ;
+    ] ;
+    sh:property [
+        sh:path schema:hasPart ;
+        sh:minCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:message "FairdataDataset MUST include hasPart referencing dataset files." ;
+    ] ;
+
+    # Recommended (SHOULD): creator, copyrightHolder, and publisher as ORCID or ROR URLs
+    sh:property [
+        sh:path schema:creator ;
+        sh:severity sh:Warning ;
+        sh:pattern "^https://(orcid\\.org/[0-9]{4}-[0-9]{4}-[0-9]{4}-[0-9]{3}[0-9X]|ror\\.org/0[a-z0-9]{6}[0-9]{2})\$" ;
+        sh:message "FairdataDataset creator SHOULD be an ORCID or ROR URL." ;
+    ] ;
+    sh:property [
+        sh:path schema:copyrightHolder ;
+        sh:severity sh:Warning ;
+        sh:pattern "^https://(orcid\\.org/[0-9]{4}-[0-9]{4}-[0-9]{4}-[0-9]{3}[0-9X]|ror\\.org/0[a-z0-9]{6}[0-9]{2})\$" ;
+        sh:message "FairdataDataset copyrightHolder SHOULD be an ORCID or ROR URL." ;
+    ] ;
+    sh:property [
+        sh:path schema:publisher ;
+        sh:severity sh:Warning ;
+        sh:pattern "^https://(orcid\\.org/[0-9]{4}-[0-9]{4}-[0-9]{4}-[0-9]{3}[0-9X]|ror\\.org/0[a-z0-9]{6}[0-9]{2})\$" ;
+        sh:message "FairdataDataset publisher SHOULD be an ORCID or ROR URL." ;
+    ] ;
+
+    # Verify @id matches literal identifier value
+    sh:sparql [
+        sh:select """
+            SELECT \$this ?id
+            WHERE {
+                \$this schema:identifier ?id .
+                FILTER(isLiteral(?id) && str(\$this) != str(?id))
+            }
+        """ ;
+        sh:message "FairdataDataset @id MUST match its identifier value." ;
+    ] .
+
+# ---------------------------------------------------------------------------
+# Fairdata Dataset File (schema:MediaObject / ro-crate File) Constraints
+# ---------------------------------------------------------------------------
+fdprof:FairdataFileShape a sh:NodeShape ;
+    sh:targetClass schema:MediaObject ;
+    sh:name "Fairdata Dataset File Constraints" ;
+    sh:description "Validates name, fragment @id, byte contentSize, and sha256 checksum on dataset files." ;
+
+    sh:property [
+        sh:path schema:name ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
