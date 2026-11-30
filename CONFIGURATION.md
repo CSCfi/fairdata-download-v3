@@ -189,19 +189,19 @@ Note: Any playbooks for the current download service which affect the group sett
     # Runs at :03, :08, :13, :18, :23, :28, :33, :38, :43, :48, :53, :58
     3-59/5 * * * * download flock -n /tmp/update-dataset-shares.lock /usr/local/fd/fairdata-download-v3/appsupport/update-dataset-shares >/dev/null
 
-    # Perform quick check validation on all dataset shares
-    # Run daily, every night at midnight, but only if not already running
-    # Any dataset shares still being regenerated will be skipped / ignored
-    0 0 * * * download flock -n /tmp/validate-all-dataset-shares-quick-check.lock /usr/local/fd/fairdata-download-v3/appsupport/validate-all-dataset-shares --quick-check >/dev/null
+    # Perform quick check validation on all dataset shares (no checksums)
+    # Run weekly, every Friday at midnight, but only if not already running
+    # Any dataset shares still being regenerate or otherwise not availabled will be skipped / ignored
+    0 0 * * 5 download flock -n /tmp/validate-all-dataset-shares-quick-check.lock /usr/local/fd/fairdata-download-v3/appsupport/validate-all-dataset-shares --quick-check >/dev/null
 
     # Perform full checksum validation on all dataset shares
-    # Run weekly, every Friday at midnight, but only if not already running
-    # Any dataset shares still being regenerated will be skipped / ignored
-    0 0 * * 5 download flock -n /tmp/validate-all-dataset-shares-full.lock /usr/local/fd/fairdata-download-v3/appsupport/validate-all-dataset-shares >/dev/null
+    # Run monthly, on the first day of the month at midnight, but only if not already running
+    # Any dataset shares still being regenerated or otherwise not available will be skipped / ignored
+    0 0 1 * * download flock -n /tmp/validate-all-dataset-shares-full.lock /usr/local/fd/fairdata-download-v3/appsupport/validate-all-dataset-shares >/dev/null
 
 ## Configuring git to ignore files in tests/datasets
 
-There are currently large test datasets managed statically as part of the repository, but their size causes most git operations to be slow if it is included, so it is good to ignore them. If they ever change, it will be necessary to temporarily revert ignoring them in order to commit the changes, and then re-ignore them.
+There are test datasets managed statically as part of the repository, but their size can cause most git operations to be slow if they are included, so it may be preferred to ignore them. If they ever change, it will be necessary to temporarily revert ignoring them in order to commit the changes, and then re-ignore them.
 
 Ignore:
 

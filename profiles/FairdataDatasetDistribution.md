@@ -27,7 +27,7 @@ The metadata description of the `FairdataDatasetDistribution` MUST include the f
 * description
 * datePublished
 * url
-* creator
+* author
 * copyrightHolder
 * publisher
 * license
@@ -37,7 +37,7 @@ The `FairdataDatasetDistribution` `@id` value MUST be "./" as stipulated by the 
 
 The `FairdataDatasetDistribution` `url` value MUST correspond to a URL which resolves to the official landing page of the published dataset.
 
-All `FairdataDatasetDistribution` `creator` (and any other actor), `copyrightHolder`, and `publisher` values SHOULD be an Orchid or ROR URL.
+All `FairdataDatasetDistribution` `author`, `copyrightHolder`, `publisher`, and any other actor values SHOULD be either an Orchid URL or a ROR URL.
 
 All `FairdataDatasetDistribution` date values MUST be in ISO 8601 format `YYYY-MM-DD`.
 

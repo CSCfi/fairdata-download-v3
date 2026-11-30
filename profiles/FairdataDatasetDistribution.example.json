@@ -25,9 +25,11 @@
             "about": {
                 "@id": "./"
             },
-            "author": {
-                "@id": "https://ror.org/04m8m1253"
-            },
+            "author": [
+                {
+                    "@id": "https://ror.org/04m8m1253"
+                }
+            ],
             "conformsTo": [
                 {
                     "@id": "https://w3id.org/ro/crate/1.2"
@@ -41,12 +43,7 @@
                     "@id": "https://ror.org/04m8m1253"
                 }
             ],
-            "creator": [
-                {
-                    "@id": "https://ror.org/04m8m1253"
-                }
-            ],
-            "dateCreated": "2026-11-27T11:57:01Z",
+            "dateCreated": "2026-11-30T07:20:09Z",
             "description": "RO-Crate Metadata File Descriptor (Fairdata Dataset Distribution)",
             "license": {
                 "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -64,14 +61,14 @@
         {
             "@id": "./",
             "@type": "Dataset",
+            "author": {
+                "@id": "https://ror.org/04m8m1253"
+            },
             "copyrightHolder": {
                 "@id": "https://ror.org/04m8m1253"
             },
-            "creator": {
-                "@id": "https://ror.org/04m8m1253"
-            },
-            "dateCreated": "2026-11-27T11:57:01Z",
-            "datePublished": "2026-11-27",
+            "dateCreated": "2026-11-30T07:20:09Z",
+            "datePublished": "2026-11-30",
             "description": "This dataset is intended to serve as an example of a form of Dataset-as-a-Service, where data is bundled with software which facilitates interaction with the data and/or replication of specific analyses. Such datasets are intended to be platform portable and consumable offline, as well as providing for efficient consumption via supporting CSC services.\n\nThe dataset includes a simple Python3 API which can be executed locally, a Jupyter notebook, and an RStudio project, all of which utilize the included data. See the README file in each subdirectory for details and instructions.\n\nThe data and RStudio project are derived from the well known publically available Palmer Penguins dataset:\n\n    https://github.com/allisonhorst/palmerpenguins\n\nThe Jupyter notebook is derived from an example notebook by the same author:\n\n    https://allisonhorst.github.io/palmerpenguins\n\n(Includes dataset distribution resources which are not part of the originally published dataset)",
             "hasPart": [
                 {
@@ -370,7 +367,7 @@
                 "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
             },
             "name": "ro-crate-preview.html",
-            "sha256": "5a232d4b29fe2226e1e0f1a0dca1dc289b896da4b72206859344c207b1d12620"
+            "sha256": "fa375b59fc697005b4f0e0d54be79c95a9d39f8eff867d2b435696d8b45e7195"
         },
         {
             "@id": "urn:nbn:fi:att:data-catalog-ida",

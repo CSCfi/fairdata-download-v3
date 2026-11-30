@@ -179,7 +179,7 @@ def write_preview_html(
     return index_path
 
 
-script_dir = Path(__file__).resolve().parent
+script_dir = Path(__file__).resolve().parent.parent
 md_renderer = build_md_renderer()
 
 types = [
@@ -194,8 +194,6 @@ authors = [
 
 id = "./"
 license = License(iri = "https://www.gnu.org/licenses/agpl-3.0.html", name = "GNU Affero General Public License v3.0 or later")
-
-spec_md_file = "ro-crate-profile-specification.md"
 
 # Fairdata Dataset
 

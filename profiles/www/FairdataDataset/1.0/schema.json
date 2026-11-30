@@ -91,13 +91,29 @@
       },
       "additionalProperties": true
     },
-    "ActorOrIdRef": {
+    "IdRefOrArray": {
       "oneOf": [
         { "$ref": "#/$defs/IdRef" },
         {
           "type": "array",
           "minItems": 1,
           "items": { "$ref": "#/$defs/IdRef" }
+        }
+      ]
+    },
+    "IdentifierValue": {
+      "oneOf": [
+        { "type": "string", "minLength": 1 },
+        { "$ref": "#/$defs/IdRef" },
+        {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "oneOf": [
+              { "type": "string", "minLength": 1 },
+              { "$ref": "#/$defs/IdRef" }
+            ]
+          }
         }
       ]
     },
@@ -134,12 +150,10 @@
         "@type",
         "name",
         "description",
-        "dateCreated",
         "datePublished",
         "identifier",
         "url",
-        "isBasedOn",
-        "creator",
+        "author",
         "copyrightHolder",
         "publisher",
         "license",
@@ -177,33 +191,17 @@
           "$ref": "#/$defs/IsoDate"
         },
         "identifier": {
-          "oneOf": [
-            { "type": "string", "minLength": 1 },
-            { "$ref": "#/$defs/IdRef" },
-            {
-              "type": "array",
-              "minItems": 1
-            }
-          ]
+          "$ref": "#/$defs/IdentifierValue"
         },
         "url": {
           "type": "string",
-          "format": "uri"
+          "format": "uri",
+          "pattern": "^https?://.+"
         },
-        "isBasedOn": {
-          "oneOf": [
-            { "$ref": "#/$defs/IdRef" },
-            { "type": "string", "minLength": 1 },
-            {
-              "type": "array",
-              "minItems": 1
-            }
-          ]
-        },
-        "creator": { "$ref": "#/$defs/ActorOrIdRef" },
-        "copyrightHolder": { "$ref": "#/$defs/ActorOrIdRef" },
-        "publisher": { "$ref": "#/$defs/ActorOrIdRef" },
-        "license": { "$ref": "#/$defs/ActorOrIdRef" },
+        "author": { "$ref": "#/$defs/IdRefOrArray" },
+        "copyrightHolder": { "$ref": "#/$defs/IdRefOrArray" },
+        "publisher": { "$ref": "#/$defs/IdRefOrArray" },
+        "license": { "$ref": "#/$defs/IdRefOrArray" },
         "hasPart": {
           "type": "array",
           "minItems": 1,
@@ -217,7 +215,7 @@
       "properties": {
         "@id": {
           "type": "string",
-          "pattern": "^.+#.+$"
+          "pattern": "^[^#]+#.+$"
         },
         "@type": {
           "oneOf": [
@@ -233,10 +231,8 @@
           "minLength": 1
         },
         "contentSize": {
-          "oneOf": [
-            { "type": "integer", "minimum": 0 },
-            { "type": "string", "pattern": "^(0|[1-9][0-9]*)$" }
-          ]
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)$"
         },
         "sha256": {
           "type": "string",

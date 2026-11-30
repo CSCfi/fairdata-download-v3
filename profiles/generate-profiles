@@ -63,4 +63,4 @@ cd "$ROOT" || exit 1
 
 source "venv/bin/activate"
 
-exec python -u "$SCRIPT_DIR/generate_profiles.py"
+exec python -u "$SCRIPT_DIR/lib/generate_profiles.py"

@@ -1,0 +1,79 @@
+#!/usr/bin/env bash
+#--------------------------------------------------------------------------------
+# This file is part of the Fairdata Download Service - Version 3
+#
+# Copyright (C) 2026 CSC - IT Center for Science Ltd.
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU Affero General Public License as published
+# by the Free Software Foundation, either version 3 of the License,
+# or (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful, but
+# WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+# or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero General Public
+# License for more details.
+#
+# You should have received a copy of the GNU Affero General Public License
+# along with this program. If not, see <http://www.gnu.org/licenses/>.
+#
+# @author CSC - IT Center for Science Ltd., Espoo Finland <servicedesk@csc.fi>
+# @license GNU Affero General Public License, version 3
+# @link https://www.csc.fi/
+#--------------------------------------------------------------------------------
+
+VERSION="1.0"
+
+SCRIPT_PATHNAME=$(realpath "$0")
+SCRIPT_DIR=$(dirname "$SCRIPT_PATHNAME")
+SCRIPT=$(basename "$SCRIPT_PATHNAME")
+ROOT=$(dirname "$SCRIPT_DIR")
+
+USAGE="
+Validate example RO-Crates against profiles for FairdataDataset and FairdataDatasetDistribution
+
+Usage: $SCRIPT
+       $SCRIPT -h
+
+-h  display this message
+"
+
+for ARG in "$@"; do
+    case "$ARG" in
+        -h)
+            echo "$USAGE"
+            exit 0
+            ;;
+        *)
+            echo "Unknown option: $ARG" >&2
+            echo "$USAGE" >&2
+            exit 1
+            ;;
+    esac
+done
+
+#--------------------------------------------------------------------------------
+
+cd "$ROOT" || exit 1
+
+source "venv/bin/activate"
+
+for PROFILE in "FairdataDataset" "FairdataDatasetDistribution"; do
+
+    export PROFILE_ROOT="$ROOT/profiles/www/$PROFILE/$VERSION"
+    export EXAMPLE_JSON="$PROFILE_ROOT/example.json"
+    export JSON_SCHEMA="$PROFILE_ROOT/schema.json"
+    export SHACL_TTL="$PROFILE_ROOT/shacl.ttl"
+
+    echo "Checking $PROFILE against JSON Schema ..."
+    if ! python -u "$SCRIPT_DIR/lib/check_json_schema.py"; then
+        rc=1
+    fi
+
+    echo "Checking $PROFILE against SHACL ..."
+    if ! python -u "$SCRIPT_DIR/lib/check_shacl.py"; then
+        rc=1
+    fi
+
+done
+

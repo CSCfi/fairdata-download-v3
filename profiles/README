@@ -1,0 +1,1 @@
+The JSON Schema and SHACL definitions for the RO-Crate profiles contained within this subdirectory are experimental, and have been produced with the help of AI (Gemini, ChatGPT, Claude). There may be errors. Eventually, these definitions are expected to be fully verified and extensively tested, and taken into use by the RO-Crate generation and validation process.

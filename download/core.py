@@ -1810,7 +1810,7 @@ def convert_detached_rocrate_to_attached_rocrate(detached_rocrate: dict) -> tupl
             # provided is the published dataset content located in the dataset/ subdirectory
             object["mainEntity"] = { "@id": "dataset/" }
             # The attached dataset distribution is created/owned/published by CSC
-            object["creator"] = { "@id": "https://ror.org/04m8m1253" },         # CSC
+            object["author"] = { "@id": "https://ror.org/04m8m1253" },          # CSC
             object["copyrightHolder"] = { "@id": "https://ror.org/04m8m1253" }, # CSC
             object["publisher"] = { "@id": "https://ror.org/04m8m1253" },       # CSC
         elif object_type == "Dataset":
@@ -1842,7 +1842,7 @@ def convert_detached_rocrate_to_attached_rocrate(detached_rocrate: dict) -> tupl
         "datePublished": timestamp[:10],
         "url": detached_dataset["url"],
         "isBasedOn": { "@id": dataset_identifier },
-        "creator": { "@id": "https://ror.org/04m8m1253" },         # CSC
+        "author": { "@id": "https://ror.org/04m8m1253" },         # CSC
         "copyrightHolder": { "@id": "https://ror.org/04m8m1253" }, # CSC
         "publisher": { "@id": "https://ror.org/04m8m1253" },       # CSC
         "license": { "@id": "https://creativecommons.org/licenses/by/4.0/" },
