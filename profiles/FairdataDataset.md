@@ -24,7 +24,7 @@ The `FairdataDataset` `@id` and `identifier` values MUST both correspond to the 
 
 The `FairdataDataset` `url` value MUST correspond to a URL which resolves to the official landing page of the published dataset.
 
-All `FairdataDatasetDistribution` `author`, `copyrightHolder`, `publisher`, and any other actor values SHOULD be either an Orchid URL or a ROR URL.
+All `FairdataDataset` `author`, `copyrightHolder`, `publisher`, and any other actor values SHOULD be either an Orchid URL or a ROR URL.
 
 All `FairdataDataset` date values MUST be in ISO 8601 format `YYYY-MM-DD`.
 
