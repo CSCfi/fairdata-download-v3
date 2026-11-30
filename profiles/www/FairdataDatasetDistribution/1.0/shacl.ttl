@@ -4,7 +4,7 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
-@prefix fdprof: <https://download-v3.fairdata.fi/profiles/FairdataDatasetDistribution/1.0/shacl#> .
+@prefix fdprof: <https://download.fairdata.fi/profiles/FairdataDatasetDistribution/1.0/shacl#> .
 
 # =====================================================================
 # 1. RO-Crate Metadata Descriptor (subject of schema:about)
@@ -34,7 +34,7 @@ fdprof:MetadataDescriptorShape
     ] ;
     sh:property [
         sh:path dcterms:conformsTo ;
-        sh:hasValue <https://download-v3.fairdata.fi/profiles/FairdataDatasetDistribution/1.0> ;
+        sh:hasValue <https://download.fairdata.fi/profiles/FairdataDatasetDistribution/1.0> ;
         sh:minCount 1 ;
         sh:message "ro-crate-metadata.json conformsTo MUST reference FairdataDatasetDistribution/1.0." ;
     ] .

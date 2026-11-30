@@ -134,6 +134,7 @@ def write_preview_html(
         "    <title>{title} (v{version})</title>\n"
         '    <meta name="dc.type" content="{profile_type}">\n'
         '    <link rel="alternate" type="application/ld+json" href="ro-crate-metadata.json" title="Profile RO-Crate Metadata (JSON-LD)">\n'
+        '    <link rel="canonical" href="https://download.fairdata.fi/profiles/{profile}/{version}">\n'
         '    <style>\n'
         '        body {{\n'
         '            padding: 50px 200px 50px 200px;\n'
@@ -144,7 +145,7 @@ def write_preview_html(
         '            line-height: 1.5;\n'
         '        }}\n'
         '        .ro-crate-metadata-link {{\n'
-        '            font-size: 1.4em;\n'
+        '            font-size: 1.2em;\n'
         '        }}\n'
         '        a {{\n'
         '            color: #0076a3;\n'
@@ -153,9 +154,16 @@ def write_preview_html(
         '        a:hover {{\n'
         '            text-decoration: underline;\n'
         '        }}\n'
+        '        code {{\n'
+        '            font-size: 1.1em;\n'
+        '            font-weight: 150;\n'
+        '        }}\n'
         '    </style>\n'
         "</head>\n"
         "<body>\n"
+        '    <header style="text-align: left; padding-bottom: 20px">\n'
+        "        <p><b>Canonical&nbsp;URI:</b>&nbsp;&nbsp;<code>https://download.fairdata.fi/profiles/{profile}/{version}</code></p>\n"
+        "    </header>\n"
         '    <main typeof="{profile_type}">\n'
         "{body}\n"
         "        <hr>\n"
@@ -170,6 +178,7 @@ def write_preview_html(
         links=links,
         body=indented_body_html,
         footer=footer_html,
+        profile=profile,
         version=VERSION,
     )
 

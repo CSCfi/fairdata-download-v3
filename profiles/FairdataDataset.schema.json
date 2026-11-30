@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://download-v3.fairdata.fi/profiles/FairdataDataset/1.0/schema.json",
+  "$id": "https://download.fairdata.fi/profiles/FairdataDataset/1.0/schema.json",
   "title": "Fairdata Dataset RO-Crate Metadata Schema",
   "description": "Structural JSON Schema for a detached FairdataDataset RO-Crate metadata document.",
   "type": "object",
@@ -136,7 +136,7 @@
           "type": "array",
           "contains": {
             "properties": {
-              "@id": { "const": "https://download-v3.fairdata.fi/profiles/FairdataDataset/1.0" }
+              "@id": { "const": "https://download.fairdata.fi/profiles/FairdataDataset/1.0" }
             },
             "required": ["@id"]
           }

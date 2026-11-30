@@ -27,7 +27,7 @@
                     "@id": "https://w3id.org/ro/crate/1.2"
                 },
                 {
-                    "@id": "https://download-v3.fairdata.fi/profiles/FairdataDataset/1.0"
+                    "@id": "https://download.fairdata.fi/profiles/FairdataDataset/1.0"
                 }
             ],
             "copyrightHolder": {
@@ -116,9 +116,9 @@
             "url": "https://doi.org/10.23729/fd-9428b6d1-e0a6-3bb6-b98c-a813d9180045"
         },
         {
-            "@id": "https://download-v3.fairdata.fi/profiles/FairdataDataset/1.0",
+            "@id": "https://download.fairdata.fi/profiles/FairdataDataset/1.0",
             "@type": "Profile",
-            "describedby": "https://download-v3.fairdata.fi/profiles/FairdataDataset/1.0/ro-crate-metadata.json",
+            "describedby": "https://download.fairdata.fi/profiles/FairdataDataset/1.0/ro-crate-metadata.json",
             "description": "Profile defining a Fairdata Dataset (detached dataset) Research Object Crate",
             "name": "Fairdata Dataset RO-Crate Profile (v1.0)"
         },

@@ -1802,7 +1802,7 @@ def convert_detached_rocrate_to_attached_rocrate(detached_rocrate: dict) -> tupl
             object["description"] = "RO-Crate Metadata File Descriptor (Fairdata Dataset Distribution)"
             object["conformsTo"] = [
                 { "@id": "https://w3id.org/ro/crate/1.2" },
-                { "@id": "https://download-v3.fairdata.fi/profiles/FairdataDatasetDistribution/1.0" }
+                { "@id": "https://download.fairdata.fi/profiles/FairdataDatasetDistribution/1.0" }
             ]
             object["dateCreated"] = timestamp
             object["name"] = object_id
@@ -1861,11 +1861,11 @@ def convert_detached_rocrate_to_attached_rocrate(detached_rocrate: dict) -> tupl
     })
 
     graph.append({
-        "@id": "https://download-v3.fairdata.fi/profiles/FairdataDatasetDistribution/1.0",
+        "@id": "https://download.fairdata.fi/profiles/FairdataDatasetDistribution/1.0",
         "@type": "Profile",
         "name": "Fairdata Dataset Distribution RO-Crate Profile (v1.0)",
         "description": "Profile defining a Fairdata Dataset Distribution (attached dataset) Research Object Crate",
-        "describedby": "https://download-v3.fairdata.fi/profiles/FairdataDatasetDistribution/1.0/ro-crate-metadata.json"
+        "describedby": "https://download.fairdata.fi/profiles/FairdataDatasetDistribution/1.0/ro-crate-metadata.json"
     })
 
     purge_empty_values(attached_rocrate)

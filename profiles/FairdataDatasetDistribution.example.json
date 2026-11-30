@@ -35,7 +35,7 @@
                     "@id": "https://w3id.org/ro/crate/1.2"
                 },
                 {
-                    "@id": "https://download-v3.fairdata.fi/profiles/FairdataDatasetDistribution/1.0"
+                    "@id": "https://download.fairdata.fi/profiles/FairdataDatasetDistribution/1.0"
                 }
             ],
             "copyrightHolder": [
@@ -312,16 +312,16 @@
             "url": "https://creativecommons.org/publicdomain/zero/1.0/"
         },
         {
-            "@id": "https://download-v3.fairdata.fi/profiles/FairdataDataset/1.0",
+            "@id": "https://download.fairdata.fi/profiles/FairdataDataset/1.0",
             "@type": "Profile",
-            "describedby": "https://download-v3.fairdata.fi/profiles/FairdataDataset/1.0/ro-crate-metadata.json",
+            "describedby": "https://download.fairdata.fi/profiles/FairdataDataset/1.0/ro-crate-metadata.json",
             "description": "Profile defining a Fairdata Dataset (detached dataset) Research Object Crate",
             "name": "Fairdata Dataset RO-Crate Profile (v1.0)"
         },
         {
-            "@id": "https://download-v3.fairdata.fi/profiles/FairdataDatasetDistribution/1.0",
+            "@id": "https://download.fairdata.fi/profiles/FairdataDatasetDistribution/1.0",
             "@type": "Profile",
-            "describedby": "https://download-v3.fairdata.fi/profiles/FairdataDatasetDistribution/1.0/ro-crate-metadata.json",
+            "describedby": "https://download.fairdata.fi/profiles/FairdataDatasetDistribution/1.0/ro-crate-metadata.json",
             "description": "Profile defining a Fairdata Dataset Distribution (attached dataset) Research Object Crate",
             "name": "Fairdata Dataset Distribution RO-Crate Profile (v1.0)"
         },

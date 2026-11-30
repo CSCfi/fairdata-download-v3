@@ -1,7 +1,7 @@
 @prefix sh:     <http://www.w3.org/ns/shacl#> .
 @prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
 @prefix schema: <https://schema.org/> .
-@prefix fdprof: <https://download-v3.fairdata.fi/profiles/FairdataDataset/1.0/shapes#> .
+@prefix fdprof: <https://download.fairdata.fi/profiles/FairdataDataset/1.0/shapes#> .
 
 # ---------------------------------------------------------------------------
 # Reusable ISO 8601 Date / Optional Zulu Datetime Shapes
