@@ -106,10 +106,10 @@ def write_preview_html(
         '            <a href="ro-crate-metadata.json" type="application/ld+json" target="_blank">Profile RO-Crate Metadata (JSON-LD)</a>\n'
         "        </p>"
         '        <p class="ro-crate-metadata-link">\n'
-        '            <a href="shacl.ttl" type="text/turtle" target="_blank">Profile SHACL <span style="color: red; font-size: 0.6em; vertical-align: text-top;">[experimental]</span></a>\n'
+        '            <a href="schema.json" type="application/schema+json" target="_blank">Profile JSON Schema <span style="color: red; font-size: 0.6em; vertical-align: text-top;">[experimental]</span></a>\n'
         "        </p>"
         '        <p class="ro-crate-metadata-link">\n'
-        '            <a href="schema.json" type="application/schema+json" target="_blank">Profile JSON Schema <span style="color: red; font-size: 0.6em; vertical-align: text-top;">[experimental]</span></a>\n'
+        '            <a href="shacl.ttl" type="text/turtle" target="_blank">Profile SHACL <span style="color: red; font-size: 0.6em; vertical-align: text-top;">[experimental]</span></a>\n'
         "        </p>"
         '        <p class="ro-crate-metadata-link">\n'
         '            <a href="../{profile}-{version}.zip" type="application/zip">Download</a>\n'
