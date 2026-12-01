@@ -63,6 +63,10 @@ Fix ownership and permissions:
 Open `/etc/httpd/conf.modules.d/00-mpm.conf` and ensure that `mod_mpm_event.so` is enabled (uncommented) and
 that `mod_mpm_prefork.so` is disabled (commented out).
 
+Open `/etc/php.ini` and ensure the following settings are defined:
+
+    max_execution_time = 3600
+
 Open `/etc/php-fpm.d/www.conf` and ensure the following settings are defined:
 
     user = apache
@@ -79,6 +83,8 @@ Open `/etc/php-fpm.d/www.conf` and ensure the following settings are defined:
     pm.min_spare_servers = 10
     pm.max_spare_servers = 30
     pm.max_requests = 1000
+
+    request_terminate_timeout = 0
 
     ; Define to agree with Download Service v3 settings.cfg:
     env[DOWNLOAD_CACHE_DIR] = "/mnt/download-cache"
