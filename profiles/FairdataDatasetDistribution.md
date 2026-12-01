@@ -65,25 +65,29 @@ The `FairdataDatasetDistribution` `mainEntity` value MUST be exactly `{ "@id": "
 
 A `FairdataDatasetDistribution` `isBasedOn` value MUST be defined and MUST equal to the canonical persistent dataset identifier of the published dataset corresponding to the `mainEntity` `FairdataDataset`.
 
-The content of the published dataset corresponding to the `mainEntity` `FairdataDatset` MUST be exclusively contained within a `dataset/` subdirectory.
+The content of the published dataset corresponding to the `mainEntity` `FairdataDatset` MUST be exclusively and fully contained within a `dataset/` subdirectory.
 
 ## Main Entity Fairdata Dataset Metadata Requirements
 
-The metadata of the main entity `FairdataDataset` must conform to the [`FairdataDataset` RO-Crate profile](/profiles/FairdataDataset), unless specified otherwise herein.
+The metadata of the `mainEntity` `FairdataDataset` MUST conform to the [`FairdataDataset` RO-Crate profile](/profiles/FairdataDataset), unless specified otherwise herein.
 
-The `mainEntity` `FairdataDataset` MUST have a `hasPart` list which includes every file included in the `dataset/` subdirectory, where the `@id` for each included file MUST correspond to the relative pathname of the file starting with `dataset/`.
+The `mainEntity` `FairdataDataset` MUST have a `hasPart` list which includes every file included in the published dataset content, and which must exist in the `dataset/` subdirectory, where the `@id` for each included file MUST correspond to the relative pathname of the file within the attached dataset RO-Crate starting with `dataset/`.
 
 ## Main Entity Fairdata Dataset File Metadata Requirements
 
-Every main entity `FairdataDataset` `File` description MUST define the `name` of the file, which should correspond to the relative pathname of the file within the dataset scope, excluding the `dataset/` prefix.
+Every `mainEntity` `FairdataDataset` `File` description MUST define the `name` of the file, which should correspond to the relative pathname of the file within the published dataset scope, excluding the `dataset/` prefix.
 
-Every main entity `FairdataDataset` `File` description MUST define the `contentSize` of the file in bytes.
+Every `mainEntity` `FairdataDataset` `File` description MUST define the `contentSize` of the file in bytes.
 
-Every main entity `FairdataDataset` `File` description MUST define the `sha256` checksum of the file.
+Every `mainEntity` `FairdataDataset` `File` description MUST define the `sha256` checksum of the file.
 
 If the `FairdataDatasetDistribution` is derived from a detached `FairdataDataset`, then the following requirements also apply:
 
-Every main entity `FairdataDataset` `File` description MUST define an `owl:sameAs` URI which corresponds to the canonical URI of the file which is equal to the `@id` of the file in the detached `Dataset` RO-Crate representation of the `FairdataDataset` from which the `FairdataDatasetDistribution` is derived.
+The contents of the `hasPart` of the `mainEntity` `FairDataset` must be identical to that of the `FairDataset` from which the `FairdataDatasetDistribution` is derived.
+
+Every `mainEntity` `FairdataDataset` `File` description MUST define an `owl:sameAs` URI which corresponds to the canonical URI of the file which is equal to the `@id` of the file in the detached `Dataset` RO-Crate representation of the `FairdataDataset` from which the `FairdataDatasetDistribution` is derived.
+
+Every `mainEntity` `FairdataDataset` `File` description MUST define the `name`, `contentSize`, and `sha256` of the file to be equal to the values defined for the same file in the `FairdataDataset` from which the `FairdataDatasetDistribution` is derived.
 
 ## Fairdata Dataset Distribution Auxiliary Files
 
