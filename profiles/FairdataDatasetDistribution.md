@@ -5,20 +5,6 @@ A `FairdataDatasetDistribution` is an attached `Dataset` RO-Crate which encapsul
 
 A `FairdataDatasetDistribution` is typically derived from a `FairdataDataset` representation of a published [Fairdata](https://www.fairdata.fi/en) dataset, and when so derived MUST be a perfect superset of the published dataset content described by the `FairdataDataset`, and its metadata MUST be semantically consistent with the `FairdataDataset` from which it is derived.
 
-## Fairdata Dataset Distribution Root Organization
-
-The `FairdataDatasetDistribution` MUST have a `hasPart` value corresponding to exactly the following contents:
-
-    hasPart": [
-        "README.html",
-        "dataset/",
-        "ro-crate-preview..html",
-        "ro-crate-metadata.json.sha256",
-        "validate.sh"
-    ]
-
-The root directory of a `FairdataDatasetDistribution` will thus consist of six and only six items, namely the five items included in the `hasPart` list above and the `ro-crate-metadata.json` file.
-
 ## Fairdata Dataset Distribution Metadata Requirements
 
 The metadata description of the `FairdataDatasetDistribution` MUST include the following properties:
@@ -56,6 +42,20 @@ The `FairdataDatasetDistribution` `description` value MUST equal the `descriptio
 The `FairdataDatasetDistribution` `url` value MUST equal the `url` value of the detached `FairdataDataset` from which it is derived.
 
 The `FairdataDatasetDistribution` `creator` (and any other actor), `copyrightHolder`, `publisher`, and `license` values MAY be different from what is defined for the detached `FairdataDataset` from which it is derived.
+
+## Fairdata Dataset Distribution Root Organization
+
+The `FairdataDatasetDistribution` MUST have a `hasPart` value corresponding to exactly the following contents:
+
+    hasPart": [
+        "README.html",
+        "dataset/",
+        "ro-crate-preview.html",
+        "ro-crate-metadata.json.sha256",
+        "validate.sh"
+    ]
+
+The root directory of a `FairdataDatasetDistribution` will thus consist of six and only six items, namely the five items included in the `hasPart` list above and the `ro-crate-metadata.json` file.
 
 ## Main Entity FairdataDataset
 

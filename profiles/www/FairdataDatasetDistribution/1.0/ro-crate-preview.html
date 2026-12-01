@@ -40,18 +40,6 @@
         <h1>Fairdata Dataset Distribution RO-Crate Profile Specification</h1>
         <p>A <code>FairdataDatasetDistribution</code> is an attached <code>Dataset</code> RO-Crate which encapsulates as its <code>mainEntity</code> the content of a published <code>Dataset</code> which conforms to the <a href="/profiles/FairdataDataset"><code>FairdataDataset</code> RO-Crate profile</a> and provides an exhaustive manifest of all content suitable for rigorous validation of any use copy.</p>
         <p>A <code>FairdataDatasetDistribution</code> is typically derived from a <code>FairdataDataset</code> representation of a published <a href="https://www.fairdata.fi/en">Fairdata</a> dataset, and when so derived MUST be a perfect superset of the published dataset content described by the <code>FairdataDataset</code>, and its metadata MUST be semantically consistent with the <code>FairdataDataset</code> from which it is derived.</p>
-        <h2>Fairdata Dataset Distribution Root Organization</h2>
-        <p>The <code>FairdataDatasetDistribution</code> MUST have a <code>hasPart</code> value corresponding to exactly the following contents:</p>
-<pre><code>hasPart&quot;: [
-    &quot;README.html&quot;,
-    &quot;dataset/&quot;,
-    &quot;ro-crate-preview..html&quot;,
-    &quot;ro-crate-metadata.json.sha256&quot;,
-    &quot;validate.sh&quot;
-]
-</code></pre>
-
-        <p>The root directory of a <code>FairdataDatasetDistribution</code> will thus consist of six and only six items, namely the five items included in the <code>hasPart</code> list above and the <code>ro-crate-metadata.json</code> file.</p>
         <h2>Fairdata Dataset Distribution Metadata Requirements</h2>
         <p>The metadata description of the <code>FairdataDatasetDistribution</code> MUST include the following properties:</p>
         <ul>
@@ -77,6 +65,18 @@
         <p>The <code>FairdataDatasetDistribution</code> <code>description</code> value MUST equal the <code>description</code> value of the detached <code>FairdataDataset</code> from which it is derived, with the following appended: &quot;\n\n(Includes dataset distribution resources which are not part of the originally published dataset)&quot;.</p>
         <p>The <code>FairdataDatasetDistribution</code> <code>url</code> value MUST equal the <code>url</code> value of the detached <code>FairdataDataset</code> from which it is derived.</p>
         <p>The <code>FairdataDatasetDistribution</code> <code>creator</code> (and any other actor), <code>copyrightHolder</code>, <code>publisher</code>, and <code>license</code> values MAY be different from what is defined for the detached <code>FairdataDataset</code> from which it is derived.</p>
+        <h2>Fairdata Dataset Distribution Root Organization</h2>
+        <p>The <code>FairdataDatasetDistribution</code> MUST have a <code>hasPart</code> value corresponding to exactly the following contents:</p>
+<pre><code>hasPart&quot;: [
+    &quot;README.html&quot;,
+    &quot;dataset/&quot;,
+    &quot;ro-crate-preview.html&quot;,
+    &quot;ro-crate-metadata.json.sha256&quot;,
+    &quot;validate.sh&quot;
+]
+</code></pre>
+
+        <p>The root directory of a <code>FairdataDatasetDistribution</code> will thus consist of six and only six items, namely the five items included in the <code>hasPart</code> list above and the <code>ro-crate-metadata.json</code> file.</p>
         <h2>Main Entity FairdataDataset</h2>
         <p>The <code>FairdataDatasetDistribution</code> MUST define one and only one <code>mainEntity</code> which corresponds to the encapsulated published dataset.</p>
         <p>The <code>FairdataDatasetDistribution</code> <code>mainEntity</code> value MUST be exactly <code>{ &quot;@id&quot;: &quot;dataset/&quot; }</code></p>
@@ -127,7 +127,7 @@
         </p>
     </main>
     <footer style="text-align: center;">
-        <p>Version: 1.0 — Generated: 2026-11-30T11:53:27Z</p>
+        <p>Version: 1.0 — Generated: 2026-12-01T05:50:18Z</p>
     </footer>
 </body>
 </html>
