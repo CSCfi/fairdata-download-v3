@@ -112,13 +112,13 @@ def write_preview_html(
         '            <a href="shacl.ttl" type="text/turtle" target="_blank">Profile SHACL <span style="color: red; font-size: 0.6em; vertical-align: text-top;">[experimental]</span></a>\n'
         "        </p>"
         '        <p class="ro-crate-metadata-link">\n'
-        '            <a href="../{profile}-{version}.zip" type="application/zip">Download</a>\n'
+        '            <a href="../{profile}-{version}.zip" type="application/zip">Download (ZIP)</a>\n'
         "        </p>"
     ).format(profile=profile, version=VERSION)
 
     footer_html = Markup(
         '    <footer style="text-align: center;">\n'
-        "        <p>Version: {version} — Generated: {timestamp}</p>\n"
+        "        <p>Generated: {timestamp}</p>\n"
         "    </footer>"
     ).format(
         timestamp=timestamp_str,
@@ -133,7 +133,7 @@ def write_preview_html(
         '    <meta name="viewport" content="width=device-width, initial-scale=1">\n'
         "    <title>{title} (v{version})</title>\n"
         '    <meta name="dc.type" content="{profile_type}">\n'
-        '    <link rel="alternate" type="application/ld+json" href="ro-crate-metadata.json" title="Profile RO-Crate Metadata (JSON-LD)">\n'
+        '    <link rel="describedby" type="application/ld+json" href="ro-crate-metadata.json" title="Profile RO-Crate Metadata (JSON-LD)">\n'
         '    <link rel="canonical" href="https://download.fairdata.fi/profiles/{profile}/{version}">\n'
         '    <style>\n'
         '        body {{\n'
@@ -155,14 +155,15 @@ def write_preview_html(
         '            text-decoration: underline;\n'
         '        }}\n'
         '        code {{\n'
-        '            font-size: 1.1em;\n'
-        '            font-weight: 150;\n'
+        '            color: #6b6b6b;\n'
+        '            font-size: 1.15em;\n'
+        '            font-weight: 200;\n'
         '        }}\n'
         '    </style>\n'
         "</head>\n"
         "<body>\n"
         '    <header style="text-align: left; padding-bottom: 20px">\n'
-        "        <p><b>Canonical&nbsp;URI:</b>&nbsp;&nbsp;<code>https://download.fairdata.fi/profiles/{profile}/{version}</code></p>\n"
+        "        <p>Version:&nbsp;{version}&nbsp;—&nbsp;Canonical&nbsp;URI:&nbsp;&nbsp;<code>https://download.fairdata.fi/profiles/{profile}/{version}</code></p>\n"
         "    </header>\n"
         '    <main typeof="{profile_type}">\n'
         "{body}\n"
