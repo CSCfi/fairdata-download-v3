@@ -1,7 +1,7 @@
 
 # Fairdata Dataset RO-Crate Profile Specification
 
-A `FairdataDataset` is a detached `Dataset` RO-Crate which, in addition to including all manditory metadata as defined in this specification, includes descriptions of every `File` included in the RO-Crate which defines the `name`, `contentSize` in bytes, and `sha256` checksum, such that the RO-Crate metadata provides an exhaustive manifest of the dataset content suitable for rigorous validation of any use-copy of the dataset content.
+A `FairdataDataset` is a detached `Dataset` RO-Crate which, in addition to including all manditory metadata as defined in this specification, includes descriptions of every `File` included in the dataset content which define the `name`, `contentSize` in bytes, and `sha256` checksum of each file, such that the RO-Crate metadata provides an exhaustive manifest of the dataset content suitable for rigorous validation of any use-copy of the dataset content.
 
 A `FairdataDataset` is typically a representation of a published [Fairdata](https://www.fairdata.fi/en) dataset.
 

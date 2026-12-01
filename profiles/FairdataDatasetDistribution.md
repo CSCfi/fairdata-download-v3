@@ -1,7 +1,7 @@
 
 # Fairdata Dataset Distribution RO-Crate Profile Specification
 
-A `FairdataDatasetDistribution` is an attached `Dataset` RO-Crate which encapsulates as its `mainEntity` the content of a published `Dataset` which conforms to the [`FairdataDataset` RO-Crate profile](/profiles/FairdataDataset) and provides an exhaustive manifest of all content suitable for rigorous validation of any use copy.
+A `FairdataDatasetDistribution` is an attached `Dataset` RO-Crate which encapsulates as its `mainEntity` the content of a published `Dataset` which conforms to the [`FairdataDataset` RO-Crate profile](/profiles/FairdataDataset), and which in addition to including all manditory metadata as defined in this specification, includes descriptions of every `File` included in the `mainEntity` dataset content, and all auxiliary distribution resource files, which define the `name`, `contentSize` in bytes, and `sha256` checksum of each file, such that the RO-Crate metadata provides an exhaustive manifest suitable for rigorous validation of any use-copy of the dataset content.
 
 A `FairdataDatasetDistribution` is typically derived from a `FairdataDataset` representation of a published [Fairdata](https://www.fairdata.fi/en) dataset, and when so derived MUST be a perfect superset of the published dataset content described by the `FairdataDataset`, and its metadata MUST be semantically consistent with the `FairdataDataset` from which it is derived.
 

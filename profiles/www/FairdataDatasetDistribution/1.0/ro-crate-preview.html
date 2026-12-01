@@ -38,7 +38,7 @@
     </header>
     <main typeof="http://www.w3.org/ns/dx/prof/Profile">
         <h1>Fairdata Dataset Distribution RO-Crate Profile Specification</h1>
-        <p>A <code>FairdataDatasetDistribution</code> is an attached <code>Dataset</code> RO-Crate which encapsulates as its <code>mainEntity</code> the content of a published <code>Dataset</code> which conforms to the <a href="/profiles/FairdataDataset"><code>FairdataDataset</code> RO-Crate profile</a> and provides an exhaustive manifest of all content suitable for rigorous validation of any use copy.</p>
+        <p>A <code>FairdataDatasetDistribution</code> is an attached <code>Dataset</code> RO-Crate which encapsulates as its <code>mainEntity</code> the content of a published <code>Dataset</code> which conforms to the <a href="/profiles/FairdataDataset"><code>FairdataDataset</code> RO-Crate profile</a>, and which in addition to including all manditory metadata as defined in this specification, includes descriptions of every <code>File</code> included in the <code>mainEntity</code> dataset content, and all auxiliary distribution resource files, which define the <code>name</code>, <code>contentSize</code> in bytes, and <code>sha256</code> checksum of each file, such that the RO-Crate metadata provides an exhaustive manifest suitable for rigorous validation of any use-copy of the dataset content.</p>
         <p>A <code>FairdataDatasetDistribution</code> is typically derived from a <code>FairdataDataset</code> representation of a published <a href="https://www.fairdata.fi/en">Fairdata</a> dataset, and when so derived MUST be a perfect superset of the published dataset content described by the <code>FairdataDataset</code>, and its metadata MUST be semantically consistent with the <code>FairdataDataset</code> from which it is derived.</p>
         <h2>Fairdata Dataset Distribution Metadata Requirements</h2>
         <p>The metadata description of the <code>FairdataDatasetDistribution</code> MUST include the following properties:</p>
@@ -127,7 +127,7 @@
         </p>
     </main>
     <footer style="text-align: center;">
-        <p>Version: 1.0 — Generated: 2026-12-01T05:50:18Z</p>
+        <p>Version: 1.0 — Generated: 2026-12-01T06:35:40Z</p>
     </footer>
 </body>
 </html>
