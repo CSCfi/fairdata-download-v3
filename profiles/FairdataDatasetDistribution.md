@@ -45,7 +45,7 @@ The `FairdataDatasetDistribution` `creator` (and any other actor), `copyrightHol
 
 ## Fairdata Dataset Distribution Root Organization
 
-The `FairdataDatasetDistribution` MUST have a `hasPart` value corresponding to exactly the following contents:
+The `FairdataDatasetDistribution` MUST have a `hasPart` value which contains the following:
 
     hasPart": [
         "README.html",
@@ -55,7 +55,9 @@ The `FairdataDatasetDistribution` MUST have a `hasPart` value corresponding to e
         "validate.sh"
     ]
 
-The root directory of a `FairdataDatasetDistribution` will thus consist of six and only six items, namely the five items included in the `hasPart` list above and the `ro-crate-metadata.json` file.
+The root directory of a `FairdataDatasetDistribution` SHOULD have as few items as possible so that the initial user interaction with the attached dataset content is as intuitively understandable and unintimidating as possible.
+
+The root directory of a `FairdataDatasetDistribution` SHOULD consist of only six items, namely the five items included in the minimally required `hasPart` list specified above and the `ro-crate-metadata.json` file.
 
 ## Main Entity FairdataDataset
 

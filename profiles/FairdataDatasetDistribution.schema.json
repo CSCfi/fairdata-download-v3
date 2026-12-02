@@ -276,7 +276,6 @@
         "hasPart": {
           "type": "array",
           "minItems": 5,
-          "maxItems": 5,
           "items": { "$ref": "#/$defs/IdRef" },
           "allOf": [
             { "contains": { "type": "object", "required": ["@id"], "properties": { "@id": { "const": "README.html" } } } },

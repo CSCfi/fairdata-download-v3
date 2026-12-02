@@ -165,9 +165,14 @@ fdprof:DistributionRootShape
     sh:property [
         sh:path schema:hasPart ;
         sh:minCount 5 ;
-        sh:maxCount 5 ;
         sh:nodeKind sh:IRI ;
-        sh:message "FairdataDatasetDistribution hasPart MUST contain exactly 5 root entries." ;
+        sh:message "FairdataDatasetDistribution hasPart MUST contain at least the 5 required root entries." ;
+    ] ;
+    sh:property [
+        sh:path schema:hasPart ;
+        sh:severity sh:Warning ;
+        sh:maxCount 5 ;
+        sh:message "FairdataDatasetDistribution hasPart SHOULD ideally contain only the 5 default root entries to keep the root directory minimal." ;
     ] ;
     sh:sparql [
         sh:message "FairdataDatasetDistribution hasPart MUST contain README.html, dataset/, ro-crate-metadata.json.sha256, ro-crate-preview.html, and validate.sh." ;

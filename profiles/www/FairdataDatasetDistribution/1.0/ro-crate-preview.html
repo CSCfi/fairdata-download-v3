@@ -67,7 +67,7 @@
         <p>The <code>FairdataDatasetDistribution</code> <code>url</code> value MUST equal the <code>url</code> value of the detached <code>FairdataDataset</code> from which it is derived.</p>
         <p>The <code>FairdataDatasetDistribution</code> <code>creator</code> (and any other actor), <code>copyrightHolder</code>, <code>publisher</code>, and <code>license</code> values MAY be different from what is defined for the detached <code>FairdataDataset</code> from which it is derived.</p>
         <h2>Fairdata Dataset Distribution Root Organization</h2>
-        <p>The <code>FairdataDatasetDistribution</code> MUST have a <code>hasPart</code> value corresponding to exactly the following contents:</p>
+        <p>The <code>FairdataDatasetDistribution</code> MUST have a <code>hasPart</code> value which contains the following:</p>
 <pre><code>hasPart&quot;: [
     &quot;README.html&quot;,
     &quot;dataset/&quot;,
@@ -77,7 +77,8 @@
 ]
 </code></pre>
 
-        <p>The root directory of a <code>FairdataDatasetDistribution</code> will thus consist of six and only six items, namely the five items included in the <code>hasPart</code> list above and the <code>ro-crate-metadata.json</code> file.</p>
+        <p>The root directory of a <code>FairdataDatasetDistribution</code> SHOULD have as few items as possible so that the initial user interaction with the attached dataset content is as intuitively understandable and unintimidating as possible.</p>
+        <p>The root directory of a <code>FairdataDatasetDistribution</code> SHOULD consist of only six items, namely the five items included in the minimally required <code>hasPart</code> list specified above and the <code>ro-crate-metadata.json</code> file.</p>
         <h2>Main Entity FairdataDataset</h2>
         <p>The <code>FairdataDatasetDistribution</code> MUST define one and only one <code>mainEntity</code> which corresponds to the encapsulated published dataset.</p>
         <p>The <code>FairdataDatasetDistribution</code> <code>mainEntity</code> value MUST be exactly <code>{ &quot;@id&quot;: &quot;dataset/&quot; }</code></p>
@@ -130,7 +131,7 @@
         </p>
     </main>
     <footer style="text-align: center;">
-        <p>Generated: 2026-12-01T07:40:13Z</p>
+        <p>Generated: 2026-12-02T07:49:27Z</p>
     </footer>
 </body>
 </html>
