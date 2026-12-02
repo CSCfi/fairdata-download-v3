@@ -67,7 +67,7 @@ The `FairdataDatasetDistribution` MUST define one and only one `mainEntity` whic
 
 The `FairdataDatasetDistribution` `mainEntity` value MUST be exactly `{ "@id": "dataset/" }`
 
-A `FairdataDatasetDistribution` `isBasedOn` value MUST be defined and MUST equal to the canonical persistent dataset identifier of the published dataset corresponding to the `mainEntity` `FairdataDataset`.
+A `FairdataDatasetDistribution` `isBasedOn` value MUST be defined and MUST be equal to the canonical persistent dataset identifier of the published dataset corresponding to the `mainEntity` `FairdataDataset`.
 
 The content of the published dataset corresponding to the `mainEntity` `FairdataDatset` MUST be exclusively and fully contained within a `dataset/` subdirectory.
 
