@@ -59,6 +59,8 @@ The root directory of a `FairdataDatasetDistribution` SHOULD have as few items a
 
 The root directory of a `FairdataDatasetDistribution` SHOULD consist of only six items, namely the five items included in the minimally required `hasPart` list specified above and the `ro-crate-metadata.json` file.
 
+All files included in a `FairdataDatasetDistribution` (except for `ro-crate-metadata.json.sha256`) MUST have a `File` description in `ro-crate-metadata.json` which includes an `@id` corresponding to the relative pathname of the file within the root scope of the attached dataset RO-Crate, a `name`, the `contentSize` in bytes, and the `sha256` checksum of the file.
+
 ## Main Entity FairdataDataset
 
 The `FairdataDatasetDistribution` MUST define one and only one `mainEntity` which corresponds to the encapsulated published dataset.

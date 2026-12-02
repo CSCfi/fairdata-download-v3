@@ -79,6 +79,7 @@
 
         <p>The root directory of a <code>FairdataDatasetDistribution</code> SHOULD have as few items as possible so that the initial user interaction with the attached dataset content is as intuitively understandable and unintimidating as possible.</p>
         <p>The root directory of a <code>FairdataDatasetDistribution</code> SHOULD consist of only six items, namely the five items included in the minimally required <code>hasPart</code> list specified above and the <code>ro-crate-metadata.json</code> file.</p>
+        <p>All files included in a <code>FairdataDatasetDistribution</code> (except for <code>ro-crate-metadata.json.sha256</code>) MUST have a <code>File</code> description in <code>ro-crate-metadata.json</code> which includes an <code>@id</code> corresponding to the relative pathname of the file within the root scope of the attached dataset RO-Crate, a <code>name</code>, the <code>contentSize</code> in bytes, and the <code>sha256</code> checksum of the file.</p>
         <h2>Main Entity FairdataDataset</h2>
         <p>The <code>FairdataDatasetDistribution</code> MUST define one and only one <code>mainEntity</code> which corresponds to the encapsulated published dataset.</p>
         <p>The <code>FairdataDatasetDistribution</code> <code>mainEntity</code> value MUST be exactly <code>{ &quot;@id&quot;: &quot;dataset/&quot; }</code></p>
@@ -131,7 +132,7 @@
         </p>
     </main>
     <footer style="text-align: center;">
-        <p>Generated: 2026-12-02T07:49:27Z</p>
+        <p>Generated: 2026-12-02T08:05:48Z</p>
     </footer>
 </body>
 </html>
