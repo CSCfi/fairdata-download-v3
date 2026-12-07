@@ -1,7 +1,7 @@
 
 # Fairdata Dataset RO-Crate Profile Specification
 
-A `FairdataDataset` is a detached `Dataset` RO-Crate which, in addition to including all manditory metadata as defined in this specification, includes descriptions of every `File` included in the dataset content which define the `name`, `contentSize` in bytes, and `sha256` checksum of each file, such that the RO-Crate metadata provides an exhaustive manifest of the dataset content suitable for rigorous validation of any use-copy of the dataset content.
+A `FairdataDataset` is a detached `Dataset` RO-Crate which, in addition to including all manditory metadata as defined in this specification, typically includes descriptions of every `File` included in the dataset content which define the `name`, `contentSize` in bytes, and `sha256` checksum of each file, such that the RO-Crate metadata can serve as an exhaustive manifest of the dataset content suitable for rigorous validation of any use-copy of the dataset content.
 
 A `FairdataDataset` is typically a representation of a published [Fairdata](https://www.fairdata.fi/en) dataset.
 
@@ -34,9 +34,11 @@ All `FairdataDataset` date and datetime values MUST correspond to the relevant d
 
 All `FairdataDataset` `license` values MUST use the official, canonical URI of the license as specified by the license publisher as the `@id`; though each license description SHOULD include references to all useful alternative representations of the license, such as SPDX URLs.
 
-The `FairdataDataset` MUST have a `hasPart` value which includes all files which are included in the published dataset content.
+The `FairdataDataset` SHOULD have a `hasPart` value which includes all files which are included in the published dataset content.
 
 ## Fairdata Dataset File Metadata Requirements
+
+For every `File` included in the `hasPart` of the `FairdataDataset` (if any):
 
 Every `FairdataDataset` `File` description MUST define the `name` of the file, which SHOULD correspond to a relative pathname of the file within the dataset content scope, and MUST be unique within the dataset content scope.
 

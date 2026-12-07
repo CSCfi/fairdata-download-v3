@@ -39,7 +39,7 @@
     </header>
     <main typeof="http://www.w3.org/ns/dx/prof/Profile">
         <h1>Fairdata Dataset RO-Crate Profile Specification</h1>
-        <p>A <code>FairdataDataset</code> is a detached <code>Dataset</code> RO-Crate which, in addition to including all manditory metadata as defined in this specification, includes descriptions of every <code>File</code> included in the dataset content which define the <code>name</code>, <code>contentSize</code> in bytes, and <code>sha256</code> checksum of each file, such that the RO-Crate metadata provides an exhaustive manifest of the dataset content suitable for rigorous validation of any use-copy of the dataset content.</p>
+        <p>A <code>FairdataDataset</code> is a detached <code>Dataset</code> RO-Crate which, in addition to including all manditory metadata as defined in this specification, typically includes descriptions of every <code>File</code> included in the dataset content which define the <code>name</code>, <code>contentSize</code> in bytes, and <code>sha256</code> checksum of each file, such that the RO-Crate metadata can serve as an exhaustive manifest of the dataset content suitable for rigorous validation of any use-copy of the dataset content.</p>
         <p>A <code>FairdataDataset</code> is typically a representation of a published <a href="https://www.fairdata.fi/en">Fairdata</a> dataset.</p>
         <h2>Fairdata Dataset Metadata Requirements</h2>
         <p>The metadata description of the <code>FairdataDataset</code> MUST include the following properties:</p>
@@ -62,8 +62,9 @@
         <p>All <code>FairdataDataset</code> datetime values MUST be in ISO 8601 UTC Zulu format <code>YYYY-MM-DDThh:mm:ssZ</code>.</p>
         <p>All <code>FairdataDataset</code> date and datetime values MUST correspond to the relevant date(time) of the published dataset, not the RO-Crate.</p>
         <p>All <code>FairdataDataset</code> <code>license</code> values MUST use the official, canonical URI of the license as specified by the license publisher as the <code>@id</code>; though each license description SHOULD include references to all useful alternative representations of the license, such as SPDX URLs.</p>
-        <p>The <code>FairdataDataset</code> MUST have a <code>hasPart</code> value which includes all files which are included in the published dataset content.</p>
+        <p>The <code>FairdataDataset</code> SHOULD have a <code>hasPart</code> value which includes all files which are included in the published dataset content.</p>
         <h2>Fairdata Dataset File Metadata Requirements</h2>
+        <p>For every <code>File</code> included in the <code>hasPart</code> of the <code>FairdataDataset</code> (if any):</p>
         <p>Every <code>FairdataDataset</code> <code>File</code> description MUST define the <code>name</code> of the file, which SHOULD correspond to a relative pathname of the file within the dataset content scope, and MUST be unique within the dataset content scope.</p>
         <p>Every <code>FairdataDataset</code> <code>File</code> description MUST define the <code>@id</code> to be a URI composed of the <code>@id</code> value of the <code>FairdataDataset</code> joined with a URI fragment component corresponding to the <code>File</code> <code>name</code> value; i.e. if the <code>FairdataDataset</code> <code>@id</code> is &quot;doi:10.23729/fd-9428b6d1-e0a6-3bb6-b98c-a813d9180045&quot; and the <code>File</code> <code>name</code> is &quot;rstudio/penguins.Rproj&quot; then the <code>File</code> <code>@id</code> MUST be &quot;doi:10.23729/fd-9428b6d1-e0a6-3bb6-b98c-a813d9180045#rstudio/penguins.Rproj&quot;.</p>
         <p>Every <code>FairdataDataset</code> <code>File</code> description MUST define the <code>contentSize</code> of the file in bytes.</p>
@@ -82,7 +83,7 @@
         </p>
     </main>
     <footer style="text-align: center;">
-        <p>Generated: 2026-12-02T08:17:40Z</p>
+        <p>Generated: 2026-12-07T12:21:55Z</p>
     </footer>
 </body>
 </html>
