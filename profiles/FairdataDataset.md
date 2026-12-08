@@ -18,7 +18,6 @@ The metadata description of the `FairdataDataset` MUST include the following pro
 * copyrightHolder
 * publisher
 * license
-* hasPart
 
 The `FairdataDataset` `@id` and `identifier` values MUST both correspond to the canonical persistent identifier of the published dataset, which MAY not be directly web resolvable, such as an unadorned DOI or URN.
 
