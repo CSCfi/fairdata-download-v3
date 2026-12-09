@@ -28,7 +28,7 @@ SCRIPT=$(basename "$SCRIPT_PATHNAME")
 ROOT=$(dirname "$SCRIPT_DIR")
 
 USAGE="
-Generate RO-Crate profiles for CSCDataset and CSCDatasetDistribution
+Generate RO-Crate profiles for publication
 
 Usage: $SCRIPT
        $SCRIPT -h

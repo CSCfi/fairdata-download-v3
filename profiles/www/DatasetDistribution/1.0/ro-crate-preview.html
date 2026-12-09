@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dataset Distribution RO-Crate Profile (v1.0)</title>
+    <meta name="dc.type" content="http://www.w3.org/ns/dx/prof/Profile">
+    <link rel="describedby" type="application/ld+json" href="ro-crate-metadata.json" title="Profile RO-Crate Metadata (JSON-LD)">
+    <link rel="canonical" href="https://download.fairdata.fi/profiles/DatasetDistribution/1.0">
+    <style>
+        body {
+            padding: 50px 200px 50px 200px;
+            font-family: Arial, Helvetica, sans-serif;
+            font-weight: 100;
+            font-style: normal;
+            font-size: 1em;
+            line-height: 1.5;
+        }
+        .ro-crate-metadata-link {
+            font-size: 1.2em;
+        }
+        a {
+            color: #0076a3;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        code {
+            color: #6b6b6b;
+            font-size: 1.15em;
+            font-weight: 200;
+        }
+    </style>
+</head>
+<body>
+    <header style="text-align: left; padding-bottom: 20px">
+        <p>Version:&nbsp;1.0&nbsp;—&nbsp;Canonical&nbsp;URI:&nbsp;&nbsp;<code>https://download.fairdata.fi/profiles/DatasetDistribution/1.0</code></p>
+    </header>
+    <main typeof="http://www.w3.org/ns/dx/prof/Profile">
+        <h1>Dataset Distribution RO-Crate Profile Specification</h1>
+        <p>A <code>DatasetDistribution</code> is an attached <code>Dataset</code> RO-Crate containing a distribution (use-copy) of a published dataset which, in addition to including all manditory metadata as defined in this specification, includes descriptions of every <code>File</code> included in the dataset content which define the <code>name</code>, <code>contentSize</code> in bytes, and <code>sha256</code> checksum of each file, such that the RO-Crate metadata provides an exhaustive manifest suitable for rigorous validation of any use-copy of the dataset content.</p>
+        <h2>Dataset Distribution Metadata Requirements</h2>
+        <p>The metadata description of the <code>DatasetDistribution</code> MUST include the following properties:</p>
+        <ul>
+        <li>name</li>
+        <li>description</li>
+        <li>datePublished</li>
+        <li>identifier</li>
+        <li>url</li>
+        <li>author</li>
+        <li>copyrightHolder</li>
+        <li>publisher</li>
+        <li>license</li>
+        <li>hasPart</li>
+        </ul>
+        <p>The <code>DatasetDistribution</code> <code>@id</code> value MUST be <code>&quot;./&quot;</code>.</p>
+        <p>The <code>DatasetDistribution</code> <code>identifier</code> value MUST correspond to the canonical persistent identifier of the published dataset, which MAY not be directly web resolvable, such as an unadorned DOI or URN.</p>
+        <p>The <code>DatasetDistribution</code> <code>url</code> value MUST correspond to a URL which resolves to the official landing page of the published dataset.</p>
+        <p>All <code>DatasetDistribution</code> <code>author</code>, <code>copyrightHolder</code>, <code>publisher</code>, and any other actor values SHOULD be either an Orchid URL or a ROR URL.</p>
+        <p>All <code>DatasetDistribution</code> date values MUST be in ISO 8601 format <code>YYYY-MM-DD</code>.</p>
+        <p>All <code>DatasetDistribution</code> datetime values MUST be in ISO 8601 UTC Zulu format <code>YYYY-MM-DDThh:mm:ssZ</code>.</p>
+        <p>All <code>DatasetDistribution</code> date and datetime values MUST correspond to the relevant date(time) of the published dataset, not the RO-Crate.</p>
+        <p>All <code>DatasetDistribution</code> <code>license</code> values MUST use the official, canonical URI of the license as specified by the license publisher as the <code>@id</code>.</p>
+        <p>All <code>DatasetDistribution</code> <code>license</code> descriptions SHOULD define a <code>url</code> value which resolves to the officially published landing page of the license, and SHOULD include references to all useful alternative representations of the license, such as SPDX URLs.</p>
+        <p>The <code>DatasetDistribution</code> MUST have a <code>hasPart</code> value which includes, directly or indirectly, every file present in the attached dataset directory scope, such that the <code>@id</code> of each file corresponds to the relative pathname of the file within the attached dataset directory scope with no initial forward slash <code>/</code>, and the file resource description defines the <code>@type</code> of the resource as <code>File</code>.</p>
+        <p>The root directory of a <code>DatasetDistribution</code> SHOULD have as few items as possible so that the initial user interaction with the attached dataset content is as intuitively understandable and unintimidating as possible.</p>
+        <h2>Dataset Distribution File Metadata Requirements</h2>
+        <p>Every file resource included in the attached dataset directory scope must have a <code>File</code> description.</p>
+        <p>Every <code>DatasetDistribution</code> <code>File</code> description MUST define the <code>@id</code> of the file as the relative pathname of the file within the attached dataset directory scope with no initial forward slash <code>/</code>.</p>
+        <p>Every <code>DatasetDistribution</code> <code>File</code> description MUST define the <code>name</code> of the file which must be unique within the attached dataset directory scope.</p>
+        <p>Every <code>DatasetDistribution</code> <code>File</code> description MUST define the <code>contentSize</code> of the file in bytes.</p>
+        <p>Every <code>DatasetDistribution</code> <code>File</code> description MUST define the <code>sha256</code> checksum of the file.</p>
+        <p>For every file resource included in the published dataset content and present in the attached dataset directory scope:</p>
+        <p>The <code>DatasetDistribution</code> <code>File</code> description MUST define an <code>identifier</code> value which corresponds to the canonical URI of the file within the scope of the published dataset.</p>
+        <p>The <code>FairdataDataset</code> <code>File</code> <code>identifier</code> value SHOULD be a URI composed of the canonical persistent identifier of the published dataset joined with a URI fragment component corresponding to relative pathname the file within the published dataset scope; i.e. if the canonical persistent identifier of the published dataset is <code>&quot;doi:10.23729/fd-9428b6d1-e0a6-3bb6-b98c-a813d9180045&quot;</code> and the relative pathname of the file within the published dataset scope is <code>&quot;rstudio/penguins.Rproj&quot;</code> then the <code>File</code> <code>identifier</code> SHOULD be <code>&quot;doi:10.23729/fd-9428b6d1-e0a6-3bb6-b98c-a813d9180045#rstudio/penguins.Rproj&quot;</code>.</p>
+        <p>The <code>DatasetDistribution</code> <code>File</code> description SHOULD define an <code>owl:sameAs</code> value which corresponds to the canonical URI of the file within the scope of the published dataset, which SHOULD be equal to the <code>File</code> <code>identifier</code> value.</p>
+        <h2>ro-crate-preview.html</h2>
+        <p>The file <code>ro-crate-preview.html</code> MAY exist and SHOULD provide a platform-portable, static, human-readable summary of the dataset.</p>
+        <p>If an <code>ro-crate-preview.html</code> file exists, it MUST be included in the <code>hasPart</code> listing of the <code>DatasetDistribution</code> and MUST have a <code>File</code> description which specifies its <code>name</code>, <code>contentSize</code> in bytes, and <code>sha256</code> checksum.</p>
+        <h2>validate.sh</h2>
+        <p>The file <code>validate.sh</code> MAY exist and SHOULD be a highly portable script which validates the full content of the <code>DatasetDistribution</code> use-copy directory tree, based on the manifest details provided by the <code>ro-crate-metadata.json</code> file and the <code>ro-crate-metadata.json.sha256</code> checksum.</p>
+        <p>The script MUST:</p>
+        <ul>
+        <li>verify that the <code>ro-crate-metadata.json</code> file is valid based on the checksum stored in <code>ro-crate-metadata.json.sha256</code></li>
+        <li>verify that every <code>File</code> resource described in <code>ro-crate-metadata.json</code> is present</li>
+        <li>verify that every <code>File</code> resource present matches the checksum specified in its description in <code>ro-crate-metadata.json</code></li>
+        <li>verify that there are no files present which do not have a <code>File</code> resource description in <code>ro-crate-metadata.json</code></li>
+        </ul>
+        <p>Any errors MUST be reported by the script accordingly, else the script MUST report that the use copy is valid.</p>
+        <p>If a <code>validate.sh</code> file exists, it MUST be included in the <code>hasPart</code> listing of the <code>DatasetDistribution</code> and MUST have a <code>File</code> description which specifies its <code>name</code>, <code>contentSize</code> in bytes, and <code>sha256</code> checksum.</p>
+        <h2>ro-crate-metadata.json.sha256</h2>
+        <p>The file <code>ro-crate-metadata.json.sha256</code> MUST exist and MUST contain exactly and only the unadorned SHA-256 checksum for the <code>ro-crate-metadata.json</code> file, enabling rigorous validation of every file in the RO-Crate filesystem scope against a checksum, including the <code>ro-crate-metadata.json</code> file.</p>
+        <p>The file <code>ro-crate-metadata.json.sha256</code> MUST be included in the <code>hasPart</code> listing of the <code>DatasetDistribution</code> and MUST have a <code>File</code> description which specifies its <code>name</code>.</p>
+        <p>The file <code>ro-crate-metadata.json.sha256</code> MUST NOT have any <code>contentSize</code> or <code>sha256</code> values defined in its <code>File</code> description.</p>
+        <hr>
+        <p class="ro-crate-metadata-link">
+            <a href="example.json" type="application/ld+json" target="_blank">Example</a>
+        </p>        <p class="ro-crate-metadata-link">
+            <a href="ro-crate-metadata.json" type="application/ld+json" target="_blank">Profile RO-Crate Metadata (JSON-LD)</a>
+        </p>        <p class="ro-crate-metadata-link">
+            <a href="schema.json" type="application/schema+json" target="_blank">Profile JSON Schema <span style="color: red; font-size: 0.6em; vertical-align: text-top;">[experimental]</span></a>
+        </p>        <p class="ro-crate-metadata-link">
+            <a href="shacl.ttl" type="text/turtle" target="_blank">Profile SHACL <span style="color: red; font-size: 0.6em; vertical-align: text-top;">[experimental]</span></a>
+        </p>        <p class="ro-crate-metadata-link">
+            <a href="../DatasetDistribution-1.0.zip" type="application/zip">Download (ZIP)</a>
+        </p>
+    </main>
+    <footer style="text-align: center;">
+        <p>Generated: 2026-12-09T09:24:37Z</p>
+    </footer>
+</body>
+</html>

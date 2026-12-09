@@ -1825,6 +1825,7 @@ def convert_detached_rocrate_to_attached_rocrate(detached_rocrate: dict) -> tupl
             if object.get("sha256") is None:
                 raise Exception(f"The file {distribution_id} does not have a checksum defined")
             object["@id"] = distribution_id
+            object["identifier"] = object_id
             object["sameAs"] = object_id
             file_map[object_id] = distribution_id
 

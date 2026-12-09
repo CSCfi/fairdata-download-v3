@@ -43,7 +43,7 @@
                     "@id": "https://ror.org/04m8m1253"
                 }
             ],
-            "dateCreated": "2026-11-30T07:20:09Z",
+            "dateCreated": "2026-12-09T08:27:27Z",
             "description": "RO-Crate Metadata File Descriptor (Fairdata Dataset Distribution)",
             "license": {
                 "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -67,8 +67,8 @@
             "copyrightHolder": {
                 "@id": "https://ror.org/04m8m1253"
             },
-            "dateCreated": "2026-11-30T07:20:09Z",
-            "datePublished": "2026-11-30",
+            "dateCreated": "2026-12-09T08:27:27Z",
+            "datePublished": "2026-12-09",
             "description": "This dataset is intended to serve as an example of a form of Dataset-as-a-Service, where data is bundled with software which facilitates interaction with the data and/or replication of specific analyses. Such datasets are intended to be platform portable and consumable offline, as well as providing for efficient consumption via supporting CSC services.\n\nThe dataset includes a simple Python3 API which can be executed locally, a Jupyter notebook, and an RStudio project, all of which utilize the included data. See the README file in each subdirectory for details and instructions.\n\nThe data and RStudio project are derived from the well known publically available Palmer Penguins dataset:\n\n    https://github.com/allisonhorst/palmerpenguins\n\nThe Jupyter notebook is derived from an example notebook by the same author:\n\n    https://allisonhorst.github.io/palmerpenguins\n\n(Includes dataset distribution resources which are not part of the originally published dataset)",
             "hasPart": [
                 {
@@ -188,6 +188,7 @@
             "@id": "dataset/api/README",
             "@type": "File",
             "contentSize": "783",
+            "identifier": "doi:10.23729/fd-9428b6d1-e0a6-3bb6-b98c-a813d9180045#api/README",
             "name": "api/README",
             "sameAs": "doi:10.23729/fd-9428b6d1-e0a6-3bb6-b98c-a813d9180045#api/README",
             "sha256": "824b0ea7366a562e07c6abc7efb57c2060afb02497e855a4a93caaa750f92cb5"
@@ -196,6 +197,7 @@
             "@id": "dataset/api/api.py",
             "@type": "File",
             "contentSize": "9784",
+            "identifier": "doi:10.23729/fd-9428b6d1-e0a6-3bb6-b98c-a813d9180045#api/api.py",
             "name": "api/api.py",
             "sameAs": "doi:10.23729/fd-9428b6d1-e0a6-3bb6-b98c-a813d9180045#api/api.py",
             "sha256": "4ebcd91bb0719939cb35d8b00ae704559e349bd857a6136e69647ddb84487f37"
@@ -204,6 +206,7 @@
             "@id": "dataset/api/start.sh",
             "@type": "File",
             "contentSize": "2704",
+            "identifier": "doi:10.23729/fd-9428b6d1-e0a6-3bb6-b98c-a813d9180045#api/start.sh",
             "name": "api/start.sh",
             "sameAs": "doi:10.23729/fd-9428b6d1-e0a6-3bb6-b98c-a813d9180045#api/start.sh",
             "sha256": "8dffb431d9431493e79cf4e9801e822d7db3bab73e885d66009d08be802fa7d3"
@@ -212,6 +215,7 @@
             "@id": "dataset/api/stop.sh",
             "@type": "File",
             "contentSize": "1906",
+            "identifier": "doi:10.23729/fd-9428b6d1-e0a6-3bb6-b98c-a813d9180045#api/stop.sh",
             "name": "api/stop.sh",
             "sameAs": "doi:10.23729/fd-9428b6d1-e0a6-3bb6-b98c-a813d9180045#api/stop.sh",
             "sha256": "20fa38d3b4fe5a9a55a5c73a4f51b47f17b5f1df4191866ad57d7b5f3d1ac63c"
@@ -220,6 +224,7 @@
             "@id": "dataset/data/README",
             "@type": "File",
             "contentSize": "186",
+            "identifier": "doi:10.23729/fd-9428b6d1-e0a6-3bb6-b98c-a813d9180045#data/README",
             "name": "data/README",
             "sameAs": "doi:10.23729/fd-9428b6d1-e0a6-3bb6-b98c-a813d9180045#data/README",
             "sha256": "b1944070d3a36f61327109b50496f6cf73ca168e2d3586dd886dbee58a8f0b6c"
@@ -228,6 +233,7 @@
             "@id": "dataset/data/penguins.csv",
             "@type": "File",
             "contentSize": "15241",
+            "identifier": "doi:10.23729/fd-9428b6d1-e0a6-3bb6-b98c-a813d9180045#data/penguins.csv",
             "name": "data/penguins.csv",
             "sameAs": "doi:10.23729/fd-9428b6d1-e0a6-3bb6-b98c-a813d9180045#data/penguins.csv",
             "sha256": "f204db2c753b0937caac3cb35258562c14f073e4bbc76be24b4c51ce22767a93"
@@ -236,6 +242,7 @@
             "@id": "dataset/jupyter/README",
             "@type": "File",
             "contentSize": "199",
+            "identifier": "doi:10.23729/fd-9428b6d1-e0a6-3bb6-b98c-a813d9180045#jupyter/README",
             "name": "jupyter/README",
             "sameAs": "doi:10.23729/fd-9428b6d1-e0a6-3bb6-b98c-a813d9180045#jupyter/README",
             "sha256": "92910aef7a0bf51f1da87fb5393ead22d660d18d64bbc0174e2bb2d4a5bc3353"
@@ -244,6 +251,7 @@
             "@id": "dataset/jupyter/penguins.ipynb",
             "@type": "File",
             "contentSize": "1629",
+            "identifier": "doi:10.23729/fd-9428b6d1-e0a6-3bb6-b98c-a813d9180045#jupyter/penguins.ipynb",
             "name": "jupyter/penguins.ipynb",
             "sameAs": "doi:10.23729/fd-9428b6d1-e0a6-3bb6-b98c-a813d9180045#jupyter/penguins.ipynb",
             "sha256": "97fead29148c9305b757af018c969c4157d90389401c7fc8e4609ca412af8ddf"
@@ -252,6 +260,7 @@
             "@id": "dataset/jupyter/setup.sh",
             "@type": "File",
             "contentSize": "2224",
+            "identifier": "doi:10.23729/fd-9428b6d1-e0a6-3bb6-b98c-a813d9180045#jupyter/setup.sh",
             "name": "jupyter/setup.sh",
             "sameAs": "doi:10.23729/fd-9428b6d1-e0a6-3bb6-b98c-a813d9180045#jupyter/setup.sh",
             "sha256": "8783bfbf37e38f2bdcc7bd8ceb3b316d411b79fb138db33260186801f6534330"
@@ -260,6 +269,7 @@
             "@id": "dataset/rstudio/README",
             "@type": "File",
             "contentSize": "196",
+            "identifier": "doi:10.23729/fd-9428b6d1-e0a6-3bb6-b98c-a813d9180045#rstudio/README",
             "name": "rstudio/README",
             "sameAs": "doi:10.23729/fd-9428b6d1-e0a6-3bb6-b98c-a813d9180045#rstudio/README",
             "sha256": "91830006fbf69866b00f1beaaf0a8e77e53db73c3cf48fa046699b324997e662"
@@ -268,6 +278,7 @@
             "@id": "dataset/rstudio/penguins.Rmd",
             "@type": "File",
             "contentSize": "1090",
+            "identifier": "doi:10.23729/fd-9428b6d1-e0a6-3bb6-b98c-a813d9180045#rstudio/penguins.Rmd",
             "name": "rstudio/penguins.Rmd",
             "sameAs": "doi:10.23729/fd-9428b6d1-e0a6-3bb6-b98c-a813d9180045#rstudio/penguins.Rmd",
             "sha256": "24a898b4a1c7aca7e51d74f6d2b16e0e87ecd95a7ea26d14b8aac692195619d8"
@@ -276,6 +287,7 @@
             "@id": "dataset/rstudio/penguins.Rproj",
             "@type": "File",
             "contentSize": "205",
+            "identifier": "doi:10.23729/fd-9428b6d1-e0a6-3bb6-b98c-a813d9180045#rstudio/penguins.Rproj",
             "name": "rstudio/penguins.Rproj",
             "sameAs": "doi:10.23729/fd-9428b6d1-e0a6-3bb6-b98c-a813d9180045#rstudio/penguins.Rproj",
             "sha256": "3a81ccc25a62f1a31c7d3404389935ced50831abea5e848408745ad1a1bf6126"
@@ -284,6 +296,7 @@
             "@id": "dataset/rstudio/setup.sh",
             "@type": "File",
             "contentSize": "2224",
+            "identifier": "doi:10.23729/fd-9428b6d1-e0a6-3bb6-b98c-a813d9180045#rstudio/setup.sh",
             "name": "rstudio/setup.sh",
             "sameAs": "doi:10.23729/fd-9428b6d1-e0a6-3bb6-b98c-a813d9180045#rstudio/setup.sh",
             "sha256": "5184ded0bcb42c0649c4aacdbba01a6f0e08b8640788691f2ee0b5800dba5f3f"
@@ -367,7 +380,7 @@
                 "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
             },
             "name": "ro-crate-preview.html",
-            "sha256": "fa375b59fc697005b4f0e0d54be79c95a9d39f8eff867d2b435696d8b45e7195"
+            "sha256": "de573358d4b64bca526f9bed8a21675aeb4768d4f5389ea66f8fde52b259865a"
         },
         {
             "@id": "urn:nbn:fi:att:data-catalog-ida",

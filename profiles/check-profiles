@@ -30,7 +30,7 @@ SCRIPT=$(basename "$SCRIPT_PATHNAME")
 ROOT=$(dirname "$SCRIPT_DIR")
 
 USAGE="
-Validate example RO-Crates against profiles for FairdataDataset and FairdataDatasetDistribution
+Validate example RO-Crates against profiles
 
 Usage: $SCRIPT
        $SCRIPT -h
@@ -58,7 +58,7 @@ cd "$ROOT" || exit 1
 
 source "venv/bin/activate"
 
-for PROFILE in "FairdataDataset" "FairdataDatasetDistribution"; do
+for PROFILE in "FairdataDataset" "FairdataDatasetDistribution" "DatasetDistribution"; do
 
     export PROFILE_ROOT="$ROOT/profiles/www/$PROFILE/$VERSION"
     export EXAMPLE_JSON="$PROFILE_ROOT/example.json"

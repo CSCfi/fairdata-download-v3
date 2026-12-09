@@ -16,10 +16,10 @@
 # @license GNU Affero General Public License, version 3
 # @link https://www.csc.fi/
 # ----------------------------------------------------------------------------------
-# Flattens a Fairdata Download Service attached dataset package, in place,
-# into a simplified, traditional single-root attached RO-Crate containing only
-# the originally published dataset content, and the minimal ro-crate-metadata.json
-# and ro-crate-preview.html files.
+# Flattens a Fairdata Download Service attached dataset package conforming to the
+# FairdataDatasetDistribution profile, in place, into a simplified, traditional
+# single-root attached RO-Crate containing only the originally published dataset
+# content, and the minimal ro-crate-metadata.json and ro-crate-preview.html files.
 #
 # This is for ingestion into third-party repositories/services (e.g. Zenodo) that
 # expect a plain, single-root attached RO-Crate and cannot correctly interpret the
@@ -69,7 +69,7 @@
 # bash 4+.
 #
 #--------------------------------------------------------------------------------
-# NOTE: This script was created with the assistance of AI (claude)
+# NOTE: This script was created with the assistance of AI (claude, gemini)
 #--------------------------------------------------------------------------------
 
 set -euo pipefail
@@ -94,12 +94,13 @@ attached RO-Crate (e.g. Zenodo).
 EOF
 }
 
-if [ "$1" = "-h" ]; then
+if [ "$#" -eq 0 ] || [ "$1" = "-h" ]; then
     usage
-    exit
+    exit 0
 fi
 
 PATHNAME="$1"
+SKIP_CONFIRM="${2:-}"
 
 if [ -z "$PATHNAME" ]; then
     echo "$SCRIPT: Error: PATHNAME must be defined" >&2
@@ -115,8 +116,6 @@ cd "$PATHNAME" || {
     echo "$SCRIPT: Error: failed to change directory to PATHNAME '$PATHNAME'" >&2
     exit 1
 }
-
-SKIP_CONFIRM="$2"
 
 #--------------------------------------------------------------------------------
 # Verify all required commands/utilities are available before doing anything
@@ -219,11 +218,11 @@ if [ -f "$PREVIEW_HTML" ]; then
         { print }
     ' "$PREVIEW_HTML" > "$TMP_PREVIEW"
 
-    if grep -q "dataset_package_documentation" "$TMP_PREVIEW"; then
-        echo "$SCRIPT: warning: could not find/remove the dataset_package_documentation element in $PREVIEW_HTML; leaving it unchanged" >&2
+    if ! grep -q "dataset_package_documentation" "$PREVIEW_HTML"; then
+        echo "$SCRIPT: Warning: no dataset_package_documentation element found in $PREVIEW_HTML; leaving it unchanged" >&2
         rm -f "$TMP_PREVIEW"
-    elif ! grep -q "dataset_package_documentation" "$PREVIEW_HTML"; then
-        echo "$SCRIPT: warning: no dataset_package_documentation element found in $PREVIEW_HTML; leaving it unchanged" >&2
+    elif grep -q "dataset_package_documentation" "$TMP_PREVIEW"; then
+        echo "$SCRIPT: Warning: could not remove dataset_package_documentation element in $PREVIEW_HTML; leaving it unchanged" >&2
         rm -f "$TMP_PREVIEW"
     else
         mv -f "$TMP_PREVIEW" "$PREVIEW_HTML"
@@ -246,25 +245,19 @@ trap 'rm -f "$TMP_METADATA"' EXIT
 # has no package resource files.
 PACKAGE_RESOURCE_FILES+=("ro-crate-preview.html")
 RESOURCE_IDS_JSON=$(printf '%s\n' "${PACKAGE_RESOURCE_FILES[@]+"${PACKAGE_RESOURCE_FILES[@]}"}" | jq -R . | jq -s .)
+FAIRDATA_PROFILE_PREFIX="https://download.fairdata.fi/profiles/"
 
 jq \
+    --indent 4 \
     --argjson resource_ids "$RESOURCE_IDS_JSON" \
+    --arg profile_prefix "$FAIRDATA_PROFILE_PREFIX" \
     '
     def unprefix: sub("^dataset/"; "");
 
-    # Ids of entities to remove outright: the package-level root Dataset, the
-    # dataset-package-resources grouping entity, its file members (but never
-    # the RO-Crate metadata file descriptor itself, which is kept and
-    # rewritten below), and ro-crate-preview.html -- kept on disk, but
-    # omitted from the metadata graph entirely per RO-Crate 1.2 convention.
     ( $resource_ids + ["./", "ro-crate-preview.html"] ) as $remove_ids
 
     | (.["@graph"] | map(select((.["@id"] as $id | ($remove_ids | index($id))) == null))) as $kept
 
-    # Promote dataset/ to the crate root, strip the "dataset/" prefix from
-    # promoted File @id values, and drop the now-redundant "mainEntity"
-    # pointer from the RO-Crate metadata file descriptor (root and
-    # mainEntity are now one and the same).
     | ($kept
         | map(
             if .["@id"] == "dataset/" then
@@ -276,6 +269,11 @@ jq \
             else
                 .
             end
+            | if (.conformsTo? | type) == "array" then
+                .conformsTo |= map(select(((.["@id"] // "") | startswith($profile_prefix)) | not))
+              else
+                .
+              end
         )
         | map(
             if .["@id"] == "./" and .["@type"] == "Dataset" then
@@ -286,10 +284,6 @@ jq \
         )
       ) as $renamed
 
-    # Prune contextual entities no longer referenced by anything (e.g. a
-    # license used only by a now-removed package resource file), while
-    # always keeping File entities, the promoted root Dataset, and the
-    # RO-Crate metadata file descriptor itself.
     | ( [ $renamed[] | del(.["@id"]) | .. | objects | select(has("@id")) | .["@id"] ] | unique ) as $referenced
     | ( $renamed
         | map(select(

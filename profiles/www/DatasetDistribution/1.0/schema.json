@@ -1,0 +1,320 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://w3id.org/ro/crate/profiles/DatasetDistribution/1.0/schema.json",
+  "title": "Dataset Distribution RO-Crate Metadata Schema",
+  "description": "Structural JSON Schema for an attached DatasetDistribution RO-Crate metadata document.",
+  "type": "object",
+  "required": ["@context", "@graph"],
+  "properties": {
+    "@context": {
+      "type": "array",
+      "minItems": 1,
+      "contains": {
+        "const": "https://w3id.org/ro/crate/1.2/context"
+      }
+    },
+    "@graph": {
+      "type": "array",
+      "minItems": 2,
+      "allOf": [
+        {
+          "contains": {
+            "$ref": "#/$defs/RoCrateMetadataDescriptor"
+          }
+        },
+        {
+          "contains": {
+            "$ref": "#/$defs/DatasetDistributionRoot"
+          }
+        }
+      ],
+      "items": {
+        "allOf": [
+          {
+            "type": "object",
+            "required": ["@id", "@type"],
+            "properties": {
+              "@id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "@type": {
+                "oneOf": [
+                  { "type": "string", "minLength": 1 },
+                  {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": { "type": "string", "minLength": 1 }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "@id": { "const": "./" }
+              },
+              "required": ["@id"]
+            },
+            "then": {
+              "$ref": "#/$defs/DatasetDistributionRoot"
+            }
+          },
+          {
+            "if": {
+              "allOf": [
+                {
+                  "properties": {
+                    "@type": {
+                      "oneOf": [
+                        { "const": "File" },
+                        {
+                          "type": "array",
+                          "contains": { "const": "File" }
+                        }
+                      ]
+                    }
+                  },
+                  "required": ["@type"]
+                },
+                {
+                  "properties": {
+                    "@id": { "const": "ro-crate-metadata.json.sha256" }
+                  },
+                  "required": ["@id"]
+                }
+              ]
+            },
+            "then": {
+              "$ref": "#/$defs/MetadataSha256File"
+            }
+          },
+          {
+            "if": {
+              "allOf": [
+                {
+                  "properties": {
+                    "@type": {
+                      "oneOf": [
+                        { "const": "File" },
+                        {
+                          "type": "array",
+                          "contains": { "const": "File" }
+                        }
+                      ]
+                    }
+                  },
+                  "required": ["@type"]
+                },
+                {
+                  "not": {
+                    "properties": {
+                      "@id": { "const": "ro-crate-metadata.json.sha256" }
+                    },
+                    "required": ["@id"]
+                  }
+                }
+              ]
+            },
+            "then": {
+              "$ref": "#/$defs/DistributionFile"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "IsoDate": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "IsoDateOrDateTimeZulu": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}(T[0-9]{2}:[0-9]{2}:[0-9]{2}Z)?$"
+    },
+    "ByteSize": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)$"
+    },
+    "Sha256Hex": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "RelativePathNoLeadingSlash": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[^/].*$"
+    },
+    "IdRef": {
+      "type": "object",
+      "required": ["@id"],
+      "properties": {
+        "@id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": true
+    },
+    "IdRefOrArray": {
+      "oneOf": [
+        { "$ref": "#/$defs/IdRef" },
+        {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/IdRef" }
+        }
+      ]
+    },
+    "RoCrateMetadataDescriptor": {
+      "type": "object",
+      "required": ["@id", "@type", "about", "conformsTo"],
+      "properties": {
+        "@id": { "const": "ro-crate-metadata.json" },
+        "@type": {
+          "oneOf": [
+            { "const": "CreativeWork" },
+            {
+              "type": "array",
+              "contains": { "const": "CreativeWork" }
+            }
+          ]
+        },
+        "about": {
+          "type": "object",
+          "required": ["@id"],
+          "properties": {
+            "@id": { "const": "./" }
+          }
+        },
+        "conformsTo": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/IdRef" }
+        }
+      }
+    },
+    "DatasetDistributionRoot": {
+      "type": "object",
+      "required": [
+        "@id",
+        "@type",
+        "name",
+        "description",
+        "datePublished",
+        "identifier",
+        "url",
+        "author",
+        "copyrightHolder",
+        "publisher",
+        "license",
+        "hasPart"
+      ],
+      "properties": {
+        "@id": { "const": "./" },
+        "@type": {
+          "oneOf": [
+            { "const": "Dataset" },
+            {
+              "type": "array",
+              "contains": { "const": "Dataset" }
+            }
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dateCreated": {
+          "$ref": "#/$defs/IsoDateOrDateTimeZulu"
+        },
+        "dateModified": {
+          "$ref": "#/$defs/IsoDateOrDateTimeZulu"
+        },
+        "datePublished": {
+          "$ref": "#/$defs/IsoDate"
+        },
+        "identifier": {
+          "oneOf": [
+            { "type": "string", "minLength": 1 },
+            { "$ref": "#/$defs/IdRef" }
+          ]
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https?://.+"
+        },
+        "author": { "$ref": "#/$defs/IdRefOrArray" },
+        "copyrightHolder": { "$ref": "#/$defs/IdRefOrArray" },
+        "publisher": { "$ref": "#/$defs/IdRefOrArray" },
+        "license": { "$ref": "#/$defs/IdRefOrArray" },
+        "hasPart": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/IdRef" }
+        }
+      }
+    },
+    "MetadataSha256File": {
+      "type": "object",
+      "required": ["@id", "@type", "name"],
+      "not": {
+        "anyOf": [
+          { "required": ["contentSize"] },
+          { "required": ["sha256"] }
+        ]
+      },
+      "properties": {
+        "@id": { "const": "ro-crate-metadata.json.sha256" },
+        "@type": {
+          "oneOf": [
+            { "const": "File" },
+            {
+              "type": "array",
+              "contains": { "const": "File" }
+            }
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "DistributionFile": {
+      "type": "object",
+      "required": ["@id", "@type", "name", "contentSize", "sha256", "identifier"],
+      "properties": {
+        "@id": { "$ref": "#/$defs/RelativePathNoLeadingSlash" },
+        "@type": {
+          "oneOf": [
+            { "const": "File" },
+            {
+              "type": "array",
+              "contains": { "const": "File" }
+            }
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "contentSize": { "$ref": "#/$defs/ByteSize" },
+        "sha256": { "$ref": "#/$defs/Sha256Hex" },
+        "identifier": {
+          "oneOf": [
+            { "type": "string", "minLength": 1 },
+            { "$ref": "#/$defs/IdRef" }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -87,6 +87,7 @@ def write_preview_html(
     output_dir: Path,
     title: str,
     profile: str,
+    include_links: bool = True,
 ) -> Path:
     md_text = md_path.read_text(encoding="utf-8")
     raw_body_html = md.render(md_text)
@@ -98,23 +99,26 @@ def write_preview_html(
     safe_title = escape(title)
     safe_profile_type = escape(PROFILE_TYPE_URI)
 
-    links = Markup(
-        '        <p class="ro-crate-metadata-link">\n'
-        '            <a href="example.json" type="application/ld+json" target="_blank">Example</a>\n'
-        "        </p>"
-        '        <p class="ro-crate-metadata-link">\n'
-        '            <a href="ro-crate-metadata.json" type="application/ld+json" target="_blank">Profile RO-Crate Metadata (JSON-LD)</a>\n'
-        "        </p>"
-        '        <p class="ro-crate-metadata-link">\n'
-        '            <a href="schema.json" type="application/schema+json" target="_blank">Profile JSON Schema <span style="color: red; font-size: 0.6em; vertical-align: text-top;">[experimental]</span></a>\n'
-        "        </p>"
-        '        <p class="ro-crate-metadata-link">\n'
-        '            <a href="shacl.ttl" type="text/turtle" target="_blank">Profile SHACL <span style="color: red; font-size: 0.6em; vertical-align: text-top;">[experimental]</span></a>\n'
-        "        </p>"
-        '        <p class="ro-crate-metadata-link">\n'
-        '            <a href="../{profile}-{version}.zip" type="application/zip">Download (ZIP)</a>\n'
-        "        </p>"
-    ).format(profile=profile, version=VERSION)
+    if include_links:
+        links = Markup(
+            '        <p class="ro-crate-metadata-link">\n'
+            '            <a href="example.json" type="application/ld+json" target="_blank">Example</a>\n'
+            "        </p>"
+            '        <p class="ro-crate-metadata-link">\n'
+            '            <a href="ro-crate-metadata.json" type="application/ld+json" target="_blank">Profile RO-Crate Metadata (JSON-LD)</a>\n'
+            "        </p>"
+            '        <p class="ro-crate-metadata-link">\n'
+            '            <a href="schema.json" type="application/schema+json" target="_blank">Profile JSON Schema <span style="color: red; font-size: 0.6em; vertical-align: text-top;">[experimental]</span></a>\n'
+            "        </p>"
+            '        <p class="ro-crate-metadata-link">\n'
+            '            <a href="shacl.ttl" type="text/turtle" target="_blank">Profile SHACL <span style="color: red; font-size: 0.6em; vertical-align: text-top;">[experimental]</span></a>\n'
+            "        </p>"
+            '        <p class="ro-crate-metadata-link">\n'
+            '            <a href="../{profile}-{version}.zip" type="application/zip">Download (ZIP)</a>\n'
+            "        </p>"
+        ).format(profile=profile, version=VERSION)
+    else:
+        links = ""
 
     footer_html = Markup(
         '    <footer style="text-align: center;">\n'
@@ -340,6 +344,82 @@ profile = Profile(
     )
 
 profile_name = "FairdataDatasetDistribution"
+output_root_dir = script_dir / "www" / profile_name
+output_dir = output_root_dir / VERSION
+output_dir.mkdir(parents=True, exist_ok=True)
+md_source = script_dir / f"{profile_name}.md"
+
+with open(output_dir / "ro-crate-metadata.json", "w", encoding="utf-8") as f:
+    f.write(profile.ToROCrateJsonString(spaces = 4))
+write_preview_html(md_renderer, md_source, output_dir, title, profile_name)
+
+shutil.copy2(script_dir / f"{profile_name}.example.json", output_dir / "example.json")
+shutil.copy2(script_dir / f"{profile_name}.shacl.ttl", output_dir / "shacl.ttl")
+shutil.copy2(script_dir / f"{profile_name}.schema.json", output_dir / "schema.json")
+
+zip_basename = f"{profile_name}-{VERSION}"
+zip_filename = f"{zip_basename}.zip"
+zip_profile_dir(Path(output_dir), Path(output_root_dir / zip_filename), zip_basename)
+
+# Dataset Distribution
+
+specifications = [
+    TextualResource(
+        name = f"Dataset Distribution RO-Crate Profile Specification (v{VERSION})",
+        file_path = "ro-crate-preview.html",
+        encoding_format = "text/html",
+        root_data_entity_id = id
+    )
+]
+
+examples = [
+    TextualResource(
+        name = f"Dataset Distribution RO-Crate Profile Example (v{VERSION})",
+        file_path = "example.json",
+        encoding_format = "application/ld+json",
+        root_data_entity_id = id
+    )
+]
+
+constraints = [
+    TextualResource(
+        name = f"Dataset Distribution RO-Crate Profile SHACL (v{VERSION})",
+        file_path = "shacl.ttl",
+        encoding_format = "text/turtle",
+        root_data_entity_id = id
+    ),
+    TextualResource(
+        name = f"Dataset Distribution RO-Crate Profile JSON Schema (v{VERSION})",
+        file_path = "schema.json",
+        encoding_format = "application/schema+json",
+        root_data_entity_id = id
+    )
+]
+
+resourceDescriptors = [
+    Specification(specifications),
+    Example(examples),
+    Constraint(constraints)
+]
+
+title = "Dataset Distribution RO-Crate Profile"
+rootEntity = RootDataEntity(
+        id = id,
+        name = title,
+        description = "Profile defining a Dataset Distribution (attached dataset) Research Object Crate",
+        version = VERSION,
+        license = license,
+        used_types = types,
+        resource_descriptors = resourceDescriptors,
+        authors = authors
+    )
+
+profile = Profile(
+        rootEntity,
+        license = license
+    )
+
+profile_name = "DatasetDistribution"
 output_root_dir = script_dir / "www" / profile_name
 output_dir = output_root_dir / VERSION
 output_dir.mkdir(parents=True, exist_ok=True)

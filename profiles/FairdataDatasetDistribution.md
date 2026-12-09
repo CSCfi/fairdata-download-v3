@@ -12,6 +12,7 @@ The metadata description of the `FairdataDatasetDistribution` MUST include the f
 * name
 * description
 * datePublished
+* isBasedOn
 * url
 * author
 * copyrightHolder
@@ -19,7 +20,7 @@ The metadata description of the `FairdataDatasetDistribution` MUST include the f
 * license
 * hasPart
 
-The `FairdataDatasetDistribution` `@id` value MUST be "./" as stipulated by the RO-Crate specification.
+The `FairdataDatasetDistribution` `@id` value MUST be `"./"`.
 
 The `FairdataDatasetDistribution` `url` value MUST correspond to a URL which resolves to the official landing page of the published dataset.
 
@@ -31,13 +32,15 @@ All `FairdataDatasetDistribution` datetime values MUST be in ISO 8601 UTC Zulu f
 
 All `FairdataDatasetDistribution` date and datetime values MUST correspond to the relevant date(time) of the published dataset, not the RO-Crate.
 
-All `FairdataDatasetDistribution` `license` values MUST use the official, canonical URI of the license as specified by the license publisher as the `@id`; though each license description SHOULD include references to all useful alternative representations of the license, such as SPDX URLs.
+All `FairdataDatasetDistribution` `license` values MUST use the official, canonical URI of the license as specified by the license publisher as the `@id`.
+
+All `FairdataDatasetDistribution` `license` descriptions SHOULD define a `url` value which resolves to the officially published landing page of the license, and SHOULD include references to all useful alternative representations of the license, such as SPDX URLs.
 
 If the `FairdataDatasetDistribution` is derived from a detached `FairdataDataset`, then the following requirements also apply:
 
-The `FairdataDatasetDistribution` `name` value MUST equal the `name` value of the detached `FairdataDataset` from which it is derived, with the following appended: " (Fairdata Dataset Distribution)".
+The `FairdataDatasetDistribution` `name` value MUST equal the `name` value of the detached `FairdataDataset` from which it is derived, with the following appended: `" (Fairdata Dataset Distribution)"`.
 
-The `FairdataDatasetDistribution` `description` value MUST equal the `description` value of the detached `FairdataDataset` from which it is derived, with the following appended: "\n\n(Includes dataset distribution resources which are not part of the originally published dataset)".
+The `FairdataDatasetDistribution` `description` value MUST equal the `description` value of the detached `FairdataDataset` from which it is derived, with the following appended: `"\n\n(Includes dataset distribution resources which are not part of the originally published dataset)"`.
 
 The `FairdataDatasetDistribution` `url` value MUST equal the `url` value of the detached `FairdataDataset` from which it is derived.
 
@@ -47,7 +50,7 @@ The `FairdataDatasetDistribution` `creator` (and any other actor), `copyrightHol
 
 The `FairdataDatasetDistribution` MUST have a `hasPart` value which contains the following:
 
-    hasPart": [
+    "hasPart": [
         "README.html",
         "dataset/",
         "ro-crate-preview.html",
@@ -67,7 +70,7 @@ The `FairdataDatasetDistribution` MUST define one and only one `mainEntity` whic
 
 The `FairdataDatasetDistribution` `mainEntity` value MUST be exactly `{ "@id": "dataset/" }`
 
-A `FairdataDatasetDistribution` `isBasedOn` value MUST be defined and MUST be equal to the canonical persistent dataset identifier of the published dataset corresponding to the `mainEntity` `FairdataDataset`.
+The `FairdataDatasetDistribution` `isBasedOn` value MUST be equal to the canonical persistent dataset identifier of the published dataset corresponding to the `mainEntity` `FairdataDataset`.
 
 The content of the published dataset corresponding to the `mainEntity` `FairdataDatset` MUST be exclusively and fully contained within a `dataset/` subdirectory.
 
@@ -75,9 +78,11 @@ The content of the published dataset corresponding to the `mainEntity` `Fairdata
 
 The metadata of the `mainEntity` `FairdataDataset` MUST conform to the [`FairdataDataset` RO-Crate profile](/profiles/FairdataDataset), unless specified otherwise herein.
 
-The `mainEntity` `FairdataDataset` MUST have a `hasPart` list which includes every file included in the published dataset content, and which must exist in the `dataset/` subdirectory, where the `@id` for each included file MUST correspond to the relative pathname of the file within the attached dataset RO-Crate starting with `dataset/`.
+The `mainEntity` `FairdataDataset` MUST have a `hasPart` list which includes every file included in the published dataset content, and which must exist in the `dataset/` subdirectory.
 
 ## Main Entity Fairdata Dataset File Metadata Requirements
+
+Every `mainEntity` `FairdataDataset` `File` description MUST define the `@id` of the file as the relative pathname of the file within the attached dataset RO-Crate starting with `dataset/`.
 
 Every `mainEntity` `FairdataDataset` `File` description MUST define the `name` of the file, which should correspond to the relative pathname of the file within the published dataset scope, excluding the `dataset/` prefix.
 
@@ -89,7 +94,7 @@ If the `FairdataDatasetDistribution` is derived from a detached `FairdataDataset
 
 The contents of the `hasPart` of the `mainEntity` `FairDataset` must be identical to that of the `FairDataset` from which the `FairdataDatasetDistribution` is derived.
 
-Every `mainEntity` `FairdataDataset` `File` description MUST define an `owl:sameAs` URI which corresponds to the canonical URI of the file which is equal to the `@id` of the file in the detached `Dataset` RO-Crate representation of the `FairdataDataset` from which the `FairdataDatasetDistribution` is derived.
+Every `mainEntity` `FairdataDataset` `File` description MUST define both an `identifier` and an `owl:sameAs` value which corresponds to the canonical URI of the file which is equal to the `@id` of the file in the detached `Dataset` RO-Crate representation of the `FairdataDataset` from which the `FairdataDatasetDistribution` is derived.
 
 Every `mainEntity` `FairdataDataset` `File` description MUST define the `name`, `contentSize`, and `sha256` of the file to be equal to the values defined for the same file in the `FairdataDataset` from which the `FairdataDatasetDistribution` is derived.
 
@@ -111,14 +116,14 @@ The file `README.html` MUST simply redirect to `ro-crate-preview.html`, providin
 
 ### validate.sh
 
-The file `validate.sh` MUST be a highly portable bash script which validates the full content of the `FairdataDatasetDistribution` use-copy directory tree, based on the manifest details provided by the `ro-crate-metadata.json` file and the `ro-crate-metadata.json.sha256` checksum.
+The file `validate.sh` MUST be a highly portable script which validates the full content of the `FairdataDatasetDistribution` use-copy directory tree, based on the manifest details provided by the `ro-crate-metadata.json` file and the `ro-crate-metadata.json.sha256` checksum.
 
 The script MUST:
 
-* verify that the `ro-crate-metadata.json` is valid based on the checksum stored in `ro-crate-metadata.json.sha256`
-* verify that all files listed in `ro-crate-metadata.json` are present
-* verify that each file matches the checksum specified in `ro-crate-metadata.json`
-* verify that there are no unexpected files present which are not included in `ro-crate-metadata.json`
+* verify that the `ro-crate-metadata.json` file is valid based on the checksum stored in `ro-crate-metadata.json.sha256`
+* verify that every `File` resource described in `ro-crate-metadata.json` is present
+* verify that every `File` resource present matches the checksum specified in its description in `ro-crate-metadata.json`
+* verify that there are no files present which do not have a `File` resource description in `ro-crate-metadata.json`
 
 Any errors MUST be reported by the script accordingly, else the script MUST report that the use copy is valid.
 
