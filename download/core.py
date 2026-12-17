@@ -353,6 +353,15 @@ def decode_signed_token(token_secret: str, token: str) -> dict:
     return payload
 
 
+def _build_metax_headers() -> dict[str, str]:
+    # Be clear in Metax requests that they are from the download service
+    headers = {"User-Agent": "Fairdata-Download-Service/3 (+https://www.fairdata.fi/)"}
+    metax_pass = os.getenv("METAX_PASS")
+    if metax_pass:
+        headers["Authorization"] = f"Token {metax_pass}"
+    return headers
+
+
 def fetch_metax_dataset(dataset_id: str) -> dict:
     """
     Fetches dataset metadata from Metax or local test files.
@@ -368,10 +377,7 @@ def fetch_metax_dataset(dataset_id: str) -> dict:
                 return json.load(f)
 
     metax_url = get_required_env_var("METAX_URL").rstrip("/")
-    metax_pass = os.getenv("METAX_PASS")
-    headers = {}
-    if metax_pass:
-        headers["Authorization"] = f"Token {metax_pass}"
+    headers = _build_metax_headers()
 
     url = f"{metax_url}/datasets/{dataset_id}"
     response = requests.get(url, headers=headers)
@@ -400,10 +406,7 @@ def fetch_metax_dataset_files(dataset_id: str) -> list[dict]:
                 return json.load(f)
 
     metax_url = get_required_env_var("METAX_URL").rstrip("/")
-    metax_pass = os.getenv("METAX_PASS")
-    headers = {}
-    if metax_pass:
-        headers["Authorization"] = f"Token {metax_pass}"
+    headers = _build_metax_headers()
 
     url = f"{metax_url}/datasets/{dataset_id}/files?pagination=false"
     response = requests.get(url, headers=headers)
