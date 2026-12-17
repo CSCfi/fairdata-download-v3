@@ -14,11 +14,13 @@
         {
             "@id": "ro-crate-preview.html",
             "@type": "File",
-            "name": "Fairdata Dataset Distribution RO-Crate Profile Specification (v1.0)",
+            "name": "Fairdata Dataset Distribution RO-Crate Profile Specification v1.0",
             "encodingFormat": "text/html",
             "about": {
                 "@id": "./"
-            }
+            },
+            "contentSize": "18021",
+            "sha256": "a1aae2e6f6eddc8e1031fd0a5763834fa5a8506b8815328e3c034d4c602e8386"
         },
         {
             "@id": "https://schema.org/CreativeWork",
@@ -38,32 +40,82 @@
         {
             "@id": "example.json",
             "@type": "File",
-            "name": "Fairdata Dataset Distribution RO-Crate Profile Example (v1.0)",
+            "name": "Fairdata Dataset Distribution RO-Crate Profile Example v1.0",
             "encodingFormat": "application/ld+json",
             "about": {
                 "@id": "./"
-            }
+            },
+            "contentSize": "18060",
+            "sha256": "950fe237903d174110d029b4fb9d4ef074b1a7a0c631a774f7ffae0f44649248"
         },
         {
             "@id": "shacl.ttl",
             "@type": "File",
-            "name": "Fairdata Dataset Distribution RO-Crate Profile SHACL (v1.0)",
+            "name": "Fairdata Dataset Distribution RO-Crate Profile SHACL v1.0",
             "encodingFormat": "text/turtle",
             "about": {
                 "@id": "./"
-            }
+            },
+            "contentSize": "17135",
+            "sha256": "08e027d05ca440e8223adc3c115999e7ef0cc650f80780bfa6557e9b6bcfbbbe"
         },
         {
             "@id": "schema.json",
             "@type": "File",
-            "name": "Fairdata Dataset Distribution RO-Crate Profile JSON Schema (v1.0)",
+            "name": "Fairdata Dataset Distribution RO-Crate Profile JSON Schema v1.0",
             "encodingFormat": "application/schema+json",
             "about": {
                 "@id": "./"
-            }
+            },
+            "contentSize": "24734",
+            "sha256": "702f4394ecd333508d31a0d357535296523ade8085e430db8bd7f600e9febe05"
         },
         {
-            "@id": "#hasSpecification",
+            "@id": "validate.py",
+            "@type": "File",
+            "name": "Example Manifest Validation Script v1.0 (Python)",
+            "encodingFormat": "text/plain",
+            "about": {
+                "@id": "./"
+            },
+            "contentSize": "11577",
+            "sha256": "c84e6be63d87ce5f8dbe8caeff1dd5f4164e5bde8bd6f2c32b8a930fa3869187"
+        },
+        {
+            "@id": "validate.sh",
+            "@type": "File",
+            "name": "Example Manifest Validation Script v1.0 (Bash)",
+            "encodingFormat": "text/plain",
+            "about": {
+                "@id": "./"
+            },
+            "contentSize": "12846",
+            "sha256": "822485c6b7e94447ce209d15b95705f9871cf821df78cb56addc2edd6d6a021d"
+        },
+        {
+            "@id": "validate.ps1",
+            "@type": "File",
+            "name": "Example Manifest Validation Script v1.0 (Powershell)",
+            "encodingFormat": "text/plain",
+            "about": {
+                "@id": "./"
+            },
+            "contentSize": "11701",
+            "sha256": "e03c4c45b8a8e8a884ca67993eaa495001c81d671f50b1be2e305901a0a2645d"
+        },
+        {
+            "@id": "flatten-ro-crate.py",
+            "@type": "File",
+            "name": "Example FairdataDatasetDistribution RO-Crate Flattening Script v1.0 (Python)",
+            "encodingFormat": "text/plain",
+            "about": {
+                "@id": "./"
+            },
+            "contentSize": "14823",
+            "sha256": "c568879cc9ae52587dcd298acddb0f1e63261350d2b36012d7844526f5bd3827"
+        },
+        {
+            "@id": "#hasSpecification_1",
             "@type": "ResourceDescriptor",
             "hasRole": {
                 "@id": "http://www.w3.org/ns/dx/prof/role/specification"
@@ -94,6 +146,27 @@
                 },
                 {
                     "@id": "schema.json"
+                }
+            ]
+        },
+        {
+            "@id": "#hasSpecification_2",
+            "@type": "ResourceDescriptor",
+            "hasRole": {
+                "@id": "http://www.w3.org/ns/dx/prof/role/specification"
+            },
+            "hasArtifact": [
+                {
+                    "@id": "validate.py"
+                },
+                {
+                    "@id": "validate.sh"
+                },
+                {
+                    "@id": "validate.ps1"
+                },
+                {
+                    "@id": "flatten-ro-crate.py"
                 }
             ]
         },
@@ -133,20 +206,35 @@
                 },
                 {
                     "@id": "schema.json"
+                },
+                {
+                    "@id": "validate.py"
+                },
+                {
+                    "@id": "validate.sh"
+                },
+                {
+                    "@id": "validate.ps1"
+                },
+                {
+                    "@id": "flatten-ro-crate.py"
                 }
             ],
             "hasResource": [
                 {
-                    "@id": "#hasSpecification"
+                    "@id": "#hasSpecification_1"
                 },
                 {
                     "@id": "#hasExample"
                 },
                 {
                     "@id": "#hasConstraint"
+                },
+                {
+                    "@id": "#hasSpecification_2"
                 }
             ],
-            "datePublished": "2026-12-09T09:24:37.5648660Z",
+            "datePublished": "2026-12-17T10:58:14.1865500Z",
             "isProfileOf": {
                 "@id": "https://w3id.org/ro/crate/1.2"
             }
@@ -160,9 +248,14 @@
             "license": {
                 "@id": "https://www.gnu.org/licenses/agpl-3.0.html"
             },
-            "conformsTo": {
-                "@id": "https://w3id.org/ro/crate/1.2"
-            }
+            "conformsTo": [
+                {
+                    "@id": "https://w3id.org/ro/crate/1.2"
+                },
+                {
+                    "@id": "https://download.fairdata.fi/profiles/Manifest/1.0"
+                }
+            ]
         }
     ]
 }

@@ -48,7 +48,7 @@
         <h2 id="package">Dataset Package Organization</h2>
         <p>
             A Fairdata dataset package is organized as a <a href="#ro-crate">Research Object Crate (RO-Crate)</a>, 
-            which bundles the dataset content together with rich metadata, essential
+            which bundles dataset content together with rich metadata, essential
             documentation and other non-dataset resources facilitating distribution
             and consumption of the dataset content:
         </p>
@@ -73,7 +73,7 @@
                         </table>
                         <table>
                             <tr>
-                                <td style="width: 26em;" class="label" rowspan="5">Documentation, Metadata, and Validation</td>
+                                <td style="width: 26em;" class="label" rowspan="5">Documentation, Metadata, and Utilities</td>
                                 <td>README.html</td>
                             </tr>
                             <tr>
@@ -86,7 +86,7 @@
                                 <td>ro-crate-metadata.json.sha256</td>
                             </tr>
                             <tr>
-                                <td>validate.sh</td>
+                                <td>utilities/</td>
                             </tr>
                         </table>
                     </td>
@@ -150,43 +150,56 @@
 
         <h2 id="validation">Dataset Package Validation</h3>
         <p>
-            A platform portable validation script is provided as part of every Fairdata dataset package, comprised
-            of a <a href="https://www.gnu.org/software/bash/" target="_blank">Bash</a> script, which can be executed
-            against the downloaded dataset package.
+            A selection of platform portable validation scripts is provided as part of every Fairdata dataset package,
+            which can be executed against the downloaded dataset package.
         </p>
         <p>
-            The script can only be executed against copies of dataset packages which have been downloaded to local
-            storage. It cannot be used to validate dataset packages which are mounted as a read-only share, nor is
-            validation necessary for mounted read-only shares as they cannot be modified by external clients and
-            their validity is ensured by the Fairdata Download Service.
-        </p>
-        <p>
-            To validate a locally stored Fairdata dataset package, simply execute the validation script using the following
-            command from the root of the dataset package:
-        </p>
-        <p>
-            <code>bash validate.sh</code>
-        </p>
-        <p>
-            The script will:
+            The validation script will:
         </p>
         <ul>
             <li>
-                verify that all files listed in <code>ro-crate-metadata.json</code> are present within the local copy
-                of the dataset package
+                Verify that the <code>ro-crate-metadata.json</code> file containing all manifest details is valid
             </li>
             <li>
-                verify that each file within the local copy of the dataset package matches the checksum specified
-                in <code>ro-crate-metadata.json</code>
+                Verify that all files described in <code>ro-crate-metadata.json</code> are present within the local copy
             </li>
             <li>
-                verify that there are no unexpected files present in the local dataset package space which are not
-                included in <code>ro-crate-metadata.json</code>
+                Verify that each file within the local copy matches the manifest details specified in <code>ro-crate-metadata.json</code>
+            </li>
+            <li>
+                Verify that there are no unexpected files present in the local copy space which are not described in <code>ro-crate-metadata.json</code>
             </li>
         </ul>
         <p>
-            Any errors will be reported by the script accordingly, else the script will report that the
-            local copy of the dataset package is valid.
+            Any errors will be reported by the script accordingly, else the script will report that the local copy is valid.
+        </p>
+        <p>
+            The scripts can only be executed against copies of dataset packages which have been downloaded to local
+            storage. They cannot be used to validate dataset packages which are mounted as a read-only share, nor is
+            validation necessary for mounted read-only shares as the share cannot be modified by external clients and
+            their validity is ensured by the Fairdata Download Service.
+        </p>
+        <p>
+            To validate a locally stored Fairdata dataset package, simply execute the most appropriate validation script
+            for your operating system and configuration from within the root of the dataset package.
+        </p>
+        <h3>Linux, MacOS, or other POSIX environment with bash version 3.2 or later:</h3>
+        <p>
+            <code>cd &lt;dataset package root directory&gt;</code>
+            <br/>
+            <code>bash utilities/validate.sh</code>
+        </p>
+        <h3>Windows with Powershell version 5.1 or later:</h3>
+        <p>
+            <code>cd &lt;dataset package root directory&gt;</code>
+            <br/>
+            <code>powershell -NoProfile -ExecutionPolicy Bypass -File utilities\validate.ps1</code>
+        </p>
+        <h3>All platforms with Python version 3.9 or later:</h3>
+        <p>
+            <code>cd &lt;dataset package root directory&gt;</code>
+            <br/>
+            <code>python3 utilities/validate.py</code>
         </p>
 
     </main>

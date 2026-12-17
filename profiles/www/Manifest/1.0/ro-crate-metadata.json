@@ -1,0 +1,244 @@
+{
+    "@context": "https://w3id.org/ro/crate/1.2/context",
+    "@graph": [
+        {
+            "@id": "https://www.gnu.org/licenses/agpl-3.0.html",
+            "@type": "CreativeWork",
+            "name": "GNU Affero General Public License v3.0 or later"
+        },
+        {
+            "@id": "https://orcid.org/0009-0008-9425-4840",
+            "@type": "Person",
+            "name": "Patrick Stickler"
+        },
+        {
+            "@id": "ro-crate-preview.html",
+            "@type": "File",
+            "name": "Manifest RO-Crate Profile Specification v1.0",
+            "encodingFormat": "text/html",
+            "about": {
+                "@id": "./"
+            },
+            "contentSize": "12361",
+            "sha256": "5f25edf53a16750da9dd0fa70cec6e39e0ce9ff50b7abf37942bf3d7e8617841"
+        },
+        {
+            "@id": "https://schema.org/CreativeWork",
+            "@type": "DefinedTerm",
+            "name": "CreativeWork"
+        },
+        {
+            "@id": "https://schema.org/File",
+            "@type": "DefinedTerm",
+            "name": "File"
+        },
+        {
+            "@id": "http://www.w3.org/ns/dx/prof/Profile",
+            "@type": "DefinedTerm",
+            "name": "Profile"
+        },
+        {
+            "@id": "example.json",
+            "@type": "File",
+            "name": "Manifest RO-Crate Profile Example v1.0",
+            "encodingFormat": "application/ld+json",
+            "about": {
+                "@id": "./"
+            },
+            "contentSize": "13120",
+            "sha256": "6b44592b7ede2d19b5274f960109428628db072861a6308cdb5184622f670911"
+        },
+        {
+            "@id": "shacl.ttl",
+            "@type": "File",
+            "name": "Manifest RO-Crate Profile SHACL v1.0",
+            "encodingFormat": "text/turtle",
+            "about": {
+                "@id": "./"
+            },
+            "contentSize": "4131",
+            "sha256": "7f2da79a7e0ce4b1510b080534f95d4cb7a8a3c7db12c30447c5f2ca61ac2c6f"
+        },
+        {
+            "@id": "schema.json",
+            "@type": "File",
+            "name": "Manifest RO-Crate Profile JSON Schema v1.0",
+            "encodingFormat": "application/schema+json",
+            "about": {
+                "@id": "./"
+            },
+            "contentSize": "5350",
+            "sha256": "7d007a2a9b37ad998f54d3a58df9c6e636eba828ac25a77866f1320421e8d3bc"
+        },
+        {
+            "@id": "validate.py",
+            "@type": "File",
+            "name": "Example Manifest Validation Script v1.0 (Python)",
+            "encodingFormat": "text/plain",
+            "about": {
+                "@id": "./"
+            },
+            "contentSize": "11577",
+            "sha256": "c84e6be63d87ce5f8dbe8caeff1dd5f4164e5bde8bd6f2c32b8a930fa3869187"
+        },
+        {
+            "@id": "validate.sh",
+            "@type": "File",
+            "name": "Example Manifest Validation Script v1.0 (Bash)",
+            "encodingFormat": "text/plain",
+            "about": {
+                "@id": "./"
+            },
+            "contentSize": "12846",
+            "sha256": "822485c6b7e94447ce209d15b95705f9871cf821df78cb56addc2edd6d6a021d"
+        },
+        {
+            "@id": "validate.ps1",
+            "@type": "File",
+            "name": "Example Manifest Validation Script v1.0 (Powershell)",
+            "encodingFormat": "text/plain",
+            "about": {
+                "@id": "./"
+            },
+            "contentSize": "11701",
+            "sha256": "e03c4c45b8a8e8a884ca67993eaa495001c81d671f50b1be2e305901a0a2645d"
+        },
+        {
+            "@id": "#hasSpecification_1",
+            "@type": "ResourceDescriptor",
+            "hasRole": {
+                "@id": "http://www.w3.org/ns/dx/prof/role/specification"
+            },
+            "hasArtifact": {
+                "@id": "ro-crate-preview.html"
+            }
+        },
+        {
+            "@id": "#hasExample",
+            "@type": "ResourceDescriptor",
+            "hasRole": {
+                "@id": "http://www.w3.org/ns/dx/prof/role/example"
+            },
+            "hasArtifact": {
+                "@id": "example.json"
+            }
+        },
+        {
+            "@id": "#hasConstraint",
+            "@type": "ResourceDescriptor",
+            "hasRole": {
+                "@id": "http://www.w3.org/ns/dx/prof/role/constraints"
+            },
+            "hasArtifact": [
+                {
+                    "@id": "shacl.ttl"
+                },
+                {
+                    "@id": "schema.json"
+                }
+            ]
+        },
+        {
+            "@id": "#hasSpecification_2",
+            "@type": "ResourceDescriptor",
+            "hasRole": {
+                "@id": "http://www.w3.org/ns/dx/prof/role/specification"
+            },
+            "hasArtifact": [
+                {
+                    "@id": "validate.py"
+                },
+                {
+                    "@id": "validate.sh"
+                },
+                {
+                    "@id": "validate.ps1"
+                }
+            ]
+        },
+        {
+            "@id": "./",
+            "@type": [
+                "Dataset",
+                "Profile"
+            ],
+            "license": {
+                "@id": "https://www.gnu.org/licenses/agpl-3.0.html"
+            },
+            "name": "Manifest RO-Crate Profile",
+            "description": "Profile defining an attached Research Object Crate with Manifest",
+            "author": {
+                "@id": "https://orcid.org/0009-0008-9425-4840"
+            },
+            "version": "1.0",
+            "hasPart": [
+                {
+                    "@id": "ro-crate-preview.html"
+                },
+                {
+                    "@id": "https://schema.org/CreativeWork"
+                },
+                {
+                    "@id": "https://schema.org/File"
+                },
+                {
+                    "@id": "http://www.w3.org/ns/dx/prof/Profile"
+                },
+                {
+                    "@id": "example.json"
+                },
+                {
+                    "@id": "shacl.ttl"
+                },
+                {
+                    "@id": "schema.json"
+                },
+                {
+                    "@id": "validate.py"
+                },
+                {
+                    "@id": "validate.sh"
+                },
+                {
+                    "@id": "validate.ps1"
+                }
+            ],
+            "hasResource": [
+                {
+                    "@id": "#hasSpecification_1"
+                },
+                {
+                    "@id": "#hasExample"
+                },
+                {
+                    "@id": "#hasConstraint"
+                },
+                {
+                    "@id": "#hasSpecification_2"
+                }
+            ],
+            "datePublished": "2026-12-17T10:58:13.9768130Z",
+            "isProfileOf": {
+                "@id": "https://w3id.org/ro/crate/1.2"
+            }
+        },
+        {
+            "@id": "ro-crate-metadata.json",
+            "@type": "CreativeWork",
+            "about": {
+                "@id": "./"
+            },
+            "license": {
+                "@id": "https://www.gnu.org/licenses/agpl-3.0.html"
+            },
+            "conformsTo": [
+                {
+                    "@id": "https://w3id.org/ro/crate/1.2"
+                },
+                {
+                    "@id": "https://download.fairdata.fi/profiles/Manifest/1.0"
+                }
+            ]
+        }
+    ]
+}

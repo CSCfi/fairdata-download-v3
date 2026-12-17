@@ -24,6 +24,9 @@
 import re
 import shutil
 import zipfile
+import hashlib
+import json
+import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
 from markdown_it import MarkdownIt
@@ -37,11 +40,83 @@ VERSION = "1.0"
 #--------------------------------------------------------------------------------
 
 PROFILE_TYPE_URI = "http://www.w3.org/ns/dx/prof/Profile"
+MANIFEST_PROFILE_URI = f"https://download.fairdata.fi/profiles/Manifest/{VERSION}"
 
 _BLOCK_PRESERVE_RE = re.compile(
     r"(<(?:pre|textarea)\b[^>]*>.*?</(?:pre|textarea)>)",
     re.DOTALL | re.IGNORECASE,
 )
+
+
+def run_validate_py(crate_dir: Path) -> None:
+    result = subprocess.run(
+        ["python3", "validate.py"],
+        cwd=crate_dir,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    output = f"{result.stdout}{result.stderr}"
+
+    if result.returncode != 0 or "The RO-Crate is VALID according to the manifest details" not in output:
+        raise RuntimeError(
+            f"Validation failed for {crate_dir} (exit code {result.returncode})\n{output}"
+        )
+
+
+def add_conforms_to(node: dict, profile_iri: str) -> None:
+    target = {"@id": profile_iri}
+    existing = node.get("conformsTo")
+
+    if existing is None:
+        node["conformsTo"] = target
+    elif isinstance(existing, list):
+        if target not in existing:
+            existing.append(target)
+    else:
+        if existing != target:
+            node["conformsTo"] = [existing, target]
+
+
+def get_file_size_and_checksum(path: Path) -> tuple[str, str]:
+    h = hashlib.sha256()
+    size = 0
+    with path.open("rb") as f:
+        while chunk := f.read(65536):
+            size += len(chunk)
+            h.update(chunk)
+    return str(size), h.hexdigest()
+
+
+def write_manifest_crate(output_dir: Path, crate_json_str: str,) -> None:
+
+    data = json.loads(crate_json_str)
+
+    for node in data.get("@graph", []):
+        node_type = node.get("@type")
+        is_file = node_type == "File" or (isinstance(node_type, list) and "File" in node_type)
+        file_id = node.get("@id", "")
+
+        # ro-crate-metadata.json cannot contain its own post-write sha256;
+        # validate.py skips ro-crate-metadata.json.sha256 in the file loop.
+
+        if file_id == "ro-crate-metadata.json":
+            add_conforms_to(node, MANIFEST_PROFILE_URI)
+
+        if is_file and file_id and file_id != "ro-crate-metadata.json":
+            target = output_dir / file_id
+            if not target.is_file():
+                raise FileNotFoundError(f"Manifest file missing before checksum calculation: {target}")
+            size_str, digest = get_file_size_and_checksum(target)
+            node["contentSize"] = size_str
+            node["sha256"] = digest
+
+    metadata_path = output_dir / "ro-crate-metadata.json"
+    metadata_path.write_text(json.dumps(data, indent=4) + "\n", encoding="utf-8")
+
+    _, metadata_digest = get_file_size_and_checksum(metadata_path)
+    sha256_path = output_dir / "ro-crate-metadata.json.sha256"
+    sha256_path.write_text(f"{metadata_digest}\n", encoding="utf-8")
 
 
 def zip_profile_dir(source_dir: Path, zip_path: Path, archive_root: str) -> None:
@@ -100,23 +175,43 @@ def write_preview_html(
     safe_profile_type = escape(PROFILE_TYPE_URI)
 
     if include_links:
-        links = Markup(
-            '        <p class="ro-crate-metadata-link">\n'
-            '            <a href="example.json" type="application/ld+json" target="_blank">Example</a>\n'
-            "        </p>"
-            '        <p class="ro-crate-metadata-link">\n'
-            '            <a href="ro-crate-metadata.json" type="application/ld+json" target="_blank">Profile RO-Crate Metadata (JSON-LD)</a>\n'
-            "        </p>"
-            '        <p class="ro-crate-metadata-link">\n'
-            '            <a href="schema.json" type="application/schema+json" target="_blank">Profile JSON Schema <span style="color: red; font-size: 0.6em; vertical-align: text-top;">[experimental]</span></a>\n'
-            "        </p>"
-            '        <p class="ro-crate-metadata-link">\n'
-            '            <a href="shacl.ttl" type="text/turtle" target="_blank">Profile SHACL <span style="color: red; font-size: 0.6em; vertical-align: text-top;">[experimental]</span></a>\n'
-            "        </p>"
+        link_items = [
+            Markup(
+                '        <p class="ro-crate-metadata-link">\n'
+                '            <a href="example.json" type="application/ld+json">Example</a>\n'
+                '        </p>'
+                '        <p class="ro-crate-metadata-link">\n'
+                '            <a href="ro-crate-metadata.json" type="application/ld+json">Profile RO-Crate Metadata (JSON-LD)</a>\n'
+                '        </p>'
+                '        <p class="ro-crate-metadata-link">\n'
+                '            <a href="schema.json" type="application/schema+json">Profile JSON Schema <span style="color: red; font-size: 0.6em; vertical-align: text-top;">[experimental]</span></a>\n'
+                '        </p>'
+                '        <p class="ro-crate-metadata-link">\n'
+                '            <a href="shacl.ttl" type="text/turtle">Profile SHACL <span style="color: red; font-size: 0.6em; vertical-align: text-top;">[experimental]</span></a>\n'
+                '        </p>'
+                '        <p class="ro-crate-metadata-link">\n'
+                '            <a href="validate.py" type="text/plain">Example Manifest Validation Script (Python)</a>\n'
+                '        </p>'
+                '        <p class="ro-crate-metadata-link">\n'
+                '            <a href="validate.sh" type="text/plain">Example Manifest Validation Script (Bash)</a>\n'
+                '        </p>'
+                '        <p class="ro-crate-metadata-link">\n'
+                '            <a href="validate.ps1" type="text/plain">Example Manifest Validation Script (Powershell)</a>\n'
+                '        </p>'
+            )
+        ]
+        if profile == "FairdataDatasetDistribution":
+            link_items.append(Markup(
+                '        <p class="ro-crate-metadata-link">\n'
+                '            <a href="flatten-ro-crate.py" type="text/plain">Example RO-Crate Flattening Script (Python)</a>\n'
+                '        </p>'
+            ))
+        link_items.append(Markup(
             '        <p class="ro-crate-metadata-link">\n'
             '            <a href="../{profile}-{version}.zip" type="application/zip">Download (ZIP)</a>\n'
             "        </p>"
-        ).format(profile=profile, version=VERSION)
+        ).format(profile=profile, version=VERSION))
+        links = Markup("").join(link_items)
     else:
         links = ""
 
@@ -148,8 +243,10 @@ def write_preview_html(
         '            font-size: 1em;\n'
         '            line-height: 1.5;\n'
         '        }}\n'
-        '        .ro-crate-metadata-link {{\n'
-        '            font-size: 1.2em;\n'
+        '        code {{\n'
+        '            color: #6b6b6b;\n'
+        '            font-size: 1.15em;\n'
+        '            font-weight: 200;\n'
         '        }}\n'
         '        a {{\n'
         '            color: #0076a3;\n'
@@ -158,10 +255,11 @@ def write_preview_html(
         '        a:hover {{\n'
         '            text-decoration: underline;\n'
         '        }}\n'
-        '        code {{\n'
-        '            color: #6b6b6b;\n'
-        '            font-size: 1.15em;\n'
-        '            font-weight: 200;\n'
+        '        strong {{\n'
+        '            font-weight: 700;\n'
+        '        }}\n'
+        '        .ro-crate-metadata-link {{\n'
+        '            font-size: 1.2em;\n'
         '        }}\n'
         '    </style>\n'
         "</head>\n"
@@ -209,11 +307,15 @@ authors = [
 id = "./"
 license = License(iri = "https://www.gnu.org/licenses/agpl-3.0.html", name = "GNU Affero General Public License v3.0 or later")
 
-# Fairdata Dataset
+#---
+
+title = "Manifest RO-Crate Profile"
+
+print(f"Generating {title}")
 
 specifications = [
     TextualResource(
-        name = f"Fairdata Dataset RO-Crate Profile Specification (v{VERSION})",
+        name = f"Manifest RO-Crate Profile Specification v{VERSION}",
         file_path = "ro-crate-preview.html",
         encoding_format = "text/html",
         root_data_entity_id = id
@@ -222,7 +324,7 @@ specifications = [
 
 examples = [
     TextualResource(
-        name = f"Fairdata Dataset RO-Crate Profile Example (v{VERSION})",
+        name = f"Manifest RO-Crate Profile Example v{VERSION}",
         file_path = "example.json",
         encoding_format = "application/ld+json",
         root_data_entity_id = id
@@ -231,15 +333,36 @@ examples = [
 
 constraints = [
     TextualResource(
-        name = f"Fairdata Dataset RO-Crate Profile SHACL (v{VERSION})",
+        name = f"Manifest RO-Crate Profile SHACL v{VERSION}",
         file_path = "shacl.ttl",
         encoding_format = "text/turtle",
         root_data_entity_id = id
     ),
     TextualResource(
-        name = f"Fairdata Dataset RO-Crate Profile JSON Schema (v{VERSION})",
+        name = f"Manifest RO-Crate Profile JSON Schema v{VERSION}",
         file_path = "schema.json",
         encoding_format = "application/schema+json",
+        root_data_entity_id = id
+    )
+]
+
+utilities = [
+    TextualResource(
+        name = f"Example Manifest Validation Script v{VERSION} (Python)",
+        file_path = "validate.py",
+        encoding_format = "text/plain",
+        root_data_entity_id = id
+    ),
+    TextualResource(
+        name = f"Example Manifest Validation Script v{VERSION} (Bash)",
+        file_path = "validate.sh",
+        encoding_format = "text/plain",
+        root_data_entity_id = id
+    ),
+    TextualResource(
+        name = f"Example Manifest Validation Script v{VERSION} (Powershell)",
+        file_path = "validate.ps1",
+        encoding_format = "text/plain",
         root_data_entity_id = id
     )
 ]
@@ -247,10 +370,115 @@ constraints = [
 resourceDescriptors = [
     Specification(specifications),
     Example(examples),
-    Constraint(constraints)
+    Constraint(constraints),
+    Specification(utilities)
 ]
 
+rootEntity = RootDataEntity(
+        id = id,
+        name = title,
+        description = "Profile defining an attached Research Object Crate with Manifest",
+        version = VERSION,
+        license = license,
+        used_types = types,
+        resource_descriptors = resourceDescriptors,
+        authors = authors
+    )
+
+profile = Profile(
+        rootEntity,
+        license = license
+    )
+
+profile_name = "Manifest"
+output_root_dir = script_dir / "www" / profile_name
+output_dir = output_root_dir / VERSION
+output_dir.mkdir(parents=True, exist_ok=True)
+md_source = script_dir / f"{profile_name}.md"
+
+write_preview_html(md_renderer, md_source, output_dir, title, profile_name)
+
+shutil.copy2(script_dir / f"{profile_name}.example.json", output_dir / "example.json")
+shutil.copy2(script_dir / f"{profile_name}.shacl.ttl", output_dir / "shacl.ttl")
+shutil.copy2(script_dir / f"{profile_name}.schema.json", output_dir / "schema.json")
+shutil.copy2(script_dir / "utilities" / "validate.py", output_dir / "validate.py")
+shutil.copy2(script_dir / "utilities" / "validate.sh", output_dir / "validate.sh")
+shutil.copy2(script_dir / "utilities" / "validate.ps1", output_dir / "validate.ps1")
+
+write_manifest_crate(output_dir, profile.ToROCrateJsonString(spaces=4))
+
+run_validate_py(output_dir)
+
+zip_basename = f"{profile_name}-{VERSION}"
+zip_filename = f"{zip_basename}.zip"
+zip_profile_dir(Path(output_dir), Path(output_root_dir / zip_filename), zip_basename)
+
+#---
+
 title = "Fairdata Dataset RO-Crate Profile"
+print(f"Generating {title}")
+
+specifications = [
+    TextualResource(
+        name = f"Fairdata Dataset RO-Crate Profile Specification v{VERSION}",
+        file_path = "ro-crate-preview.html",
+        encoding_format = "text/html",
+        root_data_entity_id = id
+    )
+]
+
+examples = [
+    TextualResource(
+        name = f"Fairdata Dataset RO-Crate Profile Example v{VERSION}",
+        file_path = "example.json",
+        encoding_format = "application/ld+json",
+        root_data_entity_id = id
+    )
+]
+
+constraints = [
+    TextualResource(
+        name = f"Fairdata Dataset RO-Crate Profile SHACL v{VERSION}",
+        file_path = "shacl.ttl",
+        encoding_format = "text/turtle",
+        root_data_entity_id = id
+    ),
+    TextualResource(
+        name = f"Fairdata Dataset RO-Crate Profile JSON Schema v{VERSION}",
+        file_path = "schema.json",
+        encoding_format = "application/schema+json",
+        root_data_entity_id = id
+    )
+]
+
+utilities = [
+    TextualResource(
+        name = f"Example Manifest Validation Script v{VERSION} (Python)",
+        file_path = "validate.py",
+        encoding_format = "text/plain",
+        root_data_entity_id = id
+    ),
+    TextualResource(
+        name = f"Example Manifest Validation Script v{VERSION} (Bash)",
+        file_path = "validate.sh",
+        encoding_format = "text/plain",
+        root_data_entity_id = id
+    ),
+    TextualResource(
+        name = f"Example Manifest Validation Script v{VERSION} (Powershell)",
+        file_path = "validate.ps1",
+        encoding_format = "text/plain",
+        root_data_entity_id = id
+    )
+]
+
+resourceDescriptors = [
+    Specification(specifications),
+    Example(examples),
+    Constraint(constraints),
+    Specification(utilities)
+]
+
 rootEntity = RootDataEntity(
         id = id,
         name = title,
@@ -273,23 +501,32 @@ output_dir = output_root_dir / VERSION
 output_dir.mkdir(parents=True, exist_ok=True)
 md_source = script_dir / f"{profile_name}.md"
 
-with open(output_dir / "ro-crate-metadata.json", "w", encoding="utf-8") as f:
-    f.write(profile.ToROCrateJsonString(spaces = 4))
 write_preview_html(md_renderer, md_source, output_dir, title, profile_name)
 
 shutil.copy2(script_dir / f"{profile_name}.example.json", output_dir / "example.json")
 shutil.copy2(script_dir / f"{profile_name}.shacl.ttl", output_dir / "shacl.ttl")
 shutil.copy2(script_dir / f"{profile_name}.schema.json", output_dir / "schema.json")
+shutil.copy2(script_dir / "utilities" / "validate.py", output_dir / "validate.py")
+shutil.copy2(script_dir / "utilities" / "validate.sh", output_dir / "validate.sh")
+shutil.copy2(script_dir / "utilities" / "validate.ps1", output_dir / "validate.ps1")
+
+write_manifest_crate(output_dir, profile.ToROCrateJsonString(spaces=4))
+
+run_validate_py(output_dir)
 
 zip_basename = f"{profile_name}-{VERSION}"
 zip_filename = f"{zip_basename}.zip"
 zip_profile_dir(Path(output_dir), Path(output_root_dir / zip_filename), zip_basename)
 
-# Fairdata Dataset Distribution
+#---
+
+title = "Fairdata Dataset Distribution RO-Crate Profile"
+
+print(f"Generating {title}")
 
 specifications = [
     TextualResource(
-        name = f"Fairdata Dataset Distribution RO-Crate Profile Specification (v{VERSION})",
+        name = f"Fairdata Dataset Distribution RO-Crate Profile Specification v{VERSION}",
         file_path = "ro-crate-preview.html",
         encoding_format = "text/html",
         root_data_entity_id = id
@@ -298,7 +535,7 @@ specifications = [
 
 examples = [
     TextualResource(
-        name = f"Fairdata Dataset Distribution RO-Crate Profile Example (v{VERSION})",
+        name = f"Fairdata Dataset Distribution RO-Crate Profile Example v{VERSION}",
         file_path = "example.json",
         encoding_format = "application/ld+json",
         root_data_entity_id = id
@@ -307,15 +544,42 @@ examples = [
 
 constraints = [
     TextualResource(
-        name = f"Fairdata Dataset Distribution RO-Crate Profile SHACL (v{VERSION})",
+        name = f"Fairdata Dataset Distribution RO-Crate Profile SHACL v{VERSION}",
         file_path = "shacl.ttl",
         encoding_format = "text/turtle",
         root_data_entity_id = id
     ),
     TextualResource(
-        name = f"Fairdata Dataset Distribution RO-Crate Profile JSON Schema (v{VERSION})",
+        name = f"Fairdata Dataset Distribution RO-Crate Profile JSON Schema v{VERSION}",
         file_path = "schema.json",
         encoding_format = "application/schema+json",
+        root_data_entity_id = id
+    )
+]
+
+utilities = [
+    TextualResource(
+        name = f"Example Manifest Validation Script v{VERSION} (Python)",
+        file_path = "validate.py",
+        encoding_format = "text/plain",
+        root_data_entity_id = id
+    ),
+    TextualResource(
+        name = f"Example Manifest Validation Script v{VERSION} (Bash)",
+        file_path = "validate.sh",
+        encoding_format = "text/plain",
+        root_data_entity_id = id
+    ),
+    TextualResource(
+        name = f"Example Manifest Validation Script v{VERSION} (Powershell)",
+        file_path = "validate.ps1",
+        encoding_format = "text/plain",
+        root_data_entity_id = id
+    ),
+    TextualResource(
+        name = f"Example FairdataDatasetDistribution RO-Crate Flattening Script v{VERSION} (Python)",
+        file_path = "flatten-ro-crate.py",
+        encoding_format = "text/plain",
         root_data_entity_id = id
     )
 ]
@@ -323,10 +587,10 @@ constraints = [
 resourceDescriptors = [
     Specification(specifications),
     Example(examples),
-    Constraint(constraints)
+    Constraint(constraints),
+    Specification(utilities)
 ]
 
-title = "Fairdata Dataset Distribution RO-Crate Profile"
 rootEntity = RootDataEntity(
         id = id,
         name = title,
@@ -349,23 +613,33 @@ output_dir = output_root_dir / VERSION
 output_dir.mkdir(parents=True, exist_ok=True)
 md_source = script_dir / f"{profile_name}.md"
 
-with open(output_dir / "ro-crate-metadata.json", "w", encoding="utf-8") as f:
-    f.write(profile.ToROCrateJsonString(spaces = 4))
 write_preview_html(md_renderer, md_source, output_dir, title, profile_name)
 
 shutil.copy2(script_dir / f"{profile_name}.example.json", output_dir / "example.json")
 shutil.copy2(script_dir / f"{profile_name}.shacl.ttl", output_dir / "shacl.ttl")
 shutil.copy2(script_dir / f"{profile_name}.schema.json", output_dir / "schema.json")
+shutil.copy2(script_dir / "utilities" / "validate.py", output_dir / "validate.py")
+shutil.copy2(script_dir / "utilities" / "validate.sh", output_dir / "validate.sh")
+shutil.copy2(script_dir / "utilities" / "validate.ps1", output_dir / "validate.ps1")
+shutil.copy2(script_dir / "utilities" / "flatten-ro-crate.py", output_dir / "flatten-ro-crate.py")
+
+write_manifest_crate(output_dir, profile.ToROCrateJsonString(spaces=4))
+
+run_validate_py(output_dir)
 
 zip_basename = f"{profile_name}-{VERSION}"
 zip_filename = f"{zip_basename}.zip"
 zip_profile_dir(Path(output_dir), Path(output_root_dir / zip_filename), zip_basename)
 
-# Dataset Distribution
+#---
+
+title = "Dataset Distribution RO-Crate Profile"
+
+print(f"Generating {title}")
 
 specifications = [
     TextualResource(
-        name = f"Dataset Distribution RO-Crate Profile Specification (v{VERSION})",
+        name = f"Dataset Distribution RO-Crate Profile Specification v{VERSION}",
         file_path = "ro-crate-preview.html",
         encoding_format = "text/html",
         root_data_entity_id = id
@@ -374,7 +648,7 @@ specifications = [
 
 examples = [
     TextualResource(
-        name = f"Dataset Distribution RO-Crate Profile Example (v{VERSION})",
+        name = f"Dataset Distribution RO-Crate Profile Example v{VERSION}",
         file_path = "example.json",
         encoding_format = "application/ld+json",
         root_data_entity_id = id
@@ -383,15 +657,36 @@ examples = [
 
 constraints = [
     TextualResource(
-        name = f"Dataset Distribution RO-Crate Profile SHACL (v{VERSION})",
+        name = f"Dataset Distribution RO-Crate Profile SHACL v{VERSION}",
         file_path = "shacl.ttl",
         encoding_format = "text/turtle",
         root_data_entity_id = id
     ),
     TextualResource(
-        name = f"Dataset Distribution RO-Crate Profile JSON Schema (v{VERSION})",
+        name = f"Dataset Distribution RO-Crate Profile JSON Schema v{VERSION}",
         file_path = "schema.json",
         encoding_format = "application/schema+json",
+        root_data_entity_id = id
+    )
+]
+
+utilities = [
+    TextualResource(
+        name = f"Example Manifest Validation Script v{VERSION} (Python)",
+        file_path = "validate.py",
+        encoding_format = "text/plain",
+        root_data_entity_id = id
+    ),
+    TextualResource(
+        name = f"Example Manifest Validation Script v{VERSION} (Bash)",
+        file_path = "validate.sh",
+        encoding_format = "text/plain",
+        root_data_entity_id = id
+    ),
+    TextualResource(
+        name = f"Example Manifest Validation Script v{VERSION} (Powershell)",
+        file_path = "validate.ps1",
+        encoding_format = "text/plain",
         root_data_entity_id = id
     )
 ]
@@ -399,10 +694,10 @@ constraints = [
 resourceDescriptors = [
     Specification(specifications),
     Example(examples),
-    Constraint(constraints)
+    Constraint(constraints),
+    Specification(utilities)
 ]
 
-title = "Dataset Distribution RO-Crate Profile"
 rootEntity = RootDataEntity(
         id = id,
         name = title,
@@ -425,13 +720,18 @@ output_dir = output_root_dir / VERSION
 output_dir.mkdir(parents=True, exist_ok=True)
 md_source = script_dir / f"{profile_name}.md"
 
-with open(output_dir / "ro-crate-metadata.json", "w", encoding="utf-8") as f:
-    f.write(profile.ToROCrateJsonString(spaces = 4))
 write_preview_html(md_renderer, md_source, output_dir, title, profile_name)
 
 shutil.copy2(script_dir / f"{profile_name}.example.json", output_dir / "example.json")
 shutil.copy2(script_dir / f"{profile_name}.shacl.ttl", output_dir / "shacl.ttl")
 shutil.copy2(script_dir / f"{profile_name}.schema.json", output_dir / "schema.json")
+shutil.copy2(script_dir / "utilities" / "validate.py", output_dir / "validate.py")
+shutil.copy2(script_dir / "utilities" / "validate.sh", output_dir / "validate.sh")
+shutil.copy2(script_dir / "utilities" / "validate.ps1", output_dir / "validate.ps1")
+
+write_manifest_crate(output_dir, profile.ToROCrateJsonString(spaces=4))
+
+run_validate_py(output_dir)
 
 zip_basename = f"{profile_name}-{VERSION}"
 zip_filename = f"{zip_basename}.zip"

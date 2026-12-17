@@ -1,15 +1,36 @@
+# ----------------------------------------------------------------------------------
+# Copyright (C) 2026 CSC - IT Center for Science Ltd.
+#
+# This program is free software: you can redistribute it and/or modify it under the
+# terms of the GNU Affero General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+# See https://www.gnu.org/licenses/agpl-3.0.html
+#
+# This program is distributed in the hope that it will be useful, but
+# WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+# or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero General Public
+# License for more details.
+#
+# @author CSC - IT Center for Science Ltd., Espoo Finland <servicedesk@csc.fi>
+# @license GNU Affero General Public License, version 3
+# @link https://www.csc.fi/
+# ----------------------------------------------------------------------------------
+# Validates ro-crate-metadata.json according to the DatasetDistribution RO-Crate
+# Profile specification.
+# ----------------------------------------------------------------------------------
+
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 @prefix schema: <http://schema.org/> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
-@prefix ddprof: <https://w3id.org/ro/crate/profiles/DatasetDistribution/1.0/shacl#> .
+@prefix prof: <https://w3id.org/ro/crate/profiles/DatasetDistribution/1.0#> .
 
 # =====================================================================
 # 1. RO-Crate Metadata Descriptor (subject of schema:about)
 # =====================================================================
-ddprof:MetadataDescriptorShape
+prof:MetadataDescriptorShape
     a sh:NodeShape ;
     sh:targetSubjectsOf schema:about ;
     sh:property [
@@ -35,7 +56,7 @@ ddprof:MetadataDescriptorShape
 # =====================================================================
 # 2. DatasetDistribution Root Dataset (object of schema:about)
 # =====================================================================
-ddprof:DatasetDistributionRootShape
+prof:DatasetDistributionRootShape
     a sh:NodeShape ;
     sh:targetObjectsOf schema:about ;
     sh:property [
@@ -147,16 +168,27 @@ ddprof:DatasetDistributionRootShape
 # =====================================================================
 # 3. ro-crate-metadata.json.sha256 Descriptor (when present)
 # =====================================================================
-ddprof:MetadataSha256FileShape
+prof:MetadataSha256FileShape
     a sh:NodeShape ;
     sh:target [
         a sh:SPARQLTarget ;
         sh:select """
-            SELECT ?this WHERE {
-                ?this a schema:File .
-                FILTER(STRENDS(STR(?this), "/ro-crate-metadata.json.sha256") || STR(?this) = "ro-crate-metadata.json.sha256")
+            PREFIX schema: <http://schema.org/>
+            SELECT $this WHERE {
+                $this a schema:MediaObject .
+                BIND (STR($this) AS ?iri)
+                FILTER (
+                    ?iri = "ro-crate-metadata.json.sha256" ||
+                    STRENDS(?iri, "/ro-crate-metadata.json.sha256")
+                )
             }
         """ ;
+    ] ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:MediaObject ;
+        sh:minCount 1 ;
+        sh:message "ro-crate-metadata.json.sha256 MUST have @type File." ;
     ] ;
     sh:property [
         sh:path schema:name ;
@@ -177,18 +209,29 @@ ddprof:MetadataSha256FileShape
     ] .
 
 # =====================================================================
-# 4. File Descriptions (schema:File)
+# 4. File Descriptions (schema:MediaObject / RO-Crate File)
 # =====================================================================
-ddprof:DistributionFileShape
+prof:DistributionFileShape
     a sh:NodeShape ;
     sh:target [
         a sh:SPARQLTarget ;
         sh:select """
-            SELECT ?this WHERE {
-                ?this a schema:File .
-                FILTER(!STRENDS(STR(?this), "/ro-crate-metadata.json.sha256") && STR(?this) != "ro-crate-metadata.json.sha256")
+            PREFIX schema: <http://schema.org/>
+            SELECT $this WHERE {
+                $this a schema:MediaObject .
+                BIND (STR($this) AS ?iri)
+                FILTER (!(
+                    ?iri = "ro-crate-metadata.json.sha256" ||
+                    STRENDS(?iri, "/ro-crate-metadata.json.sha256")
+                ))
             }
         """ ;
+    ] ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:MediaObject ;
+        sh:minCount 1 ;
+        sh:message "File description MUST have @type File." ;
     ] ;
     sh:property [
         sh:path schema:name ;

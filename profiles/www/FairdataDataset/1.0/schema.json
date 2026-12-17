@@ -1,244 +1,321 @@
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://download.fairdata.fi/profiles/FairdataDataset/1.0/schema.json",
-  "title": "Fairdata Dataset RO-Crate Metadata Schema",
-  "description": "Structural JSON Schema for a detached FairdataDataset RO-Crate metadata document.",
-  "type": "object",
-  "required": ["@context", "@graph"],
-  "properties": {
-    "@context": {
-      "type": "array",
-      "minItems": 1,
-      "contains": {
-        "const": "https://w3id.org/ro/crate/1.2/context"
-      }
-    },
-    "@graph": {
-      "type": "array",
-      "minItems": 2,
-      "contains": {
-        "$ref": "#/$defs/RoCrateMetadataDescriptor"
-      },
-      "allOf": [
-        {
-          "contains": {
-            "$ref": "#/$defs/FairdataDatasetEntity"
-          }
+    "$comment": "Copyright (C) 2026 CSC - IT Center for Science Ltd. This program is free software: you can redistribute it and/or modify it under the terms of the GNU Affero General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version. See https://www.gnu.org/licenses/agpl-3.0.html. This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero General Public License for more details. @author CSC - IT Center for Science Ltd., Espoo Finland <servicedesk@csc.fi>, @license GNU Affero General Public License, version 3, @link https://www.csc.fi/",
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://download.fairdata.fi/profiles/FairdataDataset/1.0/schema.json",
+    "title": "FairdataDataset RO-Crate Profile Schema",
+    "description": "Validates ro-crate-metadata.json according to the FairdataDataset RO-Crate Profile specification.",
+    "type": "object",
+    "required": [
+        "@context",
+        "@graph"
+    ],
+    "properties": {
+        "@context": {
+            "type": "array",
+            "minItems": 1,
+            "contains": {
+                "const": "https://w3id.org/ro/crate/1.2/context"
+            }
+        },
+        "@graph": {
+            "type": "array",
+            "minItems": 2,
+            "contains": {
+                "$ref": "#/$defs/RoCrateMetadataDescriptor"
+            },
+            "allOf": [
+                {
+                    "contains": {
+                        "$ref": "#/$defs/FairdataDatasetEntity"
+                    }
+                }
+            ],
+            "items": {
+                "allOf": [
+                    {
+                        "type": "object",
+                        "required": [
+                            "@id",
+                            "@type"
+                        ],
+                        "properties": {
+                            "@id": {
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "@type": {
+                                "oneOf": [
+                                    {
+                                        "type": "string",
+                                        "minLength": 1
+                                    },
+                                    {
+                                        "type": "array",
+                                        "minItems": 1,
+                                        "items": {
+                                            "type": "string",
+                                            "minLength": 1
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "if": {
+                            "properties": {
+                                "@type": {
+                                    "oneOf": [
+                                        {
+                                            "const": "File"
+                                        },
+                                        {
+                                            "type": "array",
+                                            "contains": {
+                                                "const": "File"
+                                            }
+                                        }
+                                    ]
+                                }
+                            },
+                            "required": [
+                                "@type"
+                            ]
+                        },
+                        "then": {
+                            "$ref": "#/$defs/FairdataFileEntity"
+                        }
+                    }
+                ]
+            }
         }
-      ],
-      "items": {
-        "allOf": [
-          {
+    },
+    "$defs": {
+        "IsoDate": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "IsoDateTimeZulu": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+        },
+        "IdRef": {
             "type": "object",
-            "required": ["@id", "@type"],
+            "required": [
+                "@id"
+            ],
             "properties": {
-              "@id": {
-                "type": "string",
-                "minLength": 1
-              },
-              "@type": {
-                "oneOf": [
-                  { "type": "string", "minLength": 1 },
-                  {
+                "@id": {
+                    "type": "string",
+                    "minLength": 1
+                }
+            },
+            "additionalProperties": true
+        },
+        "IdRefOrArray": {
+            "oneOf": [
+                {
+                    "$ref": "#/$defs/IdRef"
+                },
+                {
                     "type": "array",
                     "minItems": 1,
-                    "items": { "type": "string", "minLength": 1 }
-                  }
-                ]
-              }
-            }
-          },
-          {
-            "if": {
-              "properties": {
-                "@type": {
-                  "oneOf": [
-                    { "const": "File" },
-                    {
-                      "type": "array",
-                      "contains": { "const": "File" }
+                    "items": {
+                        "$ref": "#/$defs/IdRef"
                     }
-                  ]
                 }
-              },
-              "required": ["@type"]
-            },
-            "then": {
-              "$ref": "#/$defs/FairdataFileEntity"
-            }
-          }
-        ]
-      }
-    }
-  },
-  "$defs": {
-    "IsoDate": {
-      "type": "string",
-      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
-    },
-    "IsoDateTimeZulu": {
-      "type": "string",
-      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
-    },
-    "IdRef": {
-      "type": "object",
-      "required": ["@id"],
-      "properties": {
-        "@id": {
-          "type": "string",
-          "minLength": 1
-        }
-      },
-      "additionalProperties": true
-    },
-    "IdRefOrArray": {
-      "oneOf": [
-        { "$ref": "#/$defs/IdRef" },
-        {
-          "type": "array",
-          "minItems": 1,
-          "items": { "$ref": "#/$defs/IdRef" }
-        }
-      ]
-    },
-    "IdentifierValue": {
-      "oneOf": [
-        { "type": "string", "minLength": 1 },
-        { "$ref": "#/$defs/IdRef" },
-        {
-          "type": "array",
-          "minItems": 1,
-          "items": {
-            "oneOf": [
-              { "type": "string", "minLength": 1 },
-              { "$ref": "#/$defs/IdRef" }
             ]
-          }
-        }
-      ]
-    },
-    "RoCrateMetadataDescriptor": {
-      "type": "object",
-      "required": ["@id", "@type", "about", "conformsTo"],
-      "properties": {
-        "@id": { "const": "ro-crate-metadata.json" },
-        "@type": {
-          "oneOf": [
-            { "const": "CreativeWork" },
-            {
-              "type": "array",
-              "contains": { "const": "CreativeWork" }
-            }
-          ]
         },
-        "about": { "$ref": "#/$defs/IdRef" },
-        "conformsTo": {
-          "type": "array",
-          "contains": {
+        "IdentifierValue": {
+            "oneOf": [
+                {
+                    "type": "string",
+                    "minLength": 1
+                },
+                {
+                    "$ref": "#/$defs/IdRef"
+                },
+                {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                        "oneOf": [
+                            {
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            {
+                                "$ref": "#/$defs/IdRef"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        "RoCrateMetadataDescriptor": {
+            "type": "object",
+            "required": [
+                "@id",
+                "@type",
+                "about",
+                "conformsTo"
+            ],
             "properties": {
-              "@id": { "const": "https://download.fairdata.fi/profiles/FairdataDataset/1.0" }
-            },
-            "required": ["@id"]
-          }
-        }
-      }
-    },
-    "FairdataDatasetEntity": {
-      "type": "object",
-      "required": [
-        "@id",
-        "@type",
-        "name",
-        "description",
-        "datePublished",
-        "identifier",
-        "url",
-        "author",
-        "copyrightHolder",
-        "publisher",
-        "license",
-        "hasPart"
-      ],
-      "properties": {
-        "@id": {
-          "type": "string",
-          "minLength": 1
-        },
-        "@type": {
-          "oneOf": [
-            { "const": "Dataset" },
-            {
-              "type": "array",
-              "contains": { "const": "Dataset" }
+                "@id": {
+                    "const": "ro-crate-metadata.json"
+                },
+                "@type": {
+                    "oneOf": [
+                        {
+                            "const": "CreativeWork"
+                        },
+                        {
+                            "type": "array",
+                            "contains": {
+                                "const": "CreativeWork"
+                            }
+                        }
+                    ]
+                },
+                "about": {
+                    "$ref": "#/$defs/IdRef"
+                },
+                "conformsTo": {
+                    "type": "array",
+                    "contains": {
+                        "properties": {
+                            "@id": {
+                                "const": "https://download.fairdata.fi/profiles/FairdataDataset/1.0"
+                            }
+                        },
+                        "required": [
+                            "@id"
+                        ]
+                    }
+                }
             }
-          ]
         },
-        "name": {
-          "type": "string",
-          "minLength": 1
-        },
-        "description": {
-          "type": "string",
-          "minLength": 1
-        },
-        "dateCreated": {
-          "$ref": "#/$defs/IsoDateTimeZulu"
-        },
-        "dateModified": {
-          "$ref": "#/$defs/IsoDateTimeZulu"
-        },
-        "datePublished": {
-          "$ref": "#/$defs/IsoDate"
-        },
-        "identifier": {
-          "$ref": "#/$defs/IdentifierValue"
-        },
-        "url": {
-          "type": "string",
-          "format": "uri",
-          "pattern": "^https?://.+"
-        },
-        "author": { "$ref": "#/$defs/IdRefOrArray" },
-        "copyrightHolder": { "$ref": "#/$defs/IdRefOrArray" },
-        "publisher": { "$ref": "#/$defs/IdRefOrArray" },
-        "license": { "$ref": "#/$defs/IdRefOrArray" },
-        "hasPart": {
-          "type": "array",
-          "minItems": 1,
-          "items": { "$ref": "#/$defs/IdRef" }
-        }
-      }
-    },
-    "FairdataFileEntity": {
-      "type": "object",
-      "required": ["@id", "@type", "name", "contentSize", "sha256"],
-      "properties": {
-        "@id": {
-          "type": "string",
-          "pattern": "^[^#]+#.+$"
-        },
-        "@type": {
-          "oneOf": [
-            { "const": "File" },
-            {
-              "type": "array",
-              "contains": { "const": "File" }
+        "FairdataDatasetEntity": {
+            "type": "object",
+            "required": [
+                "@id",
+                "@type",
+                "name",
+                "description",
+                "datePublished",
+                "identifier",
+                "url",
+                "author",
+                "publisher",
+                "license"
+            ],
+            "properties": {
+                "@id": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "@type": {
+                    "oneOf": [
+                        {
+                            "const": "Dataset"
+                        },
+                        {
+                            "type": "array",
+                            "contains": {
+                                "const": "Dataset"
+                            }
+                        }
+                    ]
+                },
+                "name": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "description": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "dateCreated": {
+                    "$ref": "#/$defs/IsoDateTimeZulu"
+                },
+                "dateModified": {
+                    "$ref": "#/$defs/IsoDateTimeZulu"
+                },
+                "datePublished": {
+                    "$ref": "#/$defs/IsoDate"
+                },
+                "identifier": {
+                    "$ref": "#/$defs/IdentifierValue"
+                },
+                "url": {
+                    "type": "string",
+                    "format": "uri",
+                    "pattern": "^https?://.+"
+                },
+                "author": {
+                    "$ref": "#/$defs/IdRefOrArray"
+                },
+                "copyrightHolder": {
+                    "$ref": "#/$defs/IdRefOrArray"
+                },
+                "publisher": {
+                    "$ref": "#/$defs/IdRefOrArray"
+                },
+                "license": {
+                    "$ref": "#/$defs/IdRefOrArray"
+                },
+                "hasPart": {
+                    "type": "array",
+                    "minItems": 0,
+                    "items": {
+                        "$ref": "#/$defs/IdRef"
+                    }
+                }
             }
-          ]
         },
-        "name": {
-          "type": "string",
-          "minLength": 1
-        },
-        "contentSize": {
-          "type": "string",
-          "pattern": "^(0|[1-9][0-9]*)$"
-        },
-        "sha256": {
-          "type": "string",
-          "pattern": "^[a-f0-9]{64}$"
+        "FairdataFileEntity": {
+            "type": "object",
+            "required": [
+                "@id",
+                "@type",
+                "name",
+                "contentSize",
+                "sha256"
+            ],
+            "properties": {
+                "@id": {
+                    "type": "string",
+                    "pattern": "^[^#]+#.+$"
+                },
+                "@type": {
+                    "oneOf": [
+                        {
+                            "const": "File"
+                        },
+                        {
+                            "type": "array",
+                            "contains": {
+                                "const": "File"
+                            }
+                        }
+                    ]
+                },
+                "name": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "identifier": {
+                    "$ref": "#/$defs/IdentifierValue"
+                },
+                "contentSize": {
+                    "type": "string",
+                    "pattern": "^(0|[1-9][0-9]*)$"
+                },
+                "sha256": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                }
+            }
         }
-      }
     }
-  }
 }

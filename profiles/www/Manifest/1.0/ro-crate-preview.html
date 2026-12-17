@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Manifest RO-Crate Profile (v1.0)</title>
+    <meta name="dc.type" content="http://www.w3.org/ns/dx/prof/Profile">
+    <link rel="describedby" type="application/ld+json" href="ro-crate-metadata.json" title="Profile RO-Crate Metadata (JSON-LD)">
+    <link rel="canonical" href="https://download.fairdata.fi/profiles/Manifest/1.0">
+    <style>
+        body {
+            padding: 50px 200px 50px 200px;
+            font-family: Arial, Helvetica, sans-serif;
+            font-weight: 100;
+            font-style: normal;
+            font-size: 1em;
+            line-height: 1.5;
+        }
+        code {
+            color: #6b6b6b;
+            font-size: 1.15em;
+            font-weight: 200;
+        }
+        a {
+            color: #0076a3;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        strong {
+            font-weight: 700;
+        }
+        .ro-crate-metadata-link {
+            font-size: 1.2em;
+        }
+    </style>
+</head>
+<body>
+    <header style="text-align: left; padding-bottom: 20px">
+        <p>Version:&nbsp;1.0&nbsp;—&nbsp;Canonical&nbsp;URI:&nbsp;&nbsp;<code>https://download.fairdata.fi/profiles/Manifest/1.0</code></p>
+    </header>
+    <main typeof="http://www.w3.org/ns/dx/prof/Profile">
+        <h1>Manifest RO-Crate Profile Specification</h1>
+        <p>An RO-Crate which conforms to this profile MUST include a description of every file included in the RO-Crate contents such that the <code>ro-crate-metadata.json</code> file serves as an exhaustive manifest suitable for rigorous validation of any copy of the RO-Crate.</p>
+        <p>An <strong>attached</strong> RO-Crate which conforms to this profile MUST include the special file <code>ro-crate-metadata.json.sha256</code> in the root directory of the attached RO-Crate, as detailed below.</p>
+        <h2>Manifest File Metadata Requirements</h2>
+        <p>Every file included in the RO-Crate MUST have a description in the <code>ro-crate-metadata.json</code> file where the <code>@type</code> is <code>File</code>.</p>
+        <p>Every file description in the <code>ro-crate-metadata.json</code> file, except for the special file <code>ro-crate-metadata.json.sha256</code>, MUST define the <code>sha256</code> checksum of the file as a simple string value containing an unadorned form of an SHA-256 checksum hash.</p>
+        <p>Every file description in the <code>ro-crate-metadata.json</code> file, except for the special file <code>ro-crate-metadata.json.sha256</code>, MUST define the <code>contentSize</code> of the file in bytes as a simple string value containing a minimal canonical base-10 non-negative integer form (<code>&quot;0&quot;</code> or <code>[1-9][0-9]*</code>).</p>
+        <h2>ro-crate-metadata.json.sha256</h2>
+        <p>Within an attached RO-Crate:</p>
+        <p>The file <code>ro-crate-metadata.json.sha256</code> MUST have a description in the <code>ro-crate-metadata.json</code> file where the <code>@type</code> is <code>File</code>.</p>
+        <p>The file <code>ro-crate-metadata.json.sha256</code> description in the <code>ro-crate-metadata.json</code> file MUST NOT have any <code>contentSize</code>, <code>sha256</code> or other technical file metadata properties defined such that their values are dependent on the serialization or storage characteristics of the <code>ro-crate-metadata.json.sha256</code> file.</p>
+        <p>The file <code>ro-crate-metadata.json.sha256</code> MUST contain exactly and only the unadorned SHA-256 checksum hash of the <code>ro-crate-metadata.json</code> file.</p>
+        <h2>Purpose and Benefits of the Manifest Profile</h2>
+        <p>The Manifest RO-Crate Profile enables both structural validation and full content integrity validation of an RO-Crate copy, ensuring that it is a bit-perfect representation of the described content such that:</p>
+        <ul>
+        <li>Every file described in <code>ro-crate-metadata.json</code> is present</li>
+        <li>Every file present matches the characteristics specified in its description in <code>ro-crate-metadata.json</code></li>
+        <li>There are no files present which do not have a description in <code>ro-crate-metadata.json</code></li>
+        </ul>
+        <p>Full content integrity validation using the specified SHA-256 checksums is the definitive means of verifying the integrity of each individual file.</p>
+        <p>More efficient validation using only content sizes is also possible with storage platforms that independently provide protection against physical data corruption (bit rot), such as resilient storage systems employing integrity validation and self-healing mechanisms. In such environments, regularly scheduled validation using only content sizes provides an efficient means of verifying RO-Crate completeness and detecting unintended changes to the RO-Crate's file inventory without requiring the potentially substantial I/O and computational overhead associated with reading and calculating checksums for every file; which becomes increasingly expensive as the number of files and content volume increases.</p>
+        <p>Validation using only content sizes MUST NOT be considered a substitute for full content integrity validation using checksums when operating on storage systems that do not independently provide protection against physical data corruption, or when validating transferred, migrated, or otherwise untrusted copies of an RO-Crate.</p>
+        <h3>Use of the Manifest Profile vs BagIt</h3>
+        <p>The Manifest RO-Crate Profile offers several improvements over conventional RO-Crate solutions utilizing BagIt:</p>
+        <p>1 - Minimal impact on RO-Crate organization and complexity</p>
+        <p>Only the single <code>ro-crate-metadata.json.sha256</code> file is introduced into an attached RO-Crate structure, minimizing additional complexity and cognitive load resulting from embedding the RO-Crate contents within a BagIt organization, which may be unintuitive to users and distract from the primary contents of the RO-Crate.</p>
+        <p>Because the special <code>ro-crate-metadata.json.sha256</code> file shares the same <code>ro-crate-</code> prefix as all other RO-Crate meta-files, it is more easily disregarded by users only interested in the primary content of the RO-Crate rather than its technical definition and structure.</p>
+        <p>2 - A definitive bootstrapping starting point for validation</p>
+        <p>BagIt uses separate payload and tag manifests to describe and verify package contents. Although its tag-manifest mechanism avoids recursive checksum dependencies, it does not provide a single, self-contained checksum file that establishes the integrity of the complete manifest details without external knowledge and interpretation.</p>
+        <p>The Manifest RO-Crate Profile instead establishes an unambiguous starting point for the validation process:</p>
+        <ul>
+        <li>The <code>ro-crate-metadata.json.sha256</code> file contains exactly one unadorned checksum hash</li>
+        <li>That checksum identifies the expected contents of the <code>ro-crate-metadata.json</code> file</li>
+        <li>The <code>ro-crate-metadata.json</code> file describes every other file in the RO-Crate, including its expected content size and SHA-256 checksum</li>
+        <li>Once the <code>ro-crate-metadata.json</code> file has been verified, its contents provide the authoritative basis for validating the remainder of the RO-Crate copy</li>
+        </ul>
+        <p>The <code>ro-crate-metadata.json.sha256</code> file therefore acts as a simple, definitive bootstrap for the entire validation process.</p>
+        <p>Because it contains only one checksum, there are no additional entries, dependencies, or recursive checksum considerations. Any alteration to the checksum file itself will cause validation against the <code>ro-crate-metadata.json</code> file to fail.</p>
+        <p>3 - A single, efficient point for digital signing</p>
+        <p>Rather than having to sign multiple manifest, metadata, or content files, a digital signature need only be applied to the single <code>ro-crate-metadata.json.sha256</code> file, e.g.</p>
+<pre><code>gpg --detach-sign --armor --output ro-crate-metadata.json.sha256.asc ro-crate-metadata.json.sha256
+</code></pre>
+
+        <p>This provides a clear and robust chain of trust:</p>
+        <p>a. Verify the digital signature <code>ro-crate-metadata.json.sha256.asc</code> of the <code>ro-crate-metadata.json.sha256</code> file</p>
+        <p>b. Verify that the checksum contained in <code>ro-crate-metadata.sha256</code> matches that of the <code>ro-crate-metadata.json</code> file</p>
+        <p>c. Use the authenticated and validated <code>ro-crate-metadta.json</code> file to validate the remainder of the RO-Crate copy</p>
+        <p>Because the <code>ro-crate-metadata.json</code> file contains the exhaustive file inventory and the checksums of all other files, signing the single, small <code>ro-crate-metadata.json.sha256</code> file effectively authenticates the complete manifest, and through validation the entire RO-Crate copy, providing the following practical benefits:</p>
+        <ul>
+        <li>Minimal signing overhead, irrespective of content size</li>
+        <li>A single, unambiguous object to sign and authenticate</li>
+        <li>Simplified signature validation and management</li>
+        <li>No need to sign individual content files or multiple manifest files</li>
+        <li>Independence from the underlying storage or transfer mechanism</li>
+        </ul>
+        <p>Digital signing is of course optional, allowing use of the Manifest Profile whether or not cryptographic authentication is required.</p>
+        <h2>Validation of RO-Crates with Manifest</h2>
+        <p>The full validation process applied to a copy of an RO-Crate which conforms to this profile MUST:</p>
+        <ul>
+        <li>Verify that the <code>ro-crate-metadata.json</code> file is valid based on the checksum stored in <code>ro-crate-metadata.json.sha256</code></li>
+        <li>Verify that every file of <code>@type</code> <code>File</code> described in <code>ro-crate-metadata.json</code> is present</li>
+        <li>Verify that every file present matches the <code>sha256</code> checksum specified in its description in <code>ro-crate-metadata.json</code></li>
+        <li>Verify that there are no files present which do not have a description in <code>ro-crate-metadata.json</code></li>
+        </ul>
+        <p>The validation process MUST report all errors accordingly, else the validation process MUST report that the RO-Crate copy is valid according to the specified manifest details.</p>
+        <hr>
+        <p class="ro-crate-metadata-link">
+            <a href="example.json" type="application/ld+json">Example</a>
+        </p>        <p class="ro-crate-metadata-link">
+            <a href="ro-crate-metadata.json" type="application/ld+json">Profile RO-Crate Metadata (JSON-LD)</a>
+        </p>        <p class="ro-crate-metadata-link">
+            <a href="schema.json" type="application/schema+json">Profile JSON Schema <span style="color: red; font-size: 0.6em; vertical-align: text-top;">[experimental]</span></a>
+        </p>        <p class="ro-crate-metadata-link">
+            <a href="shacl.ttl" type="text/turtle">Profile SHACL <span style="color: red; font-size: 0.6em; vertical-align: text-top;">[experimental]</span></a>
+        </p>        <p class="ro-crate-metadata-link">
+            <a href="validate.py" type="text/plain">Example Manifest Validation Script (Python)</a>
+        </p>        <p class="ro-crate-metadata-link">
+            <a href="validate.sh" type="text/plain">Example Manifest Validation Script (Bash)</a>
+        </p>        <p class="ro-crate-metadata-link">
+            <a href="validate.ps1" type="text/plain">Example Manifest Validation Script (Powershell)</a>
+        </p>        <p class="ro-crate-metadata-link">
+            <a href="../Manifest-1.0.zip" type="application/zip">Download (ZIP)</a>
+        </p>
+    </main>
+    <footer style="text-align: center;">
+        <p>Generated: 2026-12-17T10:58:13Z</p>
+    </footer>
+</body>
+</html>

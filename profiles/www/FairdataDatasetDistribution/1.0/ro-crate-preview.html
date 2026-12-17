@@ -16,8 +16,10 @@
             font-size: 1em;
             line-height: 1.5;
         }
-        .ro-crate-metadata-link {
-            font-size: 1.2em;
+        code {
+            color: #6b6b6b;
+            font-size: 1.15em;
+            font-weight: 200;
         }
         a {
             color: #0076a3;
@@ -26,10 +28,11 @@
         a:hover {
             text-decoration: underline;
         }
-        code {
-            color: #6b6b6b;
-            font-size: 1.15em;
-            font-weight: 200;
+        strong {
+            font-weight: 700;
+        }
+        .ro-crate-metadata-link {
+            font-size: 1.2em;
         }
     </style>
 </head>
@@ -39,103 +42,135 @@
     </header>
     <main typeof="http://www.w3.org/ns/dx/prof/Profile">
         <h1>Fairdata Dataset Distribution RO-Crate Profile Specification</h1>
-        <p>A <code>FairdataDatasetDistribution</code> is an attached <code>Dataset</code> RO-Crate which encapsulates as its <code>mainEntity</code> the content of a published <code>Dataset</code> which conforms to the <a href="/profiles/FairdataDataset"><code>FairdataDataset</code> RO-Crate profile</a>, and which in addition to including all manditory metadata as defined in this specification, includes descriptions of every <code>File</code> included in the <code>mainEntity</code> dataset content, and all auxiliary distribution resource files, which define the <code>name</code>, <code>contentSize</code> in bytes, and <code>sha256</code> checksum of each file, such that the RO-Crate metadata provides an exhaustive manifest suitable for rigorous validation of any use-copy of the dataset content.</p>
-        <p>A <code>FairdataDatasetDistribution</code> is typically derived from a <code>FairdataDataset</code> representation of a published <a href="https://www.fairdata.fi/en">Fairdata</a> dataset, and when so derived MUST be a perfect superset of the published dataset content described by the <code>FairdataDataset</code>, and its metadata MUST be semantically consistent with the <code>FairdataDataset</code> from which it is derived.</p>
+        <p>An RO-Crate which conforms to this profile is an <strong>attached dataset</strong> RO-Crate which encapsulates as its main entity the content of a published dataset, and which in addition to including all manditory metadata as defined in this specification, MUST include a description of every file included in the attached dataset RO-Crate content such that the <code>ro-crate-metadata.json</code> metadata serves as an exhaustive manifest suitable for rigorous validation of any use copy of the RO-Crate content.</p>
+        <p>An RO-Crate which conforms to this profile is typically derived from a detached dataset RO-Crate which conforms to the <a href="/profiles/FairdataDataset">FairdataDataset RO-Crate Profile</a> and which describes a published <a href="https://www.fairdata.fi/en">Fairdata</a> dataset and its content, and when so derived MUST be a perfect superset of the published dataset content, and its metadata MUST be semantically consistent with that of the detached dataset RO-Crate from which it is derived.</p>
+        <p>An RO-Crate which conforms to this profile automatically conforms to the <a href="/profiles/Manifest">Manifest RO-Crate Profile</a>.</p>
         <h2>Fairdata Dataset Distribution Metadata Requirements</h2>
-        <p>The metadata description of the <code>FairdataDatasetDistribution</code> MUST include the following properties:</p>
+        <p>The <strong>root dataset</strong> is the root data entity which the <code>ro-crate-metadata.json</code> is <code>about</code>, and MUST have the <code>@type</code> <code>Dataset</code>.</p>
+        <p>The <strong>main entity dataset</strong> is the data entity which is defined as the <code>mainEntity</code> of the root dataset, and MUST have the <code>@type</code> <code>Dataset</code>.</p>
+        <p>The root dataset description MUST include the following properties:</p>
         <ul>
         <li>name</li>
         <li>description</li>
-        <li>datePublished</li>
         <li>isBasedOn</li>
         <li>url</li>
         <li>author</li>
-        <li>copyrightHolder</li>
         <li>publisher</li>
+        <li>datePublished</li>
         <li>license</li>
         <li>hasPart</li>
+        <li>mainEntity</li>
+        <li>isBasedOn</li>
         </ul>
-        <p>The <code>FairdataDatasetDistribution</code> <code>@id</code> value MUST be <code>&quot;./&quot;</code>.</p>
-        <p>The <code>FairdataDatasetDistribution</code> <code>url</code> value MUST correspond to a URL which resolves to the official landing page of the published dataset.</p>
-        <p>All <code>FairdataDatasetDistribution</code> <code>author</code>, <code>copyrightHolder</code>, <code>publisher</code>, and any other actor values SHOULD be either an Orchid URL or a ROR URL.</p>
-        <p>All <code>FairdataDatasetDistribution</code> date values MUST be in ISO 8601 format <code>YYYY-MM-DD</code>.</p>
-        <p>All <code>FairdataDatasetDistribution</code> datetime values MUST be in ISO 8601 UTC Zulu format <code>YYYY-MM-DDThh:mm:ssZ</code>.</p>
-        <p>All <code>FairdataDatasetDistribution</code> date and datetime values MUST correspond to the relevant date(time) of the published dataset, not the RO-Crate.</p>
-        <p>All <code>FairdataDatasetDistribution</code> <code>license</code> values MUST use the official, canonical URI of the license as specified by the license publisher as the <code>@id</code>.</p>
-        <p>All <code>FairdataDatasetDistribution</code> <code>license</code> descriptions SHOULD define a <code>url</code> value which resolves to the officially published landing page of the license, and SHOULD include references to all useful alternative representations of the license, such as SPDX URLs.</p>
-        <p>If the <code>FairdataDatasetDistribution</code> is derived from a detached <code>FairdataDataset</code>, then the following requirements also apply:</p>
-        <p>The <code>FairdataDatasetDistribution</code> <code>name</code> value MUST equal the <code>name</code> value of the detached <code>FairdataDataset</code> from which it is derived, with the following appended: <code>&quot; (Fairdata Dataset Distribution)&quot;</code>.</p>
-        <p>The <code>FairdataDatasetDistribution</code> <code>description</code> value MUST equal the <code>description</code> value of the detached <code>FairdataDataset</code> from which it is derived, with the following appended: <code>&quot;\n\n(Includes dataset distribution resources which are not part of the originally published dataset)&quot;</code>.</p>
-        <p>The <code>FairdataDatasetDistribution</code> <code>url</code> value MUST equal the <code>url</code> value of the detached <code>FairdataDataset</code> from which it is derived.</p>
-        <p>The <code>FairdataDatasetDistribution</code> <code>creator</code> (and any other actor), <code>copyrightHolder</code>, <code>publisher</code>, and <code>license</code> values MAY be different from what is defined for the detached <code>FairdataDataset</code> from which it is derived.</p>
-        <h2>Fairdata Dataset Distribution Root Organization</h2>
-        <p>The <code>FairdataDatasetDistribution</code> MUST have a <code>hasPart</code> value which contains the following:</p>
+        <p>The root dataset description SHOULD include the following properties:</p>
+        <ul>
+        <li>copyrightHolder</li>
+        </ul>
+        <p>The root dataset <code>@id</code> value MUST be <code>&quot;./&quot;</code>.</p>
+        <p>The root dataset <code>url</code> value MUST correspond to a URL which resolves to the official landing page of the published dataset.</p>
+        <p>All <code>author</code>, <code>copyrightHolder</code>, <code>publisher</code>, and any other actor values SHOULD be either an Orchid URL or a ROR URL.</p>
+        <p>All date values MUST be in ISO 8601 format <code>YYYY-MM-DD</code>.</p>
+        <p>All datetime values MUST be in ISO 8601 UTC Zulu format <code>YYYY-MM-DDThh:mm:ssZ</code>.</p>
+        <p>All date and datetime values MUST correspond to the relevant date(time) of the published dataset, not the RO-Crate.</p>
+        <p>All <code>license</code> values MUST use the official, canonical URI of the license as specified by the license publisher as the <code>@id</code>.</p>
+        <p>All <code>license</code> descriptions SHOULD define a <code>url</code> value which resolves to the officially published landing page of the license, and SHOULD include references to all useful alternative representations of the license, such as SPDX URLs.</p>
+        <p>If the attached dataset RO-Crate is derived from a detached dataset RO-Crate which conforms to the <code>FairdataDataset</code> profile, then the following requirements also apply:</p>
+        <p>The root dataset <code>name</code> value MUST equal the <code>name</code> value of the detached dataset RO-Crate from which it is derived, with the following appended: <code>&quot; (Fairdata Dataset Distribution)&quot;</code>.</p>
+        <p>The root dataset <code>description</code> value MUST equal the <code>description</code> value of the detached dataset RO-Crate from which it is derived, with the following appended: <code>&quot;\n\n(Includes dataset distribution resources which are not part of the originally published dataset)&quot;</code>.</p>
+        <p>The root dataset <code>url</code> value MUST equal the <code>url</code> value of the detached dataset RO-Crate from which it is derived.</p>
+        <p>The root dataset <code>creator</code> (and any other actor), <code>copyrightHolder</code>, <code>publisher</code>, and <code>license</code> values MAY be different from what is defined for the detached dataset RO-Crate from which it is derived.</p>
+        <p>The root dataset <code>mainEntity</code> value MUST be <code>{ &quot;@id&quot;: &quot;dataset/&quot; }</code>.</p>
+        <p>The root dataset <code>isBasedOn</code> value MUST be equal to the canonical persistent identifier of the published dataset corresponding to the main entity dataset.</p>
+        <p>The root dataset <code>hasPart</code> value MUST intersect with the following:</p>
 <pre><code>&quot;hasPart&quot;: [
     &quot;README.html&quot;,
-    &quot;dataset/&quot;,
     &quot;ro-crate-preview.html&quot;,
     &quot;ro-crate-metadata.json.sha256&quot;,
-    &quot;validate.sh&quot;
+    &quot;dataset/&quot;,
+    &quot;utilities/&quot;,
 ]
 </code></pre>
 
-        <p>The root directory of a <code>FairdataDatasetDistribution</code> SHOULD have as few items as possible so that the initial user interaction with the attached dataset content is as intuitively understandable and unintimidating as possible.</p>
-        <p>The root directory of a <code>FairdataDatasetDistribution</code> SHOULD consist of only six items, namely the five items included in the minimally required <code>hasPart</code> list specified above and the <code>ro-crate-metadata.json</code> file.</p>
-        <p>All files included in a <code>FairdataDatasetDistribution</code> (except for <code>ro-crate-metadata.json.sha256</code>) MUST have a <code>File</code> description in <code>ro-crate-metadata.json</code> which includes an <code>@id</code> corresponding to the relative pathname of the file within the root scope of the attached dataset RO-Crate, a <code>name</code>, the <code>contentSize</code> in bytes, and the <code>sha256</code> checksum of the file.</p>
-        <h2>Main Entity FairdataDataset</h2>
-        <p>The <code>FairdataDatasetDistribution</code> MUST define one and only one <code>mainEntity</code> which corresponds to the encapsulated published dataset.</p>
-        <p>The <code>FairdataDatasetDistribution</code> <code>mainEntity</code> value MUST be exactly <code>{ &quot;@id&quot;: &quot;dataset/&quot; }</code></p>
-        <p>The <code>FairdataDatasetDistribution</code> <code>isBasedOn</code> value MUST be equal to the canonical persistent dataset identifier of the published dataset corresponding to the <code>mainEntity</code> <code>FairdataDataset</code>.</p>
-        <p>The content of the published dataset corresponding to the <code>mainEntity</code> <code>FairdataDatset</code> MUST be exclusively and fully contained within a <code>dataset/</code> subdirectory.</p>
-        <h2>Main Entity Fairdata Dataset Metadata Requirements</h2>
-        <p>The metadata of the <code>mainEntity</code> <code>FairdataDataset</code> MUST conform to the <a href="/profiles/FairdataDataset"><code>FairdataDataset</code> RO-Crate profile</a>, unless specified otherwise herein.</p>
-        <p>The <code>mainEntity</code> <code>FairdataDataset</code> MUST have a <code>hasPart</code> list which includes every file included in the published dataset content, and which must exist in the <code>dataset/</code> subdirectory.</p>
-        <h2>Main Entity Fairdata Dataset File Metadata Requirements</h2>
-        <p>Every <code>mainEntity</code> <code>FairdataDataset</code> <code>File</code> description MUST define the <code>@id</code> of the file as the relative pathname of the file within the attached dataset RO-Crate starting with <code>dataset/</code>.</p>
-        <p>Every <code>mainEntity</code> <code>FairdataDataset</code> <code>File</code> description MUST define the <code>name</code> of the file, which should correspond to the relative pathname of the file within the published dataset scope, excluding the <code>dataset/</code> prefix.</p>
-        <p>Every <code>mainEntity</code> <code>FairdataDataset</code> <code>File</code> description MUST define the <code>contentSize</code> of the file in bytes.</p>
-        <p>Every <code>mainEntity</code> <code>FairdataDataset</code> <code>File</code> description MUST define the <code>sha256</code> checksum of the file.</p>
-        <p>If the <code>FairdataDatasetDistribution</code> is derived from a detached <code>FairdataDataset</code>, then the following requirements also apply:</p>
-        <p>The contents of the <code>hasPart</code> of the <code>mainEntity</code> <code>FairDataset</code> must be identical to that of the <code>FairDataset</code> from which the <code>FairdataDatasetDistribution</code> is derived.</p>
-        <p>Every <code>mainEntity</code> <code>FairdataDataset</code> <code>File</code> description MUST define both an <code>identifier</code> and an <code>owl:sameAs</code> value which corresponds to the canonical URI of the file which is equal to the <code>@id</code> of the file in the detached <code>Dataset</code> RO-Crate representation of the <code>FairdataDataset</code> from which the <code>FairdataDatasetDistribution</code> is derived.</p>
-        <p>Every <code>mainEntity</code> <code>FairdataDataset</code> <code>File</code> description MUST define the <code>name</code>, <code>contentSize</code>, and <code>sha256</code> of the file to be equal to the values defined for the same file in the <code>FairdataDataset</code> from which the <code>FairdataDatasetDistribution</code> is derived.</p>
+        <p>The root directory of the attached dataset RO-Crate SHOULD have as few items as possible so that the initial user interaction with the attached dataset RO-Crate content is as intuitively understandable and unintimidating as possible.</p>
+        <p>The root directory of the attached dataset RO-Crate SHOULD consist of only six items, namely the five items included in the minimally required <code>hasPart</code> list specified above and the <code>ro-crate-metadata.json</code> file.</p>
+        <h2>Fairdata Dataset Distribution File Metadata Requirements</h2>
+        <p>Every file included in the attached dataset RO-Crate directory tree scope MUST have a description, and MUST have the <code>@type</code> <code>File</code>.</p>
+        <p>Every file description MUST define the <code>@id</code> of the file as the relative pathname of the file within the attached dataset RO-Crate directory tree scope with no initial forward slash <code>/</code>.</p>
+        <p>Every file description MUST define the <code>name</code> of the file which must be unique within the attached dataset RO-Crate directory tree scope.</p>
+        <p>Every file description (except for <code>ro-crate-metadata.json.sha256</code>) MUST define the <code>contentSize</code> of the file in bytes as a plain string in minimal canonical base-10 non-negative integer form (<code>&quot;0&quot;</code> or <code>[1-9][0-9]*</code>).</p>
+        <p>Every file description (except for <code>ro-crate-metadata.json.sha256</code>) MUST define the <code>sha256</code> checksum of the file in unadorned form, containing only the SHA-256 checksum hash.</p>
+        <p>The file <code>ro-crate-metadata.json.sha256</code> description MUST NOT have any <code>contentSize</code>, <code>sha256</code> or other technical file metadata properties defined such that their values are bound to the characteristics of the <code>ro-crate-metadata.json.sha256</code> file on disk.</p>
+        <h2>Main Entity Dataset</h2>
+        <p>The content of the published dataset corresponding to the main entity dataset MUST be exclusively and fully contained within the <code>dataset/</code> subdirectory.</p>
+        <h2>Main Entity Dataset Metadata Requirements</h2>
+        <p>The metadata of the main entity dataset MUST conform to the <a href="/profiles/FairdataDataset">FairdataDataset RO-Crate Profile</a>, unless specified otherwise herein.</p>
+        <p>The main entity dataset MUST have a <code>hasPart</code> value which includes every file included in the published dataset content, and each such file must be located within the <code>dataset/</code> subdirectory.</p>
+        <p>If the attached dataset RO-Crate is derived from a detached dataset RO-Crate which conforms to the <code>FairdataDataset</code> profile, then the following requirements also apply:</p>
+        <p>The main entity dataset <code>hasPart</code> value must correspond to the exact same set of files as that of the root dataset <code>hasPart</code> value of the detached dataset RO-Crate from which the attached dataset RO-Crate is derived, based on the <code>owl:sameAs</code> equivalence relations as specified below.</p>
+        <h2>Main Entity Dataset File Metadata Requirements</h2>
+        <p>In addition to the file metadata requirements specified above:</p>
+        <p>Every main entity dataset file description MUST define the <code>@id</code> of the file as the relative pathname of the file within the attached dataset RO-Crate starting with <code>dataset/</code>.</p>
+        <p>Every main entity dataset file description MUST define the <code>name</code> of the file, which should correspond to the relative pathname of the file within the published dataset scope, excluding the <code>dataset/</code> prefix.</p>
+        <p>If the attached dataset RO-Crate is derived from a detached dataset RO-Crate which conforms to the <code>FairdataDataset</code> profile, then the following requirements also apply:</p>
+        <p>Every main entity dataset file description MUST define both an <code>identifier</code> and an <code>owl:sameAs</code> value which corresponds to the canonical URI of the file which is equal to the <code>@id</code> of the file in the detached dataset RO-Crate from which the attached dataset RO-Crate is derived.</p>
+        <p>Every main entity dataset file description MUST define the <code>name</code>, <code>contentSize</code>, and <code>sha256</code> of the file to be equal to the values defined for the same file in the detached dataset RO-Crate from which the attached dataset RO-Crate is derived.</p>
         <h2>Fairdata Dataset Distribution Auxiliary Files</h2>
-        <p>A <code>FairdataDatasetDistribution</code> MUST include the following and only the following auxiliary files in the root of the RO-Crate:</p>
+        <p>The attached dataset RO-Crate MUST include the following following auxiliary files:</p>
         <h3>ro-crate-metadata.json.sha256</h3>
-        <p>The file <code>ro-crate-metadata.json.sha256</code> MUST contain exactly and only the unadorned SHA-256 checksum for the <code>ro-crate-metadata.json</code> file, enabling rigorous validation of every file in the RO-Crate filesystem scope against a checksum.</p>
+        <p>The file <code>ro-crate-metadata.json.sha256</code> MUST have a description in <code>ro-crate-metadata.json</code>, and MUST have the <code>@type</code> <code>File</code>.</p>
+        <p>The file <code>ro-crate-metadata.json.sha256</code> description MUST NOT have any <code>contentSize</code>, <code>sha256</code> or other technical file metadata properties defined such that their values are bound to the characteristics of the <code>ro-crate-metadata.json.sha256</code> file on disk.</p>
+        <p>The file <code>ro-crate-metadata.json.sha256</code> MUST contain exactly and only the unadorned SHA-256 checksum hash for the <code>ro-crate-metadata.json</code> file, enabling rigorous validation of every file in the RO-Crate filesystem scope against a checksum.</p>
         <h3>ro-crate-preview.html</h3>
-        <p>The file <code>ro-crate-preview.html</code> MUST provide a platform-portable, static, human-readable summary of the dataset, as well as an overview of the RO-Crate filesystem organization and validation guidance.</p>
+        <p>The file <code>ro-crate-preview.html</code> MUST exist and MUST provide a platform-portable, static, human-readable summary of the dataset, describing the nature and organization of the dataset content and any included utilities (as specified below).</p>
         <h3>README.html</h3>
-        <p>The file <code>README.html</code> MUST simply redirect to <code>ro-crate-preview.html</code>, providing a more user-friendly and intuitive entry point to the dataset metadata and documentation.</p>
-        <h3>validate.sh</h3>
-        <p>The file <code>validate.sh</code> MUST be a highly portable script which validates the full content of the <code>FairdataDatasetDistribution</code> use-copy directory tree, based on the manifest details provided by the <code>ro-crate-metadata.json</code> file and the <code>ro-crate-metadata.json.sha256</code> checksum.</p>
-        <p>The script MUST:</p>
+        <p>The file <code>README.html</code> MUST simply redirect to <code>ro-crate-preview.html</code>, providing a more user-friendly and intuitive call-to-action and entry point into the dataset metadata, content, and related documentation.</p>
+        <h3>utilities/validate.*</h3>
+        <p>The following validation script variants MUST be included in the <code>utilities/</code> subdirectory:</p>
+        <p>The file <code>utilities/validate.sh</code> MUST be a highly portable POSIX compliant bash script compatible with bash v3.2 or later.</p>
+        <p>The file <code>utilities/validate.ps1</code> MUST be a Windows Powershell script compatible with Powershell v5.1 or later.</p>
+        <p>The file <code>utilities/validate.py</code> MUST be a pure Python3 script compatible with Python v3.9 or later.</p>
+        <p>Each validation script MUST:</p>
         <ul>
-        <li>verify that the <code>ro-crate-metadata.json</code> file is valid based on the checksum stored in <code>ro-crate-metadata.json.sha256</code></li>
-        <li>verify that every <code>File</code> resource described in <code>ro-crate-metadata.json</code> is present</li>
-        <li>verify that every <code>File</code> resource present matches the checksum specified in its description in <code>ro-crate-metadata.json</code></li>
-        <li>verify that there are no files present which do not have a <code>File</code> resource description in <code>ro-crate-metadata.json</code></li>
+        <li>Verify that the <code>ro-crate-metadata.json</code> file is valid based on the checksum stored in <code>ro-crate-metadata.json.sha256</code></li>
+        <li>Verify that every file of <code>@type</code> <code>File</code> described in <code>ro-crate-metadata.json</code> is present</li>
+        <li>Verify that every file present on disk matches the checksum specified in its description in <code>ro-crate-metadata.json</code></li>
+        <li>Verify that there are no files present on disk which do not have a description in <code>ro-crate-metadata.json</code></li>
         </ul>
         <p>Any errors MUST be reported by the script accordingly, else the script MUST report that the use copy is valid.</p>
-        <h2>Auxiliary File Metadata Requirements</h2>
-        <p>Every auxiliary <code>File</code> description MUST define the <code>name</code> of the file, which should correspond to the filename of the file within the root scope, with no path.</p>
-        <p>Every auxiliary <code>File</code> description (except for <code>ro-crate-metadata.json.sha256</code>) MUST define the <code>contentSize</code> of the file in bytes.</p>
-        <p>Every auxiliary <code>File</code> description (except for <code>ro-crate-metadata.json.sha256</code>) MUST define the <code>sha256</code> checksum of the file.</p>
+        <h3>utilities/flatten-ro-crate.py</h3>
+        <p>The encapsulation of the originally published dataset as the mainEntity of the root dataset poses a challenge when ingesting the FairdataDatasetDistribution RO-Crate into another content repository or in other use cases where only the original, pristine published dataset is desired. Therefore, to support such use cases it is necessary to be able to flatten the RO-Crate structure and transform the RO-Crate metadata to include only the originally published dataset metadata and contents.</p>
+        <p>The file <code>utilities/flatten-ro-crate.py</code> MUST exist and MUST be a pure Python3 script compatible with Python v3.9 or later.</p>
+        <p>The script MUST:</p>
+        <ul>
+        <li>Warn that the transformation is destructive and only should be executed on a disposable copy, and prompt for confirmation before proceeding</li>
+        <li>Remove the root-level files and directories <code>README.html</code>, <code>ro-crate-metadata.json.sha256</code>, <code>utilities/</code> and their metadata details from the <code>ro-crate-metadata.json</code> file</li>
+        <li>Retain <code>ro-crate-preview.html</code>, since its dataset-description content is equally valid for the detached, attached and flattened forms of the RO-Crate, but strip out its final &quot;Dataset Package Organization&quot; / &quot;Dataset Package Validation&quot; sections, which only apply to the two-level structure being flattened</li>
+        <li>Update <code>ro-crate-metadata.json</code> to discard the package-level root dataset entity (&quot;./&quot;) and all non-official RO-Crate files included in the root (<code>README.html</code>, <code>utilities/*</code>, <code>ro-crate-metadata.json.sha256</code>, and <code>ro-crate-preview.html</code>), along with any contextual entities which are left unreferenced as a result</li>
+        <li>Promote the &quot;dataset/&quot; part (and its RO-Crate metadata) to become the new root dataset (&quot;./&quot;), both in the filesystem and metadata in <code>ro-crate-metadata.json</code></li>
+        </ul>
         <hr>
         <p class="ro-crate-metadata-link">
-            <a href="example.json" type="application/ld+json" target="_blank">Example</a>
+            <a href="example.json" type="application/ld+json">Example</a>
         </p>        <p class="ro-crate-metadata-link">
-            <a href="ro-crate-metadata.json" type="application/ld+json" target="_blank">Profile RO-Crate Metadata (JSON-LD)</a>
+            <a href="ro-crate-metadata.json" type="application/ld+json">Profile RO-Crate Metadata (JSON-LD)</a>
         </p>        <p class="ro-crate-metadata-link">
-            <a href="schema.json" type="application/schema+json" target="_blank">Profile JSON Schema <span style="color: red; font-size: 0.6em; vertical-align: text-top;">[experimental]</span></a>
+            <a href="schema.json" type="application/schema+json">Profile JSON Schema <span style="color: red; font-size: 0.6em; vertical-align: text-top;">[experimental]</span></a>
         </p>        <p class="ro-crate-metadata-link">
-            <a href="shacl.ttl" type="text/turtle" target="_blank">Profile SHACL <span style="color: red; font-size: 0.6em; vertical-align: text-top;">[experimental]</span></a>
+            <a href="shacl.ttl" type="text/turtle">Profile SHACL <span style="color: red; font-size: 0.6em; vertical-align: text-top;">[experimental]</span></a>
+        </p>        <p class="ro-crate-metadata-link">
+            <a href="validate.py" type="text/plain">Example Manifest Validation Script (Python)</a>
+        </p>        <p class="ro-crate-metadata-link">
+            <a href="validate.sh" type="text/plain">Example Manifest Validation Script (Bash)</a>
+        </p>        <p class="ro-crate-metadata-link">
+            <a href="validate.ps1" type="text/plain">Example Manifest Validation Script (Powershell)</a>
+        </p>        <p class="ro-crate-metadata-link">
+            <a href="flatten-ro-crate.py" type="text/plain">Example RO-Crate Flattening Script (Python)</a>
         </p>        <p class="ro-crate-metadata-link">
             <a href="../FairdataDatasetDistribution-1.0.zip" type="application/zip">Download (ZIP)</a>
         </p>
     </main>
     <footer style="text-align: center;">
-        <p>Generated: 2026-12-09T09:24:37Z</p>
+        <p>Generated: 2026-12-17T10:58:14Z</p>
     </footer>
 </body>
 </html>

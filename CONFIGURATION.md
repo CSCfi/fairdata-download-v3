@@ -205,6 +205,13 @@ Note: Any playbooks for the current download service which affect the group sett
     # Any dataset shares still being regenerated or otherwise not available will be skipped / ignored
     0 0 1 * * download flock -n /tmp/validate-all-dataset-shares-full.lock /usr/local/fd/fairdata-download-v3/appsupport/validate-all-dataset-shares >/dev/null
 
+## Install Powershell in non-production environments
+
+In order to run the automated tests, install powershell:
+
+    curl -sSL https://packages.microsoft.com/config/rhel/9.0/prod.repo | sudo tee /etc/yum.repos.d/microsoft.repo
+    sudo dnf makecache && sudo dnf install -y powershell
+
 ## Configuring git to ignore files in tests/datasets
 
 There are test datasets managed statically as part of the repository, but their size can cause most git operations to be slow if they are included, so it may be preferred to ignore them. If they ever change, it will be necessary to temporarily revert ignoring them in order to commit the changes, and then re-ignore them.

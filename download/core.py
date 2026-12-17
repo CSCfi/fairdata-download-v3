@@ -103,6 +103,10 @@ BASE62_ALPHABET = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxy
 SIGNATURE_LENGTH = 16
 
 
+# All Fairdata RO-Crate profiles are aligned by the same version
+FAIRDATA_PROFILE_VERSION = "1.0"
+
+
 def new_timestamp() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
@@ -1261,9 +1265,11 @@ def add_dataset_distribution_resources(content_directory: str, rocrate: dict, ro
                 "contentSize": str(size),
                 "sha256": checksum.replace("sha256:", "")
             }
-            if relative_pathname in [ "validate.sh" ]:
+            if relative_pathname.startswith("utilities/"):
+                ro_file["description"] = "This utility file is not part of the originally published dataset, but is provided as part of the dataset distribution to facilitate utilization of the published dataset content. See the documentation provided within the utility file itself for details."
                 ro_file["license"] = { "@id": "https://www.gnu.org/licenses/agpl-3.0.html" }
             elif relative_pathname in [ "ro-crate-preview.html", "README.html" ]:
+                ro_file["description"] = "This documentation file is not part of the originally published dataset, but is provided as part of the dataset distribution to facilitate utilization of the published dataset content."
                 ro_file["license"] = { "@id": "https://creativecommons.org/publicdomain/zero/1.0/" }
             rocrate["@graph"].append(ro_file)
             rocrate_dataset["hasPart"].append({ "@id": id })
@@ -1272,7 +1278,7 @@ def add_dataset_distribution_resources(content_directory: str, rocrate: dict, ro
         "@id": "ro-crate-metadata.json.sha256",
         "@type": "File",
         "name": "ro-crate-metadata.json.sha256",
-        "description": "SHA256 checksum for verifying the integrity of the ro-crate-metadata.json file.",
+        "description": "Contains the unadorned SHA-256 checksum hash for verifying the integrity of the ro-crate-metadata.json file. This resource file is not part of the originally published dataset, but is provided as part of the dataset distribution to facilitate utilization of the published dataset content.",
         "encodingFormat": "text/plain",
         "license": { "@id": "https://creativecommons.org/publicdomain/zero/1.0/" }
     })
@@ -1799,10 +1805,11 @@ def convert_detached_rocrate_to_attached_rocrate(detached_rocrate: dict) -> tupl
 
         if object_id == "ro-crate-metadata.json":
             object["about"]["@id"] = "./"
-            object["description"] = "RO-Crate Metadata File Descriptor (Fairdata Dataset Distribution)"
+            object["description"] = "RO-Crate Metadata File Descriptor (Fairdata Dataset Distribution). This resource file is not part of the originally published dataset, but is provided as part of the dataset distribution to facilitate utilization of the published dataset content."
             object["conformsTo"] = [
                 { "@id": "https://w3id.org/ro/crate/1.2" },
-                { "@id": "https://download.fairdata.fi/profiles/FairdataDatasetDistribution/1.0" }
+                { "@id": f"https://download.fairdata.fi/profiles/FairdataDatasetDistribution/{FAIRDATA_PROFILE_VERSION}" },
+                { "@id": f"https://download.fairdata.fi/profiles/Manifest/{FAIRDATA_PROFILE_VERSION}" }
             ]
             object["dateCreated"] = timestamp
             object["name"] = object_id
@@ -1862,11 +1869,11 @@ def convert_detached_rocrate_to_attached_rocrate(detached_rocrate: dict) -> tupl
     })
 
     graph.append({
-        "@id": "https://download.fairdata.fi/profiles/FairdataDatasetDistribution/1.0",
+        "@id": f"https://download.fairdata.fi/profiles/FairdataDatasetDistribution/{FAIRDATA_PROFILE_VERSION}",
         "@type": "Profile",
-        "name": "Fairdata Dataset Distribution RO-Crate Profile (v1.0)",
+        "name": f"Fairdata Dataset Distribution RO-Crate Profile (v{FAIRDATA_PROFILE_VERSION})",
         "description": "Profile defining a Fairdata Dataset Distribution (attached dataset) Research Object Crate",
-        "describedby": "https://download.fairdata.fi/profiles/FairdataDatasetDistribution/1.0/ro-crate-metadata.json"
+        "describedby": f"https://download.fairdata.fi/profiles/FairdataDatasetDistribution/{FAIRDATA_PROFILE_VERSION}/ro-crate-metadata.json"
     })
 
     purge_empty_values(attached_rocrate)
@@ -2256,8 +2263,11 @@ def generate_dataset_share(dataset_id: str, force: bool = False, update: bool = 
             if not update:
                 print(f"Adding static resources ...")
                 shutil.copy(f"{appsupport_root}/lib/static/README.html", f"{dataset_share_root}/README.html")
-                shutil.copy(f"{appsupport_root}/lib/static/validate.sh", f"{dataset_share_root}/validate.sh")
-                make_executable(f"{dataset_share_root}/validate.sh")
+                shutil.copytree(f"{appsupport_root}/lib/static/utilities", f"{dataset_share_root}/utilities")
+                dst_utilities = pathlib.Path(dataset_share_root) / "utilities"
+                for entry in [dst_utilities, *dst_utilities.rglob("*")]:
+                    if not entry.is_symlink():
+                        os.utime(entry, None)
 
         print(f"Generating attached dataset RO-Crate ...")
         try:

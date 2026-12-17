@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# ----------------------------------------------------------------------------------
+#----------------------------------------------------------------------------------
 # Copyright (C) 2025 CSC - IT Center for Science Ltd.
 #
 # This program is free software: you can redistribute it and/or modify it under the
@@ -15,21 +15,33 @@
 # @author CSC - IT Center for Science Ltd., Espoo Finland <servicedesk@csc.fi>
 # @license GNU Affero General Public License, version 3
 # @link https://www.csc.fi/
-# ----------------------------------------------------------------------------------
-# Validate the dataset package content using file manifest details contained in
-# the ro-crate-metadata.json and ro-crate-metadata.json.sha256 files.
+#----------------------------------------------------------------------------------
 #
-# Reports only problems:
-# - MISSING: files listed in the manifest but not found in the package content
-# - FAIL:    checksum mismatch between manifest and file on disk (or size mismatch if QUICK_CHECK=true)
-# - EXTRA:   files present in the dataset package space but not in the manifest
+# Validate the file contents of an RO-Crate using the manifest details contained
+# in the ro-crate-metadata.json and ro-crate-metadata.json.sha256 files.
+#
+# The RO-Crate is expected to conform to the Manifest RO-Crate Profile such that
+# every file included in the RO-Crate content is specified to be of @type File and
+# to have both a contentSize in bytes and sha256 checksum defined.
+# C.f. https://download.fairdata.fi/profiles/Manifest
+#
+# Reports the following errors if detected:
+#
+# - MISSING: files listed in the manifest but not found in the RO-Crate content
+# - FAIL:    mismatch between manifest details and file on disk
+# - EXTRA:   files present in the RO-Crate content but not in the manifest
 #
 # This script is intended to be highly portable and compatible with most flavors
-# of Linux, including Windows Subsystem for Linux, as well as with MacOS/Darwin.
+# of Linux, Windows Subsystem for Linux, and MacOS/Darwin; and should execute
+# correctly in most POSIX compatible environments which provide bash version
+# 3.2 or later and standard POSIX file utilities.
 #
-# Run in the root of the dataset package, using the command:
-#     bash validate.sh
-# ----------------------------------------------------------------------------------
+# Execute the script within the root directory of the RO-Crate, e.g.:
+#
+#     cd <RO-Crate root directory>
+#     bash <path_to_script>/validate.sh
+#
+#----------------------------------------------------------------------------------
 
 OS_TYPE=$(uname)
 
@@ -40,7 +52,7 @@ if [ "${BASH_VERSINFO:-0}" -ge 4 ]; then
 else
     echo "
 *** Warning: Bash version < 4 detected ($BASH_VERSION)
-*** This script may fail or run slowly on very large datasets when using
+*** This script may fail or run slowly on very large RO-Crates when using
 *** older versions of Bash. Consider upgrading to version 4 or higher."
 fi
 
@@ -50,11 +62,9 @@ if [ "$QUICK_CHECK" = "true" ]; then
 *** Full validation is NOT being performed!"
 fi
 
-VALIDATION_DIR="$( cd -- "$( dirname -- "$0" )" &> /dev/null && pwd )"
+VALIDATION_DIR="$(pwd)"
 
-# Check if dataset package is read-only mounted share, and if so, exit with message
-
-OS_TYPE=$(uname)
+# Check if RO-Crate is read-only mounted share, and if so, exit with message
 
 is_mounted=0
 
@@ -85,7 +95,7 @@ fi
 
 if [ "$is_mounted" -eq 1 ]; then
     if [ "$FORCE_VALIDATION" != "true" ]; then
-        echo "Dataset package validation does not need to be run on read-only mounted dataset package shares"
+        echo "Validation does not need to be run on read-only mounted shares"
         exit 1
     fi
 fi
@@ -114,7 +124,7 @@ decode_ro_crate_file_id() {
         sed 's/\\"/\"/g' | \
         # Decode escaped forward slash: replace \/ with /
         sed 's/\\\//\//g' | \
-        # Decode escaped tabs: replace \t with actual tab character 
+        # Decode escaped tabs: replace \t with actual tab character
         sed $'s/\\\\t/\t/g' | \
         # Strip escaped control characters (newline, carriage return, form feed, backspace)
         sed 's/\\[nrfb]//g' | \
@@ -124,7 +134,139 @@ decode_ro_crate_file_id() {
         sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//' | \
         # Delete all other control characters (literal newline, carriage return, form feed, backspace, null bytes, etc.)
         tr -d '[:cntrl:]'
-}    
+}
+
+# Extracts tab-separated lines: <@id>\t<contentSize>\t<sha256> for File entities
+# regardless of indentation, whitespace, or key ordering in ro-crate-metadata.json.
+extract_manifest_files() {
+    manifest_path="$1"
+    awk '
+    BEGIN {
+        buf = ""
+    }
+    {
+        line = $0
+        gsub(/\r/, "", line)
+        buf = (buf == "" ? line : buf " " line)
+    }
+    END {
+        in_str = 0
+        esc = 0
+        depth = 0
+        obj_start = 0
+        len = length(buf)
+
+        for (i = 1; i <= len; i++) {
+            c = substr(buf, i, 1)
+
+            if (in_str) {
+                if (esc) {
+                    esc = 0
+                } else if (c == "\\") {
+                    esc = 1
+                } else if (c == "\"") {
+                    in_str = 0
+                }
+                continue
+            }
+
+            if (c == "\"") {
+                in_str = 1
+            } else if (c == "{") {
+                depth++
+                if (depth == 2) {
+                    obj_start = i
+                }
+            } else if (c == "}") {
+                if (depth == 2 && obj_start > 0) {
+                    obj = substr(buf, obj_start, i - obj_start + 1)
+                    if (is_file_entity(obj)) {
+                        id = extract_json_string_field(obj, "@id")
+                        size_val = extract_json_scalar_field(obj, "contentSize")
+                        sha_val = extract_json_string_field(obj, "sha256")
+                        if (id != "") {
+                            printf "%s\t%s\t%s\n", id, size_val, sha_val
+                        }
+                    }
+                    obj_start = 0
+                }
+                depth--
+            }
+        }
+    }
+
+    function is_file_entity(s,    pos, rest, bracket_end, arr) {
+        pos = index(s, "\"@type\"")
+        while (pos > 0) {
+            rest = substr(s, pos + 7)
+            gsub(/^[[:space:]]*:[[:space:]]*/, "", rest)
+            if (substr(rest, 1, 6) == "\"File\"") {
+                return 1
+            }
+            if (substr(rest, 1, 1) == "[") {
+                bracket_end = index(rest, "]")
+                if (bracket_end > 0) {
+                    arr = substr(rest, 1, bracket_end)
+                    if (index(arr, "\"File\"") > 0) {
+                        return 1
+                    }
+                }
+            }
+            s = rest
+            pos = index(s, "\"@type\"")
+        }
+        return 0
+    }
+
+    function extract_json_string_field(s, key,    target, pos, rest, out, j, ch, e) {
+        target = "\"" key "\""
+        pos = index(s, target)
+        while (pos > 0) {
+            rest = substr(s, pos + length(target))
+            gsub(/^[[:space:]]*:[[:space:]]*/, "", rest)
+            if (substr(rest, 1, 1) == "\"") {
+                out = ""
+                e = 0
+                for (j = 2; j <= length(rest); j++) {
+                    ch = substr(rest, j, 1)
+                    if (e) {
+                        out = out "\\" ch
+                        e = 0
+                    } else if (ch == "\\") {
+                        e = 1
+                    } else if (ch == "\"") {
+                        return out
+                    } else {
+                        out = out ch
+                    }
+                }
+            }
+            s = rest
+            pos = index(s, target)
+        }
+        return ""
+    }
+
+    function extract_json_scalar_field(s, key,    target, pos, rest) {
+        target = "\"" key "\""
+        pos = index(s, target)
+        while (pos > 0) {
+            rest = substr(s, pos + length(target))
+            gsub(/^[[:space:]]*:[[:space:]]*/, "", rest)
+            if (substr(rest, 1, 1) == "\"") {
+                return extract_json_string_field(s, key)
+            }
+            match(rest, /^[^,}[[:space:]]]+/)
+            if (RSTART > 0) {
+                return substr(rest, RSTART, RLENGTH)
+            }
+            s = rest
+            pos = index(s, target)
+        }
+        return ""
+    }
+    ' "$manifest_path"
+}
 
 # Choose appropriate hashing or size command
 if [ "$OS_TYPE" = "Darwin" ]; then
@@ -172,36 +314,13 @@ else
     manifest_files_string=""
 fi
 
-# We first prune the canonicalized ro-crate-metadata.json file by only selecting the needed
-# attribute lines corresponding to file descriptions, grouping them into individual lines
-# per file description, from which it is straightforward to extract the relevant attribute
-# values. It would of course be far cleaner to use jq or some other more specialized tool,
-# but we do not want to impose any requirements to install any non-native utilities, so we
-# achieve the needed end result using standard Posix commands.
-
-file_details=$(grep -E '^ {12}"(@id|@type|sha256|contentSize)"' "$MANIFEST_FILE" | \
-               tr '\n' ' ' | \
-               sed 's/ "@id"/\n"@id"/g' | \
-               grep '"@type": "File"')
-
-while IFS=" " read -r line; do
-
-    id=$(echo "$line" | \
-        sed -e 's/^.*"\@id": "//' | \
-        sed -e 's/\\"/@#@#@ESCAPED_QUOTE_IN_VALUE_STRING#@#@#/g' | \
-        sed -e 's/".*$//' | \
-        sed -e 's/@#@#@ESCAPED_QUOTE_IN_VALUE_STRING#@#@#/\\"/g')
+while IFS=$'\t' read -r id expected_size hash; do
+    [ -z "$id" ] && continue
 
     file=$(decode_ro_crate_file_id "$id")
 
-    if [ "$file" = "ro-crate-metadata.json.sha256" ]; then
+    if [ -z "$file" ] || [ "$file" = "ro-crate-metadata.json.sha256" ]; then
         continue
-    fi
-
-    if [ "$QUICK_CHECK" = "true" ]; then
-        expected_size=$(echo "$line" | sed -e 's/^.*"contentSize": "//' | sed -e 's/".*$//')
-    else
-        hash=$(echo "$line" | sed -e 's/^.*"sha256": "//' | sed -e 's/".*$//')
     fi
 
     echo -n "."
@@ -246,18 +365,16 @@ while IFS=" " read -r line; do
         ((INVALID++))
     fi
 
-done <<< "$file_details"
+done < <(extract_manifest_files "$MANIFEST_FILE")
 
 echo
 echo "Checking for files not listed in manifest ..."
 
 while IFS= read -r f; do
     rel=${f#./}
-    
-    # Ignore the RO-Crate metadata and the validation script itself
-    if [[ "$rel" == "ro-crate-metadata.json" || \
-          "$rel" == "ro-crate-metadata.json.sha256" || \
-          "$rel" == "validate.sh" ]]; then
+
+    # Ignore the manifest related RO-Crate metadata files 
+    if [[ "$rel" == "ro-crate-metadata.json" || "$rel" == "ro-crate-metadata.json.sha256" ]]; then
         continue
     fi
 
@@ -290,11 +407,12 @@ echo "Total missing files:    $MISSING"
 echo "Total unexpected files: $UNEXPECTED"
 echo
 if [ "$ERRORS" -gt 0 ]; then
-    echo "Dataset package is NOT valid"
+    echo "WARNING: The RO-Crate is INVALID according to the manifest details"
     echo "Errors detected: $ERRORS"
+    exit 1
 else
-    echo "Dataset package is valid"
+    echo "The RO-Crate is VALID according to the manifest details"
+    exit 0
 fi
 echo
 
-exit $ERRORS

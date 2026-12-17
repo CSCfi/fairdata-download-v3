@@ -85,7 +85,7 @@
                                 <td>ro-crate-metadata.json.sha256</td>
                             </tr>
                             <tr>
-                                <td>validate.sh</td>
+                                <td>utilities/</td>
                             </tr>
                         </table>
                     </td>
@@ -150,44 +150,58 @@
             distribuera och använda datasetet.
         </p>
 
-        <h2 id="validation">Validering av datasetpaket</h2>
+        <h2 id="validation">Validering av datamängdspaket</h3>
         <p>
-            Varje Fairdata-datasetpaket innehåller ett plattformsoberoende valideringsskript, ett
-            <a href="https://www.gnu.org/software/bash/" target="_blank">Bash</a>-skript som du kan köra på det
-            nedladdade paketet.
+            Ett urval av plattformsoberoende valideringsskript medföljer varje Fairdata-datamängdspaket
+            och kan köras mot det nedladdade datamängdspaketet.
         </p>
         <p>
-            Skriptet fungerar bara för datasetpaket som har laddats ner till din dator. Det kan inte användas för
-            paket som är monterade som en skrivskyddad nätverksenhet, men där behövs ingen validering heller: en
-            monterad delning kan inte ändras från din dator, och Fairdatas nedladdningstjänst garanterar att
-            innehållet är korrekt.
-        </p>
-        <p>
-            Validera ett nedladdat Fairdata-datasetpaket genom att köra följande kommando i paketets rotkatalog:
-        </p>
-        <p>
-            <code>bash validate.sh</code>
-        </p>
-        <p>
-            Skriptet kommer att:
+            Valideringsskriptet kommer att:
         </p>
         <ul>
             <li>
-                kontrollera att alla filer som listas i <code>ro-crate-metadata.json</code> finns i den lokala kopian
-                av paketet
+                Verifiera att filen <code>ro-crate-metadata.json</code> som innehåller alla manifestuppgifter är giltig
             </li>
             <li>
-                kontrollera att varje fil i den lokala kopian stämmer överens med kontrollsumman i
-                <code>ro-crate-metadata.json</code>
+                Verifiera att alla filer som beskrivs i <code>ro-crate-metadata.json</code> finns i den lokala kopian
             </li>
             <li>
-                kontrollera att den lokala kopian inte innehåller några extra filer som saknas i
-                <code>ro-crate-metadata.json</code>
+                Verifiera att varje fil i den lokala kopian stämmer överens med de manifestuppgifter som anges i <code>ro-crate-metadata.json</code>
+            </li>
+            <li>
+                Verifiera att det inte finns några oväntade filer i den lokala kopians utrymme som inte beskrivs i <code>ro-crate-metadata.json</code>
             </li>
         </ul>
         <p>
-            Skriptet rapporterar eventuella fel. Om allt stämmer meddelar det att den lokala kopian av paketet är
-            giltig.
+            Eventuella fel rapporteras av skriptet i enlighet med detta, annars rapporterar skriptet att den lokala kopian är giltig.
+        </p>
+        <p>
+            Skripten kan endast köras mot kopior av datamängdspaket som har laddats ned till lokal
+            lagring. De kan inte användas för att validera datamängdspaket som är monterade som en skrivskyddad utdelning, och
+            validering är inte heller nödvändig för monterade skrivskyddade utdelningar eftersom utdelningen inte kan ändras av externa klienter och
+            deras giltighet säkerställs av Fairdata Download Service.
+        </p>
+        <p>
+            För att validera ett lokalt lagrat Fairdata-datamängdspaket kör du helt enkelt det lämpligaste valideringsskriptet
+            för ditt operativsystem och din konfiguration från rotkatalogen för datamängdspaketet.
+        </p>
+        <h3>Linux, MacOS eller annan POSIX-miljö med bash version 3.2 eller senare:</h3>
+        <p>
+            <code>cd &lt;rotkatalog för datamängdspaket&gt;</code>
+            <br/>
+            <code>bash utilities/validate.sh</code>
+        </p>
+        <h3>Windows med Powershell version 5.1 eller senare:</h3>
+        <p>
+            <code>cd &lt;rotkatalog för datamängdspaket&gt;</code>
+            <br/>
+            <code>powershell -NoProfile -ExecutionPolicy Bypass -File utilities\validate.ps1</code>
+        </p>
+        <h3>Alla plattformar med Python version 3.9 eller senare:</h3>
+        <p>
+            <code>cd &lt;rotkatalog för datamängdspaket&gt;</code>
+            <br/>
+            <code>python3 utilities/validate.py</code>
         </p>
 
     </main>

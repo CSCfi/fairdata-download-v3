@@ -1,433 +1,690 @@
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://download.fairdata.fi/profiles/FairdataDatasetDistribution/1.0/schema.json",
-  "title": "Fairdata Dataset Distribution RO-Crate Metadata Schema",
-  "description": "Structural JSON Schema for an attached FairdataDatasetDistribution RO-Crate metadata document.",
-  "type": "object",
-  "required": ["@context", "@graph"],
-  "properties": {
-    "@context": {
-      "type": "array",
-      "minItems": 1,
-      "contains": {
-        "const": "https://w3id.org/ro/crate/1.2/context"
-      }
-    },
-    "@graph": {
-      "type": "array",
-      "minItems": 3,
-      "allOf": [
-        {
-          "contains": {
-            "$ref": "#/$defs/RoCrateMetadataDescriptor"
-          }
+    "$comment": "Copyright (C) 2026 CSC - IT Center for Science Ltd. This program is free software: you can redistribute it and/or modify it under the terms of the GNU Affero General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version. See https://www.gnu.org/licenses/agpl-3.0.html. This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero General Public License for more details. @author CSC - IT Center for Science Ltd., Espoo Finland <servicedesk@csc.fi>, @license GNU Affero General Public License, version 3, @link https://www.csc.fi/",
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://download.fairdata.fi/profiles/FairdataDatasetDistribution/1.0/schema.json",
+    "title": "FairdataDatasetDistribution RO-Crate Profile Schema",
+    "description": "Validates ro-crate-metadata.json according to the FairdataDatasetDistribution RO-Crate Profile specification.",
+    "type": "object",
+    "required": [
+        "@context",
+        "@graph"
+    ],
+    "properties": {
+        "@context": {
+            "type": "array",
+            "minItems": 1,
+            "contains": {
+                "const": "https://w3id.org/ro/crate/1.2/context"
+            }
         },
-        {
-          "contains": {
-            "$ref": "#/$defs/DistributionRootDataset"
-          }
-        },
-        {
-          "contains": {
-            "$ref": "#/$defs/MainEntityDataset"
-          }
+        "@graph": {
+            "type": "array",
+            "minItems": 3,
+            "allOf": [
+                {
+                    "contains": {
+                        "$ref": "#/$defs/RoCrateMetadataDescriptor"
+                    }
+                },
+                {
+                    "contains": {
+                        "$ref": "#/$defs/DistributionRootDataset"
+                    }
+                },
+                {
+                    "contains": {
+                        "$ref": "#/$defs/MainEntityDataset"
+                    }
+                }
+            ],
+            "items": {
+                "allOf": [
+                    {
+                        "type": "object",
+                        "required": [
+                            "@id",
+                            "@type"
+                        ],
+                        "properties": {
+                            "@id": {
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "@type": {
+                                "oneOf": [
+                                    {
+                                        "type": "string",
+                                        "minLength": 1
+                                    },
+                                    {
+                                        "type": "array",
+                                        "minItems": 1,
+                                        "items": {
+                                            "type": "string",
+                                            "minLength": 1
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "if": {
+                            "properties": {
+                                "@id": {
+                                    "const": "./"
+                                }
+                            },
+                            "required": [
+                                "@id"
+                            ]
+                        },
+                        "then": {
+                            "$ref": "#/$defs/DistributionRootDataset"
+                        }
+                    },
+                    {
+                        "if": {
+                            "properties": {
+                                "@id": {
+                                    "const": "dataset/"
+                                }
+                            },
+                            "required": [
+                                "@id"
+                            ]
+                        },
+                        "then": {
+                            "$ref": "#/$defs/MainEntityDataset"
+                        }
+                    },
+                    {
+                        "if": {
+                            "allOf": [
+                                {
+                                    "properties": {
+                                        "@type": {
+                                            "oneOf": [
+                                                {
+                                                    "const": "File"
+                                                },
+                                                {
+                                                    "type": "array",
+                                                    "contains": {
+                                                        "const": "File"
+                                                    }
+                                                }
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "@type"
+                                    ]
+                                },
+                                {
+                                    "properties": {
+                                        "@id": {
+                                            "pattern": "^dataset/.+"
+                                        }
+                                    },
+                                    "required": [
+                                        "@id"
+                                    ]
+                                }
+                            ]
+                        },
+                        "then": {
+                            "$ref": "#/$defs/EncapsulatedDatasetFile"
+                        }
+                    },
+                    {
+                        "if": {
+                            "allOf": [
+                                {
+                                    "properties": {
+                                        "@type": {
+                                            "oneOf": [
+                                                {
+                                                    "const": "File"
+                                                },
+                                                {
+                                                    "type": "array",
+                                                    "contains": {
+                                                        "const": "File"
+                                                    }
+                                                }
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "@type"
+                                    ]
+                                },
+                                {
+                                    "not": {
+                                        "properties": {
+                                            "@id": {
+                                                "pattern": "^dataset/"
+                                            }
+                                        },
+                                        "required": [
+                                            "@id"
+                                        ]
+                                    }
+                                }
+                            ]
+                        },
+                        "then": {
+                            "$ref": "#/$defs/AuxiliaryFile"
+                        }
+                    }
+                ]
+            }
         }
-      ],
-      "items": {
-        "allOf": [
-          {
+    },
+    "$defs": {
+        "IsoDate": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "IsoDateTimeZulu": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+        },
+        "ByteSize": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]*)$"
+        },
+        "Sha256Hex": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+        },
+        "IdRef": {
             "type": "object",
-            "required": ["@id", "@type"],
+            "required": [
+                "@id"
+            ],
             "properties": {
-              "@id": {
-                "type": "string",
-                "minLength": 1
-              },
-              "@type": {
-                "oneOf": [
-                  { "type": "string", "minLength": 1 },
-                  {
+                "@id": {
+                    "type": "string",
+                    "minLength": 1
+                }
+            },
+            "additionalProperties": true
+        },
+        "IdRefOrArray": {
+            "oneOf": [
+                {
+                    "$ref": "#/$defs/IdRef"
+                },
+                {
                     "type": "array",
                     "minItems": 1,
-                    "items": { "type": "string", "minLength": 1 }
-                  }
-                ]
-              }
-            }
-          },
-          {
-            "if": {
-              "properties": {
-                "@id": { "const": "./" }
-              },
-              "required": ["@id"]
-            },
-            "then": {
-              "$ref": "#/$defs/DistributionRootDataset"
-            }
-          },
-          {
-            "if": {
-              "properties": {
-                "@id": { "const": "dataset/" }
-              },
-              "required": ["@id"]
-            },
-            "then": {
-              "$ref": "#/$defs/MainEntityDataset"
-            }
-          },
-          {
-            "if": {
-              "allOf": [
-                {
-                  "properties": {
-                    "@type": {
-                      "oneOf": [
-                        { "const": "File" },
-                        {
-                          "type": "array",
-                          "contains": { "const": "File" }
-                        }
-                      ]
+                    "items": {
+                        "$ref": "#/$defs/IdRef"
                     }
-                  },
-                  "required": ["@type"]
-                },
-                {
-                  "properties": {
-                    "@id": { "pattern": "^dataset/.+" }
-                  },
-                  "required": ["@id"]
                 }
-              ]
-            },
-            "then": {
-              "$ref": "#/$defs/EncapsulatedDatasetFile"
-            }
-          },
-          {
-            "if": {
-              "allOf": [
-                {
-                  "properties": {
-                    "@type": {
-                      "oneOf": [
-                        { "const": "File" },
-                        {
-                          "type": "array",
-                          "contains": { "const": "File" }
-                        }
-                      ]
-                    }
-                  },
-                  "required": ["@type"]
-                },
-                {
-                  "not": {
-                    "properties": {
-                      "@id": { "pattern": "^dataset/" }
-                    },
-                    "required": ["@id"]
-                  }
-                }
-              ]
-            },
-            "then": {
-              "$ref": "#/$defs/AuxiliaryFile"
-            }
-          }
-        ]
-      }
-    }
-  },
-  "$defs": {
-    "IsoDateOrDateTimeZulu": {
-      "type": "string",
-      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}(T[0-9]{2}:[0-9]{2}:[0-9]{2}Z)?$"
-    },
-    "ByteSize": {
-      "type": "string",
-      "pattern": "^(0|[1-9][0-9]*)$"
-    },
-    "Sha256Hex": {
-      "type": "string",
-      "pattern": "^[a-f0-9]{64}$"
-    },
-    "IdRef": {
-      "type": "object",
-      "required": ["@id"],
-      "properties": {
-        "@id": {
-          "type": "string",
-          "minLength": 1
-        }
-      },
-      "additionalProperties": true
-    },
-    "IdRefOrArray": {
-      "oneOf": [
-        { "$ref": "#/$defs/IdRef" },
-        {
-          "type": "array",
-          "minItems": 1,
-          "items": { "$ref": "#/$defs/IdRef" }
-        }
-      ]
-    },
-    "RoCrateMetadataDescriptor": {
-      "type": "object",
-      "required": ["@id", "@type", "about", "conformsTo", "mainEntity"],
-      "properties": {
-        "@id": { "const": "ro-crate-metadata.json" },
-        "@type": {
-          "oneOf": [
-            { "const": "CreativeWork" },
-            {
-              "type": "array",
-              "contains": { "const": "CreativeWork" }
-            }
-          ]
+            ]
         },
-        "about": {
-          "type": "object",
-          "required": ["@id"],
-          "properties": {
-            "@id": { "const": "./" }
-          }
-        },
-        "conformsTo": {
-          "type": "array",
-          "contains": {
-            "properties": {
-              "@id": { "const": "https://download.fairdata.fi/profiles/FairdataDatasetDistribution/1.0" }
-            },
-            "required": ["@id"]
-          }
-        }
-      }
-    },
-    "DistributionRootDataset": {
-      "type": "object",
-      "required": [
-        "@id",
-        "@type",
-        "name",
-        "description",
-        "datePublished",
-        "url",
-        "author",
-        "copyrightHolder",
-        "publisher",
-        "license",
-        "hasPart",
-        "isBasedOn"
-      ],
-      "properties": {
-        "@id": { "const": "./" },
-        "@type": {
-          "oneOf": [
-            { "const": "Dataset" },
-            {
-              "type": "array",
-              "contains": { "const": "Dataset" }
-            }
-          ]
-        },
-        "name": {
-          "type": "string",
-          "minLength": 1
-        },
-        "description": {
-          "type": "string",
-          "minLength": 1
-        },
-        "dateCreated": {
-          "$ref": "#/$defs/IsoDateOrDateTimeZulu"
-        },
-        "dateModified": {
-          "$ref": "#/$defs/IsoDateOrDateTimeZulu"
-        },
-        "datePublished": {
-          "$ref": "#/$defs/IsoDateOrDateTimeZulu"
-        },
-        "url": {
-          "type": "string",
-          "format": "uri",
-          "pattern": "^https?://.+"
-        },
-        "author": { "$ref": "#/$defs/IdRefOrArray" },
-        "copyrightHolder": { "$ref": "#/$defs/IdRefOrArray" },
-        "publisher": { "$ref": "#/$defs/IdRefOrArray" },
-        "license": { "$ref": "#/$defs/IdRefOrArray" },
-        "mainEntity": {
-          "type": "object",
-          "required": ["@id"],
-          "properties": {
-            "@id": { "const": "dataset/" }
-          }
-        },
-        "isBasedOn": {
-          "oneOf": [
-            { "type": "string", "minLength": 1 },
-            { "$ref": "#/$defs/IdRef" }
-          ]
-        },
-        "hasPart": {
-          "type": "array",
-          "minItems": 5,
-          "items": { "$ref": "#/$defs/IdRef" },
-          "allOf": [
-            { "contains": { "type": "object", "required": ["@id"], "properties": { "@id": { "const": "README.html" } } } },
-            { "contains": { "type": "object", "required": ["@id"], "properties": { "@id": { "const": "dataset/" } } } },
-            { "contains": { "type": "object", "required": ["@id"], "properties": { "@id": { "const": "ro-crate-preview.html" } } } },
-            { "contains": { "type": "object", "required": ["@id"], "properties": { "@id": { "const": "ro-crate-metadata.json.sha256" } } } },
-            { "contains": { "type": "object", "required": ["@id"], "properties": { "@id": { "const": "validate.sh" } } } }
-          ]
-        }
-      }
-    },
-    "MainEntityDataset": {
-      "type": "object",
-      "required": [
-        "@id",
-        "@type",
-        "name",
-        "description",
-        "datePublished",
-        "identifier",
-        "url",
-        "author",
-        "copyrightHolder",
-        "publisher",
-        "license",
-        "hasPart"
-      ],
-      "properties": {
-        "@id": { "const": "dataset/" },
-        "@type": {
-          "oneOf": [
-            { "const": "Dataset" },
-            {
-              "type": "array",
-              "contains": { "const": "Dataset" }
-            }
-          ]
-        },
-        "name": { "type": "string", "minLength": 1 },
-        "description": { "type": "string", "minLength": 1 },
-        "dateCreated": { "$ref": "#/$defs/IsoDateOrDateTimeZulu" },
-        "dateModified": { "$ref": "#/$defs/IsoDateOrDateTimeZulu" },
-        "datePublished": { "$ref": "#/$defs/IsoDateOrDateTimeZulu" },
-        "identifier": {
-          "oneOf": [
-            { "type": "string", "minLength": 1 },
-            { "$ref": "#/$defs/IdRef" },
-            { "type": "array", "minItems": 1 }
-          ]
-        },
-        "url": {
-          "type": "string",
-          "format": "uri",
-          "pattern": "^https?://.+"
-        },
-        "author": { "$ref": "#/$defs/IdRefOrArray" },
-        "copyrightHolder": { "$ref": "#/$defs/IdRefOrArray" },
-        "publisher": { "$ref": "#/$defs/IdRefOrArray" },
-        "license": { "$ref": "#/$defs/IdRefOrArray" },
-        "hasPart": {
-          "type": "array",
-          "minItems": 1,
-          "items": {
+        "RoCrateMetadataDescriptor": {
             "type": "object",
-            "required": ["@id"],
+            "required": [
+                "@id",
+                "@type",
+                "about",
+                "conformsTo"
+            ],
             "properties": {
-              "@id": {
-                "type": "string",
-                "pattern": "^dataset/.+"
-              }
+                "@id": {
+                    "const": "ro-crate-metadata.json"
+                },
+                "@type": {
+                    "oneOf": [
+                        {
+                            "const": "CreativeWork"
+                        },
+                        {
+                            "type": "array",
+                            "contains": {
+                                "const": "CreativeWork"
+                            }
+                        }
+                    ]
+                },
+                "about": {
+                    "type": "object",
+                    "required": [
+                        "@id"
+                    ],
+                    "properties": {
+                        "@id": {
+                            "const": "./"
+                        }
+                    }
+                },
+                "conformsTo": {
+                    "type": "array",
+                    "contains": {
+                        "properties": {
+                            "@id": {
+                                "const": "https://download.fairdata.fi/profiles/FairdataDatasetDistribution/1.0"
+                            }
+                        },
+                        "required": [
+                            "@id"
+                        ]
+                    }
+                }
             }
-          }
+        },
+        "DistributionRootDataset": {
+            "type": "object",
+            "required": [
+                "@id",
+                "@type",
+                "name",
+                "description",
+                "datePublished",
+                "url",
+                "author",
+                "publisher",
+                "license",
+                "hasPart",
+                "isBasedOn"
+            ],
+            "properties": {
+                "@id": {
+                    "const": "./"
+                },
+                "@type": {
+                    "oneOf": [
+                        {
+                            "const": "Dataset"
+                        },
+                        {
+                            "type": "array",
+                            "contains": {
+                                "const": "Dataset"
+                            }
+                        }
+                    ]
+                },
+                "name": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "description": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "dateCreated": {
+                    "$ref": "#/$defs/IsoDateTimeZulu"
+                },
+                "dateModified": {
+                    "$ref": "#/$defs/IsoDateTimeZulu"
+                },
+                "datePublished": {
+                    "$ref": "#/$defs/IsoDate"
+                },
+                "url": {
+                    "type": "string",
+                    "format": "uri",
+                    "pattern": "^https?://.+"
+                },
+                "author": {
+                    "$ref": "#/$defs/IdRefOrArray"
+                },
+                "copyrightHolder": {
+                    "$ref": "#/$defs/IdRefOrArray"
+                },
+                "publisher": {
+                    "$ref": "#/$defs/IdRefOrArray"
+                },
+                "license": {
+                    "$ref": "#/$defs/IdRefOrArray"
+                },
+                "mainEntity": {
+                    "type": "object",
+                    "required": [
+                        "@id"
+                    ],
+                    "properties": {
+                        "@id": {
+                            "const": "dataset/"
+                        }
+                    }
+                },
+                "isBasedOn": {
+                    "oneOf": [
+                        {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        {
+                            "$ref": "#/$defs/IdRef"
+                        }
+                    ]
+                },
+                "hasPart": {
+                    "type": "array",
+                    "minItems": 5,
+                    "items": {
+                        "$ref": "#/$defs/IdRef"
+                    },
+                    "allOf": [
+                        {
+                            "contains": {
+                                "type": "object",
+                                "required": [
+                                    "@id"
+                                ],
+                                "properties": {
+                                    "@id": {
+                                        "const": "README.html"
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "contains": {
+                                "type": "object",
+                                "required": [
+                                    "@id"
+                                ],
+                                "properties": {
+                                    "@id": {
+                                        "const": "dataset/"
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "contains": {
+                                "type": "object",
+                                "required": [
+                                    "@id"
+                                ],
+                                "properties": {
+                                    "@id": {
+                                        "const": "ro-crate-preview.html"
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "contains": {
+                                "type": "object",
+                                "required": [
+                                    "@id"
+                                ],
+                                "properties": {
+                                    "@id": {
+                                        "const": "ro-crate-metadata.json.sha256"
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "anyOf": [
+                                {
+                                    "contains": {
+                                        "type": "object",
+                                        "required": [
+                                            "@id"
+                                        ],
+                                        "properties": {
+                                            "@id": {
+                                                "const": "utilities/"
+                                            }
+                                        }
+                                    }
+                                },
+                                {
+                                    "contains": {
+                                        "type": "object",
+                                        "required": [
+                                            "@id"
+                                        ],
+                                        "properties": {
+                                            "@id": {
+                                                "const": "validate.sh"
+                                            }
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        "MainEntityDataset": {
+            "type": "object",
+            "required": [
+                "@id",
+                "@type",
+                "name",
+                "description",
+                "datePublished",
+                "identifier",
+                "url",
+                "author",
+                "publisher",
+                "license",
+                "hasPart"
+            ],
+            "properties": {
+                "@id": {
+                    "const": "dataset/"
+                },
+                "@type": {
+                    "oneOf": [
+                        {
+                            "const": "Dataset"
+                        },
+                        {
+                            "type": "array",
+                            "contains": {
+                                "const": "Dataset"
+                            }
+                        }
+                    ]
+                },
+                "name": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "description": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "dateCreated": {
+                    "$ref": "#/$defs/IsoDateTimeZulu"
+                },
+                "dateModified": {
+                    "$ref": "#/$defs/IsoDateTimeZulu"
+                },
+                "datePublished": {
+                    "$ref": "#/$defs/IsoDate"
+                },
+                "identifier": {
+                    "oneOf": [
+                        {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        {
+                            "$ref": "#/$defs/IdRef"
+                        },
+                        {
+                            "type": "array",
+                            "minItems": 1
+                        }
+                    ]
+                },
+                "url": {
+                    "type": "string",
+                    "format": "uri",
+                    "pattern": "^https?://.+"
+                },
+                "author": {
+                    "$ref": "#/$defs/IdRefOrArray"
+                },
+                "copyrightHolder": {
+                    "$ref": "#/$defs/IdRefOrArray"
+                },
+                "publisher": {
+                    "$ref": "#/$defs/IdRefOrArray"
+                },
+                "license": {
+                    "$ref": "#/$defs/IdRefOrArray"
+                },
+                "hasPart": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                        "type": "object",
+                        "required": [
+                            "@id"
+                        ],
+                        "properties": {
+                            "@id": {
+                                "type": "string",
+                                "pattern": "^dataset/.+"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "EncapsulatedDatasetFile": {
+            "type": "object",
+            "required": [
+                "@id",
+                "@type",
+                "name",
+                "contentSize",
+                "sha256"
+            ],
+            "properties": {
+                "@id": {
+                    "type": "string",
+                    "pattern": "^dataset/.+$"
+                },
+                "@type": {
+                    "oneOf": [
+                        {
+                            "const": "File"
+                        },
+                        {
+                            "type": "array",
+                            "contains": {
+                                "const": "File"
+                            }
+                        }
+                    ]
+                },
+                "name": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "contentSize": {
+                    "$ref": "#/$defs/ByteSize"
+                },
+                "sha256": {
+                    "$ref": "#/$defs/Sha256Hex"
+                }
+            }
+        },
+        "AuxiliaryFile": {
+            "type": "object",
+            "required": [
+                "@id",
+                "@type",
+                "name"
+            ],
+            "allOf": [
+                {
+                    "if": {
+                        "properties": {
+                            "@id": {
+                                "const": "ro-crate-metadata.json.sha256"
+                            }
+                        },
+                        "required": [
+                            "@id"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "@id": {
+                                "const": "ro-crate-metadata.json.sha256"
+                            },
+                            "name": {
+                                "const": "ro-crate-metadata.json.sha256"
+                            }
+                        },
+                        "not": {
+                            "anyOf": [
+                                {
+                                    "required": [
+                                        "contentSize"
+                                    ]
+                                },
+                                {
+                                    "required": [
+                                        "sha256"
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "else": {
+                        "required": [
+                            "contentSize",
+                            "sha256"
+                        ],
+                        "properties": {
+                            "name": {
+                                "type": "string",
+                                "minLength": 1,
+                                "pattern": "^[^/]+$"
+                            },
+                            "contentSize": {
+                                "$ref": "#/$defs/ByteSize"
+                            },
+                            "sha256": {
+                                "$ref": "#/$defs/Sha256Hex"
+                            }
+                        }
+                    }
+                }
+            ],
+            "properties": {
+                "@id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "^[^/]+$"
+                },
+                "@type": {
+                    "oneOf": [
+                        {
+                            "const": "File"
+                        },
+                        {
+                            "type": "array",
+                            "contains": {
+                                "const": "File"
+                            }
+                        }
+                    ]
+                },
+                "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "^[^/]+$"
+                }
+            }
         }
-      }
-    },
-    "EncapsulatedDatasetFile": {
-      "type": "object",
-      "required": ["@id", "@type", "name", "contentSize", "sha256"],
-      "properties": {
-        "@id": {
-          "type": "string",
-          "pattern": "^dataset/.+$"
-        },
-        "@type": {
-          "oneOf": [
-            { "const": "File" },
-            {
-              "type": "array",
-              "contains": { "const": "File" }
-            }
-          ]
-        },
-        "name": {
-          "type": "string",
-          "minLength": 1
-        },
-        "contentSize": { "$ref": "#/$defs/ByteSize" },
-        "sha256": { "$ref": "#/$defs/Sha256Hex" }
-      }
-    },
-    "AuxiliaryFile": {
-      "type": "object",
-      "required": ["@id", "@type", "name"],
-      "allOf": [
-        {
-          "if": {
-            "properties": {
-              "@id": { "const": "ro-crate-metadata.json.sha256" }
-            },
-            "required": ["@id"]
-          },
-          "then": {
-            "properties": {
-              "@id": { "const": "ro-crate-metadata.json.sha256" },
-              "name": { "const": "ro-crate-metadata.json.sha256" }
-            }
-          },
-          "else": {
-            "required": ["contentSize", "sha256"],
-            "properties": {
-              "name": {
-                "type": "string",
-                "minLength": 1,
-                "pattern": "^[^/]+$"
-              },
-              "contentSize": { "$ref": "#/$defs/ByteSize" },
-              "sha256": { "$ref": "#/$defs/Sha256Hex" }
-            }
-          }
-        }
-      ],
-      "properties": {
-        "@id": {
-          "type": "string",
-          "minLength": 1,
-          "pattern": "^[^/]+$"
-        },
-        "@type": {
-          "oneOf": [
-            { "const": "File" },
-            {
-              "type": "array",
-              "contains": { "const": "File" }
-            }
-          ]
-        },
-        "name": {
-          "type": "string",
-          "minLength": 1,
-          "pattern": "^[^/]+$"
-        }
-      }
     }
-  }
 }

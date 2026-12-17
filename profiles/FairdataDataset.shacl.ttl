@@ -1,20 +1,46 @@
+# ----------------------------------------------------------------------------------
+# Copyright (C) 2026 CSC - IT Center for Science Ltd.
+#
+# This program is free software: you can redistribute it and/or modify it under the
+# terms of the GNU Affero General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+# See https://www.gnu.org/licenses/agpl-3.0.html
+#
+# This program is distributed in the hope that it will be useful, but
+# WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+# or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero General Public
+# License for more details.
+#
+# @author CSC - IT Center for Science Ltd., Espoo Finland <servicedesk@csc.fi>
+# @license GNU Affero General Public License, version 3
+# @link https://www.csc.fi/
+# ----------------------------------------------------------------------------------
+# Validates ro-crate-metadata.json according to the FairdataDataset RO-Crate
+# Profile specification.
+# ----------------------------------------------------------------------------------
+
 @prefix sh:     <http://www.w3.org/ns/shacl#> .
 @prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
 @prefix schema: <https://schema.org/> .
-@prefix fdprof: <https://download.fairdata.fi/profiles/FairdataDataset/1.0/shapes#> .
+@prefix prof:   <https://download.fairdata.fi/profiles/FairdataDataset/1.0#> .
 
 # ---------------------------------------------------------------------------
-# Reusable ISO 8601 Date / Optional Zulu Datetime Shapes
+# Reusable ISO 8601 Date / Zulu Datetime Shapes
 # ---------------------------------------------------------------------------
-fdprof:IsoDateOrDateTimeZuluShape a sh:NodeShape ;
+prof:IsoDateShape a sh:NodeShape ;
     sh:datatype xsd:string ;
-    sh:pattern "^[0-9]{4}-[0-9]{2}-[0-9]{2}(T[0-9]{2}:[0-9]{2}:[0-9]{2}Z)?$" ;
-    sh:message "Date/datetime values MUST be in ISO 8601 format (YYYY-MM-DD or YYYY-MM-DDThh:mm:ssZ)." .
+    sh:pattern "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" ;
+    sh:message "Date values MUST be in ISO 8601 format (YYYY-MM-DD)." .
+
+prof:IsoDateTimeZuluShape a sh:NodeShape ;
+    sh:datatype xsd:string ;
+    sh:pattern "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$" ;
+    sh:message "Datetime values MUST be in ISO 8601 UTC Zulu format (YYYY-MM-DDThh:mm:ssZ)." .
 
 # ---------------------------------------------------------------------------
 # FairdataDataset (schema:Dataset) Constraints
 # ---------------------------------------------------------------------------
-fdprof:FairdataDatasetShape a sh:NodeShape ;
+prof:FairdataDatasetShape a sh:NodeShape ;
     sh:targetClass schema:Dataset ;
     sh:name "FairdataDataset Constraints" ;
     sh:description "Validates required metadata, identifiers, dates/datetimes, actors, licenses, and file parts on a FairdataDataset." ;
@@ -37,18 +63,18 @@ fdprof:FairdataDatasetShape a sh:NodeShape ;
     sh:property [
         sh:path schema:datePublished ;
         sh:minCount 1 ;
-        sh:node fdprof:IsoDateOrDateTimeZuluShape ;
-        sh:message "FairdataDataset datePublished MUST be in ISO 8601 format (YYYY-MM-DD or YYYY-MM-DDThh:mm:ssZ)." ;
-    ] ;
-    sh:property [
-        sh:path schema:dateModified ;
-        sh:node fdprof:IsoDateOrDateTimeZuluShape ;
-        sh:message "FairdataDataset dateModified MUST be in ISO 8601 format (YYYY-MM-DD or YYYY-MM-DDThh:mm:ssZ)." ;
+        sh:node prof:IsoDateShape ;
+        sh:message "FairdataDataset datePublished MUST be in ISO 8601 format (YYYY-MM-DD)." ;
     ] ;
     sh:property [
         sh:path schema:dateCreated ;
-        sh:node fdprof:IsoDateOrDateTimeZuluShape ;
-        sh:message "FairdataDataset dateCreated MUST be in ISO 8601 format (YYYY-MM-DD or YYYY-MM-DDThh:mm:ssZ)." ;
+        sh:node prof:IsoDateTimeZuluShape ;
+        sh:message "FairdataDataset dateCreated MUST be in ISO 8601 UTC Zulu format (YYYY-MM-DDThh:mm:ssZ)." ;
+    ] ;
+    sh:property [
+        sh:path schema:dateModified ;
+        sh:node prof:IsoDateTimeZuluShape ;
+        sh:message "FairdataDataset dateModified MUST be in ISO 8601 UTC Zulu format (YYYY-MM-DDThh:mm:ssZ)." ;
     ] ;
     sh:property [
         sh:path schema:identifier ;
@@ -69,12 +95,6 @@ fdprof:FairdataDatasetShape a sh:NodeShape ;
         sh:message "FairdataDataset MUST include at least one author IRI." ;
     ] ;
     sh:property [
-        sh:path schema:copyrightHolder ;
-        sh:minCount 1 ;
-        sh:nodeKind sh:IRI ;
-        sh:message "FairdataDataset MUST include at least one copyrightHolder IRI." ;
-    ] ;
-    sh:property [
         sh:path schema:publisher ;
         sh:minCount 1 ;
         sh:nodeKind sh:IRI ;
@@ -86,31 +106,39 @@ fdprof:FairdataDatasetShape a sh:NodeShape ;
         sh:nodeKind sh:IRI ;
         sh:message "FairdataDataset MUST include at least one license IRI." ;
     ] ;
+
+    # Recommended properties (SHOULD)
     sh:property [
-        sh:path schema:hasPart ;
+        sh:path schema:copyrightHolder ;
+        sh:severity sh:Warning ;
         sh:minCount 1 ;
         sh:nodeKind sh:IRI ;
-        sh:message "FairdataDataset MUST include hasPart referencing dataset files." ;
+        sh:message "FairdataDataset SHOULD include at least one copyrightHolder IRI." ;
     ] ;
-
-    # Recommended actor identifiers (SHOULD)
+    sh:property [
+        sh:path schema:hasPart ;
+        sh:severity sh:Warning ;
+        sh:minCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:message "FairdataDataset SHOULD include hasPart referencing dataset files." ;
+    ] ;
     sh:property [
         sh:path schema:author ;
         sh:severity sh:Warning ;
-        sh:pattern "^https://orcid\\.org/[0-9]{4}-[0-9]{4}-[0-9]{4}-[0-9]{3}[0-9X]$" ;
-        sh:message "FairdataDataset author SHOULD be an ORCID URL." ;
+        sh:pattern "^https://(orcid\\.org/[0-9]{4}-[0-9]{4}-[0-9]{4}-[0-9]{3}[0-9X]|ror\\.org/0[a-z0-9]{6}[0-9]{2})$" ;
+        sh:message "FairdataDataset author SHOULD be an ORCID or ROR URL." ;
     ] ;
     sh:property [
         sh:path schema:copyrightHolder ;
         sh:severity sh:Warning ;
-        sh:pattern "^https://ror\\.org/0[a-z0-9]{6}[0-9]{2}$" ;
-        sh:message "FairdataDataset copyrightHolder SHOULD be an ROR URL." ;
+        sh:pattern "^https://(orcid\\.org/[0-9]{4}-[0-9]{4}-[0-9]{4}-[0-9]{3}[0-9X]|ror\\.org/0[a-z0-9]{6}[0-9]{2})$" ;
+        sh:message "FairdataDataset copyrightHolder SHOULD be an ORCID or ROR URL." ;
     ] ;
     sh:property [
         sh:path schema:publisher ;
         sh:severity sh:Warning ;
-        sh:pattern "^https://ror\\.org/0[a-z0-9]{6}[0-9]{2}$" ;
-        sh:message "FairdataDataset publisher SHOULD be an ROR URL." ;
+        sh:pattern "^https://(orcid\\.org/[0-9]{4}-[0-9]{4}-[0-9]{4}-[0-9]{3}[0-9X]|ror\\.org/0[a-z0-9]{6}[0-9]{2})$" ;
+        sh:message "FairdataDataset publisher SHOULD be an ORCID or ROR URL." ;
     ] ;
 
     # Dataset @id MUST match canonical persistent identifier value
@@ -118,20 +146,20 @@ fdprof:FairdataDatasetShape a sh:NodeShape ;
         sh:select """
             SELECT $this ?id
             WHERE {
-                $this schema:identifier ?id .
+                $this <https://schema.org/identifier> ?id .
                 FILTER(isLiteral(?id) && str($this) != str(?id))
             }
         """ ;
         sh:message "FairdataDataset @id MUST match its canonical persistent identifier value." ;
     ] ;
 
-    # Every schema:hasPart file in the dataset MUST be described as a schema:MediaObject (File)
+    # Every schema:hasPart item in the dataset MUST be described as a schema:MediaObject (File)
     sh:sparql [
         sh:select """
             SELECT $this ?part
             WHERE {
-                $this schema:hasPart ?part .
-                FILTER NOT EXISTS { ?part a schema:MediaObject . }
+                $this <https://schema.org/hasPart> ?part .
+                FILTER NOT EXISTS { ?part a <https://schema.org/MediaObject> . }
             }
         """ ;
         sh:message "Each FairdataDataset hasPart item MUST be described as a File (schema:MediaObject)." ;
@@ -140,7 +168,7 @@ fdprof:FairdataDatasetShape a sh:NodeShape ;
 # ---------------------------------------------------------------------------
 # FairdataDataset File (schema:MediaObject) Constraints
 # ---------------------------------------------------------------------------
-fdprof:FairdataFileShape a sh:NodeShape ;
+prof:FairdataFileShape a sh:NodeShape ;
     sh:targetClass schema:MediaObject ;
     sh:name "FairdataDataset File Constraints" ;
     sh:description "Validates name, fragment @id, contentSize, sha256, and uniqueness on dataset files." ;
@@ -163,15 +191,23 @@ fdprof:FairdataFileShape a sh:NodeShape ;
         sh:path schema:contentSize ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
-        sh:message "Each File MUST define a single contentSize in bytes." ;
+        sh:datatype xsd:string ;
+        sh:pattern "^(0|[1-9][0-9]*)$" ;
+        sh:message "Each File MUST define a single contentSize in bytes as a canonical non-negative integer string." ;
     ] ;
     sh:property [
-        sh:path <https://schema.org/sha256> ;
+        sh:path schema:sha256 ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
         sh:datatype xsd:string ;
         sh:pattern "^[a-f0-9]{64}$" ;
         sh:message "Each File MUST define a single 64-character lowercase hex sha256 checksum." ;
+    ] ;
+    sh:property [
+        sh:path schema:identifier ;
+        sh:severity sh:Warning ;
+        sh:minCount 1 ;
+        sh:message "Each File SHOULD define identifier matching the canonical file URI." ;
     ] ;
 
     # File @id MUST equal <dataset-@id>#<file-name>
@@ -179,9 +215,9 @@ fdprof:FairdataFileShape a sh:NodeShape ;
         sh:select """
             SELECT $this ?dataset ?name ?expectedUri
             WHERE {
-                ?dataset a schema:Dataset ;
-                         schema:hasPart $this .
-                $this schema:name ?name .
+                ?dataset a <https://schema.org/Dataset> ;
+                         <https://schema.org/hasPart> $this .
+                $this <https://schema.org/name> ?name .
                 BIND(IRI(CONCAT(STR(?dataset), "#", STR(?name))) AS ?expectedUri)
                 FILTER(STR($this) != STR(?expectedUri))
             }
@@ -194,12 +230,11 @@ fdprof:FairdataFileShape a sh:NodeShape ;
         sh:select """
             SELECT $this ?name
             WHERE {
-                $this schema:name ?name .
-                ?other a schema:MediaObject ;
-                       schema:name ?name .
+                $this <https://schema.org/name> ?name .
+                ?other a <https://schema.org/MediaObject> ;
+                       <https://schema.org/name> ?name .
                 FILTER($this != ?other)
             }
         """ ;
         sh:message "File name MUST be unique within the dataset content scope." ;
     ] .
-    

@@ -106,6 +106,9 @@ class TestAppsupport(unittest.TestCase):
         """
 
         cmd_base = f"sudo -E -u download {os.environ['SERVICE_ROOT']}/appsupport"
+        python_cmd_base = f"sudo -E -u download python3"
+        bash_cmd_base = f"sudo -E -u download bash"
+        pwsh_cmd_base = f"sudo -E -u download pwsh -NoProfile -File"
 
         env_copy = os.environ.copy()
         env_copy["TESTING"] = "true"
@@ -231,21 +234,15 @@ class TestAppsupport(unittest.TestCase):
 
         # --------------------------------------------------------------------------------
 
-        # flatten-for-ingestion
+        # flatten-ro-crate.py
 
-        script = "flatten-for-ingestion"
+        script = "flatten-ro-crate.py"
 
-        print(f"Verify usage guidance for script {script}")
-        cmd = f"{cmd_base}/{script} -h"
-        result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
-        self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertTrue(f"Usage: {script}" in result.stdout, result.stdout)
-
-        print(f"Creating flattened version of dataset share for open test dataset {dataset_id_1} ...")
+        print(f"Creating flattened version of dataset share for open test dataset {dataset_id_1} with {script} ...")
 
         dataset_share_root = f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_1}"
         unique_id = uuid.uuid4().hex[:8]
-        temp_dir = f"/tmp/flatten-for-ingestion_{unique_id}"
+        temp_dir = f"/tmp/flatten-ro-crate_{unique_id}"
         cmd = f"sudo -E -u download mkdir -p {temp_dir}"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True, check=True)
         self.assertEqual(result.returncode, 0, result.stderr)
@@ -259,23 +256,32 @@ class TestAppsupport(unittest.TestCase):
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True, check=True)
         self.assertEqual(result.returncode, 0, result.stderr)
 
-        cmd = f"{cmd_base}/{script} {temp_root} -y >/dev/null"
+        cmd = f"cd \"{temp_root}\"; {python_cmd_base} utilities/{script} -y >/dev/null"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True, check=True)
         self.assertEqual(result.returncode, 0, result.stderr)
 
         self.assertFalse(os.path.exists(os.path.join(temp_root, "dataset")))
         self.assertFalse(os.path.exists(os.path.join(temp_root, "README.html")))
         self.assertFalse(os.path.exists(os.path.join(temp_root, "ro-crate-metadata.json.sha256")))
-        self.assertFalse(os.path.exists(os.path.join(temp_root, "validate.sh")))
+        self.assertFalse(os.path.exists(os.path.join(temp_root, "utilities/validate.py")))
+        self.assertFalse(os.path.exists(os.path.join(temp_root, "utilities/validate.sh")))
+        self.assertFalse(os.path.exists(os.path.join(temp_root, "utilities/validate.ps1")))
+        self.assertFalse(os.path.exists(os.path.join(temp_root, "utilities/flatten-ro-crate.py")))
+        self.assertFalse(os.path.exists(os.path.join(temp_root, "utilities")))
         self.assertTrue(os.path.exists(os.path.join(temp_root, "ro-crate-metadata.json")))
         self.assertTrue(os.path.exists(os.path.join(temp_root, "ro-crate-preview.html")))
 
         with open(os.path.join(temp_root, "ro-crate-metadata.json"), "r", encoding="utf-8") as f:
             metadata_content = f.read()
+        self.assertNotIn('"@id": "ro-crate-preview.html"', metadata_content)
         self.assertNotIn('"@id": "dataset/"', metadata_content)
         self.assertNotIn('"@id": "README.html"', metadata_content)
         self.assertNotIn('"@id": "ro-crate-metadata.json.sha256"', metadata_content)
-        self.assertNotIn('"@id": "validate.sh"', metadata_content)
+        self.assertNotIn('"@id": "utilities/validate.py"', metadata_content)
+        self.assertNotIn('"@id": "utilities/validate.sh"', metadata_content)
+        self.assertNotIn('"@id": "utilities/validate.ps1"', metadata_content)
+        self.assertNotIn('"@id": "utilities/flatten-ro-crate.py"', metadata_content)
+        self.assertNotIn('"https://download.fairdata.fi/profiles/', metadata_content)
 
         with open(os.path.join(temp_root, "ro-crate-preview.html"), "r", encoding="utf-8") as f:
             html_content = f.read()
@@ -353,7 +359,9 @@ class TestAppsupport(unittest.TestCase):
 
         # validate-dataset-share (and automatic disabling of invalid shares)
 
-        script = "validate-dataset-share"
+        script = "validate-dataset-share" # Uses validate.py
+
+        dataset_share_root = f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_1}"
 
         print(f"Verify usage guidance for script {script}")
         cmd = f"{cmd_base}/{script} -h"
@@ -361,15 +369,39 @@ class TestAppsupport(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertTrue(f"Usage: {script}" in result.stdout, result.stdout)
 
-        print(f"Validate dataset share {dataset_id_1}")
+        print(f"Validate dataset share {dataset_id_1} with validate.py")
         cmd = f"{cmd_base}/{script} {dataset_id_1}"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stderr)
 
-        print(f"Validate dataset share {dataset_id_1} in quick check mode")
+        print(f"Validate dataset share {dataset_id_1} with validate.sh")
+        cmd = f"cd {dataset_share_root}; FORCE_VALIDATION=true {bash_cmd_base} utilities/validate.sh"
+        result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertTrue("The RO-Crate is VALID according to the manifest details" in result.stdout, result.stderr)
+
+        print(f"Validate dataset share {dataset_id_1} with validate.ps1")
+        cmd = f"cd {dataset_share_root}; FORCE_VALIDATION=true {pwsh_cmd_base} utilities/validate.ps1"
+        result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertTrue("The RO-Crate is VALID according to the manifest details" in result.stdout, result.stderr)
+
+        print(f"Validate dataset share {dataset_id_1} with validate.py in quick check mode")
         cmd = f"{cmd_base}/{script} {dataset_id_1} --quick-check"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stderr)
+
+        print(f"Validate dataset share {dataset_id_1} with validate.sh in quick check mode")
+        cmd = f"cd {dataset_share_root}; QUICK_CHECK=true FORCE_VALIDATION=true {bash_cmd_base} utilities/validate.sh"
+        result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertTrue("The RO-Crate is VALID according to the manifest details" in result.stdout, result.stderr)
+
+        print(f"Validate dataset share {dataset_id_1} with validate.ps1 in quick check mode")
+        cmd = f"cd {dataset_share_root}; QUICK_CHECK=true FORCE_VALIDATION=true {pwsh_cmd_base} utilities/validate.ps1"
+        result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertTrue("The RO-Crate is VALID according to the manifest details" in result.stdout, result.stderr)
 
         print("Invalidating dataset share for test dataset")
         dataset_share_root = f"{os.environ['DOWNLOAD_CACHE_DIR']}/dataset-shares/{dataset_id_1}"
@@ -384,7 +416,7 @@ class TestAppsupport(unittest.TestCase):
         shutil.copy2(f"{content_dir}/testdata/test02.dat", f"{content_dir}/testdata/test03.dat")
         os.mknod(f"{content_file}_EXTRA")
 
-        print("Validate invalid dataset share and verify that it is automatically disabled")
+        print("Validate invalid dataset share with validate.py and verify that it is automatically disabled")
         cmd = f"{cmd_base}/{script} {dataset_id_1}"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
         self.assertNotEqual(result.returncode, 0, result.stderr)
@@ -393,24 +425,59 @@ class TestAppsupport(unittest.TestCase):
         self.assertTrue(f"Validation failed: /mnt/download-cache/dataset-shares/{dataset_id_1}_ERRORS" in result.stderr)
         with open(f"/mnt/download-cache/dataset-shares/{dataset_id_1}_ERRORS", "r") as f:
             errors = f.read()
-            self.assertTrue("INVALID: dataset/testdata/test03.dat" in errors)
-            self.assertTrue("Expected checksum:" in errors)
-            self.assertTrue("Actual checksum:" in errors)
-            self.assertTrue("MISSING: dataset/testdata/test01.dat" in errors)
-            self.assertTrue("UNEXPECTED: dataset/testdata/test01.dat_EXTRA" in errors)
-            self.assertTrue("UNEXPECTED: dataset/testdata/test01.dat_INVALID" in errors)
-            self.assertTrue("Total files validated:  15" in errors)
-            self.assertTrue("Total invalid files:    1" in errors)
-            self.assertTrue("Total missing files:    1" in errors)
-            self.assertTrue("Total unexpected files: 2" in errors)
-            self.assertTrue("Dataset package is NOT valid" in errors)
-            self.assertTrue("Errors detected: 4" in errors)
+            self.assertTrue("INVALID: dataset/testdata/test03.dat" in errors, errors)
+            self.assertTrue("Expected checksum:" in errors, errors)
+            self.assertTrue("Actual checksum:" in errors, errors)
+            self.assertTrue("MISSING: dataset/testdata/test01.dat" in errors, errors)
+            self.assertTrue("UNEXPECTED: dataset/testdata/test01.dat_EXTRA" in errors, errors)
+            self.assertTrue("UNEXPECTED: dataset/testdata/test01.dat_INVALID" in errors, errors)
+            self.assertTrue("Total files validated:  18" in errors, errors)
+            self.assertTrue("Total invalid files:    1" in errors, errors)
+            self.assertTrue("Total missing files:    1" in errors, errors)
+            self.assertTrue("Total unexpected files: 2" in errors, errors)
+            self.assertTrue("WARNING: The RO-Crate is INVALID" in errors, errors)
+            self.assertTrue("WARNING: The RO-Crate is INVALID according to the manifest details" in errors, errors)
+            self.assertTrue("Errors detected: 4" in errors, errors)
         self.assertTrue(os.path.exists(f"{content_file}_INVALID"))
         self.assertTrue(os.path.exists(f"{content_file}_EXTRA"))
         self.assertTrue(os.path.exists(f"{dataset_share_root}_ERRORS"))
         self.assertTrue(os.path.exists(f"{detached_metadata_file_checksum}_DISABLED"))
         self.assertTrue(os.path.exists(f"{attached_metadata_file_checksum}"))
         self.assertFalse(os.path.exists(f"{attached_metadata_file_checksum}_DISABLED"))
+
+        print("Validate invalid dataset share with validate.sh")
+        cmd = f"cd {dataset_share_root}; FORCE_VALIDATION=true {bash_cmd_base} utilities/validate.sh"
+        result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
+        self.assertNotEqual(result.returncode, 0, result.stderr)
+        self.assertTrue("INVALID: dataset/testdata/test03.dat" in result.stdout, result.stdout)
+        self.assertTrue("Expected checksum:" in result.stdout, result.stdout)
+        self.assertTrue("Actual checksum:" in result.stdout, result.stdout)
+        self.assertTrue("MISSING: dataset/testdata/test01.dat" in result.stdout, result.stdout)
+        self.assertTrue("UNEXPECTED: dataset/testdata/test01.dat_EXTRA" in result.stdout, result.stdout)
+        self.assertTrue("UNEXPECTED: dataset/testdata/test01.dat_INVALID" in result.stdout, result.stdout)
+        self.assertTrue("Total files validated:  18" in result.stdout, result.stdout)
+        self.assertTrue("Total invalid files:    1" in result.stdout, result.stdout)
+        self.assertTrue("Total missing files:    1" in result.stdout, result.stdout)
+        self.assertTrue("Total unexpected files: 2" in result.stdout, result.stdout)
+        self.assertTrue("WARNING: The RO-Crate is INVALID according to the manifest details" in result.stdout, result.stdout)
+        self.assertTrue("Errors detected: 4" in result.stdout, result.stdout)
+
+        print("Validate invalid dataset share with validate.ps1")
+        cmd = f"cd {dataset_share_root}; FORCE_VALIDATION=true {pwsh_cmd_base} utilities/validate.ps1"
+        result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
+        self.assertNotEqual(result.returncode, 0, result.stderr)
+        self.assertTrue("INVALID: dataset/testdata/test03.dat" in result.stdout, result.stdout)
+        self.assertTrue("Expected checksum:" in result.stdout, result.stdout)
+        self.assertTrue("Actual checksum:" in result.stdout, result.stdout)
+        self.assertTrue("MISSING: dataset/testdata/test01.dat" in result.stdout, result.stdout)
+        self.assertTrue("UNEXPECTED: dataset/testdata/test01.dat_EXTRA" in result.stdout, result.stdout)
+        self.assertTrue("UNEXPECTED: dataset/testdata/test01.dat_INVALID" in result.stdout, result.stdout)
+        self.assertTrue("Total files validated:  18" in result.stdout, result.stdout)
+        self.assertTrue("Total invalid files:    1" in result.stdout, result.stdout)
+        self.assertTrue("Total missing files:    1" in result.stdout, result.stdout)
+        self.assertTrue("Total unexpected files: 2" in result.stdout, result.stdout)
+        self.assertTrue("WARNING: The RO-Crate is INVALID according to the manifest details" in result.stdout, result.stdout)
+        self.assertTrue("Errors detected: 4" in result.stdout, result.stdout)
 
         print("Attempt to validate an already disabled invalid dataset share")
         cmd = f"{cmd_base}/{script} {dataset_id_1}"
@@ -422,35 +489,73 @@ class TestAppsupport(unittest.TestCase):
         os.remove(f"{dataset_share_root}_ERRORS")
         os.rename(f"{detached_metadata_file_checksum}_DISABLED", detached_metadata_file_checksum)
 
-        print("Validate invalid dataset share in quick check mode and verify that it is automatically disabled")
-        cmd = f"{cmd_base}/{script} {dataset_id_1} --quick-check"
+        print("Validate invalid dataset share with validate.py in quick check mode and verify that it is automatically disabled")
+        cmd = f"{cmd_base}/{script} {dataset_id_1} --quick-check" # Uses validate.py
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
         self.assertNotEqual(result.returncode, 0, result.stderr)
-        self.assertTrue("Validating detached dataset RO-Create metadata ..." in result.stdout)
-        self.assertTrue("Validating detached dataset RO-Create metadata ..." in result.stdout)
-        self.assertTrue(f"Validation failed: /mnt/download-cache/dataset-shares/{dataset_id_1}_ERRORS" in result.stderr)
+        self.assertTrue("Validating detached dataset RO-Create metadata ..." in result.stdout, result.stdout)
+        self.assertTrue("Validating detached dataset RO-Create metadata ..." in result.stdout, result.stdout)
+        self.assertTrue(f"Validation failed: /mnt/download-cache/dataset-shares/{dataset_id_1}_ERRORS" in result.stderr, result.stderr)
         with open(f"/mnt/download-cache/dataset-shares/{dataset_id_1}_ERRORS", "r") as f:
             errors = f.read()
-            self.assertTrue("*** Warning: Performing quick check using file sizes in place of checksums" in errors)
-            self.assertTrue("*** Full validation is NOT being performed!" in errors)
-            self.assertTrue("INVALID: dataset/testdata/test03.dat" in errors)
-            self.assertTrue("Expected size:" in errors)
-            self.assertTrue("Actual size:" in errors)
-            self.assertTrue("MISSING: dataset/testdata/test01.dat" in errors)
-            self.assertTrue("UNEXPECTED: dataset/testdata/test01.dat_EXTRA" in errors)
-            self.assertTrue("UNEXPECTED: dataset/testdata/test01.dat_INVALID" in errors)
-            self.assertTrue("Total files validated:  15" in errors)
-            self.assertTrue("Total invalid files:    1" in errors)
-            self.assertTrue("Total missing files:    1" in errors)
-            self.assertTrue("Total unexpected files: 2" in errors)
-            self.assertTrue("Dataset package is NOT valid" in errors)
-            self.assertTrue("Errors detected: 4" in errors)
+            self.assertTrue("*** Warning: Performing quick check using file sizes in place of checksums" in errors, errors)
+            self.assertTrue("*** Full validation is NOT being performed!" in errors, errors)
+            self.assertTrue("INVALID: dataset/testdata/test03.dat" in errors, errors)
+            self.assertTrue("Expected size:" in errors, errors)
+            self.assertTrue("Actual size:" in errors, errors)
+            self.assertTrue("MISSING: dataset/testdata/test01.dat" in errors, errors)
+            self.assertTrue("UNEXPECTED: dataset/testdata/test01.dat_EXTRA" in errors, errors)
+            self.assertTrue("UNEXPECTED: dataset/testdata/test01.dat_INVALID" in errors, errors)
+            self.assertTrue("Total files validated:  18" in errors, errors)
+            self.assertTrue("Total invalid files:    1" in errors, errors)
+            self.assertTrue("Total missing files:    1" in errors, errors)
+            self.assertTrue("Total unexpected files: 2" in errors, errors)
+            self.assertTrue("WARNING: The RO-Crate is INVALID" in errors, errors)
+            self.assertTrue("Errors detected: 4" in errors, errors)
         self.assertTrue(os.path.exists(f"{content_file}_INVALID"))
         self.assertTrue(os.path.exists(f"{content_file}_EXTRA"))
         self.assertTrue(os.path.exists(f"{dataset_share_root}_ERRORS"))
         self.assertTrue(os.path.exists(f"{detached_metadata_file_checksum}_DISABLED"))
         self.assertTrue(os.path.exists(f"{attached_metadata_file_checksum}"))
         self.assertFalse(os.path.exists(f"{attached_metadata_file_checksum}_DISABLED"))
+
+        print("Validate invalid dataset share with validate.sh in quick check mode")
+        cmd = f"cd {dataset_share_root}; QUICK_CHECK=true FORCE_VALIDATION=true {bash_cmd_base} utilities/validate.sh"
+        result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
+        self.assertNotEqual(result.returncode, 0, result.stderr)
+        self.assertTrue("*** Warning: Performing quick check using file sizes in place of checksums" in result.stdout, result.stdout)
+        self.assertTrue("*** Full validation is NOT being performed!" in result.stdout, result.stdout)
+        self.assertTrue("INVALID: dataset/testdata/test03.dat" in result.stdout, result.stdout)
+        self.assertTrue("Expected size:" in result.stdout, result.stdout)
+        self.assertTrue("Actual size:" in result.stdout, result.stdout)
+        self.assertTrue("MISSING: dataset/testdata/test01.dat" in result.stdout, result.stdout)
+        self.assertTrue("UNEXPECTED: dataset/testdata/test01.dat_EXTRA" in result.stdout, result.stdout)
+        self.assertTrue("UNEXPECTED: dataset/testdata/test01.dat_INVALID" in result.stdout, result.stdout)
+        self.assertTrue("Total files validated:  18" in result.stdout, result.stdout)
+        self.assertTrue("Total invalid files:    1" in result.stdout, result.stdout)
+        self.assertTrue("Total missing files:    1" in result.stdout, result.stdout)
+        self.assertTrue("Total unexpected files: 2" in result.stdout, result.stdout)
+        self.assertTrue("WARNING: The RO-Crate is INVALID according to the manifest details" in result.stdout, result.stdout)
+        self.assertTrue("Errors detected: 4" in result.stdout, result.stdout)
+
+        print("Validate invalid dataset share with validate.ps1 in quick check mode")
+        cmd = f"cd {dataset_share_root}; QUICK_CHECK=true FORCE_VALIDATION=true {pwsh_cmd_base} utilities/validate.ps1"
+        result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
+        self.assertNotEqual(result.returncode, 0, result.stderr)
+        self.assertTrue("*** Warning: Performing quick check using file sizes in place of checksums" in result.stdout, result.stdout)
+        self.assertTrue("*** Full validation is NOT being performed!" in result.stdout, result.stdout)
+        self.assertTrue("INVALID: dataset/testdata/test03.dat" in result.stdout, result.stdout)
+        self.assertTrue("Expected size:" in result.stdout, result.stdout)
+        self.assertTrue("Actual size:" in result.stdout, result.stdout)
+        self.assertTrue("MISSING: dataset/testdata/test01.dat" in result.stdout, result.stdout)
+        self.assertTrue("UNEXPECTED: dataset/testdata/test01.dat_EXTRA" in result.stdout, result.stdout)
+        self.assertTrue("UNEXPECTED: dataset/testdata/test01.dat_INVALID" in result.stdout, result.stdout)
+        self.assertTrue("Total files validated:  18" in result.stdout, result.stdout)
+        self.assertTrue("Total invalid files:    1" in result.stdout, result.stdout)
+        self.assertTrue("Total missing files:    1" in result.stdout, result.stdout)
+        self.assertTrue("Total unexpected files: 2" in result.stdout, result.stdout)
+        self.assertTrue("WARNING: The RO-Crate is INVALID according to the manifest details" in result.stdout, result.stdout)
+        self.assertTrue("Errors detected: 4" in result.stdout, result.stdout)
 
         print("Repairing invalid dataset share")
         os.rename(f"{content_file}_INVALID", content_file)
@@ -717,15 +822,15 @@ class TestAppsupport(unittest.TestCase):
         attached_metadata_file = f"{dataset_share_root}/ro-crate-metadata.json"
         attached_metadata_file_checksum = f"{attached_metadata_file}.sha256"
         preview_file = f"{dataset_share_root}/ro-crate-preview.html"
-        validate_file = f"{dataset_share_root}/validate.sh"
         content_dir = f"{dataset_share_root}/dataset"
+        utilities_dir = f"{dataset_share_root}/utilities"
 
         print(f"Force regenerate existing dataset share")
         detached_metadata_timestamp_1 = os.path.getmtime(detached_metadata_file_checksum)
         attached_metadata_timestamp_1 = os.path.getmtime(attached_metadata_file_checksum)
         preview_timestamp_1 = os.path.getmtime(preview_file)
-        validate_timestamp_1 = os.path.getmtime(validate_file)
         content_timestamp_1 = os.path.getmtime(content_dir)
+        utilities_timestamp_1 = os.path.getmtime(utilities_dir)
         cmd = f"{cmd_base}/{script} {dataset_id_1} --force"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stderr)
@@ -735,18 +840,20 @@ class TestAppsupport(unittest.TestCase):
         self.assertTrue(os.path.exists(f"{attached_metadata_file}"))
         self.assertTrue(os.path.exists(f"{attached_metadata_file_checksum}"))
         self.assertTrue(os.path.exists(f"{preview_file}"))
-        self.assertTrue(os.path.exists(f"{validate_file}"))
         self.assertTrue(os.path.exists(f"{content_dir}"))
+        self.assertTrue(os.path.exists(f"{utilities_dir}"))
+        self.assertTrue(os.path.exists(f"{utilities_dir}/validate.sh"))
+        self.assertTrue(os.path.exists(f"{utilities_dir}/validate.py"))
         attached_metadata_timestamp_2 = os.path.getmtime(attached_metadata_file_checksum)
         detached_metadata_timestamp_2 = os.path.getmtime(detached_metadata_file_checksum)
         preview_timestamp_2 = os.path.getmtime(preview_file)
-        validate_timestamp_2 = os.path.getmtime(validate_file)
         content_timestamp_2 = os.path.getmtime(content_dir)
+        utilities_timestamp_2 = os.path.getmtime(utilities_dir)
         self.assertNotEqual(detached_metadata_timestamp_1, detached_metadata_timestamp_2)
         self.assertNotEqual(attached_metadata_timestamp_1, attached_metadata_timestamp_2)
         self.assertNotEqual(preview_timestamp_1, preview_timestamp_2)
-        self.assertNotEqual(validate_timestamp_1, validate_timestamp_2)
         self.assertNotEqual(content_timestamp_1, content_timestamp_2)
+        self.assertNotEqual(utilities_timestamp_1, utilities_timestamp_2)
 
         # update-dataset-share
 
@@ -762,8 +869,8 @@ class TestAppsupport(unittest.TestCase):
         detached_metadata_timestamp_1 = os.path.getmtime(detached_metadata_file_checksum)
         attached_metadata_timestamp_1 = os.path.getmtime(attached_metadata_file_checksum)
         preview_timestamp_1 = os.path.getmtime(preview_file)
-        validate_timestamp_1 = os.path.getmtime(validate_file)
         content_timestamp_1 = os.path.getmtime(content_dir)
+        utilities_timestamp_1 = os.path.getmtime(utilities_dir)
         cmd = f"{cmd_base}/{script} {dataset_id_1}"
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stderr)
@@ -773,18 +880,20 @@ class TestAppsupport(unittest.TestCase):
         self.assertTrue(os.path.exists(f"{attached_metadata_file}"))
         self.assertTrue(os.path.exists(f"{attached_metadata_file_checksum}"))
         self.assertTrue(os.path.exists(f"{preview_file}"))
-        self.assertTrue(os.path.exists(f"{validate_file}"))
         self.assertTrue(os.path.exists(f"{content_dir}"))
+        self.assertTrue(os.path.exists(f"{utilities_dir}"))
+        self.assertTrue(os.path.exists(f"{utilities_dir}/validate.sh"))
+        self.assertTrue(os.path.exists(f"{utilities_dir}/validate.py"))
         attached_metadata_timestamp_2 = os.path.getmtime(attached_metadata_file_checksum)
         detached_metadata_timestamp_2 = os.path.getmtime(detached_metadata_file_checksum)
         preview_timestamp_2 = os.path.getmtime(preview_file)
-        validate_timestamp_2 = os.path.getmtime(validate_file)
         content_timestamp_2 = os.path.getmtime(content_dir)
+        utilities_timestamp_2 = os.path.getmtime(utilities_dir)
         self.assertNotEqual(detached_metadata_timestamp_1, detached_metadata_timestamp_2)
         self.assertNotEqual(attached_metadata_timestamp_1, attached_metadata_timestamp_2)
         self.assertNotEqual(preview_timestamp_1, preview_timestamp_2)
-        self.assertEqual(validate_timestamp_1, validate_timestamp_2)
         self.assertEqual(content_timestamp_1, content_timestamp_2)
+        self.assertEqual(utilities_timestamp_1, utilities_timestamp_2)
 
         # update-dataset-shares
 

@@ -38,6 +38,11 @@ from download.fairdata import FAIRDATA_REFERENCE_VALUE_DESCRIPTIONS
 
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
+
+# All Fairdata RO-Crate profiles are aligned by the same version
+FAIRDATA_PROFILE_VERSION = "1.0"
+
+
 # This list of safe characters, for use by urlib.parse.quote() and related functions, permits structural URI characters
 # and common filesystem punctuation that do not require escaping for interpretation of JSON-LD "@id" values as URIs, while
 # forcing the encoding of spaces, double quotes, question marks, percent signs, etc. which must always be escaped:
@@ -281,6 +286,8 @@ def convert_metax_to_detached_rocrate(metax_dataset: dict, metax_dataset_files: 
         ]
     }
 
+    timestamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
     rocrate_dataset = {
         "@id": dataset_identifier,
         "@type": "Dataset",
@@ -291,37 +298,39 @@ def convert_metax_to_detached_rocrate(metax_dataset: dict, metax_dataset_files: 
         "hasPart": []
     }
 
-    timestamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    rocrate_metadata_json = {
+        "@id": "ro-crate-metadata.json",
+        "@type": "CreativeWork",
+        "description": "RO-Crate Metadata File Descriptor (Detached Dataset)",
+        "dateCreated": timestamp,
+        "name": f"{metax_dataset_id}-ro-crate-metadata.json",
+        "conformsTo": [
+            { "@id": "https://w3id.org/ro/crate/1.2" },
+            { "@id": f"https://download.fairdata.fi/profiles/FairdataDataset/{FAIRDATA_PROFILE_VERSION}" }
+        ],
+        "about": { "@id": dataset_identifier },
+        "author": { "@id": "https://ror.org/04m8m1253" },          # CSC
+        "copyrightHolder": { "@id": "https://ror.org/04m8m1253" }, # CSC
+        "license": { "@id": "https://creativecommons.org/publicdomain/zero/1.0/" }
+    }
 
     rocrate_graph = [
-        {
-            "@id": "ro-crate-metadata.json",
-            "@type": "CreativeWork",
-            "description": "RO-Crate Metadata File Descriptor (Detached Dataset)",
-            "dateCreated": timestamp,
-            "name": f"{metax_dataset_id}-ro-crate-metadata.json",
-            "conformsTo": [
-                { "@id": "https://w3id.org/ro/crate/1.2" },
-                { "@id": "https://download.fairdata.fi/profiles/FairdataDataset/1.0" }
-            ],
-            "about": { "@id": dataset_identifier },
-            "author": { "@id": "https://ror.org/04m8m1253" },          # CSC
-            "copyrightHolder": { "@id": "https://ror.org/04m8m1253" }, # CSC
-            "license": { "@id": "https://creativecommons.org/publicdomain/zero/1.0/" }
-        },
+        rocrate_metadata_json,
         rocrate_dataset,
         {
-            "@id": "https://download.fairdata.fi/profiles/FairdataDataset/1.0",
+            "@id": f"https://download.fairdata.fi/profiles/FairdataDataset/{FAIRDATA_PROFILE_VERSION}",
             "@type": "Profile",
-            "name": "Fairdata Dataset RO-Crate Profile (v1.0)",
+            "name": f"Fairdata Dataset RO-Crate Profile (v{FAIRDATA_PROFILE_VERSION})",
             "description": "Profile defining a Fairdata Dataset (detached dataset) Research Object Crate",
-            "describedby": "https://download.fairdata.fi/profiles/FairdataDataset/1.0/ro-crate-metadata.json"
+            "describedby": f"https://download.fairdata.fi/profiles/FairdataDataset/{FAIRDATA_PROFILE_VERSION}/ro-crate-metadata.json"
         }
     ]
 
     # URL
     if dataset_identifier.startswith("doi:"):
         dataset_url = f"https://doi.org/{dataset_identifier[4:]}"
+    elif dataset_identifier.startswith("urn:nbn:fi:"):
+        dataset_url = f"https://urn.fi/{dataset_identifier}"
     else:
         dataset_url = f"https://etsin.{domain}/dataset/{metax_dataset_id}"
     rocrate_dataset["url"] = dataset_url
@@ -637,26 +646,37 @@ def convert_metax_to_detached_rocrate(metax_dataset: dict, metax_dataset_files: 
         added_to_graph[ror] = True
 
     # Add files, if any, in metax_dataset_files to hasPart and graph
-    for file in metax_dataset_files:
-        pathname = file["pathname"].lstrip("/")
-        id = f"{dataset_identifier}#{url_escape_rocrate_id(pathname)}"
-        checksum_uri = file.get("checksum") or ""
-        prefix, sep, checksum = checksum_uri.partition(":")
-        if not sep or not prefix or prefix != "sha256":
-            checksum = None
-        size = file.get("size")
-        if size is not None:
-            size = str(size)
-        ro_file = {
-            "@id": id,
-            "@type": "File",
-            "identifier": id,
-            "name": pathname,
-            "contentSize": size,
-            "sha256": checksum
-        }
-        rocrate_dataset["hasPart"].append({ "@id": id })
-        rocrate_graph.append(ro_file)
+    if len(metax_dataset_files) > 0:
+        conformsTo = rocrate_metadata_json.get("conformsTo", [])
+        conformsTo.append({ "@id": f"https://download.fairdata.fi/profiles/Manifest/{FAIRDATA_PROFILE_VERSION}" })
+        rocrate_metadata_json["conformsTo"] = conformsTo
+        rocrate_graph.append({
+            "@id": f"https://download.fairdata.fi/profiles/Manifest/{FAIRDATA_PROFILE_VERSION}",
+            "@type": "Profile",
+            "name": f"Manifest RO-Crate Profile (v{FAIRDATA_PROFILE_VERSION})",
+            "description": "Profile defining a Manifest Research Object Crate",
+            "describedby": f"https://download.fairdata.fi/profiles/Manifest/{FAIRDATA_PROFILE_VERSION}/ro-crate-metadata.json"
+        })
+        for file in metax_dataset_files:
+            pathname = file["pathname"].lstrip("/")
+            id = f"{dataset_identifier}#{url_escape_rocrate_id(pathname)}"
+            checksum_uri = file.get("checksum") or ""
+            prefix, sep, checksum = checksum_uri.partition(":")
+            if not sep or not prefix or prefix != "sha256":
+                checksum = None
+            size = file.get("size")
+            if size is not None:
+                size = str(size)
+            ro_file = {
+                "@id": id,
+                "@type": "File",
+                "identifier": id,
+                "name": pathname,
+                "contentSize": size,
+                "sha256": checksum
+            }
+            rocrate_dataset["hasPart"].append({ "@id": id })
+            rocrate_graph.append(ro_file)
 
     # Attach graph to RO-Crate object
     rocrate["@graph"] = rocrate_graph

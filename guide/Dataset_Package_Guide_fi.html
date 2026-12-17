@@ -86,7 +86,7 @@
                                 <td>ro-crate-metadata.json.sha256</td>
                             </tr>
                             <tr>
-                                <td>validate.sh</td>
+                                <td>utilities/</td>
                             </tr>
                         </table>
                     </td>
@@ -157,44 +157,57 @@
             on tarjottu ainoastaan helpottamaan aineiston tehokasta jakelua ja hyödyntämistä.
         </p>
 
-        <h2 id="validation">Aineistopaketin validointi</h2>
+         <h2 id="validation">Aineistopaketin validointi</h3>
         <p>
-            Jokainen Fairdata-aineistopaketti sisältää alustariippumattoman validointiskriptin, joka on
-            <a href="https://www.gnu.org/software/bash/" target="_blank">Bash</a>-skripti ja jota voidaan ajaa ladattua
-            aineistopakettia vasten.
+            Jokaisen Fairdata-aineistopaketin mukana toimitetaan joukko eri alustoilla toimivia validointiskriptejä,
+            jotka voidaan suorittaa ladattua aineistopakettia vasten.
         </p>
         <p>
-            Skriptiä voidaan suorittaa vain paikallisesti tallennettujen aineistopakettien kanssa. Sitä ei voi käyttää
-            paikalliseen tiedostojärjestelmään liitettyjen pakettijakojen validointiin, eikä validointi ole tällaisille liitoksille myöskään tarpeen, koska ne ovat
-            vain luku -tilassa (read only) eikä niiden sisältöä voi muokata. Jakojen eheys on varmistettu Fairdata-latauspalvelun toimesta.
-        </p>
-        <p>
-            Paikallisesti tallennetun Fairdata-aineistopaketin validoimiseksi suorita validointiskripti
-            seuraavalla komennolla aineistopaketin juurihakemistossa:
-        </p>
-        <p>
-            <code>bash validate.sh</code>
-        </p>
-        <p>
-            Skripti:
+            Validointiskripti:
         </p>
         <ul>
             <li>
-                varmistaa, että kaikki tiedostot, jotka on lueteltu metatietotiedostossa <code>ro-crate-metadata.json</code>, ovat
-                mukana aineistopaketin paikallisessa kopiossa
+                Tarkistaa, että kaikki manifestitiedot sisältävä <code>ro-crate-metadata.json</code>-tiedosto on kelvollinen
             </li>
             <li>
-                varmistaa, että jokainen aineistopaketin paikallisen kopion tiedosto vastaa metatietotiedostossa
-                <code>ro-crate-metadata.json</code> määritettyä tarkistussummaa
+                Tarkistaa, että kaikki <code>ro-crate-metadata.json</code>-tiedostossa kuvatut tiedostot löytyvät paikallisesta kopiosta
             </li>
             <li>
-                varmistaa, ettei aineistopaketin paikallisessa tilassa ole odottamattomia tiedostoja, joita ei ole
-                sisällytetty metatietotiedostoon <code>ro-crate-metadata.json</code>
+                Tarkistaa, että kukin paikallisen kopion tiedosto vastaa <code>ro-crate-metadata.json</code>-tiedostossa määritettyjä manifestitietoja
+            </li>
+            <li>
+                Tarkistaa, ettei paikallisessa kopiotilassa ole odottamattomia tiedostoja, joita ei ole kuvattu <code>ro-crate-metadata.json</code>-tiedostossa
             </li>
         </ul>
         <p>
-            Mahdolliset virheet raportoidaan skriptin toimesta, ja jos virheitä ei ole, ilmoitetaan että
-            paikallinen aineistopaketti on validi.
+            Skripti raportoi mahdolliset virheet vastaavasti, tai muussa tapauksessa se ilmoittaa paikallisen kopion olevan kelvollinen.
+        </p>
+        <p>
+            Skriptit voidaan suorittaa vain paikalliseen tallennustilaan ladattuja aineistopakettien kopioita vasten. Niitä ei voi käyttää
+            lukuoikeudellisena jaettuna resurssina liitettyjen aineistopakettien validointiin, eikä validointi ole tarpeen liitetyille
+            lukuoikeudellisille jaoille, sillä ulkoiset asiakkaat eivät voi muokata jakoa ja Fairdata Download Service varmistaa niiden kelvollisuuden.
+        </p>
+        <p>
+            Paikallisesti tallennetun Fairdata-aineistopaketin validoimiseksi suorita käyttöjärjestelmällesi ja kokoonpanollesi sopivin validointiskripti
+            aineistopaketin juurikansiosta käsin.
+        </p>
+        <h3>Linux, MacOS tai muu POSIX-ympäristö, jossa käytetään bash-versiota 3.2 tai uudempaa:</h3>
+        <p>
+            <code>cd &lt;aineistopaketin juurihakemisto&gt;</code>
+            <br/>
+            <code>bash utilities/validate.sh</code>
+        </p>
+        <h3>Windows ja Powershell-versio 5.1 tai uudempi:</h3>
+        <p>
+            <code>cd &lt;aineistopaketin juurihakemisto&gt;</code>
+            <br/>
+            <code>powershell -NoProfile -ExecutionPolicy Bypass -File utilities\validate.ps1</code>
+        </p>
+        <h3>Kaikki alustat ja Python-versio 3.9 tai uudempi:</h3>
+        <p>
+            <code>cd &lt;aineistopaketin juurihakemisto&gt;</code>
+            <br/>
+            <code>python3 utilities/validate.py</code>
         </p>
 
     </main>

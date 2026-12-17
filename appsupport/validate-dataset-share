@@ -21,8 +21,9 @@
 # @license GNU Affero General Public License, version 3
 # @link https://www.csc.fi/
 #--------------------------------------------------------------------------------
-# Force execute the validate.sh script within the dataset share root, and
+# Force execute the validation script within the dataset share root, and
 # report any errors
+#--------------------------------------------------------------------------------
 
 SCRIPT_PATHNAME=$(realpath "$0")
 SCRIPT_DIR=$(dirname "$SCRIPT_PATHNAME")
@@ -91,9 +92,10 @@ if [ -f "${DATASET_SHARE}/ro-crate-metadata.json.sha256" ]; then
 
     echo "Validating attached dataset share package ..."
 
-    FORCE_VALIDATION="true" QUICK_CHECK="$QUICK_CHECK" bash "${DATASET_SHARE}/validate.sh" > "$OUT" 2>&1
+    cd "${DATASET_SHARE}"
+    FORCE_VALIDATION="true" QUICK_CHECK="$QUICK_CHECK" python3 "utilities/validate.py" > "$OUT" 2>&1
 
-    OK=$(cat "$OUT" | grep "Dataset package is valid")
+    OK=$(cat "$OUT" | grep "The RO-Crate is VALID")
 
     if [ -z "$OK" ]; then
         cat "$OUT" >> "$ERR"

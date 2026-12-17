@@ -16,8 +16,10 @@
             font-size: 1em;
             line-height: 1.5;
         }
-        .ro-crate-metadata-link {
-            font-size: 1.2em;
+        code {
+            color: #6b6b6b;
+            font-size: 1.15em;
+            font-weight: 200;
         }
         a {
             color: #0076a3;
@@ -26,10 +28,11 @@
         a:hover {
             text-decoration: underline;
         }
-        code {
-            color: #6b6b6b;
-            font-size: 1.15em;
-            font-weight: 200;
+        strong {
+            font-weight: 700;
+        }
+        .ro-crate-metadata-link {
+            font-size: 1.2em;
         }
     </style>
 </head>
@@ -39,51 +42,63 @@
     </header>
     <main typeof="http://www.w3.org/ns/dx/prof/Profile">
         <h1>Fairdata Dataset RO-Crate Profile Specification</h1>
-        <p>A <code>FairdataDataset</code> is a detached <code>Dataset</code> RO-Crate which, in addition to including all manditory metadata as defined in this specification, typically includes descriptions of every <code>File</code> included in the dataset content which define the <code>name</code>, <code>contentSize</code> in bytes, and <code>sha256</code> checksum of each file, such that the RO-Crate metadata can serve as an exhaustive manifest of the dataset content suitable for rigorous validation of any use-copy of the dataset content.</p>
-        <p>A <code>FairdataDataset</code> is typically a representation of a published <a href="https://www.fairdata.fi/en">Fairdata</a> dataset.</p>
+        <p>An RO-Crate which conforms to this profile is a <strong>detached dataset</strong> RO-Crate which, in addition to including all manditory metadata as defined in this specification, SHOULD include a description of every file included in the dataset content such that the <code>ro-crate-metadata.json</code> metadata serves as an exhaustive manifest suitable for rigorous validation of any use copy of the dataset content.</p>
+        <p>An RO-Crate which conforms to this profile is typically a representation of a published <a href="https://www.fairdata.fi/en">Fairdata</a> dataset.</p>
+        <p>An RO-Crate which conforms to this profile typically also conforms to the <a href="/profiles/Manifest">Manifest RO-Crate Profile</a>.</p>
         <h2>Fairdata Dataset Metadata Requirements</h2>
-        <p>The metadata description of the <code>FairdataDataset</code> MUST include the following properties:</p>
+        <p>The <strong>root dataset</strong> is the root data entity which the <code>ro-crate-metadata.json</code> is <code>about</code>, and MUST have the <code>@type</code> <code>Dataset</code>.</p>
+        <p>The root dataset description MUST include the following properties:</p>
         <ul>
         <li>name</li>
         <li>description</li>
-        <li>datePublished</li>
         <li>identifier</li>
         <li>url</li>
         <li>author</li>
-        <li>copyrightHolder</li>
         <li>publisher</li>
+        <li>datePublished</li>
         <li>license</li>
         </ul>
-        <p>The <code>FairdataDataset</code> <code>@id</code> and <code>identifier</code> values MUST both correspond to the canonical persistent identifier of the published dataset, which MAY not be directly web resolvable, such as an unadorned DOI or URN.</p>
-        <p>The <code>FairdataDataset</code> <code>url</code> value MUST correspond to a URL which resolves to the official landing page of the published dataset.</p>
-        <p>All <code>FairdataDataset</code> <code>author</code>, <code>copyrightHolder</code>, <code>publisher</code>, and any other actor values SHOULD be either an Orchid URL or a ROR URL.</p>
-        <p>All <code>FairdataDataset</code> date values MUST be in ISO 8601 format <code>YYYY-MM-DD</code>.</p>
-        <p>All <code>FairdataDataset</code> datetime values MUST be in ISO 8601 UTC Zulu format <code>YYYY-MM-DDThh:mm:ssZ</code>.</p>
-        <p>All <code>FairdataDataset</code> date and datetime values MUST correspond to the relevant date(time) of the published dataset, not the RO-Crate.</p>
-        <p>All <code>FairdataDataset</code> <code>license</code> values MUST use the official, canonical URI of the license as specified by the license publisher as the <code>@id</code>.</p>
-        <p>All <code>FairdataDataset</code> <code>license</code> descriptions SHOULD define a <code>url</code> value which resolves to the officially published landing page of the license, and SHOULD include references to all useful alternative representations of the license, such as SPDX URLs.</p>
-        <p>The <code>FairdataDataset</code> SHOULD have a <code>hasPart</code> value which includes all files which are included in the published dataset content.</p>
+        <p>The root dataset description SHOULD include the following properties:</p>
+        <ul>
+        <li>copyrightHolder</li>
+        </ul>
+        <p>The root dataset <code>@id</code> and <code>identifier</code> values MUST both correspond to the canonical persistent identifier of the published dataset, which MAY not be directly web resolvable, such as an unadorned DOI or URN.</p>
+        <p>The root dataset <code>url</code> value MUST correspond to a URL which resolves to the official landing page of the published dataset.</p>
+        <p>All <code>author</code>, <code>copyrightHolder</code>, <code>publisher</code>, and any other actor values SHOULD be either an Orchid URL or a ROR URL.</p>
+        <p>All date values MUST be in ISO 8601 format <code>YYYY-MM-DD</code>.</p>
+        <p>All datetime values MUST be in ISO 8601 UTC Zulu format <code>YYYY-MM-DDThh:mm:ssZ</code>.</p>
+        <p>All date and datetime values MUST correspond to the relevant date(time) of the published dataset, not the RO-Crate.</p>
+        <p>All <code>license</code> values MUST use the official, canonical URI of the license as specified by the license publisher as the <code>@id</code>.</p>
+        <p>All <code>license</code> descriptions SHOULD define a <code>url</code> value which resolves to the officially published landing page of the license, and SHOULD include references to all useful alternative representations of the license, such as SPDX URLs.</p>
+        <p>The root dataset SHOULD have a <code>hasPart</code> value which includes all files which are included in the published dataset content.</p>
         <h2>Fairdata Dataset File Metadata Requirements</h2>
-        <p>For every <code>File</code> included in the <code>hasPart</code> of the <code>FairdataDataset</code> (if any):</p>
-        <p>Every <code>FairdataDataset</code> <code>File</code> description MUST define the <code>name</code> of the file, which SHOULD correspond to a relative pathname of the file within the dataset content scope, and MUST be unique within the dataset content scope.</p>
-        <p>Every <code>FairdataDataset</code> <code>File</code> description MUST define both the <code>@id</code> and <code>identifier</code> value to correspond to the canonical file URI within the scope of the published dataset, composed of the <code>@id</code> value of the <code>FairdataDataset</code> joined with a URI fragment component corresponding to the <code>File</code> <code>name</code> value; i.e. if the <code>FairdataDataset</code> <code>@id</code> is <code>&quot;doi:10.23729/fd-9428b6d1-e0a6-3bb6-b98c-a813d9180045&quot;</code> and the <code>File</code> <code>name</code> is <code>&quot;rstudio/penguins.Rproj&quot;</code> then the <code>File</code> <code>@id</code> MUST be <code>&quot;doi:10.23729/fd-9428b6d1-e0a6-3bb6-b98c-a813d9180045#rstudio/penguins.Rproj&quot;</code>.</p>
-        <p>Every <code>FairdataDataset</code> <code>File</code> description MUST define the <code>contentSize</code> of the file in bytes.</p>
-        <p>Every <code>FairdataDataset</code> <code>File</code> description MUST define the <code>sha256</code> checksum of the file.</p>
+        <p>For every file included in the <code>hasPart</code> of the root dataset (if any):</p>
+        <p>Every file MUST have a description, and MUST have the <code>@type</code> <code>File</code>.</p>
+        <p>Every file description MUST define the <code>name</code> of the file, which SHOULD correspond to a relative pathname of the file within the dataset content scope, and MUST be unique within the dataset content scope.</p>
+        <p>Every file description MUST define both the <code>@id</code> and <code>identifier</code> value to correspond to the canonical file URI within the scope of the published dataset, composed of the <code>@id</code> value of the <code>FairdataDataset</code> joined with a URI fragment component corresponding to the <code>File</code> <code>name</code> value; i.e. if the <code>FairdataDataset</code> <code>@id</code> is <code>&quot;doi:10.23729/fd-9428b6d1-e0a6-3bb6-b98c-a813d9180045&quot;</code> and the <code>File</code> <code>name</code> is <code>&quot;rstudio/penguins.Rproj&quot;</code> then the <code>File</code> <code>@id</code> MUST be <code>&quot;doi:10.23729/fd-9428b6d1-e0a6-3bb6-b98c-a813d9180045#rstudio/penguins.Rproj&quot;</code>.</p>
+        <p>Every file description MUST define the <code>contentSize</code> of the file in bytes as a plain string in minimal canonical base-10 non-negative integer form (<code>&quot;0&quot;</code> or <code>[1-9][0-9]*</code>).</p>
+        <p>Every file description MUST define the <code>sha256</code> checksum of the file in unadorned form, containing only the SHA-256 checksum hash.</p>
         <hr>
         <p class="ro-crate-metadata-link">
-            <a href="example.json" type="application/ld+json" target="_blank">Example</a>
+            <a href="example.json" type="application/ld+json">Example</a>
         </p>        <p class="ro-crate-metadata-link">
-            <a href="ro-crate-metadata.json" type="application/ld+json" target="_blank">Profile RO-Crate Metadata (JSON-LD)</a>
+            <a href="ro-crate-metadata.json" type="application/ld+json">Profile RO-Crate Metadata (JSON-LD)</a>
         </p>        <p class="ro-crate-metadata-link">
-            <a href="schema.json" type="application/schema+json" target="_blank">Profile JSON Schema <span style="color: red; font-size: 0.6em; vertical-align: text-top;">[experimental]</span></a>
+            <a href="schema.json" type="application/schema+json">Profile JSON Schema <span style="color: red; font-size: 0.6em; vertical-align: text-top;">[experimental]</span></a>
         </p>        <p class="ro-crate-metadata-link">
-            <a href="shacl.ttl" type="text/turtle" target="_blank">Profile SHACL <span style="color: red; font-size: 0.6em; vertical-align: text-top;">[experimental]</span></a>
+            <a href="shacl.ttl" type="text/turtle">Profile SHACL <span style="color: red; font-size: 0.6em; vertical-align: text-top;">[experimental]</span></a>
+        </p>        <p class="ro-crate-metadata-link">
+            <a href="validate.py" type="text/plain">Example Manifest Validation Script (Python)</a>
+        </p>        <p class="ro-crate-metadata-link">
+            <a href="validate.sh" type="text/plain">Example Manifest Validation Script (Bash)</a>
+        </p>        <p class="ro-crate-metadata-link">
+            <a href="validate.ps1" type="text/plain">Example Manifest Validation Script (Powershell)</a>
         </p>        <p class="ro-crate-metadata-link">
             <a href="../FairdataDataset-1.0.zip" type="application/zip">Download (ZIP)</a>
         </p>
     </main>
     <footer style="text-align: center;">
-        <p>Generated: 2026-12-09T09:24:37Z</p>
+        <p>Generated: 2026-12-17T10:58:14Z</p>
     </footer>
 </body>
 </html>

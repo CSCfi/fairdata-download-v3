@@ -21,8 +21,9 @@
 # @license GNU Affero General Public License, version 3
 # @link https://www.csc.fi/
 #--------------------------------------------------------------------------------
-# Force execute the validate.sh script within the dataset share root, and
+# Force execute validate-dataset-share for all dataset shares and
 # report any errors
+#--------------------------------------------------------------------------------
 
 SCRIPT_PATHNAME=$(realpath "$0")
 SCRIPT_DIR=$(dirname "$SCRIPT_PATHNAME")

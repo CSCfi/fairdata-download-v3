@@ -35,6 +35,9 @@
                     "@id": "https://w3id.org/ro/crate/1.2"
                 },
                 {
+                    "@id": "https://download.fairdata.fi/profiles/Manifest/1.0"
+                },
+                {
                     "@id": "https://download.fairdata.fi/profiles/FairdataDatasetDistribution/1.0"
                 }
             ],

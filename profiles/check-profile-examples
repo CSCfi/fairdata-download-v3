@@ -58,7 +58,7 @@ cd "$ROOT" || exit 1
 
 source "venv/bin/activate"
 
-for PROFILE in "FairdataDataset" "FairdataDatasetDistribution" "DatasetDistribution"; do
+for PROFILE in "FairdataDataset" "FairdataDatasetDistribution" "DatasetDistribution" "Manifest"; do
 
     export PROFILE_ROOT="$ROOT/profiles/www/$PROFILE/$VERSION"
     export EXAMPLE_JSON="$PROFILE_ROOT/example.json"
@@ -76,4 +76,3 @@ for PROFILE in "FairdataDataset" "FairdataDatasetDistribution" "DatasetDistribut
     fi
 
 done
-
