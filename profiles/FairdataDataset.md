@@ -1,7 +1,7 @@
 
 # Fairdata Dataset RO-Crate Profile Specification
 
-An RO-Crate which conforms to this profile is a **detached dataset** RO-Crate which, in addition to including all manditory metadata as defined in this specification, SHOULD include a description of every file included in the dataset content such that the `ro-crate-metadata.json` metadata serves as an exhaustive manifest suitable for rigorous validation of any use copy of the dataset content.
+An RO-Crate which conforms to this profile is a **detached dataset** RO-Crate which, in addition to including all mandatory metadata as defined in this specification, SHOULD include a description of every file included in the dataset content such that the `ro-crate-metadata.json` metadata serves as an exhaustive manifest suitable for rigorous validation of any use copy of the dataset content.
 
 An RO-Crate which conforms to this profile is typically a representation of a published [Fairdata](https://www.fairdata.fi/en) dataset.
 
@@ -30,7 +30,7 @@ The root dataset `@id` and `identifier` values MUST both correspond to the canon
 
 The root dataset `url` value MUST correspond to a URL which resolves to the official landing page of the published dataset.
 
-All `author`, `copyrightHolder`, `publisher`, and any other actor values SHOULD be either an Orchid URL or a ROR URL.
+All `author`, `copyrightHolder`, `publisher`, and any other actor values SHOULD be either an ORCID URL or a ROR URL.
 
 All date values MUST be in ISO 8601 format `YYYY-MM-DD`.
 
@@ -54,6 +54,6 @@ Every file description MUST define the `name` of the file, which SHOULD correspo
 
 Every file description MUST define both the `@id` and `identifier` value to correspond to the canonical file URI within the scope of the published dataset, composed of the `@id` value of the `FairdataDataset` joined with a URI fragment component corresponding to the `File` `name` value; i.e. if the `FairdataDataset` `@id` is `"doi:10.23729/fd-9428b6d1-e0a6-3bb6-b98c-a813d9180045"` and the `File` `name` is `"rstudio/penguins.Rproj"` then the `File` `@id` MUST be `"doi:10.23729/fd-9428b6d1-e0a6-3bb6-b98c-a813d9180045#rstudio/penguins.Rproj"`.
 
-Every file description MUST define the `contentSize` of the file in bytes as a plain string in minimal canonical base-10 non-negative integer form (`"0"` or `[1-9][0-9]*`).
+Every file description MUST define the `contentSize` of the file in bytes as a plain string corresponding to its minimal canonical base-10 non-negative integer form matching the pattern `^(0|[1-9][0-9]*)$`.
 
-Every file description MUST define the `sha256` checksum of the file in unadorned form, containing only the SHA-256 checksum hash.
+Every file description MUST define the `sha256` checksum of the file as a plain string corresponding to the unadorned SHA-256 checksum hash in canonical lowercase hexadecimal form matching the pattern `^[a-f0-9]{64}$`.

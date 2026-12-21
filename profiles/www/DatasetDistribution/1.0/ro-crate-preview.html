@@ -42,7 +42,7 @@
     </header>
     <main typeof="http://www.w3.org/ns/dx/prof/Profile">
         <h1>Dataset Distribution RO-Crate Profile Specification</h1>
-        <p>An RO-Crate which conforms to this profile is an <strong>attached dataset</strong> RO-Crate representing a distribution (use copy) of a published dataset which, in addition to including all manditory metadata as defined in this specification, MUST include a description of every file included in the RO-Crate content such that the <code>ro-crate-metadata.json</code> metadata serves as an exhaustive manifest suitable for rigorous validation of any use copy of the RO-Crate content.</p>
+        <p>An RO-Crate which conforms to this profile is an <strong>attached dataset</strong> RO-Crate representing a distribution (use copy) of a published dataset which, in addition to including all mandatory metadata as defined in this specification, MUST include a description of every file included in the RO-Crate content such that the <code>ro-crate-metadata.json</code> metadata serves as an exhaustive manifest suitable for rigorous validation of any use copy of the RO-Crate content.</p>
         <p>An RO-Crate which conforms to this profile automatically conforms to the <a href="/profiles/Manifest">Manifest RO-Crate Profile</a>.</p>
         <h2>Dataset Distribution Metadata Requirements</h2>
         <p>The <strong>root dataset</strong> is the root data entity which the <code>ro-crate-metadata.json</code> is <code>about</code>, and MUST have the <code>@type</code> <code>Dataset</code>.</p>
@@ -65,7 +65,7 @@
         <p>The root dataset <code>@id</code> value MUST be <code>&quot;./&quot;</code>.</p>
         <p>The root dataset <code>identifier</code> value MUST correspond to the canonical persistent identifier of the published dataset, which MAY not be directly web resolvable, such as an unadorned DOI or URN.</p>
         <p>The root dataset <code>url</code> value MUST correspond to a URL which resolves to the official landing page of the published dataset.</p>
-        <p>All <code>author</code>, <code>copyrightHolder</code>, <code>publisher</code>, and any other actor values SHOULD be either an Orchid URL or a ROR URL.</p>
+        <p>All <code>author</code>, <code>copyrightHolder</code>, <code>publisher</code>, and any other actor values SHOULD be either an ORCID URL or a ROR URL.</p>
         <p>All date values MUST be in ISO 8601 format <code>YYYY-MM-DD</code>.</p>
         <p>All datetime values MUST be in ISO 8601 UTC Zulu format <code>YYYY-MM-DDThh:mm:ssZ</code>.</p>
         <p>All date and datetime values MUST correspond to the relevant date(time) of the published dataset, not the RO-Crate.</p>
@@ -77,15 +77,16 @@
         <p>Every file included in the attached dataset RO-Crate directory tree scope MUST have a description, and MUST have the <code>@type</code> <code>File</code>.</p>
         <p>Every file description MUST define the <code>@id</code> of the file as the relative pathname of the file within the attached dataset directory tree scope with no initial forward slash <code>/</code>.</p>
         <p>Every file description MUST define the <code>name</code> of the file which must be unique within the attached dataset RO-Crate directory tree scope.</p>
-        <p>Every file description (except <code>ro-crate-metadata.json.sha256</code>) MUST define the <code>contentSize</code> of the file in bytes as a plain string in minimal canonical base-10 non-negative integer form (<code>&quot;0&quot;</code> or <code>[1-9][0-9]*</code>).</p>
-        <p>Every file description (except <code>ro-crate-metadata.json.sha256</code>) MUST define the <code>sha256</code> checksum of the file in unadorned form, containing only the SHA-256 checksum hash.</p>
+        <p>Every file description, except for the special file <code>ro-crate-metadata.json.sha256</code>, MUST define the <code>contentSize</code> of the file in bytes as a plain string corresponding to its minimal canonical base-10 non-negative integer form matching the pattern <code>^(0|[1-9][0-9]*)$</code>.</p>
+        <p>Every file description, except for the special file <code>ro-crate-metadata.json.sha256</code>, MUST define the <code>sha256</code> checksum of the file as a plain string corresponding to the unadorned SHA-256 checksum hash in canonical lowercase hexadecimal form matching the pattern <code>^[a-f0-9]{64}$</code>.</p>
         <p>For every file included in the published dataset content and present in the attached dataset RO-Crate directory tree scope:</p>
         <p>The file description MUST define an <code>identifier</code> value which corresponds to the canonical URI of the file within the scope of the published dataset.</p>
-        <p>The file <code>identifier</code> value SHOULD be a URI composed of the canonical persistent identifier of the published dataset joined with a URI fragment component corresponding to relative pathname the file within the published dataset scope; i.e. if the canonical persistent identifier of the published dataset is <code>&quot;doi:10.23729/fd-9428b6d1-e0a6-3bb6-b98c-a813d9180045&quot;</code> and the relative pathname of the file within the published dataset scope is <code>&quot;rstudio/penguins.Rproj&quot;</code> then the file <code>identifier</code> SHOULD be <code>&quot;doi:10.23729/fd-9428b6d1-e0a6-3bb6-b98c-a813d9180045#rstudio/penguins.Rproj&quot;</code>.</p>
+        <p>The file <code>identifier</code> value SHOULD be a URI composed of the canonical persistent identifier of the published dataset joined with a URI fragment component corresponding to the relative pathname of the file within the published dataset scope; i.e. if the canonical persistent identifier of the published dataset is <code>&quot;doi:10.23729/fd-9428b6d1-e0a6-3bb6-b98c-a813d9180045&quot;</code> and the relative pathname of the file within the published dataset scope is <code>&quot;rstudio/penguins.Rproj&quot;</code> then the file <code>identifier</code> SHOULD be <code>&quot;doi:10.23729/fd-9428b6d1-e0a6-3bb6-b98c-a813d9180045#rstudio/penguins.Rproj&quot;</code>.</p>
         <p>The file description SHOULD define an <code>owl:sameAs</code> value which corresponds to the canonical URI of the file within the scope of the published dataset, which SHOULD be equal to the file <code>identifier</code> value.</p>
         <h2>ro-crate-metadata.json.sha256</h2>
-        <p>The file <code>ro-crate-metadata.json.sha256</code> MUST exist and MUST contain exactly and only the unadorned SHA-256 checksum hash for the <code>ro-crate-metadata.json</code> file, enabling rigorous validation of every file in the RO-Crate filesystem scope against a checksum, including the <code>ro-crate-metadata.json</code> file.</p>
-        <p>The file <code>ro-crate-metadata.json.sha256</code> description MUST NOT have any <code>contentSize</code>, <code>sha256</code> or other technical file metadata properties defined such that their values are bound to the characteristics of the <code>ro-crate-metadata.json.sha256</code> file on disk.</p>
+        <p>The file <code>ro-crate-metadata.json.sha256</code> MUST exist and MUST have a description in the <code>ro-crate-metadata.json</code> file where the <code>@type</code> is <code>File</code>.</p>
+        <p>The file <code>ro-crate-metadata.json.sha256</code> description MUST NOT have any <code>contentSize</code>, <code>sha256</code> or other technical file metadata properties defined such that their values are dependent on the serialization or storage characteristics of the <code>ro-crate-metadata.json.sha256</code> file where the values might change when the file contents or storage state changes.</p>
+        <p>The file <code>ro-crate-metadata.json.sha256</code> MUST contain exactly and only the checksum of the <code>ro-crate-metadata.json</code> file as a plain string corresponding to the unadorned SHA-256 checksum hash in canonical lowercase hexadecimal form matching the pattern <code>^[a-f0-9]{64}$</code>.</p>
         <h2>ro-crate-preview.html</h2>
         <p>The file <code>ro-crate-preview.html</code> SHOULD exist and SHOULD provide a platform-portable, static, human-readable summary of the dataset; ideally describing the nature and organization of the dataset content and any included utilities (as specified below).</p>
         <h3>README.html</h3>
@@ -127,7 +128,7 @@
         </p>
     </main>
     <footer style="text-align: center;">
-        <p>Generated: 2026-12-17T10:58:14Z</p>
+        <p>Generated: 2026-12-21T11:14:21Z</p>
     </footer>
 </body>
 </html>

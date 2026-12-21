@@ -1,7 +1,7 @@
 
 # Dataset Distribution RO-Crate Profile Specification
 
-An RO-Crate which conforms to this profile is an **attached dataset** RO-Crate representing a distribution (use copy) of a published dataset which, in addition to including all manditory metadata as defined in this specification, MUST include a description of every file included in the RO-Crate content such that the `ro-crate-metadata.json` metadata serves as an exhaustive manifest suitable for rigorous validation of any use copy of the RO-Crate content.
+An RO-Crate which conforms to this profile is an **attached dataset** RO-Crate representing a distribution (use copy) of a published dataset which, in addition to including all mandatory metadata as defined in this specification, MUST include a description of every file included in the RO-Crate content such that the `ro-crate-metadata.json` metadata serves as an exhaustive manifest suitable for rigorous validation of any use copy of the RO-Crate content.
 
 An RO-Crate which conforms to this profile automatically conforms to the [Manifest RO-Crate Profile](/profiles/Manifest).
 
@@ -31,7 +31,7 @@ The root dataset `identifier` value MUST correspond to the canonical persistent 
 
 The root dataset `url` value MUST correspond to a URL which resolves to the official landing page of the published dataset.
 
-All `author`, `copyrightHolder`, `publisher`, and any other actor values SHOULD be either an Orchid URL or a ROR URL.
+All `author`, `copyrightHolder`, `publisher`, and any other actor values SHOULD be either an ORCID URL or a ROR URL.
 
 All date values MUST be in ISO 8601 format `YYYY-MM-DD`.
 
@@ -55,23 +55,25 @@ Every file description MUST define the `@id` of the file as the relative pathnam
 
 Every file description MUST define the `name` of the file which must be unique within the attached dataset RO-Crate directory tree scope.
 
-Every file description (except `ro-crate-metadata.json.sha256`) MUST define the `contentSize` of the file in bytes as a plain string in minimal canonical base-10 non-negative integer form (`"0"` or `[1-9][0-9]*`).
+Every file description, except for the special file `ro-crate-metadata.json.sha256`, MUST define the `contentSize` of the file in bytes as a plain string corresponding to its minimal canonical base-10 non-negative integer form matching the pattern `^(0|[1-9][0-9]*)$`.
 
-Every file description (except `ro-crate-metadata.json.sha256`) MUST define the `sha256` checksum of the file in unadorned form, containing only the SHA-256 checksum hash.
+Every file description, except for the special file `ro-crate-metadata.json.sha256`, MUST define the `sha256` checksum of the file as a plain string corresponding to the unadorned SHA-256 checksum hash in canonical lowercase hexadecimal form matching the pattern `^[a-f0-9]{64}$`.
 
 For every file included in the published dataset content and present in the attached dataset RO-Crate directory tree scope:
 
 The file description MUST define an `identifier` value which corresponds to the canonical URI of the file within the scope of the published dataset.
 
-The file `identifier` value SHOULD be a URI composed of the canonical persistent identifier of the published dataset joined with a URI fragment component corresponding to relative pathname the file within the published dataset scope; i.e. if the canonical persistent identifier of the published dataset is `"doi:10.23729/fd-9428b6d1-e0a6-3bb6-b98c-a813d9180045"` and the relative pathname of the file within the published dataset scope is `"rstudio/penguins.Rproj"` then the file `identifier` SHOULD be `"doi:10.23729/fd-9428b6d1-e0a6-3bb6-b98c-a813d9180045#rstudio/penguins.Rproj"`.
+The file `identifier` value SHOULD be a URI composed of the canonical persistent identifier of the published dataset joined with a URI fragment component corresponding to the relative pathname of the file within the published dataset scope; i.e. if the canonical persistent identifier of the published dataset is `"doi:10.23729/fd-9428b6d1-e0a6-3bb6-b98c-a813d9180045"` and the relative pathname of the file within the published dataset scope is `"rstudio/penguins.Rproj"` then the file `identifier` SHOULD be `"doi:10.23729/fd-9428b6d1-e0a6-3bb6-b98c-a813d9180045#rstudio/penguins.Rproj"`.
 
 The file description SHOULD define an `owl:sameAs` value which corresponds to the canonical URI of the file within the scope of the published dataset, which SHOULD be equal to the file `identifier` value.
 
 ## ro-crate-metadata.json.sha256
 
-The file `ro-crate-metadata.json.sha256` MUST exist and MUST contain exactly and only the unadorned SHA-256 checksum hash for the `ro-crate-metadata.json` file, enabling rigorous validation of every file in the RO-Crate filesystem scope against a checksum, including the `ro-crate-metadata.json` file.
+The file `ro-crate-metadata.json.sha256` MUST exist and MUST have a description in the `ro-crate-metadata.json` file where the `@type` is `File`.
 
-The file `ro-crate-metadata.json.sha256` description MUST NOT have any `contentSize`, `sha256` or other technical file metadata properties defined such that their values are bound to the characteristics of the `ro-crate-metadata.json.sha256` file on disk.
+The file `ro-crate-metadata.json.sha256` description MUST NOT have any `contentSize`, `sha256` or other technical file metadata properties defined such that their values are dependent on the serialization or storage characteristics of the `ro-crate-metadata.json.sha256` file where the values might change when the file contents or storage state changes.
+
+The file `ro-crate-metadata.json.sha256` MUST contain exactly and only the checksum of the `ro-crate-metadata.json` file as a plain string corresponding to the unadorned SHA-256 checksum hash in canonical lowercase hexadecimal form matching the pattern `^[a-f0-9]{64}$`.
 
 ## ro-crate-preview.html
 

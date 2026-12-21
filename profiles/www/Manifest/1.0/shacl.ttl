@@ -77,7 +77,7 @@ prof:ManifestFileShape
                 sh:datatype xsd:string ;
                 sh:minCount 1 ;
                 sh:maxCount 1 ;
-                sh:pattern "^[a-fA-F0-9]{64}$" ;
+                sh:pattern "^[a-f0-9]{64}$" ;
                 sh:message "Every File (except ro-crate-metadata.json.sha256) MUST define a single unadorned SHA-256 hash string." ;
             ] ;
             sh:property [

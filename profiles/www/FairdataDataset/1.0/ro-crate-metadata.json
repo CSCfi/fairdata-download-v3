@@ -19,8 +19,8 @@
             "about": {
                 "@id": "./"
             },
-            "contentSize": "7599",
-            "sha256": "0bd54369849a6450fd3761fa87578b23cf7cadad9679e7a16db2b275cc5f304b"
+            "contentSize": "7710",
+            "sha256": "5ddc3ccf6d46e8a3c429136bd43575d5e25ea0fad4a077c56a0054d9e44612e8"
         },
         {
             "@id": "https://schema.org/CreativeWork",
@@ -217,7 +217,7 @@
                     "@id": "#hasSpecification_2"
                 }
             ],
-            "datePublished": "2026-12-17T10:58:14.0831580Z",
+            "datePublished": "2026-12-21T11:14:21.0140350Z",
             "isProfileOf": {
                 "@id": "https://w3id.org/ro/crate/1.2"
             }

@@ -19,8 +19,8 @@
             "about": {
                 "@id": "./"
             },
-            "contentSize": "18021",
-            "sha256": "a1aae2e6f6eddc8e1031fd0a5763834fa5a8506b8815328e3c034d4c602e8386"
+            "contentSize": "17981",
+            "sha256": "68e0697e14f495d5a7c4d944adcbe7519e5179260b9f3ee20d8e5bcf93d08c88"
         },
         {
             "@id": "https://schema.org/CreativeWork",
@@ -111,8 +111,8 @@
             "about": {
                 "@id": "./"
             },
-            "contentSize": "14823",
-            "sha256": "c568879cc9ae52587dcd298acddb0f1e63261350d2b36012d7844526f5bd3827"
+            "contentSize": "14674",
+            "sha256": "bc83f1e0919ad5f34050b83fe2845e2b099024dd01f315ef13bdac2e5bb5d601"
         },
         {
             "@id": "#hasSpecification_1",
@@ -234,7 +234,7 @@
                     "@id": "#hasSpecification_2"
                 }
             ],
-            "datePublished": "2026-12-17T10:58:14.1865500Z",
+            "datePublished": "2026-12-21T11:14:21.1217640Z",
             "isProfileOf": {
                 "@id": "https://w3id.org/ro/crate/1.2"
             }

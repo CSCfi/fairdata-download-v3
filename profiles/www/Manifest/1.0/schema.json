@@ -35,7 +35,7 @@
     "$defs": {
         "Sha256String": {
             "type": "string",
-            "pattern": "^[a-fA-F0-9]{64}$",
+            "pattern": "^[a-f0-9]{64}$",
             "description": "An unadorned SHA-256 checksum hash string (64 hex characters)."
         },
         "CanonicalContentSizeString": {

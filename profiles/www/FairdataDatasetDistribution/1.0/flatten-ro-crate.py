@@ -59,10 +59,8 @@
 # WARNING: this transformation is DESTRUCTIVE. ONLY run it against a disposable
 # copy of the dataset package.
 #
-# This script is intended to be highly portable and compatible with most flavors
-# of Linux, Windows Subsystem for Linux, and MacOS/Darwin; and should execute
-# correctly in most POSIX compatible environments which provide bash, jq, awk,
-# and standard POSIX file utilities.
+# This script is intended to be highly portable and compatible with any Python3
+# environment, using only the core libraries.
 #
 # Execute the script within the root directory of the RO-Crate, e.g.:
 #

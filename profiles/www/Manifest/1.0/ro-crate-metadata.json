@@ -19,8 +19,8 @@
             "about": {
                 "@id": "./"
             },
-            "contentSize": "12361",
-            "sha256": "5f25edf53a16750da9dd0fa70cec6e39e0ce9ff50b7abf37942bf3d7e8617841"
+            "contentSize": "16838",
+            "sha256": "d99aedde50b27503ac97d8a8e3fb69ccfe3d1cb9e103b353acccf5ee111a8e46"
         },
         {
             "@id": "https://schema.org/CreativeWork",
@@ -56,8 +56,8 @@
             "about": {
                 "@id": "./"
             },
-            "contentSize": "4131",
-            "sha256": "7f2da79a7e0ce4b1510b080534f95d4cb7a8a3c7db12c30447c5f2ca61ac2c6f"
+            "contentSize": "4128",
+            "sha256": "2f96c8995135c68730338d31a2c6ac2a330981b9a5391a2fcf7f1cb50e811798"
         },
         {
             "@id": "schema.json",
@@ -67,8 +67,8 @@
             "about": {
                 "@id": "./"
             },
-            "contentSize": "5350",
-            "sha256": "7d007a2a9b37ad998f54d3a58df9c6e636eba828ac25a77866f1320421e8d3bc"
+            "contentSize": "5347",
+            "sha256": "e4b2fb01f67a3863b905488855b31f0694f29eebf0028ae9586a3fa29e46bb24"
         },
         {
             "@id": "validate.py",
@@ -217,7 +217,7 @@
                     "@id": "#hasSpecification_2"
                 }
             ],
-            "datePublished": "2026-12-17T10:58:13.9768130Z",
+            "datePublished": "2026-12-21T11:14:20.9077900Z",
             "isProfileOf": {
                 "@id": "https://w3id.org/ro/crate/1.2"
             }

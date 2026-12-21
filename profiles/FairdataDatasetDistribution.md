@@ -1,7 +1,7 @@
 
 # Fairdata Dataset Distribution RO-Crate Profile Specification
 
-An RO-Crate which conforms to this profile is an **attached dataset** RO-Crate which encapsulates as its main entity the content of a published dataset, and which in addition to including all manditory metadata as defined in this specification, MUST include a description of every file included in the attached dataset RO-Crate content such that the `ro-crate-metadata.json` metadata serves as an exhaustive manifest suitable for rigorous validation of any use copy of the RO-Crate content.
+An RO-Crate which conforms to this profile is an **attached dataset** RO-Crate which encapsulates as its main entity the content of a published dataset, and which in addition to including all mandatory metadata as defined in this specification, MUST include a description of every file included in the attached dataset RO-Crate content such that the `ro-crate-metadata.json` metadata serves as an exhaustive manifest suitable for rigorous validation of any use copy of the RO-Crate content.
 
 An RO-Crate which conforms to this profile is typically derived from a detached dataset RO-Crate which conforms to the [FairdataDataset RO-Crate Profile](/profiles/FairdataDataset) and which describes a published [Fairdata](https://www.fairdata.fi/en) dataset and its content, and when so derived MUST be a perfect superset of the published dataset content, and its metadata MUST be semantically consistent with that of the detached dataset RO-Crate from which it is derived.
 
@@ -17,7 +17,6 @@ The root dataset description MUST include the following properties:
 
 * name
 * description
-* isBasedOn
 * url
 * author
 * publisher
@@ -35,7 +34,7 @@ The root dataset `@id` value MUST be `"./"`.
 
 The root dataset `url` value MUST correspond to a URL which resolves to the official landing page of the published dataset.
 
-All `author`, `copyrightHolder`, `publisher`, and any other actor values SHOULD be either an Orchid URL or a ROR URL.
+All `author`, `copyrightHolder`, `publisher`, and any other actor values SHOULD be either an ORCID URL or a ROR URL.
 
 All date values MUST be in ISO 8601 format `YYYY-MM-DD`.
 
@@ -83,11 +82,9 @@ Every file description MUST define the `@id` of the file as the relative pathnam
 
 Every file description MUST define the `name` of the file which must be unique within the attached dataset RO-Crate directory tree scope.
 
-Every file description (except for `ro-crate-metadata.json.sha256`) MUST define the `contentSize` of the file in bytes as a plain string in minimal canonical base-10 non-negative integer form (`"0"` or `[1-9][0-9]*`).
+Every file description, except for the special file `ro-crate-metadata.json.sha256`, MUST define the `contentSize` of the file in bytes as a plain string corresponding to its minimal canonical base-10 non-negative integer form matching the pattern `^(0|[1-9][0-9]*)$`.
 
-Every file description (except for `ro-crate-metadata.json.sha256`) MUST define the `sha256` checksum of the file in unadorned form, containing only the SHA-256 checksum hash.
-
-The file `ro-crate-metadata.json.sha256` description MUST NOT have any `contentSize`, `sha256` or other technical file metadata properties defined such that their values are bound to the characteristics of the `ro-crate-metadata.json.sha256` file on disk.
+Every file description, except for the special file `ro-crate-metadata.json.sha256`, MUST define the `sha256` checksum of the file as a plain string corresponding to the unadorned SHA-256 checksum hash in canonical lowercase hexadecimal form matching the pattern `^[a-f0-9]{64}$`.
 
 ## Main Entity Dataset
 
@@ -123,11 +120,11 @@ The attached dataset RO-Crate MUST include the following following auxiliary fil
 
 ### ro-crate-metadata.json.sha256
 
-The file `ro-crate-metadata.json.sha256` MUST have a description in `ro-crate-metadata.json`, and MUST have the `@type` `File`.
+The file `ro-crate-metadata.json.sha256` MUST exist and MUST have a description in the `ro-crate-metadata.json` file where the `@type` is `File`.
 
-The file `ro-crate-metadata.json.sha256` description MUST NOT have any `contentSize`, `sha256` or other technical file metadata properties defined such that their values are bound to the characteristics of the `ro-crate-metadata.json.sha256` file on disk.
+The file `ro-crate-metadata.json.sha256` description MUST NOT have any `contentSize`, `sha256` or other technical file metadata properties defined such that their values are dependent on the serialization or storage characteristics of the `ro-crate-metadata.json.sha256` file where the values might change when the file contents or storage state changes.
 
-The file `ro-crate-metadata.json.sha256` MUST contain exactly and only the unadorned SHA-256 checksum hash for the `ro-crate-metadata.json` file, enabling rigorous validation of every file in the RO-Crate filesystem scope against a checksum.
+The file `ro-crate-metadata.json.sha256` MUST contain exactly and only the checksum of the `ro-crate-metadata.json` file as a plain string corresponding to the unadorned SHA-256 checksum hash in canonical lowercase hexadecimal form matching the pattern `^[a-f0-9]{64}$`.
 
 ### ro-crate-preview.html
 
