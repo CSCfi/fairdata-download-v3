@@ -20,10 +20,10 @@
 # Validate the file contents of an RO-Crate using the manifest details contained
 # in the ro-crate-metadata.json and ro-crate-metadata.json.sha256 files.
 #
-# The RO-Crate is expected to conform to the Manifest RO-Crate Profile such that
-# every file included in the RO-Crate content is specified to be of @type File and
-# to have both a contentSize in bytes and sha256 checksum defined.
-# C.f. https://download.fairdata.fi/profiles/Manifest
+# The RO-Crate is expected to be a valid RO-Crate which conforms to the Manifest
+# RO-Crate Profile such that every file included in the RO-Crate content is
+# specified to be of @type File and to have both a contentSize in bytes and
+# sha256 checksum defined. C.f. https://download.fairdata.fi/profiles/Manifest
 #
 # Reports the following errors if detected:
 #
@@ -60,6 +60,11 @@ if [ "$QUICK_CHECK" = "true" ]; then
     echo "
 *** Warning: Performing quick check using file sizes in place of checksums
 *** Full validation is NOT being performed!"
+fi
+
+if [ "$TRUST_MANIFEST" = "true" ]; then
+    echo "
+*** Warning: The validity of ro-crate-metadata.json will NOT be verified against a checksum"
 fi
 
 VALIDATION_DIR="$(pwd)"
@@ -286,14 +291,16 @@ if [ "$QUICK_CHECK" = "true" ]; then
 else
     echo "Using $HASHCMD"
 fi
-echo "Validating the manifest ..."
 
-# Validate manifest file
-calc=$($HASHCMD "$MANIFEST_FILE" | awk '{print $1}')
-hash=$(cat "$MANIFEST_FILE.sha256")
-if [ "$calc" != "$hash" ]; then
-    echo "The package manifest file is corrupted! Aborting" >&2
-    exit 1
+if [ "$TRUST_MANIFEST" != "true" ]; then
+    echo "Validating the manifest ..."
+    # Validate manifest file
+    calc=$($HASHCMD "$MANIFEST_FILE" | awk '{print $1}')
+    hash=$(cat "$MANIFEST_FILE.sha256")
+    if [ "$calc" != "$hash" ]; then
+        echo "The package manifest file is corrupted! Aborting" >&2
+        exit 1
+    fi
 fi
 
 echo "Validating all files listed in the manifest ..."
@@ -315,15 +322,24 @@ else
 fi
 
 while IFS=$'\t' read -r id expected_size hash; do
-    [ -z "$id" ] && continue
 
     file=$(decode_ro_crate_file_id "$id")
 
-    if [ -z "$file" ] || [ "$file" = "ro-crate-metadata.json.sha256" ]; then
+    # Ignore special RO-Crate files
+    if [[ "$file" == ro-crate-* ]]; then
         continue
     fi
 
     echo -n "."
+
+    ((FILES++))
+
+    if [ -z "$file" ]; then
+        echo
+        echo "MISSING: @id value '$id' could not be decoded to path"
+        ((MISSING++))
+        continue
+    fi
 
     if [ "$USE_ASSOC_ARRAYS" -eq 1 ]; then
         # Register filenames in an array for lookup
@@ -332,8 +348,6 @@ while IFS=$'\t' read -r id expected_size hash; do
         # Store filenames in a pipe-delimited string for lookup
         manifest_files_string="${manifest_files_string}|$file|"
     fi
-
-    ((FILES++))
 
     if [ ! -f "$file" ]; then
         echo
@@ -373,19 +387,23 @@ echo "Checking for files not listed in manifest ..."
 while IFS= read -r f; do
     rel=${f#./}
 
-    # Ignore the manifest related RO-Crate metadata files 
-    if [[ "$rel" == "ro-crate-metadata.json" || "$rel" == "ro-crate-metadata.json.sha256" ]]; then
+    # Ignore special RO-Crate files
+    if [[ "$rel" == ro-crate-* ]]; then
         continue
     fi
+
+    echo -n "."
 
     # Now check if this file is in the manifest
     if [ "$USE_ASSOC_ARRAYS" -eq 1 ]; then
         if [ -z "${manifest_files[$rel]+found}" ]; then
+            echo
             echo "UNEXPECTED: $rel"
             ((UNEXPECTED++))
         fi
     else
         if [[ "$manifest_files_string" != *"|$rel|"* ]]; then
+            echo
             echo "UNEXPECTED: $rel"
             ((UNEXPECTED++))
         fi

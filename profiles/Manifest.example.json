@@ -111,9 +111,6 @@
                 },
                 {
                     "@id": "rstudio/setup.sh"
-                },
-                {
-                    "@id": "ro-crate-metadata.json.sha256"
                 }
             ],
             "identifier": "doi:10.23729/fd-9428b6d1-e0a6-3bb6-b98c-a813d9180045",
@@ -295,16 +292,6 @@
         {
             "@id": "urn:nbn:fi:att:data-catalog-ida",
             "@type": "DataCatalog"
-        },
-        {
-            "@id": "ro-crate-metadata.json.sha256",
-            "@type": "File",
-            "description": "SHA256 checksum for verifying the integrity of the ro-crate-metadata.json file.",
-            "encodingFormat": "text/plain",
-            "license": {
-                "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
-            },
-            "name": "ro-crate-metadata.json.sha256"
         }
     ]
 }

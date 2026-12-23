@@ -72,6 +72,40 @@
                         "if": {
                             "properties": {
                                 "@id": {
+                                    "enum": [
+                                        "ro-crate-metadata.json.sha256",
+                                        "ro-crate-metadata.json.sha256.asc"
+                                    ]
+                                }
+                            },
+                            "required": [
+                                "@id"
+                            ]
+                        },
+                        "then": {
+                            "not": {
+                                "properties": {
+                                    "@type": {
+                                        "oneOf": [
+                                            {
+                                                "const": "File"
+                                            },
+                                            {
+                                                "type": "array",
+                                                "contains": {
+                                                    "const": "File"
+                                                }
+                                            }
+                                        ]
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    {
+                        "if": {
+                            "properties": {
+                                "@id": {
                                     "const": "./"
                                 }
                             },
@@ -367,7 +401,7 @@
                 },
                 "hasPart": {
                     "type": "array",
-                    "minItems": 5,
+                    "minItems": 3,
                     "items": {
                         "$ref": "#/$defs/IdRef"
                     },
@@ -406,53 +440,11 @@
                                 ],
                                 "properties": {
                                     "@id": {
-                                        "const": "ro-crate-preview.html"
+                                        "type": "string",
+                                        "pattern": "^utilities/.+"
                                     }
                                 }
                             }
-                        },
-                        {
-                            "contains": {
-                                "type": "object",
-                                "required": [
-                                    "@id"
-                                ],
-                                "properties": {
-                                    "@id": {
-                                        "const": "ro-crate-metadata.json.sha256"
-                                    }
-                                }
-                            }
-                        },
-                        {
-                            "anyOf": [
-                                {
-                                    "contains": {
-                                        "type": "object",
-                                        "required": [
-                                            "@id"
-                                        ],
-                                        "properties": {
-                                            "@id": {
-                                                "const": "utilities/"
-                                            }
-                                        }
-                                    }
-                                },
-                                {
-                                    "contains": {
-                                        "type": "object",
-                                        "required": [
-                                            "@id"
-                                        ],
-                                        "properties": {
-                                            "@id": {
-                                                "const": "validate.sh"
-                                            }
-                                        }
-                                    }
-                                }
-                            ]
                         }
                     ]
                 }
@@ -601,70 +593,15 @@
             "required": [
                 "@id",
                 "@type",
-                "name"
-            ],
-            "allOf": [
-                {
-                    "if": {
-                        "properties": {
-                            "@id": {
-                                "const": "ro-crate-metadata.json.sha256"
-                            }
-                        },
-                        "required": [
-                            "@id"
-                        ]
-                    },
-                    "then": {
-                        "properties": {
-                            "@id": {
-                                "const": "ro-crate-metadata.json.sha256"
-                            },
-                            "name": {
-                                "const": "ro-crate-metadata.json.sha256"
-                            }
-                        },
-                        "not": {
-                            "anyOf": [
-                                {
-                                    "required": [
-                                        "contentSize"
-                                    ]
-                                },
-                                {
-                                    "required": [
-                                        "sha256"
-                                    ]
-                                }
-                            ]
-                        }
-                    },
-                    "else": {
-                        "required": [
-                            "contentSize",
-                            "sha256"
-                        ],
-                        "properties": {
-                            "name": {
-                                "type": "string",
-                                "minLength": 1,
-                                "pattern": "^[^/]+$"
-                            },
-                            "contentSize": {
-                                "$ref": "#/$defs/ByteSize"
-                            },
-                            "sha256": {
-                                "$ref": "#/$defs/Sha256Hex"
-                            }
-                        }
-                    }
-                }
+                "name",
+                "contentSize",
+                "sha256"
             ],
             "properties": {
                 "@id": {
                     "type": "string",
                     "minLength": 1,
-                    "pattern": "^[^/]+$"
+                    "pattern": "^(?!/)(?!ro-crate-metadata\\.json\\.sha256(\\.asc)?$).+"
                 },
                 "@type": {
                     "oneOf": [
@@ -681,8 +618,13 @@
                 },
                 "name": {
                     "type": "string",
-                    "minLength": 1,
-                    "pattern": "^[^/]+$"
+                    "minLength": 1
+                },
+                "contentSize": {
+                    "$ref": "#/$defs/ByteSize"
+                },
+                "sha256": {
+                    "$ref": "#/$defs/Sha256Hex"
                 }
             }
         }

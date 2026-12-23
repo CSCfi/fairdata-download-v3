@@ -4,16 +4,10 @@
 The Manifest RO-Crate Profile enables both structural validation and full content integrity validation of an RO-Crate copy, ensuring that it is a bit-perfect representation of the described content such that:
 
 * Every file described in `ro-crate-metadata.json` is present
-* Every file present matches the manifest characteristics specified in its description in `ro-crate-metadata.json`
+* Every file present which is described in `ro-crate-metadata.json` matches the manifest characteristics specified in its description in `ro-crate-metadata.json`
 * There are no files present which do not have a description in `ro-crate-metadata.json`, unless explicitly excepted herein
 
 ## Requirements
-
-An RO-Crate which conforms to this profile MUST include a description of every file included in the RO-Crate contents such that the `ro-crate-metadata.json` file serves as an exhaustive manifest suitable for rigorous validation of any copy of the RO-Crate.
-
-An **attached** RO-Crate which conforms to this profile MUST include the special file `ro-crate-metadata.json.sha256` in the root directory of the attached RO-Crate.
-
-An **attached** RO-Crate which conforms to this profile MAY include the special file `ro-crate-metadata.json.sha256.asc` in the root directory of the attached RO-Crate.
 
 Every file included in the RO-Crate MUST have a description in `ro-crate-metadata.json` where the `@type` is `File`, unless explicitly excepted herein.
 
@@ -21,9 +15,15 @@ Every file description MUST define the `contentSize` of the file in bytes as a p
 
 Every file description MUST define the `sha256` checksum of the file as a plain string corresponding to the unadorned SHA-256 checksum hash in canonical lowercase hexadecimal form matching the pattern `^[a-f0-9]{64}$`, unless explicitly excepted herein.
 
+An **attached** RO-Crate which conforms to this profile MUST include the special file `ro-crate-metadata.json.sha256` in the root directory of the attached RO-Crate.
+
+An **attached** RO-Crate which conforms to this profile MAY include the special file `ro-crate-metadata.json.sha256.asc` in the root directory of the attached RO-Crate.
+
 ### ro-crate-metadata.json
 
 The file `ro-crate-metadata.json` MUST have a description in `ro-crate-metadata.json` where the `@type` is `CreativeWork` as mandated by the RO-Crate specification.
+
+The file `ro-crate-metadata.json` description MUST NOT have any `contentSize`, `sha256`, or other technical file metadata properties defined such that their values are dependent on the serialization or storage characteristics of the `ro-crate-metadata.json` file where the values might change when the file contents or storage state changes.
 
 ### ro-crate-metadata.json.sha256
 
@@ -47,13 +47,13 @@ It is not expected that a `ro-crate-metadata.json.sha256.asc` file would be incl
 
 This profile does not mandate a specific signing algorithm, key format, or signature serialization; verifiers MUST rely on out-of-band trust policy and issuer configuration to determine supported signature formats and key validity.
 
-### Validation of RO-Crates with Manifest
+### Validation of RO-Crates against Manifest Details
 
-The full validation process applied to a copy of an RO-Crate which conforms to this profile MUST:
+The full validation process applied to the contents of a copy of an RO-Crate which conforms to this profile MUST:
 
 * Verify that the `ro-crate-metadata.json` file is valid based on the checksum stored in `ro-crate-metadata.json.sha256` (if present)
 * Verify that every file of `@type` `File` described in `ro-crate-metadata.json` is present
-* Verify that every file present matches the `sha256` checksum specified in its description in `ro-crate-metadata.json`
+* Verify that every file present which is described in `ro-crate-metadata.json` matches the `sha256` checksum specified in its description in `ro-crate-metadata.json`
 * Verify that there are no files present which do not have a description in `ro-crate-metadata.json`, excluding the files `ro-crate-metadata.json.sha256` and `ro-crate-metadata.json.sha256.asc`
 
 The validation process MUST report all errors accordingly, else the validation process MUST report that the RO-Crate copy is valid according to the specified manifest details.

@@ -45,18 +45,18 @@
         <p>The Manifest RO-Crate Profile enables both structural validation and full content integrity validation of an RO-Crate copy, ensuring that it is a bit-perfect representation of the described content such that:</p>
         <ul>
         <li>Every file described in <code>ro-crate-metadata.json</code> is present</li>
-        <li>Every file present matches the manifest characteristics specified in its description in <code>ro-crate-metadata.json</code></li>
+        <li>Every file present which is described in <code>ro-crate-metadata.json</code> matches the manifest characteristics specified in its description in <code>ro-crate-metadata.json</code></li>
         <li>There are no files present which do not have a description in <code>ro-crate-metadata.json</code>, unless explicitly excepted herein</li>
         </ul>
         <h2>Requirements</h2>
-        <p>An RO-Crate which conforms to this profile MUST include a description of every file included in the RO-Crate contents such that the <code>ro-crate-metadata.json</code> file serves as an exhaustive manifest suitable for rigorous validation of any copy of the RO-Crate.</p>
-        <p>An <strong>attached</strong> RO-Crate which conforms to this profile MUST include the special file <code>ro-crate-metadata.json.sha256</code> in the root directory of the attached RO-Crate.</p>
-        <p>An <strong>attached</strong> RO-Crate which conforms to this profile MAY include the special file <code>ro-crate-metadata.json.sha256.asc</code> in the root directory of the attached RO-Crate.</p>
         <p>Every file included in the RO-Crate MUST have a description in <code>ro-crate-metadata.json</code> where the <code>@type</code> is <code>File</code>, unless explicitly excepted herein.</p>
         <p>Every file description MUST define the <code>contentSize</code> of the file in bytes as a plain string corresponding to its minimal canonical base-10 non-negative integer form matching the pattern <code>^(0|[1-9][0-9]*)$</code>, unless explicitly excepted herein.</p>
         <p>Every file description MUST define the <code>sha256</code> checksum of the file as a plain string corresponding to the unadorned SHA-256 checksum hash in canonical lowercase hexadecimal form matching the pattern <code>^[a-f0-9]{64}$</code>, unless explicitly excepted herein.</p>
+        <p>An <strong>attached</strong> RO-Crate which conforms to this profile MUST include the special file <code>ro-crate-metadata.json.sha256</code> in the root directory of the attached RO-Crate.</p>
+        <p>An <strong>attached</strong> RO-Crate which conforms to this profile MAY include the special file <code>ro-crate-metadata.json.sha256.asc</code> in the root directory of the attached RO-Crate.</p>
         <h3>ro-crate-metadata.json</h3>
         <p>The file <code>ro-crate-metadata.json</code> MUST have a description in <code>ro-crate-metadata.json</code> where the <code>@type</code> is <code>CreativeWork</code> as mandated by the RO-Crate specification.</p>
+        <p>The file <code>ro-crate-metadata.json</code> description MUST NOT have any <code>contentSize</code>, <code>sha256</code>, or other technical file metadata properties defined such that their values are dependent on the serialization or storage characteristics of the <code>ro-crate-metadata.json</code> file where the values might change when the file contents or storage state changes.</p>
         <h3>ro-crate-metadata.json.sha256</h3>
         <p>Within an <strong>attached</strong> RO-Crate:</p>
         <p>The file <code>ro-crate-metadata.json.sha256</code> MUST exist and MUST NOT have a description in <code>ro-crate-metadata.json</code>.</p>
@@ -68,12 +68,12 @@
         <p>The file <code>ro-crate-metadata.json.sha256.asc</code>, if present, MUST be disregarded by the validation process and only used to authenticate the <code>ro-crate-metadata.json.sha256</code> file against the signature contained therein.</p>
         <p>It is not expected that a <code>ro-crate-metadata.json.sha256.asc</code> file would be included as part of any persistently stored attached RO-Crate in most scenarios, but would be obtained separately from a trusted agency associated with the service in which the RO-Crate is stored.</p>
         <p>This profile does not mandate a specific signing algorithm, key format, or signature serialization; verifiers MUST rely on out-of-band trust policy and issuer configuration to determine supported signature formats and key validity.</p>
-        <h3>Validation of RO-Crates with Manifest</h3>
-        <p>The full validation process applied to a copy of an RO-Crate which conforms to this profile MUST:</p>
+        <h3>Validation of RO-Crates against Manifest Details</h3>
+        <p>The full validation process applied to the contents of a copy of an RO-Crate which conforms to this profile MUST:</p>
         <ul>
         <li>Verify that the <code>ro-crate-metadata.json</code> file is valid based on the checksum stored in <code>ro-crate-metadata.json.sha256</code> (if present)</li>
         <li>Verify that every file of <code>@type</code> <code>File</code> described in <code>ro-crate-metadata.json</code> is present</li>
-        <li>Verify that every file present matches the <code>sha256</code> checksum specified in its description in <code>ro-crate-metadata.json</code></li>
+        <li>Verify that every file present which is described in <code>ro-crate-metadata.json</code> matches the <code>sha256</code> checksum specified in its description in <code>ro-crate-metadata.json</code></li>
         <li>Verify that there are no files present which do not have a description in <code>ro-crate-metadata.json</code>, excluding the files <code>ro-crate-metadata.json.sha256</code> and <code>ro-crate-metadata.json.sha256.asc</code></li>
         </ul>
         <p>The validation process MUST report all errors accordingly, else the validation process MUST report that the RO-Crate copy is valid according to the specified manifest details.</p>
@@ -143,7 +143,7 @@
         </p>
     </main>
     <footer style="text-align: center;">
-        <p>Generated: 2026-12-21T11:14:20Z</p>
+        <p>Generated: 2026-12-23T07:35:19Z</p>
     </footer>
 </body>
 </html>

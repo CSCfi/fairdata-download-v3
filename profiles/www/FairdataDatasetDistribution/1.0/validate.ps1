@@ -20,10 +20,10 @@
 # Validate the file contents of an RO-Crate using the manifest details contained
 # in the ro-crate-metadata.json and ro-crate-metadata.json.sha256 files.
 #
-# The RO-Crate is expected to conform to the Manifest RO-Crate Profile such that
-# every file included in the RO-Crate content is specified to be of @type File and
-# to have both a contentSize in bytes and sha256 checksum defined.
-# C.f. https://download.fairdata.fi/profiles/Manifest
+# The RO-Crate is expected to be a valid RO-Crate which conforms to the Manifest
+# RO-Crate Profile such that every file included in the RO-Crate content is
+# specified to be of @type File and to have both a contentSize in bytes and
+# sha256 checksum defined. C.f. https://download.fairdata.fi/profiles/Manifest
 #
 # Reports the following errors if detected:
 #
@@ -46,11 +46,17 @@ $ErrorActionPreference = 'Stop'
 
 $QuickCheck = ($env:QUICK_CHECK -eq 'true')
 $ForceValidation = ($env:FORCE_VALIDATION -eq 'true')
+$TrustManifest = ($env:TRUST_MANIFEST -eq 'true')
 
 if ($QuickCheck) {
     Write-Host ""
     Write-Host "*** Warning: Performing quick check using file sizes in place of checksums"
     Write-Host "*** Full validation is NOT being performed!"
+}
+
+if ($TrustManifest) {
+    Write-Host ""
+    Write-Host "*** Warning: The validity of ro-crate-metadata.json will NOT be verified against a checksum"
 }
 
 $ValidationDir = (Get-Location).Path
@@ -98,6 +104,10 @@ Set-Location -LiteralPath $ValidationDir
 
 function ConvertFrom-RoCrateFileId {
     param([string]$Id)
+
+    if ([string]::IsNullOrEmpty($Id)) {
+        return ""
+    }
 
     # URL escaped character decoding (%25, %20, etc.)
     $urldecoded = [System.Uri]::UnescapeDataString($Id)
@@ -216,21 +226,25 @@ if ($QuickCheck) {
 else {
     Write-Host "Using SHA256"
 }
-Write-Host "Validating the manifest ..."
 
-if (-not (Test-Path -LiteralPath $ManifestShaFile -PathType Leaf)) {
-    [Console]::Error.WriteLine("The package manifest checksum file $ManifestShaFile does not exist! Aborting")
-    exit 1
-}
+if (-not $TrustManifest) {
 
-$calcManifest = Get-FileSha256Lower -FilePath $ManifestFile
-$rawManifestHash = ([System.IO.File]::ReadAllText($ManifestShaFile, [System.Text.Encoding]::UTF8)).Trim()
-$hashParts = $rawManifestHash -split '\s+'
-$expectedManifest = if ($hashParts.Length -gt 0) { $hashParts[0].ToLowerInvariant() } else { '' }
+    Write-Host "Validating the manifest ..."
 
-if ($calcManifest -ne $expectedManifest) {
-    [Console]::Error.WriteLine("The package manifest file is corrupted! Aborting")
-    exit 1
+    if (-not (Test-Path -LiteralPath $ManifestShaFile -PathType Leaf)) {
+        [Console]::Error.WriteLine("The package manifest checksum file $ManifestShaFile does not exist! Aborting")
+        exit 1
+    }
+
+    $calcManifest = Get-FileSha256Lower -FilePath $ManifestFile
+    $rawManifestHash = ([System.IO.File]::ReadAllText($ManifestShaFile, [System.Text.Encoding]::UTF8)).Trim()
+    $hashParts = $rawManifestHash -split '\s+'
+    $expectedManifest = if ($hashParts.Length -gt 0) { $hashParts[0].ToLowerInvariant() } else { '' }
+
+    if ($calcManifest -ne $expectedManifest) {
+        [Console]::Error.WriteLine("The package manifest file is corrupted! Aborting")
+        exit 1
+    }
 }
 
 Write-Host "Validating all files listed in the manifest ..."
@@ -245,24 +259,29 @@ $manifestFiles = [System.Collections.Generic.HashSet[string]]::new([System.Strin
 $manifestEntries = Get-ManifestFileEntries -Path $ManifestFile
 
 foreach ($entry in $manifestEntries) {
-    if ([string]::IsNullOrEmpty($entry.Id)) {
-        continue
-    }
 
     $file = ConvertFrom-RoCrateFileId -Id $entry.Id
     $fileNormalized = $file -replace '/', '\'
 
-    if ([string]::IsNullOrEmpty($fileNormalized) -or $fileNormalized -eq 'ro-crate-metadata.json.sha256') {
+    # Ignore all RO-Crate special files
+    if ($fileNormalized -like 'ro-crate-*') {
         continue
     }
 
-    Write-Host -NoNewline "."
-    [void]$manifestFiles.Add($fileNormalized)
+    Write-Host '.' -NoNewline
     $FILES++
+
+    if ([string]::IsNullOrEmpty($fileNormalized)) {
+        Write-Host ""
+        Write-Host "MISSING: @id '$entry.Id' could not be decoded to path"
+        $MISSING++
+        continue
+    }
+
+    [void]$manifestFiles.Add($fileNormalized)
 
     $targetPath = Join-Path $ValidationDir $fileNormalized
     if (-not (Test-Path -LiteralPath $targetPath -PathType Leaf)) {
-        Write-Host ""
         Write-Host "MISSING: $file"
         $MISSING++
         continue
@@ -317,8 +336,6 @@ Write-Host ""
 Write-Host "Checking for files not listed in manifest ..."
 
 $ignoredFiles = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::OrdinalIgnoreCase)
-[void]$ignoredFiles.Add('ro-crate-metadata.json')
-[void]$ignoredFiles.Add('ro-crate-metadata.json.sha256')
 
 $diskFiles = Get-ChildItem -LiteralPath $ValidationDir -Recurse -File -Force |
     Where-Object {
@@ -331,13 +348,22 @@ $diskFiles = Get-ChildItem -LiteralPath $ValidationDir -Recurse -File -Force |
     Sort-Object
 
 foreach ($rel in $diskFiles) {
+
     $relNormalized = $rel -replace '/', '\'
+
+    # Ignore special RO-Crate files
+    if ($relNormalized -like 'ro-crate-*') {
+        continue
+    }
+
+    Write-Host -NoNewline "."
 
     if ($ignoredFiles.Contains($relNormalized)) {
         continue
     }
 
     if (-not $manifestFiles.Contains($relNormalized)) {
+        Write-Host ""
         Write-Host "UNEXPECTED: $rel"
         $UNEXPECTED++
     }

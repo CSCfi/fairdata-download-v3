@@ -67,6 +67,40 @@
                         "if": {
                             "properties": {
                                 "@id": {
+                                    "enum": [
+                                        "ro-crate-metadata.json.sha256",
+                                        "ro-crate-metadata.json.sha256.asc"
+                                    ]
+                                }
+                            },
+                            "required": [
+                                "@id"
+                            ]
+                        },
+                        "then": {
+                            "not": {
+                                "properties": {
+                                    "@type": {
+                                        "oneOf": [
+                                            {
+                                                "const": "File"
+                                            },
+                                            {
+                                                "type": "array",
+                                                "contains": {
+                                                    "const": "File"
+                                                }
+                                            }
+                                        ]
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    {
+                        "if": {
+                            "properties": {
+                                "@id": {
                                     "const": "./"
                                 }
                             },
@@ -102,49 +136,13 @@
                                     ]
                                 },
                                 {
-                                    "properties": {
-                                        "@id": {
-                                            "const": "ro-crate-metadata.json.sha256"
-                                        }
-                                    },
-                                    "required": [
-                                        "@id"
-                                    ]
-                                }
-                            ]
-                        },
-                        "then": {
-                            "$ref": "#/$defs/MetadataSha256File"
-                        }
-                    },
-                    {
-                        "if": {
-                            "allOf": [
-                                {
-                                    "properties": {
-                                        "@type": {
-                                            "oneOf": [
-                                                {
-                                                    "const": "File"
-                                                },
-                                                {
-                                                    "type": "array",
-                                                    "contains": {
-                                                        "const": "File"
-                                                    }
-                                                }
-                                            ]
-                                        }
-                                    },
-                                    "required": [
-                                        "@type"
-                                    ]
-                                },
-                                {
                                     "not": {
                                         "properties": {
                                             "@id": {
-                                                "const": "ro-crate-metadata.json.sha256"
+                                                "enum": [
+                                                    "ro-crate-metadata.json.sha256",
+                                                    "ro-crate-metadata.json.sha256.asc"
+                                                ]
                                             }
                                         },
                                         "required": [
@@ -267,7 +265,6 @@
                 "identifier",
                 "url",
                 "author",
-                "copyrightHolder",
                 "publisher",
                 "license",
                 "hasPart"
@@ -343,50 +340,6 @@
                 }
             }
         },
-        "MetadataSha256File": {
-            "type": "object",
-            "required": [
-                "@id",
-                "@type",
-                "name"
-            ],
-            "not": {
-                "anyOf": [
-                    {
-                        "required": [
-                            "contentSize"
-                        ]
-                    },
-                    {
-                        "required": [
-                            "sha256"
-                        ]
-                    }
-                ]
-            },
-            "properties": {
-                "@id": {
-                    "const": "ro-crate-metadata.json.sha256"
-                },
-                "@type": {
-                    "oneOf": [
-                        {
-                            "const": "File"
-                        },
-                        {
-                            "type": "array",
-                            "contains": {
-                                "const": "File"
-                            }
-                        }
-                    ]
-                },
-                "name": {
-                    "type": "string",
-                    "minLength": 1
-                }
-            }
-        },
         "DistributionFile": {
             "type": "object",
             "required": [
@@ -394,8 +347,7 @@
                 "@type",
                 "name",
                 "contentSize",
-                "sha256",
-                "identifier"
+                "sha256"
             ],
             "properties": {
                 "@id": {
@@ -434,7 +386,33 @@
                             "$ref": "#/$defs/IdRef"
                         }
                     ]
+                },
+                "sameAs": {
+                    "oneOf": [
+                        {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        {
+                            "$ref": "#/$defs/IdRef"
+                        }
+                    ]
                 }
+            },
+            "if": {
+                "properties": {
+                    "@id": {
+                        "pattern": "^(api|data|jupyter|rstudio)/"
+                    }
+                },
+                "required": [
+                    "@id"
+                ]
+            },
+            "then": {
+                "required": [
+                    "identifier"
+                ]
             }
         }
     }

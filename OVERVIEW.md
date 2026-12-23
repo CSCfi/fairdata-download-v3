@@ -68,15 +68,13 @@ client.
 are reused across all access methods and requests during the lifespan of the token, providing more accurate
 metrics and reporting regarding dataset consumption.
 
-* RO-Crate is used to describe both detached datasets and packaged datasets, providing machine actionable
+* RO-Crate is used to describe both detached datasets and attached dataset packages, providing machine actionable
 metadata which is tighly coupled to the dataset content, and which is utilized by EOSC for interoperability
 between partners.
 
-## Reference Implementation Features for Eventual Adoption by Metax and Etsin
+## Features for Metadata Discovery and Syndication
 
-A number of features are included in v3 of the Fairdata Download Service to serve as reference implementations
-of features that eventually should be provided by Metax or Etsin, and once implemented by Metax and Etsin
-can be deprecated and removed from the Download Service:
+The new download service provides the following functionality for metadata discovery and syndication:
 
 * Detached dataset RO-Crate metadata which is semantically consistent and mergeable with the attached dataset RO-Crate
 metadata defined for each dataset share; which eventually should be offered by Metax for all published datasets,
@@ -102,179 +100,16 @@ dataset content:
 
 ### Requirements for every detached dataset RO-Crate
 
-* The `@id` value of the detached dataset RO-Crate metadata file descriptor resource object will match the
-prefixed pattern `{metax_dataset_id}-ro-crate-metadata.json`.
+Detached dataset RO-Crates must conform to the following RO-Crate Profiles:
 
-* The `@id` value of the root `Dataset` resource object designated by the `about` property of the
-RO-Crate metadata resource object with the `@id` value `{metax_dataset_id}-ro-crate-metadata.json` will
-be the canonical PID URI of the published dataset.
+[https://download.fairdata.fi/profiles/Manifest](https://download.fairdata.fi/profiles/Manifest)
 
-* The root `Dataset` resource object will have a `url` value corresponding to the globally resolvable canonical
-URL which will ultimately resolve to the official landing page of the published dataset.
-
-* The root `Dataset` resource object will have a `hasPart` array that includes every file included
-in the published dataset. In the case of restricted datasets where file metadata may not be shown, file metadata
-will be omitted from the detached dataset RO-Crate, and a placeholder notification will be included informing of
-the omission.
-
-* If a Metax file set is defined for the dataset, the detached dataset RO-Crate graph will contain a `File` resource
-object for every file included in the published dataset file set (unless omitted due to restrictions) such that the
-RO-Crate metadata serves as an exhaustive manifest of the published dataset content, whereby:
-
-  * the `@id` value is be comprised of the canonical PID URI of the published dataset, with a URI fragment identifier
-    (without initial forward slash) corresponding to either the relative pathname of the file as stored in some filesystem
-    or the unique file identifier as stored in some non-hierarchical repository: `{dataset_pid_uri}#{file_identifier}`
-
-  * the file `contentSize` is specified in bytes
-
-  * the `sha256` checksum of the file is specified
-
-E.g.
-
-```text
-@graph": [
-    {
-        "@id": "264e619c-2b14-4db3-8274-e94280d98283-ro-crate-metadata.json",
-        "@type": "CreativeWork",
-        "description": "RO-Crate Metadata File Descriptor (Detached Dataset)",
-        "about": { "@id": "doi:10.23729/fd-9428b6d1-e0a6-3bb6-b98c-a813d9180045" },
-        ...
-    },
-    {
-        "@id": "doi:10.23729/fd-9428b6d1-e0a6-3bb6-b98c-a813d9180045",
-        "@type": "Dataset",
-        "url": "https://doi.org/10.23729/fd-9428b6d1-e0a6-3bb6-b98c-a813d9180045",
-        "hasPart": [
-            ...
-            { "@id": "doi:10.23729/fd-9428b6d1-e0a6-3bb6-b98c-a813d9180045#data/penguins.csv" },
-            ...
-        ],
-        ...
-    },
-    ...
-    {
-        "@id": "doi:10.23729/fd-9428b6d1-e0a6-3bb6-b98c-a813d9180045#data/penguins.csv",
-        "@type": "File",
-        "contentSize": 15241,
-        "sha256": "f204db2c753b0937caac3cb35258562c14f073e4bbc76be24b4c51ce22767a93",
-        ...
-    },
-    ...
-]
-```
+[https://download.fairdata.fi/profiles/FairdataDataset](https://download.fairdata.fi/profiles/FairdataDataset)
 
 ### Requirements for every attached dataset RO-Crate
 
-* The RO-Crate metadata file descriptor resource object will have the `@id` value `ro-crate-metadata.json`, will
-specify that it is `about` the `Dataset` resource object with `@id` value `./` and that the `mainEntity` is the
-`Dataset` resource object with `@id` value `dataset/`.
+Attached dataset RO-Crates must conform to the following RO-Crate Profiles:
 
-* The root `Dataset` resource object with `@id` value `./` will have a `url` value
-corresponding to the globally resolvable canonical URL which will ultimately resolve to the official landing page
-of the published dataset, and will have a `hasPart` array that includes a `dataset/` part, corresponding to
-the published dataset, and a `#dataset_package_resources` part corresponding to all other dataset package files.
+[https://download.fairdata.fi/profiles/Manifest](https://download.fairdata.fi/profiles/Manifest)
 
-* The non-root `Dataset` resource object with `@id` value `dataset/` will have a `hasPart` array containing the `@id` values
-of all files which are included in the published dataset, corresponding to the files described in the detached dataset RO-Create
-metadata.
-
-* The resource object with `@id` value `#dataset_package_resources` will have a `hasPart` array containing the `@id` values
-of all files which are not part of the published dataset itself, but which are required for understanding
-and validating the attached dataset package; including:
-
-```text
-README.html                       # Stub HTML page that redirects to ro-crate-preview.html
-ro-crate-preview.html             # RO-Crate Preview of the dataset
-ro-crate-metadata.json            # RO-Crate metadata, including exaustive manifest of file metadata
-ro-crate-metadata.json.sha256     # Contains the SHA-256 checksum of the ro-crate-metadata.json file
-validate.sh                       # Validation utility for checking dataset package content against manifest
-```
-
-* The attached dataset package will include a utility `validate.sh` which will check that all files in the package
-space are valid according to their checksums as specified in ro-crate-metadata.json and that no files not defined in
-ro-crate-metadta.json exist in the package space.
-
-* The attached dataset package will include the file `ro-crate-metadata.json.sha256` which contains the SHA-256 checksum
-of the `ro-crate-metadata.json` file, which contains the checksums of all other files included in the attached dataset package,
-thus enabling checksum validation of every file in the attached dataset package, including the RO-Crate metadata file itself.
-The `ro-crate-metadata.json.sha256` file is generated last when generating a dataset share, and serves as a sentinel
-file indicating whether the share generation is complete and the share is ready for consumption.
-
-* The attached dataset RO-Crate graph will contain a `File` resource object for every file included in the dataset package
-such that the RO-Crate metadata serves as an exhaustive manifest of the published dataset content, whereby:
-
-  * the `@id` value corresponds to the relative pathname of the file within the dataset package, without initial forward slash
-
-  * the file `contentSize` is specified in bytes
-
-  * the `sha256` checksum of the file is specified
-
-  * files which are part of the published dataset will have an `@id` value beginning with the prefix `dataset/`
-
-  * files which are part of the published dataset will be specified as the `sameAs` the `@id` of the same file as identified
-    in the corresponding detached dataset RO-Crate
-
-* The relationship between the detached dataset RO-Crate and the attached dataset RO-Crate will be defined by
-specifying in the attached dataset RO-Crate metadata that the root `Dataset` resource object with `@id` value
-`./` `isBasedOn` the published dataset per its canonical PID, and that its non-root `Dataset` resource object
-with `@id` value `dataset/` is the `sameAs` the published dataset per its canonical PID.
-
-E.g.
-
-```text
-@graph": [
-    {
-        "@id": "ro-crate-metadata.json",
-        "@type": "CreativeWork",
-        "description": "RO-Crate Metadata File Descriptor (Fairdata Dataset Package)"
-        "about": { "@id": "./" },
-        "mainEntity": { "@id": "dataset/" },
-        ...
-    },
-    {
-        "@id": "./",
-        "@type": "Dataset",
-        "isBasedOn": "doi:10.23729/fd-9428b6d1-e0a6-3bb6-b98c-a813d9180045",
-        "url": "https://doi.org/10.23729/fd-9428b6d1-e0a6-3bb6-b98c-a813d9180045",
-        "hasPart": [
-            { "@id": "dataset/" },
-            { "@id": "#dataset_package_resources" }
-        ],
-        ...
-    },
-    {
-        "@id": "dataset/",
-        "@type": "Dataset",
-        "sameAs": "doi:10.23729/fd-9428b6d1-e0a6-3bb6-b98c-a813d9180045",
-        "hasPart": [
-            ...
-            { "@id": "dataset/data/penguins.csv" },
-            ...
-        ],
-        ...
-    },
-    {
-        "@id": "#dataset_package_resources",
-        "@type": "CreativeWork",
-        "name": "Dataset Package Resources",
-        "description": "Files which are part of the dataset package resources are not part of the published dataset content produced by the attributed creators and contributors, but are metadata, package documentation, validation utilities, and other supporting resources which facilitate the distribution and consumption of the dataset content.",
-        "hasPart": [
-            { "@id": "README.html" },
-            { "@id": "validate.sh" },
-            { "@id": "ro-crate-preview.html" },
-            { "@id": "ro-crate-metadata.json" },
-            { "@id": "ro-crate-metadata.json.sha256" }
-        ]
-    }
-    ...
-    {
-        "@id": "dataset/data/penguins.csv",
-        "@type": "File",
-        "sameAs": "doi:10.23729/fd-9428b6d1-e0a6-3bb6-b98c-a813d9180045#data/penguins.csv",
-        "contentSize": 15241,
-        "sha256": "f204db2c753b0937caac3cb35258562c14f073e4bbc76be24b4c51ce22767a93",
-        ...
-    },
-    ...
-]
-```
+[https://download.fairdata.fi/profiles/FairdataDatasetDistribution](https://download.fairdata.fi/profiles/FairdataDatasetDistribution)

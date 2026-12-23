@@ -27,6 +27,9 @@
         "@graph": {
             "type": "array",
             "minItems": 1,
+            "contains": {
+                "$ref": "#/$defs/RoCrateMetadataDescriptor"
+            },
             "items": {
                 "$ref": "#/$defs/GraphNode"
             }
@@ -42,6 +45,44 @@
             "type": "string",
             "pattern": "^(0|[1-9][0-9]*)$",
             "description": "Minimal canonical base-10 non-negative integer string ('0' or [1-9][0-9]*)."
+        },
+        "RoCrateMetadataDescriptor": {
+            "type": "object",
+            "required": [
+                "@id",
+                "@type",
+                "about"
+            ],
+            "properties": {
+                "@id": {
+                    "const": "ro-crate-metadata.json"
+                },
+                "@type": {
+                    "oneOf": [
+                        {
+                            "const": "CreativeWork"
+                        },
+                        {
+                            "type": "array",
+                            "contains": {
+                                "const": "CreativeWork"
+                            }
+                        }
+                    ]
+                },
+                "about": {
+                    "type": "object",
+                    "required": [
+                        "@id"
+                    ],
+                    "properties": {
+                        "@id": {
+                            "type": "string",
+                            "minLength": 1
+                        }
+                    }
+                }
+            }
         },
         "GraphNode": {
             "type": "object",
@@ -73,30 +114,75 @@
                 {
                     "if": {
                         "properties": {
-                            "@type": {
-                                "const": "File"
+                            "@id": {
+                                "enum": [
+                                    "ro-crate-metadata.json.sha256",
+                                    "ro-crate-metadata.json.sha256.asc"
+                                ]
                             }
                         },
                         "required": [
-                            "@type"
+                            "@id"
                         ]
                     },
                     "then": {
-                        "$ref": "#/$defs/FileNode"
+                        "not": {
+                            "properties": {
+                                "@type": {
+                                    "oneOf": [
+                                        {
+                                            "const": "File"
+                                        },
+                                        {
+                                            "type": "array",
+                                            "contains": {
+                                                "const": "File"
+                                            }
+                                        }
+                                    ]
+                                }
+                            }
+                        }
                     }
                 },
                 {
                     "if": {
-                        "properties": {
-                            "@type": {
-                                "type": "array",
-                                "contains": {
-                                    "const": "File"
+                        "allOf": [
+                            {
+                                "properties": {
+                                    "@type": {
+                                        "oneOf": [
+                                            {
+                                                "const": "File"
+                                            },
+                                            {
+                                                "type": "array",
+                                                "contains": {
+                                                    "const": "File"
+                                                }
+                                            }
+                                        ]
+                                    }
+                                },
+                                "required": [
+                                    "@type"
+                                ]
+                            },
+                            {
+                                "not": {
+                                    "properties": {
+                                        "@id": {
+                                            "enum": [
+                                                "ro-crate-metadata.json.sha256",
+                                                "ro-crate-metadata.json.sha256.asc"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "@id"
+                                    ]
                                 }
                             }
-                        },
-                        "required": [
-                            "@type"
                         ]
                     },
                     "then": {
@@ -108,46 +194,20 @@
         "FileNode": {
             "type": "object",
             "required": [
-                "@id"
+                "@id",
+                "sha256",
+                "contentSize"
             ],
-            "if": {
-                "properties": {
-                    "@id": {
-                        "const": "ro-crate-metadata.json.sha256"
-                    }
+            "properties": {
+                "@id": {
+                    "type": "string",
+                    "minLength": 1
                 },
-                "required": [
-                    "@id"
-                ]
-            },
-            "then": {
-                "not": {
-                    "anyOf": [
-                        {
-                            "required": [
-                                "sha256"
-                            ]
-                        },
-                        {
-                            "required": [
-                                "contentSize"
-                            ]
-                        }
-                    ]
-                }
-            },
-            "else": {
-                "required": [
-                    "sha256",
-                    "contentSize"
-                ],
-                "properties": {
-                    "sha256": {
-                        "$ref": "#/$defs/Sha256String"
-                    },
-                    "contentSize": {
-                        "$ref": "#/$defs/CanonicalContentSizeString"
-                    }
+                "sha256": {
+                    "$ref": "#/$defs/Sha256String"
+                },
+                "contentSize": {
+                    "$ref": "#/$defs/CanonicalContentSizeString"
                 }
             }
         }

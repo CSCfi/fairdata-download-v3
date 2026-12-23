@@ -74,6 +74,9 @@
             "description": "This dataset is intended to serve as an example of a form of Dataset-as-a-Service, where data is bundled with software which facilitates interaction with the data and/or replication of specific analyses. Such datasets are intended to be platform portable and consumable offline, as well as providing for efficient consumption via supporting CSC services.\n\nThe dataset includes a simple Python3 API which can be executed locally, a Jupyter notebook, and an RStudio project, all of which utilize the included data. See the README file in each subdirectory for details and instructions.\n\nThe data and RStudio project are derived from the well known publically available Palmer Penguins dataset:\n\n    https://github.com/allisonhorst/palmerpenguins\n\nThe Jupyter notebook is derived from an example notebook by the same author:\n\n    https://allisonhorst.github.io/palmerpenguins",
             "hasPart": [
                 {
+                    "@id": "README.html"
+                },
+                {
                     "@id": "api/api.py"
                 },
                 {
@@ -113,7 +116,13 @@
                     "@id": "rstudio/setup.sh"
                 },
                 {
-                    "@id": "ro-crate-metadata.json.sha256"
+                    "@id": "utilities/validate.ps1"
+                },
+                {
+                    "@id": "utilities/validate.py"
+                },
+                {
+                    "@id": "utilities/validate.sh"
                 }
             ],
             "identifier": "doi:10.23729/fd-9428b6d1-e0a6-3bb6-b98c-a813d9180045",
@@ -297,14 +306,48 @@
             "@type": "DataCatalog"
         },
         {
-            "@id": "ro-crate-metadata.json.sha256",
+            "@id": "README.html",
             "@type": "File",
-            "description": "SHA256 checksum for verifying the integrity of the ro-crate-metadata.json file.",
-            "encodingFormat": "text/plain",
+            "contentSize": "284",
+            "description": "This documentation file is not part of the dataset, but is provided as part of the dataset distribution to facilitate utilization of the published dataset content.",
             "license": {
                 "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
             },
-            "name": "ro-crate-metadata.json.sha256"
+            "name": "README.html",
+            "sha256": "f0e6bf93744173f51e89a86a07d4aa19cc86e3b749986c1f567c1d0d4ed1474f"
+        },
+        {
+            "@id": "utilities/validate.ps1",
+            "@type": "File",
+            "contentSize": "12103",
+            "description": "This utility file is not part of the dataset, but is provided as part of the dataset distribution to facilitate utilization of the published dataset content. See the documentation provided within the utility file itself for details.",
+            "license": {
+                "@id": "https://www.gnu.org/licenses/agpl-3.0.html"
+            },
+            "name": "utilities/validate.ps1",
+            "sha256": "f67a838af25a311d602bf5d42c577d9b6258ed1efb8f96dad1acaf14ebb37a3c"
+        },
+        {
+            "@id": "utilities/validate.py",
+            "@type": "File",
+            "contentSize": "12020",
+            "description": "This utility file is not part of the dataset, but is provided as part of the dataset distribution to facilitate utilization of the published dataset content. See the documentation provided within the utility file itself for details.",
+            "license": {
+                "@id": "https://www.gnu.org/licenses/agpl-3.0.html"
+            },
+            "name": "utilities/validate.py",
+            "sha256": "87af421d8c2ec87e7972ea2758bb3928b4d3d0f868a544e2f5faf2d11a0e98b8"
+        },
+        {
+            "@id": "utilities/validate.sh",
+            "@type": "File",
+            "contentSize": "13172",
+            "description": "This utility file is not part of the dataset, but is provided as part of the dataset distribution to facilitate utilization of the published dataset content. See the documentation provided within the utility file itself for details.",
+            "license": {
+                "@id": "https://www.gnu.org/licenses/agpl-3.0.html"
+            },
+            "name": "utilities/validate.sh",
+            "sha256": "03cd47b415b0bc7592767cd482b2e459741a09cf5906b1bbb957a1da08c339e2"
         }
     ]
 }

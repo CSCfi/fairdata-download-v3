@@ -35,10 +35,10 @@
                     "@id": "https://w3id.org/ro/crate/1.2"
                 },
                 {
-                    "@id": "https://download.fairdata.fi/profiles/Manifest/1.0"
+                    "@id": "https://download.fairdata.fi/profiles/FairdataDatasetDistribution/1.0"
                 },
                 {
-                    "@id": "https://download.fairdata.fi/profiles/FairdataDatasetDistribution/1.0"
+                    "@id": "https://download.fairdata.fi/profiles/Manifest/1.0"
                 }
             ],
             "copyrightHolder": [
@@ -46,8 +46,8 @@
                     "@id": "https://ror.org/04m8m1253"
                 }
             ],
-            "dateCreated": "2026-12-09T08:27:27Z",
-            "description": "RO-Crate Metadata File Descriptor (Fairdata Dataset Distribution)",
+            "dateCreated": "2026-12-22T09:08:34Z",
+            "description": "RO-Crate Metadata File Descriptor (Fairdata Dataset Distribution). This resource file is not part of the originally published dataset, but is provided as part of the dataset distribution to facilitate utilization of the published dataset content.",
             "license": {
                 "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
             },
@@ -70,8 +70,8 @@
             "copyrightHolder": {
                 "@id": "https://ror.org/04m8m1253"
             },
-            "dateCreated": "2026-12-09T08:27:27Z",
-            "datePublished": "2026-12-09",
+            "dateCreated": "2026-12-22T09:08:34Z",
+            "datePublished": "2026-12-22",
             "description": "This dataset is intended to serve as an example of a form of Dataset-as-a-Service, where data is bundled with software which facilitates interaction with the data and/or replication of specific analyses. Such datasets are intended to be platform portable and consumable offline, as well as providing for efficient consumption via supporting CSC services.\n\nThe dataset includes a simple Python3 API which can be executed locally, a Jupyter notebook, and an RStudio project, all of which utilize the included data. See the README file in each subdirectory for details and instructions.\n\nThe data and RStudio project are derived from the well known publically available Palmer Penguins dataset:\n\n    https://github.com/allisonhorst/palmerpenguins\n\nThe Jupyter notebook is derived from an example notebook by the same author:\n\n    https://allisonhorst.github.io/palmerpenguins\n\n(Includes dataset distribution resources which are not part of the originally published dataset)",
             "hasPart": [
                 {
@@ -81,13 +81,16 @@
                     "@id": "dataset/"
                 },
                 {
-                    "@id": "ro-crate-metadata.json.sha256"
+                    "@id": "utilities/flatten-ro-crate.py"
                 },
                 {
-                    "@id": "ro-crate-preview.html"
+                    "@id": "utilities/validate.ps1"
                 },
                 {
-                    "@id": "validate.sh"
+                    "@id": "utilities/validate.py"
+                },
+                {
+                    "@id": "utilities/validate.sh"
                 }
             ],
             "isBasedOn": {
@@ -181,6 +184,7 @@
             "@id": "README.html",
             "@type": "File",
             "contentSize": "284",
+            "description": "This documentation file is not part of the originally published dataset, but is provided as part of the dataset distribution to facilitate utilization of the published dataset content.",
             "license": {
                 "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
             },
@@ -342,6 +346,13 @@
             "name": "Fairdata Dataset Distribution RO-Crate Profile (v1.0)"
         },
         {
+            "@id": "https://download.fairdata.fi/profiles/Manifest/1.0",
+            "@type": "Profile",
+            "describedby": "https://download.fairdata.fi/profiles/Manifest/1.0/ro-crate-metadata.json",
+            "description": "Profile defining a Manifest Research Object Crate",
+            "name": "Manifest RO-Crate Profile (v1.0)"
+        },
+        {
             "@id": "https://orcid.org/0009-0008-9425-4840",
             "@type": "Person",
             "affiliation": {
@@ -366,38 +377,52 @@
             "url": "https://www.gnu.org/licenses/agpl-3.0.html"
         },
         {
-            "@id": "ro-crate-metadata.json.sha256",
-            "@type": "File",
-            "description": "SHA256 checksum for verifying the integrity of the ro-crate-metadata.json file.",
-            "encodingFormat": "text/plain",
-            "license": {
-                "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
-            },
-            "name": "ro-crate-metadata.json.sha256"
-        },
-        {
-            "@id": "ro-crate-preview.html",
-            "@type": "File",
-            "contentSize": "240994",
-            "license": {
-                "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
-            },
-            "name": "ro-crate-preview.html",
-            "sha256": "de573358d4b64bca526f9bed8a21675aeb4768d4f5389ea66f8fde52b259865a"
-        },
-        {
             "@id": "urn:nbn:fi:att:data-catalog-ida",
             "@type": "DataCatalog"
         },
         {
-            "@id": "validate.sh",
+            "@id": "utilities/flatten-ro-crate.py",
             "@type": "File",
-            "contentSize": "9532",
+            "contentSize": "15063",
+            "description": "This utility file is not part of the originally published dataset, but is provided as part of the dataset distribution to facilitate utilization of the published dataset content. See the documentation provided within the utility file itself for details.",
             "license": {
                 "@id": "https://www.gnu.org/licenses/agpl-3.0.html"
             },
-            "name": "validate.sh",
-            "sha256": "404930e4ecae9de4d0a5c9ddff865237970ccccf033178c96ca9a77aef9c57d6"
+            "name": "utilities/flatten-ro-crate.py",
+            "sha256": "67b46ff08b8af793382d0119bbe92e3931420048fb6bd4cc4dfcd7e717de2eda"
+        },
+        {
+            "@id": "utilities/validate.ps1",
+            "@type": "File",
+            "contentSize": "12103",
+            "description": "This utility file is not part of the originally published dataset, but is provided as part of the dataset distribution to facilitate utilization of the published dataset content. See the documentation provided within the utility file itself for details.",
+            "license": {
+                "@id": "https://www.gnu.org/licenses/agpl-3.0.html"
+            },
+            "name": "utilities/validate.ps1",
+            "sha256": "f67a838af25a311d602bf5d42c577d9b6258ed1efb8f96dad1acaf14ebb37a3c"
+        },
+        {
+            "@id": "utilities/validate.py",
+            "@type": "File",
+            "contentSize": "12020",
+            "description": "This utility file is not part of the originally published dataset, but is provided as part of the dataset distribution to facilitate utilization of the published dataset content. See the documentation provided within the utility file itself for details.",
+            "license": {
+                "@id": "https://www.gnu.org/licenses/agpl-3.0.html"
+            },
+            "name": "utilities/validate.py",
+            "sha256": "87af421d8c2ec87e7972ea2758bb3928b4d3d0f868a544e2f5faf2d11a0e98b8"
+        },
+        {
+            "@id": "utilities/validate.sh",
+            "@type": "File",
+            "contentSize": "13172",
+            "description": "This utility file is not part of the originally published dataset, but is provided as part of the dataset distribution to facilitate utilization of the published dataset content. See the documentation provided within the utility file itself for details.",
+            "license": {
+                "@id": "https://www.gnu.org/licenses/agpl-3.0.html"
+            },
+            "name": "utilities/validate.sh",
+            "sha256": "03cd47b415b0bc7592767cd482b2e459741a09cf5906b1bbb957a1da08c339e2"
         }
     ]
 }

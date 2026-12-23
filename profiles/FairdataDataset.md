@@ -5,9 +5,9 @@ An RO-Crate which conforms to this profile is a **detached dataset** RO-Crate wh
 
 An RO-Crate which conforms to this profile is typically a representation of a published [Fairdata](https://www.fairdata.fi/en) dataset.
 
-An RO-Crate which conforms to this profile typically also conforms to the [Manifest RO-Crate Profile](/profiles/Manifest).
+An RO-Crate which conforms to this profile automatically also conforms to the same versioned [Manifest RO-Crate Profile](/profiles/Manifest).
 
-## Fairdata Dataset Metadata Requirements
+## Requirements
 
 The **root dataset** is the root data entity which the `ro-crate-metadata.json` is `about`, and MUST have the `@type` `Dataset`.
 
@@ -44,7 +44,7 @@ All `license` descriptions SHOULD define a `url` value which resolves to the off
 
 The root dataset SHOULD have a `hasPart` value which includes all files which are included in the published dataset content.
 
-## Fairdata Dataset File Metadata Requirements
+### File Metadata Requirements
 
 For every file included in the `hasPart` of the root dataset (if any):
 

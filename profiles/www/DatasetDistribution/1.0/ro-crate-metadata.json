@@ -19,8 +19,8 @@
             "about": {
                 "@id": "./"
             },
-            "contentSize": "12749",
-            "sha256": "3148ee3f978d7c004c8a58cdc31f4e8304eb91c3a333874da3a6f9d9a9eaa8bc"
+            "contentSize": "14866",
+            "sha256": "d9540a475f845e6e7464c781762585744e191cbf39c032075e9da21767d091e2"
         },
         {
             "@id": "https://schema.org/CreativeWork",
@@ -45,8 +45,8 @@
             "about": {
                 "@id": "./"
             },
-            "contentSize": "13120",
-            "sha256": "6b44592b7ede2d19b5274f960109428628db072861a6308cdb5184622f670911"
+            "contentSize": "15402",
+            "sha256": "16c4ee253ac3d2e5ba6731e44cc6fae44cb85837970d76eab271f074ca5ef4c8"
         },
         {
             "@id": "shacl.ttl",
@@ -56,8 +56,8 @@
             "about": {
                 "@id": "./"
             },
-            "contentSize": "9998",
-            "sha256": "216131f5159efefb736ba8fdba0cd70fca52d6140b632fa3aca163f910d9618d"
+            "contentSize": "9965",
+            "sha256": "b8df319a7fbe05f15e729ae1f74cf59014901e2e28b2e013b38f80087323a7a1"
         },
         {
             "@id": "schema.json",
@@ -67,8 +67,8 @@
             "about": {
                 "@id": "./"
             },
-            "contentSize": "15467",
-            "sha256": "7aef89b497f04d0d2c485d3ace7a345331e3b3ab62f585b7f41adad8d7078da8"
+            "contentSize": "14787",
+            "sha256": "f822271cf6b4c0b4f28ab54f1a5e2cb60d75f07aa901ed88be4eef0d19bd6943"
         },
         {
             "@id": "validate.py",
@@ -78,8 +78,8 @@
             "about": {
                 "@id": "./"
             },
-            "contentSize": "11577",
-            "sha256": "c84e6be63d87ce5f8dbe8caeff1dd5f4164e5bde8bd6f2c32b8a930fa3869187"
+            "contentSize": "12163",
+            "sha256": "f2bb24f06c913c340adaf44f3b3cfe04bda2320e02ba24af88c185a74c6c35a2"
         },
         {
             "@id": "validate.sh",
@@ -89,8 +89,8 @@
             "about": {
                 "@id": "./"
             },
-            "contentSize": "12846",
-            "sha256": "822485c6b7e94447ce209d15b95705f9871cf821df78cb56addc2edd6d6a021d"
+            "contentSize": "13194",
+            "sha256": "e5b6d964b21c8650c6cece63632d8c42619ec021c3eaa4233c9c4c8c5593e121"
         },
         {
             "@id": "validate.ps1",
@@ -100,8 +100,19 @@
             "about": {
                 "@id": "./"
             },
-            "contentSize": "11701",
-            "sha256": "e03c4c45b8a8e8a884ca67993eaa495001c81d671f50b1be2e305901a0a2645d"
+            "contentSize": "12210",
+            "sha256": "15495535c3e8c2eeb14ccf00f50132220c81455a652820a26583cb785d24ae90"
+        },
+        {
+            "@id": "README.html",
+            "@type": "File",
+            "name": "Example 'Easy Open' README.html redirection file (HTML)",
+            "encodingFormat": "text/html",
+            "about": {
+                "@id": "./"
+            },
+            "contentSize": "211",
+            "sha256": "70ed53d353346775c5c6a2d75a16f6301caf0be1b8578bfe00ee78c09fcbbf96"
         },
         {
             "@id": "#hasSpecification_1",
@@ -153,6 +164,9 @@
                 },
                 {
                     "@id": "validate.ps1"
+                },
+                {
+                    "@id": "README.html"
                 }
             ]
         },
@@ -201,6 +215,9 @@
                 },
                 {
                     "@id": "validate.ps1"
+                },
+                {
+                    "@id": "README.html"
                 }
             ],
             "hasResource": [
@@ -217,7 +234,7 @@
                     "@id": "#hasSpecification_2"
                 }
             ],
-            "datePublished": "2026-12-21T11:14:21.2266620Z",
+            "datePublished": "2026-12-23T07:35:19.4122120Z",
             "isProfileOf": {
                 "@id": "https://w3id.org/ro/crate/1.2"
             }

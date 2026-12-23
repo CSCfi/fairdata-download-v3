@@ -99,6 +99,14 @@
             "type": "string",
             "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
         },
+        "ByteSize": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]*)$"
+        },
+        "Sha256Hex": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+        },
         "IdRef": {
             "type": "object",
             "required": [
@@ -285,7 +293,7 @@
             "properties": {
                 "@id": {
                     "type": "string",
-                    "pattern": "^[^#]+#.+$"
+                    "pattern": "^[^#]+#[^/].*$"
                 },
                 "@type": {
                     "oneOf": [
@@ -302,18 +310,17 @@
                 },
                 "name": {
                     "type": "string",
-                    "minLength": 1
+                    "minLength": 1,
+                    "pattern": "^[^/].*$"
                 },
                 "identifier": {
                     "$ref": "#/$defs/IdentifierValue"
                 },
                 "contentSize": {
-                    "type": "string",
-                    "pattern": "^(0|[1-9][0-9]*)$"
+                    "$ref": "#/$defs/ByteSize"
                 },
                 "sha256": {
-                    "type": "string",
-                    "pattern": "^[a-f0-9]{64}$"
+                    "$ref": "#/$defs/Sha256Hex"
                 }
             }
         }

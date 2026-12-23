@@ -1245,6 +1245,10 @@ def add_dataset_distribution_resources(content_directory: str, rocrate: dict, ro
             if not relative_pathname:
                 continue
 
+            # Exclude special ro-crate-* files 
+            if relative_pathname.startswith("ro-crate-"):
+                continue
+
             print(f"Generating checksum for dataset share file {relative_pathname}")
 
             csum_result = subprocess.run(
@@ -1271,21 +1275,11 @@ def add_dataset_distribution_resources(content_directory: str, rocrate: dict, ro
             if relative_pathname.startswith("utilities/"):
                 ro_file["description"] = "This utility file is not part of the originally published dataset, but is provided as part of the dataset distribution to facilitate utilization of the published dataset content. See the documentation provided within the utility file itself for details."
                 ro_file["license"] = { "@id": "https://www.gnu.org/licenses/agpl-3.0.html" }
-            elif relative_pathname in [ "ro-crate-preview.html", "README.html" ]:
+            elif relative_pathname in [ "README.html" ]:
                 ro_file["description"] = "This documentation file is not part of the originally published dataset, but is provided as part of the dataset distribution to facilitate utilization of the published dataset content."
                 ro_file["license"] = { "@id": "https://creativecommons.org/publicdomain/zero/1.0/" }
             rocrate["@graph"].append(ro_file)
             rocrate_dataset["hasPart"].append({ "@id": id })
-
-    rocrate["@graph"].append({
-        "@id": "ro-crate-metadata.json.sha256",
-        "@type": "File",
-        "name": "ro-crate-metadata.json.sha256",
-        "description": "Contains the unadorned SHA-256 checksum hash for verifying the integrity of the ro-crate-metadata.json file. This resource file is not part of the originally published dataset, but is provided as part of the dataset distribution to facilitate utilization of the published dataset content.",
-        "encodingFormat": "text/plain",
-        "license": { "@id": "https://creativecommons.org/publicdomain/zero/1.0/" }
-    })
-    rocrate_dataset["hasPart"].append({ "@id": "ro-crate-metadata.json.sha256" })
 
 
 def extract_template_values_from_metax_dataset(dataset: dict) -> dict:

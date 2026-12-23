@@ -171,18 +171,12 @@ prof:DistributionRootShape
     ] ;
     sh:property [
         sh:path schema:hasPart ;
-        sh:minCount 5 ;
+        sh:minCount 3 ;
         sh:nodeKind sh:IRI ;
-        sh:message "FairdataDatasetDistribution hasPart MUST contain at least the 5 required root entries." ;
-    ] ;
-    sh:property [
-        sh:path schema:hasPart ;
-        sh:severity sh:Warning ;
-        sh:maxCount 5 ;
-        sh:message "FairdataDatasetDistribution hasPart SHOULD ideally contain only the 5 default root entries to keep the root directory minimal." ;
+        sh:message "FairdataDatasetDistribution hasPart MUST contain at least README.html, dataset/, and one or more utilities/* entries." ;
     ] ;
     sh:sparql [
-        sh:message "FairdataDatasetDistribution hasPart MUST contain README.html, dataset/, ro-crate-metadata.json.sha256, ro-crate-preview.html, and utilities/ (or validate.sh)." ;
+        sh:message "FairdataDatasetDistribution hasPart MUST contain README.html, dataset/, and at least one utilities/<file> entry." ;
         sh:select """
             SELECT $this WHERE {
                 $this <https://schema.org/hasPart> ?dsPart .
@@ -190,11 +184,9 @@ prof:DistributionRootShape
                 BIND(REPLACE(STR(?dsPart), "dataset/$", "") AS ?base)
                 FILTER NOT EXISTS { $this <https://schema.org/hasPart> ?p1 . FILTER(STR(?p1) = CONCAT(?base, "README.html")) }
                 FILTER NOT EXISTS { $this <https://schema.org/hasPart> ?p2 . FILTER(STR(?p2) = CONCAT(?base, "dataset/")) }
-                FILTER NOT EXISTS { $this <https://schema.org/hasPart> ?p3 . FILTER(STR(?p3) = CONCAT(?base, "ro-crate-metadata.json.sha256")) }
-                FILTER NOT EXISTS { $this <https://schema.org/hasPart> ?p4 . FILTER(STR(?p4) = CONCAT(?base, "ro-crate-preview.html")) }
                 FILTER NOT EXISTS {
-                    $this <https://schema.org/hasPart> ?p5 .
-                    FILTER(STR(?p5) = CONCAT(?base, "utilities/") || STR(?p5) = CONCAT(?base, "validate.sh"))
+                    $this <https://schema.org/hasPart> ?p3 .
+                    FILTER(STRSTARTS(STR(?p3), CONCAT(?base, "utilities/")) && STRLEN(STR(?p3)) > STRLEN(CONCAT(?base, "utilities/")))
                 }
             }
         """ ;
@@ -317,7 +309,36 @@ prof:MainEntityDatasetShape
     ] .
 
 # =====================================================================
-# 4. Encapsulated Dataset Files (schema:MediaObject under dataset/)
+# 4. Forbidden Sidecar File Descriptions
+# =====================================================================
+prof:ForbiddenSidecarFileShape
+    a sh:NodeShape ;
+    sh:target [
+        a sh:SPARQLTarget ;
+        sh:select """
+            SELECT ?this WHERE {
+                ?this a <https://schema.org/MediaObject> .
+                BIND(STR(?this) AS ?iri)
+                FILTER(
+                    ?iri = "ro-crate-metadata.json.sha256" ||
+                    STRENDS(?iri, "/ro-crate-metadata.json.sha256") ||
+                    ?iri = "ro-crate-metadata.json.sha256.asc" ||
+                    STRENDS(?iri, "/ro-crate-metadata.json.sha256.asc")
+                )
+            }
+        """ ;
+    ] ;
+    sh:sparql [
+        sh:message "ro-crate-metadata.json.sha256 and ro-crate-metadata.json.sha256.asc MUST NOT have a File/MediaObject description in ro-crate-metadata.json." ;
+        sh:select """
+            SELECT $this WHERE {
+                BIND($this AS ?forbidden)
+            }
+        """ ;
+    ] .
+
+# =====================================================================
+# 5. Encapsulated Dataset Files (schema:MediaObject under dataset/)
 # =====================================================================
 prof:EncapsulatedFileShape
     a sh:NodeShape ;
@@ -361,40 +382,7 @@ prof:EncapsulatedFileShape
     ] .
 
 # =====================================================================
-# 5. ro-crate-metadata.json.sha256 Descriptor
-# =====================================================================
-prof:DistributionMetadataSha256Shape
-    a sh:NodeShape ;
-    sh:target [
-        a sh:SPARQLTarget ;
-        sh:select """
-            SELECT ?this WHERE {
-                ?this a <https://schema.org/MediaObject> .
-                BIND(STR(?this) AS ?iri)
-                FILTER(?iri = "ro-crate-metadata.json.sha256" || STRENDS(?iri, "/ro-crate-metadata.json.sha256"))
-            }
-        """ ;
-    ] ;
-    sh:property [
-        sh:path schema:name ;
-        sh:minCount 1 ;
-        sh:maxCount 1 ;
-        sh:datatype xsd:string ;
-        sh:message "ro-crate-metadata.json.sha256 MUST define name." ;
-    ] ;
-    sh:property [
-        sh:path schema:contentSize ;
-        sh:maxCount 0 ;
-        sh:message "ro-crate-metadata.json.sha256 MUST NOT define contentSize." ;
-    ] ;
-    sh:property [
-        sh:path schema:sha256 ;
-        sh:maxCount 0 ;
-        sh:message "ro-crate-metadata.json.sha256 MUST NOT define sha256." ;
-    ] .
-
-# =====================================================================
-# 6. Auxiliary Files (root schema:MediaObject excluding ro-crate-metadata.json.sha256)
+# 6. Auxiliary Files (MediaObject excluding dataset/ and sidecars)
 # =====================================================================
 prof:AuxiliaryFileShape
     a sh:NodeShape ;
@@ -405,7 +393,12 @@ prof:AuxiliaryFileShape
                 ?this a <https://schema.org/MediaObject> .
                 BIND(STR(?this) AS ?iri)
                 FILTER(!STRSTARTS(?iri, "dataset/") && !CONTAINS(?iri, "/dataset/"))
-                FILTER(?iri != "ro-crate-metadata.json.sha256" && !STRENDS(?iri, "/ro-crate-metadata.json.sha256"))
+                FILTER(
+                    ?iri != "ro-crate-metadata.json.sha256" &&
+                    !STRENDS(?iri, "/ro-crate-metadata.json.sha256") &&
+                    ?iri != "ro-crate-metadata.json.sha256.asc" &&
+                    !STRENDS(?iri, "/ro-crate-metadata.json.sha256.asc")
+                )
             }
         """ ;
     ] ;
@@ -414,8 +407,8 @@ prof:AuxiliaryFileShape
         sh:minCount 1 ;
         sh:maxCount 1 ;
         sh:datatype xsd:string ;
-        sh:pattern "^[^/]+$" ;
-        sh:message "Auxiliary file MUST define name with no path component." ;
+        sh:minLength 1 ;
+        sh:message "Auxiliary file MUST define a non-empty name." ;
     ] ;
     sh:property [
         sh:path schema:contentSize ;

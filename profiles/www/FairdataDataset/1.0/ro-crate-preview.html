@@ -44,8 +44,8 @@
         <h1>Fairdata Dataset RO-Crate Profile Specification</h1>
         <p>An RO-Crate which conforms to this profile is a <strong>detached dataset</strong> RO-Crate which, in addition to including all mandatory metadata as defined in this specification, SHOULD include a description of every file included in the dataset content such that the <code>ro-crate-metadata.json</code> metadata serves as an exhaustive manifest suitable for rigorous validation of any use copy of the dataset content.</p>
         <p>An RO-Crate which conforms to this profile is typically a representation of a published <a href="https://www.fairdata.fi/en">Fairdata</a> dataset.</p>
-        <p>An RO-Crate which conforms to this profile typically also conforms to the <a href="/profiles/Manifest">Manifest RO-Crate Profile</a>.</p>
-        <h2>Fairdata Dataset Metadata Requirements</h2>
+        <p>An RO-Crate which conforms to this profile automatically also conforms to the same versioned <a href="/profiles/Manifest">Manifest RO-Crate Profile</a>.</p>
+        <h2>Requirements</h2>
         <p>The <strong>root dataset</strong> is the root data entity which the <code>ro-crate-metadata.json</code> is <code>about</code>, and MUST have the <code>@type</code> <code>Dataset</code>.</p>
         <p>The root dataset description MUST include the following properties:</p>
         <ul>
@@ -71,7 +71,7 @@
         <p>All <code>license</code> values MUST use the official, canonical URI of the license as specified by the license publisher as the <code>@id</code>.</p>
         <p>All <code>license</code> descriptions SHOULD define a <code>url</code> value which resolves to the officially published landing page of the license, and SHOULD include references to all useful alternative representations of the license, such as SPDX URLs.</p>
         <p>The root dataset SHOULD have a <code>hasPart</code> value which includes all files which are included in the published dataset content.</p>
-        <h2>Fairdata Dataset File Metadata Requirements</h2>
+        <h3>File Metadata Requirements</h3>
         <p>For every file included in the <code>hasPart</code> of the root dataset (if any):</p>
         <p>Every file MUST have a description, and MUST have the <code>@type</code> <code>File</code>.</p>
         <p>Every file description MUST define the <code>name</code> of the file, which SHOULD correspond to a relative pathname of the file within the dataset content scope, and MUST be unique within the dataset content scope.</p>
@@ -98,7 +98,7 @@
         </p>
     </main>
     <footer style="text-align: center;">
-        <p>Generated: 2026-12-21T11:14:21Z</p>
+        <p>Generated: 2026-12-23T07:35:19Z</p>
     </footer>
 </body>
 </html>

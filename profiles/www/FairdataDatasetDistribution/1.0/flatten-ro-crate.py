@@ -235,7 +235,7 @@ def main() -> int:
         print("directory to produce a minimal attached dataset RO-Crate containing only the originally")
         print("published dataset content, suitable for clean ingestion into a dataset repository.")
         print()
-        print("The files README.html and ro-crate-metadata.json.sha256, and the entire subdirectory")
+        print("The files README.html and ro-crate-metadata.json.sha256*, and the entire subdirectory")
         print("utilities/ will be permanently deleted and the remaining ro-crate-* files sanitized")
         print("accordingly.")
         print()
@@ -299,6 +299,24 @@ def main() -> int:
         return 1
 
     #--------------------------------------------------------------------------------
+    # Remove auxiliary package resources
+    #--------------------------------------------------------------------------------
+
+    package_resources = [
+        "README.html",
+        "ro-crate-metadata.json.sha256",
+        "ro-crate-metadata.json.sha256.asc",
+        "utilities"
+    ]
+
+    for resource in package_resources:
+        print(f"Removing {resource} ...")
+        try:
+            remove_path(cwd / resource)
+        except:
+            pass
+
+    #--------------------------------------------------------------------------------
     # Transform ro-crate-preview.html
     #
     # Strip the dataset-package-structure section out of ro-crate-preview.html
@@ -310,12 +328,6 @@ def main() -> int:
     # handled by tracking open/close depth rather than matching the first
     # "</div>" found.
     #--------------------------------------------------------------------------------
-
-    package_resources = ["README.html", "ro-crate-metadata.json.sha256", "utilities"]
-
-    for resource in package_resources:
-        print(f"Removing {resource} ...")
-        remove_path(cwd / resource)
 
     print("Transforming ro-crate-preview.html ...")
 
@@ -349,6 +361,7 @@ def main() -> int:
             "README.html",
             "ro-crate-preview.html",
             "ro-crate-metadata.json.sha256",
+            "ro-crate-metadata.json.sha256.asc",
             "utilities/validate.py",
             "utilities/validate.sh",
             "utilities/validate.ps1",

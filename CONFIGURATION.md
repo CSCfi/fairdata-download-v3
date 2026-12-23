@@ -211,15 +211,3 @@ In order to run the automated tests, install powershell:
 
     curl -sSL https://packages.microsoft.com/config/rhel/9.0/prod.repo | sudo tee /etc/yum.repos.d/microsoft.repo
     sudo dnf makecache && sudo dnf install -y powershell
-
-## Configuring git to ignore files in tests/datasets
-
-There are test datasets managed statically as part of the repository, but their size can cause most git operations to be slow if they are included, so it may be preferred to ignore them. If they ever change, it will be necessary to temporarily revert ignoring them in order to commit the changes, and then re-ignore them.
-
-Ignore:
-
-    git ls-files -z "tests/datasets" | xargs -0 git update-index --assume-unchanged
-
-Revert:
-
-    git ls-files -z "tests/datasets" | xargs -0 git update-index --no-assume-unchanged

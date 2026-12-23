@@ -3,9 +3,9 @@
 
 An RO-Crate which conforms to this profile is an **attached dataset** RO-Crate representing a distribution (use copy) of a published dataset which, in addition to including all mandatory metadata as defined in this specification, MUST include a description of every file included in the RO-Crate content such that the `ro-crate-metadata.json` metadata serves as an exhaustive manifest suitable for rigorous validation of any use copy of the RO-Crate content.
 
-An RO-Crate which conforms to this profile automatically conforms to the [Manifest RO-Crate Profile](/profiles/Manifest).
+An RO-Crate which conforms to this profile automatically also conforms to the same versioned [Manifest RO-Crate Profile](/profiles/Manifest).
 
-## Dataset Distribution Metadata Requirements
+## Requirements
 
 The **root dataset** is the root data entity which the `ro-crate-metadata.json` is `about`, and MUST have the `@type` `Dataset`.
 
@@ -47,17 +47,17 @@ The root dataset MUST have a `hasPart` value which includes, directly or indirec
 
 The root directory of the attached dataset RO-Crate SHOULD have as few items as possible so that the initial user interaction with the attached dataset RO-Crate content is as intuitively understandable and unintimidating as possible.
 
-## Dataset Distribution File Metadata Requirements
+### File Metadata Requirements
 
-Every file included in the attached dataset RO-Crate directory tree scope MUST have a description, and MUST have the `@type` `File`.
+Every file included in the attached dataset RO-Crate directory tree scope MUST have a description, and MUST have the `@type` `File`, unless explicitly excepted herein.
 
 Every file description MUST define the `@id` of the file as the relative pathname of the file within the attached dataset directory tree scope with no initial forward slash `/`.
 
 Every file description MUST define the `name` of the file which must be unique within the attached dataset RO-Crate directory tree scope.
 
-Every file description, except for the special file `ro-crate-metadata.json.sha256`, MUST define the `contentSize` of the file in bytes as a plain string corresponding to its minimal canonical base-10 non-negative integer form matching the pattern `^(0|[1-9][0-9]*)$`.
+Every file description MUST define the `contentSize` of the file in bytes as a plain string corresponding to its minimal canonical base-10 non-negative integer form matching the pattern `^(0|[1-9][0-9]*)$`, unless explicitly excepted herein.
 
-Every file description, except for the special file `ro-crate-metadata.json.sha256`, MUST define the `sha256` checksum of the file as a plain string corresponding to the unadorned SHA-256 checksum hash in canonical lowercase hexadecimal form matching the pattern `^[a-f0-9]{64}$`.
+Every file description MUST define the `sha256` checksum of the file as a plain string corresponding to the unadorned SHA-256 checksum hash in canonical lowercase hexadecimal form matching the pattern `^[a-f0-9]{64}$`, unless explicitly excepted herein.
 
 For every file included in the published dataset content and present in the attached dataset RO-Crate directory tree scope:
 
@@ -67,45 +67,63 @@ The file `identifier` value SHOULD be a URI composed of the canonical persistent
 
 The file description SHOULD define an `owl:sameAs` value which corresponds to the canonical URI of the file within the scope of the published dataset, which SHOULD be equal to the file `identifier` value.
 
-## ro-crate-metadata.json.sha256
+### ro-crate-metadata.json
 
-The file `ro-crate-metadata.json.sha256` MUST exist and MUST have a description in the `ro-crate-metadata.json` file where the `@type` is `File`.
+The file `ro-crate-metadata.json` MUST have a description in `ro-crate-metadata.json` where the `@type` is `CreativeWork` as mandated by the RO-Crate specification.
 
-The file `ro-crate-metadata.json.sha256` description MUST NOT have any `contentSize`, `sha256` or other technical file metadata properties defined such that their values are dependent on the serialization or storage characteristics of the `ro-crate-metadata.json.sha256` file where the values might change when the file contents or storage state changes.
+The file `ro-crate-metadata.json` description MUST NOT have any `contentSize`, `sha256`, or other technical file metadata properties defined such that their values are dependent on the serialization or storage characteristics of the `ro-crate-metadata.json` file where the values might change when the file contents or storage state changes.
+
+### ro-crate-metadata.json.sha256
+
+The file `ro-crate-metadata.json.sha256` MUST exist and MUST NOT have a description in `ro-crate-metadata.json`.
 
 The file `ro-crate-metadata.json.sha256` MUST contain exactly and only the checksum of the `ro-crate-metadata.json` file as a plain string corresponding to the unadorned SHA-256 checksum hash in canonical lowercase hexadecimal form matching the pattern `^[a-f0-9]{64}$`.
 
-## ro-crate-preview.html
+### ro-crate-metadata.json.sha256.asc
+
+The file `ro-crate-metadata.json.sha256.asc` MAY exist and MUST NOT have a description in `ro-crate-metadata.json`.
+
+The file `ro-crate-metadata.json.sha256.asc`, if present, MUST contain a detached digital signature authenticating the exact byte contents of `ro-crate-metadata.json.sha256` as produced by a cryptographic signing mechanism agreed upon by the publisher and relying parties.
+
+The file `ro-crate-metadata.json.sha256.asc`, if present, MUST be disregarded by the validation process and only used to authenticate the `ro-crate-metadata.json.sha256` file against the signature contained therein.
+
+It is not expected that a `ro-crate-metadata.json.sha256.asc` file would be included as part of any persistently stored attached RO-Crate in most scenarios, but would be obtained separately from a trusted agency associated with the service in which the RO-Crate is stored.
+
+This profile does not mandate a specific signing algorithm, key format, or signature serialization; verifiers MUST rely on out-of-band trust policy and issuer configuration to determine supported signature formats and key validity.
+
+### ro-crate-preview.html
 
 The file `ro-crate-preview.html` SHOULD exist and SHOULD provide a platform-portable, static, human-readable summary of the dataset; ideally describing the nature and organization of the dataset content and any included utilities (as specified below).
 
 ### README.html
 
-If the file `ro-crate-preview.html` exists, then the file `README.html` SHOULD exist and simply redirect to `ro-crate-preview.html`, providing a more user-friendly and intuitive call-to-action and entry point into the dataset metadata, content, and related documentation.
+If the file `ro-crate-preview.html` exists, the file `README.html` SHOULD exist and MUST simply redirect to `ro-crate-preview.html`, providing a more user-friendly and intuitive call-to-action and entry point into the dataset metadata, content, and related documentation.
 
-## Utilities
+If the file `README.html` exists, it MUST have a description as specified herein for all files included in the RO-Crate and MUST be included in the `hasPart` list of the root dataset.
+
+### Utilities
 
 One or more utility scripts MAY exist in the attached dataset RO-Crate which are not part of the primary dataset content.
 
-Any included utility script SHOULD be located in an explicit `utilities/` subdirectory.
+Every included utility script SHOULD be located in an explicit `utilities/` subdirectory.
 
-Any included utility script SHOULD have a description which details its purpose and its relationship to the primary dataset content.
+Every included utility script MUST have a description in `ro-crate-metadata.json` as specified herein for all files included in the RO-Crate and MUST be included in the `hasPart` list of the root dataset.
 
-Any included utility script SHOULD NOT require the installation of additional software components which are not present by default in a typical desktop configuration for the platform for which it is intended.
+Every included utility script SHOULD NOT require the installation of additional software components which are not present by default in a typical desktop configuration for the platform for which it is intended.
 
-### Validation Utilities
+#### Validation Utilities
 
 One or more validation utility script variants covering a range of relevant operating systems and environments SHOULD be provided and SHOULD be located in an explicit `utilities/` subdirectory.
 
 Every validation utility script variant SHOULD have a file name which matches the pattern `validate.*`.
 
-Every validation utility script variant MUST validate the full content of the attached dataset RO-Crate directory tree scope, based on the manifest details provided by the `ro-crate-metadata.json` file and the `ro-crate-metadata.json.sha256` checksum.
+Every validation utility script variant MUST validate the complete contents of the attached dataset RO-Crate directory tree scope, based on the manifest details provided by the `ro-crate-metadata.json` file and the `ro-crate-metadata.json.sha256` checksum.
 
-Every validation utility script variant MUST:
+Every validation utility script variant MUST, by default:
 
 * Verify that the `ro-crate-metadata.json` file is valid based on the checksum stored in `ro-crate-metadata.json.sha256`
 * Verify that every file of `@type` `File` described in `ro-crate-metadata.json` is present
-* Verify that every file present on disk matches the checksum specified in its description in `ro-crate-metadata.json`
-* Verify that there are no files present on disk which do not have a description in `ro-crate-metadata.json`
+* Verify that every file present which is described in `ro-crate-metadata.json` matches the `sha256` checksum specified in its description in `ro-crate-metadata.json`
+* Verify that there are no files present which do not have a description in `ro-crate-metadata.json`, excluding the files `ro-crate-metadata.json.sha256` and `ro-crate-metadata.json.sha256.asc`
 
 Every validation utility script variant MUST report all errors accordingly, else the script MUST report that the use copy is valid.

@@ -206,6 +206,12 @@ def write_preview_html(
                 '            <a href="flatten-ro-crate.py" type="text/plain">Example RO-Crate Flattening Script (Python)</a>\n'
                 '        </p>'
             ))
+        if profile in [ "FairdataDatasetDistribution", "DatasetDistribution" ]:
+            link_items.append(Markup(
+                '        <p class="ro-crate-metadata-link">\n'
+                '            <a href="README.html" type="text/plain">Example \'Easy Open\' README.html redirection file (HTML)</a>\n'
+                '        </p>'
+            ))
         link_items.append(Markup(
             '        <p class="ro-crate-metadata-link">\n'
             '            <a href="../{profile}-{version}.zip" type="application/zip">Download (ZIP)</a>\n'
@@ -401,9 +407,9 @@ write_preview_html(md_renderer, md_source, output_dir, title, profile_name)
 shutil.copy2(script_dir / f"{profile_name}.example.json", output_dir / "example.json")
 shutil.copy2(script_dir / f"{profile_name}.shacl.ttl", output_dir / "shacl.ttl")
 shutil.copy2(script_dir / f"{profile_name}.schema.json", output_dir / "schema.json")
-shutil.copy2(script_dir / "utilities" / "validate.py", output_dir / "validate.py")
-shutil.copy2(script_dir / "utilities" / "validate.sh", output_dir / "validate.sh")
-shutil.copy2(script_dir / "utilities" / "validate.ps1", output_dir / "validate.ps1")
+shutil.copy2(script_dir / "static" / "utilities" / "validate.py", output_dir / "validate.py")
+shutil.copy2(script_dir / "static" / "utilities" / "validate.sh", output_dir / "validate.sh")
+shutil.copy2(script_dir / "static" / "utilities" / "validate.ps1", output_dir / "validate.ps1")
 
 write_manifest_crate(output_dir, profile.ToROCrateJsonString(spaces=4))
 
@@ -506,9 +512,9 @@ write_preview_html(md_renderer, md_source, output_dir, title, profile_name)
 shutil.copy2(script_dir / f"{profile_name}.example.json", output_dir / "example.json")
 shutil.copy2(script_dir / f"{profile_name}.shacl.ttl", output_dir / "shacl.ttl")
 shutil.copy2(script_dir / f"{profile_name}.schema.json", output_dir / "schema.json")
-shutil.copy2(script_dir / "utilities" / "validate.py", output_dir / "validate.py")
-shutil.copy2(script_dir / "utilities" / "validate.sh", output_dir / "validate.sh")
-shutil.copy2(script_dir / "utilities" / "validate.ps1", output_dir / "validate.ps1")
+shutil.copy2(script_dir / "static" / "utilities" / "validate.py", output_dir / "validate.py")
+shutil.copy2(script_dir / "static" / "utilities" / "validate.sh", output_dir / "validate.sh")
+shutil.copy2(script_dir / "static" / "utilities" / "validate.ps1", output_dir / "validate.ps1")
 
 write_manifest_crate(output_dir, profile.ToROCrateJsonString(spaces=4))
 
@@ -581,6 +587,12 @@ utilities = [
         file_path = "flatten-ro-crate.py",
         encoding_format = "text/plain",
         root_data_entity_id = id
+    ),
+    TextualResource(
+        name = f"Example 'Easy Open' README.html redirection file (HTML)",
+        file_path = "README.html",
+        encoding_format = "text/html",
+        root_data_entity_id = id
     )
 ]
 
@@ -618,10 +630,11 @@ write_preview_html(md_renderer, md_source, output_dir, title, profile_name)
 shutil.copy2(script_dir / f"{profile_name}.example.json", output_dir / "example.json")
 shutil.copy2(script_dir / f"{profile_name}.shacl.ttl", output_dir / "shacl.ttl")
 shutil.copy2(script_dir / f"{profile_name}.schema.json", output_dir / "schema.json")
-shutil.copy2(script_dir / "utilities" / "validate.py", output_dir / "validate.py")
-shutil.copy2(script_dir / "utilities" / "validate.sh", output_dir / "validate.sh")
-shutil.copy2(script_dir / "utilities" / "validate.ps1", output_dir / "validate.ps1")
-shutil.copy2(script_dir / "utilities" / "flatten-ro-crate.py", output_dir / "flatten-ro-crate.py")
+shutil.copy2(script_dir / "static" / "utilities" / "validate.py", output_dir / "validate.py")
+shutil.copy2(script_dir / "static" / "utilities" / "validate.sh", output_dir / "validate.sh")
+shutil.copy2(script_dir / "static" / "utilities" / "validate.ps1", output_dir / "validate.ps1")
+shutil.copy2(script_dir / "static" / "utilities" / "flatten-ro-crate.py", output_dir / "flatten-ro-crate.py")
+shutil.copy2(script_dir / "static" / "README.html", output_dir / "README.html")
 
 write_manifest_crate(output_dir, profile.ToROCrateJsonString(spaces=4))
 
@@ -688,6 +701,12 @@ utilities = [
         file_path = "validate.ps1",
         encoding_format = "text/plain",
         root_data_entity_id = id
+    ),
+    TextualResource(
+        name = f"Example 'Easy Open' README.html redirection file (HTML)",
+        file_path = "README.html",
+        encoding_format = "text/html",
+        root_data_entity_id = id
     )
 ]
 
@@ -725,9 +744,10 @@ write_preview_html(md_renderer, md_source, output_dir, title, profile_name)
 shutil.copy2(script_dir / f"{profile_name}.example.json", output_dir / "example.json")
 shutil.copy2(script_dir / f"{profile_name}.shacl.ttl", output_dir / "shacl.ttl")
 shutil.copy2(script_dir / f"{profile_name}.schema.json", output_dir / "schema.json")
-shutil.copy2(script_dir / "utilities" / "validate.py", output_dir / "validate.py")
-shutil.copy2(script_dir / "utilities" / "validate.sh", output_dir / "validate.sh")
-shutil.copy2(script_dir / "utilities" / "validate.ps1", output_dir / "validate.ps1")
+shutil.copy2(script_dir / "static" / "utilities" / "validate.py", output_dir / "validate.py")
+shutil.copy2(script_dir / "static" / "utilities" / "validate.sh", output_dir / "validate.sh")
+shutil.copy2(script_dir / "static" / "utilities" / "validate.ps1", output_dir / "validate.ps1")
+shutil.copy2(script_dir / "static" / "README.html", output_dir / "README.html")
 
 write_manifest_crate(output_dir, profile.ToROCrateJsonString(spaces=4))
 

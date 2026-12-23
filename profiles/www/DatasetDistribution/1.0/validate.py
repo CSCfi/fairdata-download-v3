@@ -20,10 +20,10 @@
 # Validate the file contents of an RO-Crate using the manifest details contained
 # in the ro-crate-metadata.json and ro-crate-metadata.json.sha256 files.
 #
-# The RO-Crate is expected to conform to the Manifest RO-Crate Profile such that
-# every file included in the RO-Crate content is specified to be of @type File and
-# to have both a contentSize in bytes and sha256 checksum defined.
-# C.f. https://download.fairdata.fi/profiles/Manifest
+# The RO-Crate is expected to be a valid RO-Crate which conforms to the Manifest
+# RO-Crate Profile such that every file included in the RO-Crate content is
+# specified to be of @type File and to have both a contentSize in bytes and
+# sha256 checksum defined. C.f. https://download.fairdata.fi/profiles/Manifest
 #
 # Reports the following errors if detected:
 #
@@ -133,6 +133,8 @@ def is_file_entity(entity: dict) -> bool:
 
 def decode_crate_id(raw_id: str) -> str:
     """Convert a manifest @id string into a normalized relative path."""
+    if not isinstance(raw_id, str) or not raw_id.strip():
+        return ""
     decoded = unquote(raw_id).strip()
     # Strip control characters and normalize ./ prefix and slashes
     cleaned = "".join(ch for ch in decoded if ch >= " " and ch != "\x7f")
@@ -154,11 +156,17 @@ def main() -> int:
 
     quick_check = os.environ.get("QUICK_CHECK") == "true"
     force_validation = os.environ.get("FORCE_VALIDATION") == "true"
+    trust_manifest = os.environ.get("TRUST_MANIFEST") == "true"
 
     if quick_check:
         print(
             "\n*** Warning: Performing quick check using file sizes in place of checksums"
             "\n*** Full validation is NOT being performed!"
+        )
+
+    if trust_manifest:
+        print(
+            "\n*** Warning: The validity of ro-crate-metadata.json will NOT be verified against a checksum"
         )
 
     crate_dir = Path.cwd()
@@ -168,40 +176,44 @@ def main() -> int:
         return 1
 
     manifest_path = crate_dir / "ro-crate-metadata.json"
-    manifest_checksum_path = crate_dir / "ro-crate-metadata.json.sha256"
-
-    if not manifest_path.is_file():
-        print(f"Error: {manifest_path} does not exist", file=sys.stderr)
-        return 1
-
-    if not manifest_checksum_path.is_file():
-        print(f"Error: {manifest_checksum_path} does not exist", file=sys.stderr)
-        return 1
 
     print(f"\nPackage content:  {crate_dir}")
     print(f"Package manifest: {manifest_path}\n")
-    print("Validating the manifest ...")
 
-    try:
-        expected_manifest_hash = load_checksum_from_file(manifest_checksum_path)
-    except OSError as exc:
-        print(f"Error reading manifest checksum file: {exc}", file=sys.stderr)
-        return 1
-    except ValueError as exc:
-        print(f"Error: {exc}", file=sys.stderr)
-        return 1
+    if not trust_manifest:
 
-    try:
-        actual_manifest_hash = compute_file_checksum(manifest_path)
-    except OSError as exc:
-        print(f"Error computing manifest file checksum: {exc}", file=sys.stderr)
-        return 1
+        print("Validating the manifest ...")
 
-    if actual_manifest_hash != expected_manifest_hash:
-        print("The package manifest file is corrupted! Aborting", file=sys.stderr)
-        print(f"  Expected checksum: {expected_manifest_hash}", file=sys.stderr)
-        print(f"  Actual checksum:   {actual_manifest_hash}", file=sys.stderr)
-        return 1
+        manifest_checksum_path = crate_dir / "ro-crate-metadata.json.sha256"
+
+        if not manifest_path.is_file():
+            print(f"Error: {manifest_path} does not exist", file=sys.stderr)
+            return 1
+
+        if not manifest_checksum_path.is_file():
+            print(f"Error: {manifest_checksum_path} does not exist", file=sys.stderr)
+            return 1
+
+        try:
+            expected_manifest_hash = load_checksum_from_file(manifest_checksum_path)
+        except OSError as exc:
+            print(f"Error reading manifest checksum file: {exc}", file=sys.stderr)
+            return 1
+        except ValueError as exc:
+            print(f"Error: {exc}", file=sys.stderr)
+            return 1
+
+        try:
+            actual_manifest_hash = compute_file_checksum(manifest_path)
+        except OSError as exc:
+            print(f"Error computing manifest file checksum: {exc}", file=sys.stderr)
+            return 1
+
+        if actual_manifest_hash != expected_manifest_hash:
+            print("The package manifest file is corrupted! Aborting", file=sys.stderr)
+            print(f"  Expected checksum: {expected_manifest_hash}", file=sys.stderr)
+            print(f"  Actual checksum:   {actual_manifest_hash}", file=sys.stderr)
+            return 1
 
     try:
         manifest_data = json.loads(manifest_path.read_text(encoding="utf-8"))
@@ -223,29 +235,36 @@ def main() -> int:
     invalid_count = 0
 
     for entity in graph:
+
         if not isinstance(entity, dict) or not is_file_entity(entity):
             continue
 
         raw_id = entity.get("@id")
-        if not isinstance(raw_id, str) or not raw_id.strip():
-            continue
-
         rel_path = decode_crate_id(raw_id)
-        if not rel_path or rel_path == "ro-crate-metadata.json.sha256":
+
+        # Ignore all RO-Crate special files
+        if rel_path and rel_path.startswith("ro-crate-"):
             continue
 
+        print(".", end="", flush=True)
+        total_files += 1
+
+        if not rel_path:
+            print(f"\nMISSING: @id value '{raw_id}' could not be decoded to path")
+            missing_count += 1
+            continue
+        
         expected_hash = entity.get("sha256")
         expected_hash_str = (
             expected_hash.strip().lower() if isinstance(expected_hash, str) else ""
         )
 
         manifest_files[rel_path] = expected_hash_str
-        total_files += 1
 
         target = crate_dir / Path(rel_path)
 
         if not target.is_file():
-            print(f"MISSING: {rel_path}")
+            print(f"\nMISSING: {rel_path}")
             missing_count += 1
             continue
 
@@ -253,7 +272,7 @@ def main() -> int:
             expected_size = parse_expected_size(entity.get("contentSize"))
             actual_size = get_file_size(target)
             if expected_size is None or actual_size != expected_size:
-                print(f"INVALID: {rel_path}")
+                print(f"\nINVALID: {rel_path}")
                 expected_display = (
                     f"{expected_size} bytes"
                     if expected_size is not None
@@ -264,7 +283,7 @@ def main() -> int:
                 invalid_count += 1
         else:
             if not expected_hash_str:
-                print(f"INVALID: {rel_path}")
+                print(f"\nINVALID: {rel_path}")
                 print("  Checksum missing from manifest")
                 invalid_count += 1
                 continue
@@ -272,15 +291,12 @@ def main() -> int:
             actual_hash = compute_file_checksum(target)
 
             if actual_hash != expected_hash_str:
-                print(f"INVALID: {rel_path}")
+                print(f"\nINVALID: {rel_path}")
                 print(f"  Expected checksum: {expected_hash_str}")
                 print(f"  Actual checksum:   {actual_hash}")
                 invalid_count += 1
 
     print("\nChecking for files not listed in manifest ...")
-
-    # Ignore the manifest related RO-Crate metadata files
-    ignored = [ "ro-crate-metadata.json", "ro-crate-metadata.json.sha256" ]
 
     unexpected_count = 0
     disk_files: list[str] = []
@@ -297,10 +313,12 @@ def main() -> int:
             disk_files.append(rel)
 
     for rel in sorted(disk_files):
-        if rel in ignored:
+        # Ignore all RO-Crate special files
+        if rel.startswith('ro-crate-'):
             continue
+        print(".", end="", flush=True)
         if rel not in manifest_files:
-            print(f"UNEXPECTED: {rel}")
+            print(f"\nUNEXPECTED: {rel}")
             unexpected_count += 1
 
     errors = missing_count + invalid_count + unexpected_count

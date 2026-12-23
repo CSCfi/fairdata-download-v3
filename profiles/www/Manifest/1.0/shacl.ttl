@@ -21,72 +21,92 @@
 
 @prefix sh:     <http://www.w3.org/ns/shacl#> .
 @prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
-@prefix schema: <http://schema.org/> .
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix schema: <https://schema.org/> .
 @prefix prof:   <https://download.fairdata.fi/profiles/Manifest/1.0#> .
 
+# =====================================================================
+# 1. RO-Crate Metadata Descriptor (subject of schema:about)
+# =====================================================================
+prof:MetadataDescriptorShape
+    a sh:NodeShape ;
+    sh:targetSubjectsOf schema:about ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:CreativeWork ;
+        sh:minCount 1 ;
+        sh:message "ro-crate-metadata.json MUST have @type CreativeWork." ;
+    ] ;
+    sh:property [
+        sh:path schema:about ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "ro-crate-metadata.json MUST define about." ;
+    ] .
+
+# =====================================================================
+# 2. Forbidden Sidecar File Descriptions
+# =====================================================================
+prof:ForbiddenSidecarFileShape
+    a sh:NodeShape ;
+    sh:target [
+        a sh:SPARQLTarget ;
+        sh:select """
+            SELECT ?this WHERE {
+                ?this a <https://schema.org/MediaObject> .
+                BIND(STR(?this) AS ?iri)
+                FILTER(
+                    ?iri = "ro-crate-metadata.json.sha256" ||
+                    STRENDS(?iri, "/ro-crate-metadata.json.sha256") ||
+                    ?iri = "ro-crate-metadata.json.sha256.asc" ||
+                    STRENDS(?iri, "/ro-crate-metadata.json.sha256.asc")
+                )
+            }
+        """ ;
+    ] ;
+    sh:sparql [
+        sh:message "ro-crate-metadata.json.sha256 and ro-crate-metadata.json.sha256.asc MUST NOT have a File/MediaObject description in ro-crate-metadata.json." ;
+        sh:select """
+            SELECT $this WHERE {
+                BIND($this AS ?forbidden)
+            }
+        """ ;
+    ] .
+
+# =====================================================================
+# 3. Manifest File Descriptions (schema:MediaObject / RO-Crate File)
+# =====================================================================
 prof:ManifestFileShape
     a sh:NodeShape ;
-    sh:targetClass schema:MediaObject ;
-    sh:description "Validates Manifest RO-Crate Profile requirements for File nodes using node IRI (@id)." ;
-    sh:xone (
-        [
-            # Focus node IRI (@id) matches ro-crate-metadata.json.sha256
-            sh:SPARQLConstraint [
-                sh:message "Focus node IRI does not match ro-crate-metadata.json.sha256." ;
-                sh:select """
-                    PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
-                    SELECT $this WHERE {
-                        FILTER NOT EXISTS {
-                            BIND (STR(xsd:string($this)) AS ?iri)
-                            FILTER (
-                                ?iri = "ro-crate-metadata.json.sha256" ||
-                                STRENDS(?iri, "/ro-crate-metadata.json.sha256")
-                            )
-                        }
-                    }
-                """ ;
-            ] ;
-            sh:property [
-                sh:path schema:sha256 ;
-                sh:maxCount 0 ;
-                sh:message "ro-crate-metadata.json.sha256 MUST NOT define sha256." ;
-            ] ;
-            sh:property [
-                sh:path schema:contentSize ;
-                sh:maxCount 0 ;
-                sh:message "ro-crate-metadata.json.sha256 MUST NOT define contentSize." ;
-            ] ;
-        ]
-        [
-            # Focus node IRI (@id) is any other File
-            sh:SPARQLConstraint [
-                sh:message "Focus node IRI matches ro-crate-metadata.json.sha256." ;
-                sh:select """
-                    PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
-                    SELECT $this WHERE {
-                        BIND (STR(xsd:string($this)) AS ?iri)
-                        FILTER (
-                            ?iri = "ro-crate-metadata.json.sha256" ||
-                            STRENDS(?iri, "/ro-crate-metadata.json.sha256")
-                        )
-                    }
-                """ ;
-            ] ;
-            sh:property [
-                sh:path schema:sha256 ;
-                sh:datatype xsd:string ;
-                sh:minCount 1 ;
-                sh:maxCount 1 ;
-                sh:pattern "^[a-f0-9]{64}$" ;
-                sh:message "Every File (except ro-crate-metadata.json.sha256) MUST define a single unadorned SHA-256 hash string." ;
-            ] ;
-            sh:property [
-                sh:path schema:contentSize ;
-                sh:datatype xsd:string ;
-                sh:minCount 1 ;
-                sh:maxCount 1 ;
-                sh:pattern "^(0|[1-9][0-9]*)$" ;
-                sh:message "Every File (except ro-crate-metadata.json.sha256) MUST define contentSize as '0' or [1-9][0-9]*." ;
-            ] ;
-        ]
-    ) .
+    sh:target [
+        a sh:SPARQLTarget ;
+        sh:select """
+            SELECT ?this WHERE {
+                ?this a <https://schema.org/MediaObject> .
+                BIND(STR(?this) AS ?iri)
+                FILTER(
+                    ?iri != "ro-crate-metadata.json.sha256" &&
+                    !STRENDS(?iri, "/ro-crate-metadata.json.sha256") &&
+                    ?iri != "ro-crate-metadata.json.sha256.asc" &&
+                    !STRENDS(?iri, "/ro-crate-metadata.json.sha256.asc")
+                )
+            }
+        """ ;
+    ] ;
+    sh:description "Validates Manifest RO-Crate Profile requirements for File nodes." ;
+    sh:property [
+        sh:path schema:sha256 ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:pattern "^[a-f0-9]{64}$" ;
+        sh:message "Every File (except excluded sidecars) MUST define a single unadorned SHA-256 hash string." ;
+    ] ;
+    sh:property [
+        sh:path schema:contentSize ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:pattern "^(0|[1-9][0-9]*)$" ;
+        sh:message "Every File (except excluded sidecars) MUST define contentSize as '0' or [1-9][0-9]*." ;
+    ] .
